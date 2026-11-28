@@ -1110,17 +1110,14 @@ class StrikeMachine(QMainWindow):
         self.data_table.timeout.connect(lambda: self._data_table(self._mapping_actual_data()))
         # self.data_table.start()
 
-        # if self._plc_queue is not None:
-        #     self.data_web_socket = QTimer(self)
-        #     self.all_timer.append(self.data_web_socket)
-        #     self.data_web_socket.setInterval(250)
-        #     self.data_web_socket.timeout.connect(lambda: self._data_web_socket(self.all_data))
-        #     self.data_web_socket.start()
+        # Gửi dữ liệu sang web server (chỉ khi có web_on.txt cạnh file exe/.py)
+        if self._plc_queue is not None:
+            self.data_web_socket = QTimer(self)
+            self.all_timer.append(self.data_web_socket)
+            self.data_web_socket.setInterval(250)
+            self.data_web_socket.timeout.connect(self._data_web_socket)
+            self.data_web_socket.start()
 
-        self.data_serial_timer = QTimer(self)
-        self.all_timer.append(self.data_serial_timer)
-        self.data_serial_timer.setInterval(200)
-        self.data_serial_timer.timeout.connect(lambda: self._data_serial(self._mapping_serial_data()))
 
         # self.timer_stacked_pressure_page = QTimer(self)
         # self.all_timer.append(self.timer_stacked_pressure_page)
@@ -2956,6 +2953,9 @@ class StrikeMachine(QMainWindow):
     def _data_port_com(self, data: dict):
         with self._data_lock:
             self.serial_data.update(data)
+            snapshot = dict(self.serial_data)
+        # Cập nhật màn hình ngay khi có dữ liệu serial (không chờ timer)
+        self._data_serial(snapshot)
 
     def _on_serial_error(self, message: str):
         self.logger.warning("Serial error: %s", message)
@@ -3141,11 +3141,18 @@ class StrikeMachine(QMainWindow):
         except Exception as e:
             self._raise_alarm("Data Error", ALARM_WARNING, f"PLC Data Processing Error: {e}")
 
-    def _data_web_socket(self, data: dict):
+    def _data_web_socket(self):
+        # Gộp bản sao dữ liệu hiện tại (copy dưới lock — Queue pickle ở thread
+        # riêng, nếu đưa dict gốc vào có thể bị sửa giữa chừng khi đang pickle)
+        with self._data_lock:
+            if not (self.input_data or self.actual_data or self.error_data or self.serial_data):
+                return
+            snapshot = {**self.input_data, **self.actual_data,
+                        **self.error_data, **self.serial_data}
         try:
-            self._plc_queue.put_nowait(data) # type: ignore
+            self._plc_queue.put_nowait(snapshot)  # type: ignore
         except Exception:
-            pass
+            pass   # queue đầy (web chưa kịp đọc) → bỏ frame này
 
     def _data_ready(self, data: dict):
         # def _t(label, fn):
@@ -3544,7 +3551,6 @@ class StrikeMachine(QMainWindow):
         self.plc_read_connection = connected
         if connected:
             self._clear_alarm("PLC Read")
-            self.data_serial_timer.start()
 
     def _write_status_plc(self, connected: bool):
         page = 0 if connected else 1
@@ -3921,9 +3927,14 @@ class StrikeMachine(QMainWindow):
 
         active = self._alarm_active_rows.get(source)
         if active is not None:
-            if active["content"] == content and active["type"] == alarm_type:
+            same_content = active["content"] == content
+            if active["type"] == alarm_type and (same_content or source != "PLC"):
+                # Cùng nguồn + cùng loại, lỗi chưa được xoá → chỉ giữ 1 dòng,
+                # bỏ qua dù nội dung khác (vd khi reconnect PLC báo luân phiên
+                # "Connection closed by peer" / "Connection failed: ...").
+                # Riêng "PLC": Alarm_Info khác = lỗi PLC khác → vẫn ghi dòng mới.
                 return
-            # Nội dung alarm thay đổi → đóng alarm cũ, ghi alarm mới
+            # Đổi loại (Warning ↔ Error) hoặc lỗi PLC mới → đóng alarm cũ, ghi alarm mới
             self._clear_alarm(source)
 
         raised_at = time.strftime("%Y-%m-%d %H:%M:%S")

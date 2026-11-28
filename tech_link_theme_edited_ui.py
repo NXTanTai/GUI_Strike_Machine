@@ -9588,7 +9588,9 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.pushButton_59.sizePolicy().hasHeightForWidth())
         self.pushButton_59.setSizePolicy(sizePolicy)
         self.pushButton_59.setFont(font19)
-        self.pushButton_59.setIcon(icon9)
+        icon28 = QIcon()
+        icon28.addFile(u":/Icons/gray_button.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.pushButton_59.setIcon(icon28)
         self.pushButton_59.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_487.addWidget(self.pushButton_59)
@@ -9649,7 +9651,7 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.pushButton_63.sizePolicy().hasHeightForWidth())
         self.pushButton_63.setSizePolicy(sizePolicy)
         self.pushButton_63.setFont(font19)
-        self.pushButton_63.setIcon(icon9)
+        self.pushButton_63.setIcon(icon28)
         self.pushButton_63.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_491.addWidget(self.pushButton_63)
@@ -9691,7 +9693,7 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.pushButton_65.sizePolicy().hasHeightForWidth())
         self.pushButton_65.setSizePolicy(sizePolicy)
         self.pushButton_65.setFont(font19)
-        self.pushButton_65.setIcon(icon9)
+        self.pushButton_65.setIcon(icon28)
         self.pushButton_65.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_493.addWidget(self.pushButton_65)
@@ -9733,7 +9735,7 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.pushButton_67.sizePolicy().hasHeightForWidth())
         self.pushButton_67.setSizePolicy(sizePolicy)
         self.pushButton_67.setFont(font19)
-        self.pushButton_67.setIcon(icon9)
+        self.pushButton_67.setIcon(icon28)
         self.pushButton_67.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_495.addWidget(self.pushButton_67)
@@ -9791,7 +9793,7 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.pushButton_57.sizePolicy().hasHeightForWidth())
         self.pushButton_57.setSizePolicy(sizePolicy)
         self.pushButton_57.setFont(font19)
-        self.pushButton_57.setIcon(icon9)
+        self.pushButton_57.setIcon(icon28)
         self.pushButton_57.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_485.addWidget(self.pushButton_57)
@@ -9839,7 +9841,7 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.pushButton_43.sizePolicy().hasHeightForWidth())
         self.pushButton_43.setSizePolicy(sizePolicy)
         self.pushButton_43.setFont(font19)
-        self.pushButton_43.setIcon(icon9)
+        self.pushButton_43.setIcon(icon28)
         self.pushButton_43.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_471.addWidget(self.pushButton_43)
@@ -9897,7 +9899,7 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.pushButton_61.sizePolicy().hasHeightForWidth())
         self.pushButton_61.setSizePolicy(sizePolicy)
         self.pushButton_61.setFont(font19)
-        self.pushButton_61.setIcon(icon9)
+        self.pushButton_61.setIcon(icon28)
         self.pushButton_61.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_489.addWidget(self.pushButton_61)
@@ -9967,7 +9969,7 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.pushButton_69.sizePolicy().hasHeightForWidth())
         self.pushButton_69.setSizePolicy(sizePolicy)
         self.pushButton_69.setFont(font19)
-        self.pushButton_69.setIcon(icon9)
+        self.pushButton_69.setIcon(icon28)
         self.pushButton_69.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_497.addWidget(self.pushButton_69)
@@ -10061,7 +10063,7 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.pushButton_74.sizePolicy().hasHeightForWidth())
         self.pushButton_74.setSizePolicy(sizePolicy)
         self.pushButton_74.setFont(font19)
-        self.pushButton_74.setIcon(icon9)
+        self.pushButton_74.setIcon(icon28)
         self.pushButton_74.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_590.addWidget(self.pushButton_74)
@@ -10137,7 +10139,7 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.pushButton_70.sizePolicy().hasHeightForWidth())
         self.pushButton_70.setSizePolicy(sizePolicy)
         self.pushButton_70.setFont(font19)
-        self.pushButton_70.setIcon(icon9)
+        self.pushButton_70.setIcon(icon28)
         self.pushButton_70.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_586.addWidget(self.pushButton_70)
@@ -10179,7 +10181,7 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.pushButton_72.sizePolicy().hasHeightForWidth())
         self.pushButton_72.setSizePolicy(sizePolicy)
         self.pushButton_72.setFont(font19)
-        self.pushButton_72.setIcon(icon9)
+        self.pushButton_72.setIcon(icon28)
         self.pushButton_72.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_588.addWidget(self.pushButton_72)
@@ -10243,7 +10245,7 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.pushButton_76.sizePolicy().hasHeightForWidth())
         self.pushButton_76.setSizePolicy(sizePolicy)
         self.pushButton_76.setFont(font19)
-        self.pushButton_76.setIcon(icon9)
+        self.pushButton_76.setIcon(icon28)
         self.pushButton_76.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_592.addWidget(self.pushButton_76)
@@ -10285,7 +10287,7 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.pushButton_78.sizePolicy().hasHeightForWidth())
         self.pushButton_78.setSizePolicy(sizePolicy)
         self.pushButton_78.setFont(font19)
-        self.pushButton_78.setIcon(icon9)
+        self.pushButton_78.setIcon(icon28)
         self.pushButton_78.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_594.addWidget(self.pushButton_78)
@@ -10909,9 +10911,9 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.search_icon.sizePolicy().hasHeightForWidth())
         self.search_icon.setSizePolicy(sizePolicy)
         self.search_icon.setStyleSheet(u"padding: 5px;")
-        icon28 = QIcon()
-        icon28.addFile(u":/Icons/search_2.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.search_icon.setIcon(icon28)
+        icon29 = QIcon()
+        icon29.addFile(u":/Icons/search_2.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.search_icon.setIcon(icon29)
         self.search_icon.setIconSize(QSize(20, 20))
 
         self.horizontalLayout_3.addWidget(self.search_icon)
@@ -11259,9 +11261,9 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.clear_history_search.sizePolicy().hasHeightForWidth())
         self.clear_history_search.setSizePolicy(sizePolicy)
         self.clear_history_search.setMinimumSize(QSize(45, 0))
-        icon29 = QIcon()
-        icon29.addFile(u":/Icons/circle-xmark.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.clear_history_search.setIcon(icon29)
+        icon30 = QIcon()
+        icon30.addFile(u":/Icons/circle-xmark.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.clear_history_search.setIcon(icon30)
         self.clear_history_search.setIconSize(QSize(30, 30))
 
         self.horizontalLayout_3.addWidget(self.clear_history_search)
@@ -11291,9 +11293,9 @@ class Ui_MainWindow(object):
 "    background-color: #94A3B8;\n"
 "    color: #CBD5E1;\n"
 "}")
-        icon30 = QIcon()
-        icon30.addFile(u":/Icons/xlsx-file-format.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.export_all_tables_to_excel_btn.setIcon(icon30)
+        icon31 = QIcon()
+        icon31.addFile(u":/Icons/xlsx-file-format.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.export_all_tables_to_excel_btn.setIcon(icon31)
         self.export_all_tables_to_excel_btn.setIconSize(QSize(24, 24))
 
         self.list_query_btn.addWidget(self.export_all_tables_to_excel_btn)
@@ -11531,12 +11533,11 @@ class Ui_MainWindow(object):
         self.verticalLayout.addWidget(self.body_frame)
 
         self.verticalLayout.setStretch(0, 1)
-        self.verticalLayout.setStretch(1, 1)
         MainWindow.setCentralWidget(self.centralwidget)
 
         self.retranslateUi(MainWindow)
 
-        self.stackedWidget_2.setCurrentIndex(1)
+        self.stackedWidget_2.setCurrentIndex(0)
         self.sys_state_stacked_wid_39.setCurrentIndex(0)
         self.stackedWidget.setCurrentIndex(0)
         self.stacked_pressure_sv_a_11.setCurrentIndex(0)
@@ -11588,7 +11589,7 @@ class Ui_MainWindow(object):
         self.stacked_cel_fah_temp_c_9.setCurrentIndex(0)
         self.heat_t0_stacked.setCurrentIndex(0)
         self.stacked_cel_fah_temp_t0_5.setCurrentIndex(0)
-        self.stackedWidget_3.setCurrentIndex(0)
+        self.stackedWidget_3.setCurrentIndex(1)
         self.sys_state_stacked_wid_40.setCurrentIndex(2)
         self.sys_state_stacked_wid_42.setCurrentIndex(2)
         self.i_o_group_1_switch_3.setCurrentIndex(0)

@@ -204,9 +204,8 @@ class PLCRead(QObject):
                 c.connect(self._ip, self._rack, self._slot)
                 result["client"] = c                # type: ignore
             except Exception as exc:
+                # Chỉ lưu lỗi — thread chính sẽ emit 1 lần ("Connection failed: ...")
                 result["error"] = exc               # type: ignore
-                self.error.emit(str(result["error"]))
-                self.connected.emit(False)
             finally:
                 done.set()
 

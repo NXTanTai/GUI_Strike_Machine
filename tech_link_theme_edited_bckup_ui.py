@@ -100,7 +100,7 @@ class Ui_MainWindow(object):
         self.header_frame.setObjectName(u"header_frame")
         sizePolicy.setHeightForWidth(self.header_frame.sizePolicy().hasHeightForWidth())
         self.header_frame.setSizePolicy(sizePolicy)
-        self.header_frame.setMinimumSize(QSize(0, 45))
+        self.header_frame.setMinimumSize(QSize(0, 50))
         self.header_frame.setMaximumSize(QSize(16777215, 60))
         self.header_frame.setStyleSheet(u"QFrame {\n"
 "    background-color: white;\n"
@@ -312,7 +312,7 @@ class Ui_MainWindow(object):
         sizePolicy1.setVerticalStretch(0)
         sizePolicy1.setHeightForWidth(self.body_frame.sizePolicy().hasHeightForWidth())
         self.body_frame.setSizePolicy(sizePolicy1)
-        self.body_frame.setStyleSheet(u"QFrame{\n"
+        self.body_frame.setStyleSheet(u"QFrame#body_frame {\n"
 "background: qlineargradient(x1:0, y1:0, x2:0, y2:1,\n"
 "    stop:0 #eaebeb,\n"
 "    stop:1 #dfe1e5);\n"
@@ -3752,7 +3752,6 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_340.addWidget(self.pressure_sv_a_5)
 
-        self.horizontalLayout_340.setStretch(0, 1)
 
         self.horizontalLayout_336.addWidget(self.widget_231)
 
@@ -5177,407 +5176,51 @@ class Ui_MainWindow(object):
         self.gridLayout_3 = QGridLayout(self.widget_77)
         self.gridLayout_3.setObjectName(u"gridLayout_3")
         self.gridLayout_3.setHorizontalSpacing(0)
-        self.gridLayout_3.setVerticalSpacing(10)
+        self.gridLayout_3.setVerticalSpacing(5)
         self.gridLayout_3.setContentsMargins(10, 5, 5, 5)
-        self.line_17 = QFrame(self.widget_77)
-        self.line_17.setObjectName(u"line_17")
-        self.line_17.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
-        self.line_17.setFrameShape(QFrame.Shape.VLine)
-        self.line_17.setFrameShadow(QFrame.Shadow.Sunken)
-
-        self.gridLayout_3.addWidget(self.line_17, 1, 4, 9, 1)
-
-        self.line_22 = QFrame(self.widget_77)
-        self.line_22.setObjectName(u"line_22")
-        self.line_22.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
-        self.line_22.setFrameShape(QFrame.Shape.HLine)
-        self.line_22.setFrameShadow(QFrame.Shadow.Sunken)
-
-        self.gridLayout_3.addWidget(self.line_22, 3, 1, 1, 1)
-
-        self.line_13 = QFrame(self.widget_77)
-        self.line_13.setObjectName(u"line_13")
-        self.line_13.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
-        self.line_13.setFrameShape(QFrame.Shape.VLine)
-        self.line_13.setFrameShadow(QFrame.Shadow.Sunken)
-
-        self.gridLayout_3.addWidget(self.line_13, 1, 6, 9, 1)
-
-        self.line_24 = QFrame(self.widget_77)
-        self.line_24.setObjectName(u"line_24")
-        self.line_24.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
-        self.line_24.setFrameShape(QFrame.Shape.HLine)
-        self.line_24.setFrameShadow(QFrame.Shadow.Sunken)
-
-        self.gridLayout_3.addWidget(self.line_24, 6, 1, 1, 1)
-
-        self.widget_248 = QWidget(self.widget_77)
-        self.widget_248.setObjectName(u"widget_248")
-        self.horizontalLayout_320 = QHBoxLayout(self.widget_248)
-        self.horizontalLayout_320.setSpacing(3)
-        self.horizontalLayout_320.setObjectName(u"horizontalLayout_320")
-        self.horizontalLayout_320.setContentsMargins(10, 0, 10, 0)
-        self.widget_249 = QWidget(self.widget_248)
-        self.widget_249.setObjectName(u"widget_249")
-        self.widget_249.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_321 = QHBoxLayout(self.widget_249)
-        self.horizontalLayout_321.setObjectName(u"horizontalLayout_321")
-        self.horizontalLayout_321.setContentsMargins(2, 2, 2, 2)
-        self.bt_l_alm_value = QDoubleSpinBox(self.widget_249)
-        self.bt_l_alm_value.setObjectName(u"bt_l_alm_value")
-        sizePolicy.setHeightForWidth(self.bt_l_alm_value.sizePolicy().hasHeightForWidth())
-        self.bt_l_alm_value.setSizePolicy(sizePolicy)
+        self.label_139 = QLabel(self.widget_77)
+        self.label_139.setObjectName(u"label_139")
+        sizePolicy.setHeightForWidth(self.label_139.sizePolicy().hasHeightForWidth())
+        self.label_139.setSizePolicy(sizePolicy)
         font16 = QFont()
-        font16.setFamilies([u"Segoe UI"])
-        font16.setPointSize(14)
+        font16.setPointSize(12)
         font16.setBold(True)
         font16.setItalic(False)
-        self.bt_l_alm_value.setFont(font16)
-        self.bt_l_alm_value.setStyleSheet(u"")
-        self.bt_l_alm_value.setWrapping(False)
-        self.bt_l_alm_value.setAlignment(Qt.AlignCenter)
-        self.bt_l_alm_value.setReadOnly(False)
-        self.bt_l_alm_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.bt_l_alm_value.setDecimals(1)
-        self.bt_l_alm_value.setMaximum(999.000000000000000)
-        self.bt_l_alm_value.setValue(0.000000000000000)
+        self.label_139.setFont(font16)
+        self.label_139.setStyleSheet(u"color: rgb(0, 0, 0);")
+        self.label_139.setAlignment(Qt.AlignCenter)
 
-        self.horizontalLayout_321.addWidget(self.bt_l_alm_value)
-
-
-        self.horizontalLayout_320.addWidget(self.widget_249)
-
-        self.stacked_cel_fah_temp_b_4 = QStackedWidget(self.widget_248)
-        self.stacked_cel_fah_temp_b_4.setObjectName(u"stacked_cel_fah_temp_b_4")
-        self.celsius_bt_5 = QWidget()
-        self.celsius_bt_5.setObjectName(u"celsius_bt_5")
-        self.horizontalLayout_428 = QHBoxLayout(self.celsius_bt_5)
-        self.horizontalLayout_428.setObjectName(u"horizontalLayout_428")
-        self.horizontalLayout_428.setContentsMargins(0, 0, 0, 0)
-        self.label_342 = QLabel(self.celsius_bt_5)
-        self.label_342.setObjectName(u"label_342")
-        self.label_342.setFont(font16)
-        self.label_342.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_342.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_428.addWidget(self.label_342)
-
-        self.stacked_cel_fah_temp_b_4.addWidget(self.celsius_bt_5)
-        self.fahrenheit_at_25 = QWidget()
-        self.fahrenheit_at_25.setObjectName(u"fahrenheit_at_25")
-        self.horizontalLayout_429 = QHBoxLayout(self.fahrenheit_at_25)
-        self.horizontalLayout_429.setObjectName(u"horizontalLayout_429")
-        self.horizontalLayout_429.setContentsMargins(0, 0, 0, 0)
-        self.label_343 = QLabel(self.fahrenheit_at_25)
-        self.label_343.setObjectName(u"label_343")
-        self.label_343.setFont(font16)
-        self.label_343.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_343.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_429.addWidget(self.label_343)
-
-        self.stacked_cel_fah_temp_b_4.addWidget(self.fahrenheit_at_25)
-
-        self.horizontalLayout_320.addWidget(self.stacked_cel_fah_temp_b_4)
-
-        self.horizontalLayout_320.setStretch(0, 3)
-        self.horizontalLayout_320.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_248, 5, 7, 1, 1)
-
-        self.widget_261 = QWidget(self.widget_77)
-        self.widget_261.setObjectName(u"widget_261")
-        self.horizontalLayout_317 = QHBoxLayout(self.widget_261)
-        self.horizontalLayout_317.setSpacing(3)
-        self.horizontalLayout_317.setObjectName(u"horizontalLayout_317")
-        self.horizontalLayout_317.setContentsMargins(10, 0, 10, 0)
-        self.widget_262 = QWidget(self.widget_261)
-        self.widget_262.setObjectName(u"widget_262")
-        self.widget_262.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_318 = QHBoxLayout(self.widget_262)
-        self.horizontalLayout_318.setObjectName(u"horizontalLayout_318")
-        self.horizontalLayout_318.setContentsMargins(2, 2, 2, 2)
-        self.bt_t3_offset_value = QDoubleSpinBox(self.widget_262)
-        self.bt_t3_offset_value.setObjectName(u"bt_t3_offset_value")
-        sizePolicy.setHeightForWidth(self.bt_t3_offset_value.sizePolicy().hasHeightForWidth())
-        self.bt_t3_offset_value.setSizePolicy(sizePolicy)
-        self.bt_t3_offset_value.setFont(font16)
-        self.bt_t3_offset_value.setStyleSheet(u"")
-        self.bt_t3_offset_value.setWrapping(False)
-        self.bt_t3_offset_value.setAlignment(Qt.AlignCenter)
-        self.bt_t3_offset_value.setReadOnly(False)
-        self.bt_t3_offset_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.bt_t3_offset_value.setDecimals(1)
-        self.bt_t3_offset_value.setMinimum(-100.000000000000000)
-        self.bt_t3_offset_value.setMaximum(100.000000000000000)
-        self.bt_t3_offset_value.setValue(0.000000000000000)
-
-        self.horizontalLayout_318.addWidget(self.bt_t3_offset_value)
-
-
-        self.horizontalLayout_317.addWidget(self.widget_262)
-
-        self.stacked_cel_fah_temp_b_7 = QStackedWidget(self.widget_261)
-        self.stacked_cel_fah_temp_b_7.setObjectName(u"stacked_cel_fah_temp_b_7")
-        self.celsius_bt_8 = QWidget()
-        self.celsius_bt_8.setObjectName(u"celsius_bt_8")
-        self.horizontalLayout_437 = QHBoxLayout(self.celsius_bt_8)
-        self.horizontalLayout_437.setObjectName(u"horizontalLayout_437")
-        self.horizontalLayout_437.setContentsMargins(0, 0, 0, 0)
-        self.label_348 = QLabel(self.celsius_bt_8)
-        self.label_348.setObjectName(u"label_348")
-        self.label_348.setFont(font16)
-        self.label_348.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_348.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_437.addWidget(self.label_348)
-
-        self.stacked_cel_fah_temp_b_7.addWidget(self.celsius_bt_8)
-        self.fahrenheit_at_28 = QWidget()
-        self.fahrenheit_at_28.setObjectName(u"fahrenheit_at_28")
-        self.horizontalLayout_438 = QHBoxLayout(self.fahrenheit_at_28)
-        self.horizontalLayout_438.setObjectName(u"horizontalLayout_438")
-        self.horizontalLayout_438.setContentsMargins(0, 0, 0, 0)
-        self.label_349 = QLabel(self.fahrenheit_at_28)
-        self.label_349.setObjectName(u"label_349")
-        self.label_349.setFont(font16)
-        self.label_349.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_349.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_438.addWidget(self.label_349)
-
-        self.stacked_cel_fah_temp_b_7.addWidget(self.fahrenheit_at_28)
-
-        self.horizontalLayout_317.addWidget(self.stacked_cel_fah_temp_b_7)
-
-        self.horizontalLayout_317.setStretch(0, 3)
-        self.horizontalLayout_317.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_261, 9, 7, 1, 1)
-
-        self.widget_257 = QWidget(self.widget_77)
-        self.widget_257.setObjectName(u"widget_257")
-        self.horizontalLayout_313 = QHBoxLayout(self.widget_257)
-        self.horizontalLayout_313.setSpacing(3)
-        self.horizontalLayout_313.setObjectName(u"horizontalLayout_313")
-        self.horizontalLayout_313.setContentsMargins(10, 0, 10, 0)
-        self.widget_258 = QWidget(self.widget_257)
-        self.widget_258.setObjectName(u"widget_258")
-        self.widget_258.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_314 = QHBoxLayout(self.widget_258)
-        self.horizontalLayout_314.setObjectName(u"horizontalLayout_314")
-        self.horizontalLayout_314.setContentsMargins(2, 2, 2, 2)
-        self.bt_sv = QDoubleSpinBox(self.widget_258)
-        self.bt_sv.setObjectName(u"bt_sv")
-        sizePolicy.setHeightForWidth(self.bt_sv.sizePolicy().hasHeightForWidth())
-        self.bt_sv.setSizePolicy(sizePolicy)
-        self.bt_sv.setFont(font16)
-        self.bt_sv.setStyleSheet(u"")
-        self.bt_sv.setWrapping(False)
-        self.bt_sv.setAlignment(Qt.AlignCenter)
-        self.bt_sv.setReadOnly(False)
-        self.bt_sv.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.bt_sv.setDecimals(1)
-        self.bt_sv.setMaximum(999.000000000000000)
-        self.bt_sv.setValue(0.000000000000000)
-
-        self.horizontalLayout_314.addWidget(self.bt_sv)
-
-
-        self.horizontalLayout_313.addWidget(self.widget_258)
-
-        self.stacked_cel_fah_temp_b_2 = QStackedWidget(self.widget_257)
-        self.stacked_cel_fah_temp_b_2.setObjectName(u"stacked_cel_fah_temp_b_2")
-        self.celsius_bt_2 = QWidget()
-        self.celsius_bt_2.setObjectName(u"celsius_bt_2")
-        self.horizontalLayout_422 = QHBoxLayout(self.celsius_bt_2)
-        self.horizontalLayout_422.setObjectName(u"horizontalLayout_422")
-        self.horizontalLayout_422.setContentsMargins(0, 0, 0, 0)
-        self.label_336 = QLabel(self.celsius_bt_2)
-        self.label_336.setObjectName(u"label_336")
-        self.label_336.setFont(font16)
-        self.label_336.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_336.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_422.addWidget(self.label_336)
-
-        self.stacked_cel_fah_temp_b_2.addWidget(self.celsius_bt_2)
-        self.fahrenheit_at_22 = QWidget()
-        self.fahrenheit_at_22.setObjectName(u"fahrenheit_at_22")
-        self.horizontalLayout_423 = QHBoxLayout(self.fahrenheit_at_22)
-        self.horizontalLayout_423.setObjectName(u"horizontalLayout_423")
-        self.horizontalLayout_423.setContentsMargins(0, 0, 0, 0)
-        self.label_337 = QLabel(self.fahrenheit_at_22)
-        self.label_337.setObjectName(u"label_337")
-        self.label_337.setFont(font16)
-        self.label_337.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_337.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_423.addWidget(self.label_337)
-
-        self.stacked_cel_fah_temp_b_2.addWidget(self.fahrenheit_at_22)
-
-        self.horizontalLayout_313.addWidget(self.stacked_cel_fah_temp_b_2)
-
-        self.horizontalLayout_313.setStretch(0, 3)
-        self.horizontalLayout_313.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_257, 2, 7, 1, 1)
-
-        self.widget_255 = QWidget(self.widget_77)
-        self.widget_255.setObjectName(u"widget_255")
-        self.horizontalLayout_170 = QHBoxLayout(self.widget_255)
-        self.horizontalLayout_170.setSpacing(3)
-        self.horizontalLayout_170.setObjectName(u"horizontalLayout_170")
-        self.horizontalLayout_170.setContentsMargins(10, 0, 10, 0)
-        self.widget_256 = QWidget(self.widget_255)
-        self.widget_256.setObjectName(u"widget_256")
-        self.widget_256.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_312 = QHBoxLayout(self.widget_256)
-        self.horizontalLayout_312.setObjectName(u"horizontalLayout_312")
-        self.horizontalLayout_312.setContentsMargins(2, 2, 2, 2)
-        self.bt_pv = QDoubleSpinBox(self.widget_256)
-        self.bt_pv.setObjectName(u"bt_pv")
-        sizePolicy.setHeightForWidth(self.bt_pv.sizePolicy().hasHeightForWidth())
-        self.bt_pv.setSizePolicy(sizePolicy)
-        self.bt_pv.setFont(font16)
-        self.bt_pv.setStyleSheet(u"")
-        self.bt_pv.setWrapping(True)
-        self.bt_pv.setAlignment(Qt.AlignCenter)
-        self.bt_pv.setReadOnly(True)
-        self.bt_pv.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.bt_pv.setDecimals(1)
-        self.bt_pv.setMaximum(999.000000000000000)
-        self.bt_pv.setValue(0.000000000000000)
-
-        self.horizontalLayout_312.addWidget(self.bt_pv)
-
-
-        self.horizontalLayout_170.addWidget(self.widget_256)
-
-        self.stacked_cel_fah_temp_b_1 = QStackedWidget(self.widget_255)
-        self.stacked_cel_fah_temp_b_1.setObjectName(u"stacked_cel_fah_temp_b_1")
-        self.celsius_bt_1 = QWidget()
-        self.celsius_bt_1.setObjectName(u"celsius_bt_1")
-        self.horizontalLayout_420 = QHBoxLayout(self.celsius_bt_1)
-        self.horizontalLayout_420.setObjectName(u"horizontalLayout_420")
-        self.horizontalLayout_420.setContentsMargins(0, 0, 0, 0)
-        self.label_334 = QLabel(self.celsius_bt_1)
-        self.label_334.setObjectName(u"label_334")
-        self.label_334.setFont(font16)
-        self.label_334.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_334.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_420.addWidget(self.label_334)
-
-        self.stacked_cel_fah_temp_b_1.addWidget(self.celsius_bt_1)
-        self.fahrenheit_at_21 = QWidget()
-        self.fahrenheit_at_21.setObjectName(u"fahrenheit_at_21")
-        self.horizontalLayout_421 = QHBoxLayout(self.fahrenheit_at_21)
-        self.horizontalLayout_421.setObjectName(u"horizontalLayout_421")
-        self.horizontalLayout_421.setContentsMargins(0, 0, 0, 0)
-        self.label_335 = QLabel(self.fahrenheit_at_21)
-        self.label_335.setObjectName(u"label_335")
-        self.label_335.setFont(font16)
-        self.label_335.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_335.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_421.addWidget(self.label_335)
-
-        self.stacked_cel_fah_temp_b_1.addWidget(self.fahrenheit_at_21)
-
-        self.horizontalLayout_170.addWidget(self.stacked_cel_fah_temp_b_1)
-
-        self.horizontalLayout_170.setStretch(0, 3)
-        self.horizontalLayout_170.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_255, 1, 7, 1, 1)
+        self.gridLayout_3.addWidget(self.label_139, 0, 2, 1, 1)
 
         self.label_150 = QLabel(self.widget_77)
         self.label_150.setObjectName(u"label_150")
         sizePolicy.setHeightForWidth(self.label_150.sizePolicy().hasHeightForWidth())
         self.label_150.setSizePolicy(sizePolicy)
-        font17 = QFont()
-        font17.setPointSize(12)
-        font17.setBold(True)
-        font17.setItalic(False)
-        self.label_150.setFont(font17)
+        self.label_150.setFont(font16)
         self.label_150.setStyleSheet(u"color: rgb(30, 136, 229);")
         self.label_150.setAlignment(Qt.AlignCenter)
 
-        self.gridLayout_3.addWidget(self.label_150, 0, 5, 1, 1)
+        self.gridLayout_3.addWidget(self.label_150, 0, 4, 1, 1)
+
+        self.label_173 = QLabel(self.widget_77)
+        self.label_173.setObjectName(u"label_173")
+        sizePolicy.setHeightForWidth(self.label_173.sizePolicy().hasHeightForWidth())
+        self.label_173.setSizePolicy(sizePolicy)
+        self.label_173.setFont(font16)
+        self.label_173.setStyleSheet(u"color: rgb(251, 140, 0);")
+        self.label_173.setAlignment(Qt.AlignCenter)
+
+        self.gridLayout_3.addWidget(self.label_173, 0, 6, 1, 1)
+
+        self.label_183 = QLabel(self.widget_77)
+        self.label_183.setObjectName(u"label_183")
+        sizePolicy.setHeightForWidth(self.label_183.sizePolicy().hasHeightForWidth())
+        self.label_183.setSizePolicy(sizePolicy)
+        self.label_183.setFont(font16)
+        self.label_183.setStyleSheet(u"color: #6F00FF;")
+        self.label_183.setAlignment(Qt.AlignCenter)
+
+        self.gridLayout_3.addWidget(self.label_183, 0, 8, 1, 1)
 
         self.label_123 = QLabel(self.widget_77)
         self.label_123.setObjectName(u"label_123")
@@ -5591,836 +5234,7 @@ class Ui_MainWindow(object):
 "            );")
         self.label_123.setAlignment(Qt.AlignCenter)
 
-        self.gridLayout_3.addWidget(self.label_123, 1, 1, 1, 1)
-
-        self.label_124 = QLabel(self.widget_77)
-        self.label_124.setObjectName(u"label_124")
-        self.label_124.setFont(font14)
-        self.label_124.setStyleSheet(u"\n"
-"	background: qlineargradient(\n"
-"                x1:0, y1:0,\n"
-"                x2:1, y2:0,\n"
-"                stop:0 #f8f9fc,\n"
-"                stop:1 #e3e6ee\n"
-"            );")
-        self.label_124.setAlignment(Qt.AlignCenter)
-
-        self.gridLayout_3.addWidget(self.label_124, 2, 1, 1, 1)
-
-        self.label_125 = QLabel(self.widget_77)
-        self.label_125.setObjectName(u"label_125")
-        self.label_125.setFont(font14)
-        self.label_125.setStyleSheet(u"\n"
-"	background: qlineargradient(\n"
-"                x1:0, y1:0,\n"
-"                x2:1, y2:0,\n"
-"                stop:0 #f8f9fc,\n"
-"                stop:1 #e3e6ee\n"
-"            );")
-        self.label_125.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignVCenter)
-
-        self.gridLayout_3.addWidget(self.label_125, 4, 1, 1, 1)
-
-        self.label_126 = QLabel(self.widget_77)
-        self.label_126.setObjectName(u"label_126")
-        self.label_126.setFont(font14)
-        self.label_126.setStyleSheet(u"\n"
-"	background: qlineargradient(\n"
-"                x1:0, y1:0,\n"
-"                x2:1, y2:0,\n"
-"                stop:0 #f8f9fc,\n"
-"                stop:1 #e3e6ee\n"
-"            );")
-        self.label_126.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignVCenter)
-
-        self.gridLayout_3.addWidget(self.label_126, 5, 1, 1, 1)
-
-        self.widget_241 = QWidget(self.widget_77)
-        self.widget_241.setObjectName(u"widget_241")
-        self.horizontalLayout_300 = QHBoxLayout(self.widget_241)
-        self.horizontalLayout_300.setSpacing(3)
-        self.horizontalLayout_300.setObjectName(u"horizontalLayout_300")
-        self.horizontalLayout_300.setContentsMargins(10, 0, 10, 0)
-        self.widget_242 = QWidget(self.widget_241)
-        self.widget_242.setObjectName(u"widget_242")
-        self.widget_242.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_301 = QHBoxLayout(self.widget_242)
-        self.horizontalLayout_301.setObjectName(u"horizontalLayout_301")
-        self.horizontalLayout_301.setContentsMargins(2, 2, 2, 2)
-        self.at_t3_offset_value = QDoubleSpinBox(self.widget_242)
-        self.at_t3_offset_value.setObjectName(u"at_t3_offset_value")
-        sizePolicy.setHeightForWidth(self.at_t3_offset_value.sizePolicy().hasHeightForWidth())
-        self.at_t3_offset_value.setSizePolicy(sizePolicy)
-        self.at_t3_offset_value.setFont(font16)
-        self.at_t3_offset_value.setStyleSheet(u"")
-        self.at_t3_offset_value.setWrapping(False)
-        self.at_t3_offset_value.setAlignment(Qt.AlignCenter)
-        self.at_t3_offset_value.setReadOnly(False)
-        self.at_t3_offset_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.at_t3_offset_value.setDecimals(1)
-        self.at_t3_offset_value.setMinimum(-100.000000000000000)
-        self.at_t3_offset_value.setMaximum(100.000000000000000)
-        self.at_t3_offset_value.setValue(0.000000000000000)
-
-        self.horizontalLayout_301.addWidget(self.at_t3_offset_value)
-
-
-        self.horizontalLayout_300.addWidget(self.widget_242)
-
-        self.stacked_cel_fah_temp_a_7 = QStackedWidget(self.widget_241)
-        self.stacked_cel_fah_temp_a_7.setObjectName(u"stacked_cel_fah_temp_a_7")
-        self.celsius_at_20 = QWidget()
-        self.celsius_at_20.setObjectName(u"celsius_at_20")
-        self.horizontalLayout_418 = QHBoxLayout(self.celsius_at_20)
-        self.horizontalLayout_418.setObjectName(u"horizontalLayout_418")
-        self.horizontalLayout_418.setContentsMargins(0, 0, 0, 0)
-        self.label_332 = QLabel(self.celsius_at_20)
-        self.label_332.setObjectName(u"label_332")
-        self.label_332.setFont(font16)
-        self.label_332.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_332.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_418.addWidget(self.label_332)
-
-        self.stacked_cel_fah_temp_a_7.addWidget(self.celsius_at_20)
-        self.fahrenheit_at_20 = QWidget()
-        self.fahrenheit_at_20.setObjectName(u"fahrenheit_at_20")
-        self.horizontalLayout_419 = QHBoxLayout(self.fahrenheit_at_20)
-        self.horizontalLayout_419.setObjectName(u"horizontalLayout_419")
-        self.horizontalLayout_419.setContentsMargins(0, 0, 0, 0)
-        self.label_333 = QLabel(self.fahrenheit_at_20)
-        self.label_333.setObjectName(u"label_333")
-        self.label_333.setFont(font16)
-        self.label_333.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_333.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_419.addWidget(self.label_333)
-
-        self.stacked_cel_fah_temp_a_7.addWidget(self.fahrenheit_at_20)
-
-        self.horizontalLayout_300.addWidget(self.stacked_cel_fah_temp_a_7)
-
-        self.horizontalLayout_300.setStretch(0, 3)
-        self.horizontalLayout_300.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_241, 9, 5, 1, 1)
-
-        self.widget_259 = QWidget(self.widget_77)
-        self.widget_259.setObjectName(u"widget_259")
-        self.horizontalLayout_315 = QHBoxLayout(self.widget_259)
-        self.horizontalLayout_315.setSpacing(3)
-        self.horizontalLayout_315.setObjectName(u"horizontalLayout_315")
-        self.horizontalLayout_315.setContentsMargins(10, 0, 10, 0)
-        self.widget_260 = QWidget(self.widget_259)
-        self.widget_260.setObjectName(u"widget_260")
-        self.widget_260.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_316 = QHBoxLayout(self.widget_260)
-        self.horizontalLayout_316.setObjectName(u"horizontalLayout_316")
-        self.horizontalLayout_316.setContentsMargins(2, 2, 2, 2)
-        self.bt_h_alm_value = QDoubleSpinBox(self.widget_260)
-        self.bt_h_alm_value.setObjectName(u"bt_h_alm_value")
-        sizePolicy.setHeightForWidth(self.bt_h_alm_value.sizePolicy().hasHeightForWidth())
-        self.bt_h_alm_value.setSizePolicy(sizePolicy)
-        self.bt_h_alm_value.setFont(font16)
-        self.bt_h_alm_value.setStyleSheet(u"")
-        self.bt_h_alm_value.setWrapping(False)
-        self.bt_h_alm_value.setAlignment(Qt.AlignCenter)
-        self.bt_h_alm_value.setReadOnly(False)
-        self.bt_h_alm_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.bt_h_alm_value.setDecimals(1)
-        self.bt_h_alm_value.setMaximum(999.000000000000000)
-        self.bt_h_alm_value.setValue(0.000000000000000)
-
-        self.horizontalLayout_316.addWidget(self.bt_h_alm_value)
-
-
-        self.horizontalLayout_315.addWidget(self.widget_260)
-
-        self.stacked_cel_fah_temp_b_3 = QStackedWidget(self.widget_259)
-        self.stacked_cel_fah_temp_b_3.setObjectName(u"stacked_cel_fah_temp_b_3")
-        self.celsius_bt_3 = QWidget()
-        self.celsius_bt_3.setObjectName(u"celsius_bt_3")
-        self.horizontalLayout_424 = QHBoxLayout(self.celsius_bt_3)
-        self.horizontalLayout_424.setObjectName(u"horizontalLayout_424")
-        self.horizontalLayout_424.setContentsMargins(0, 0, 0, 0)
-        self.label_338 = QLabel(self.celsius_bt_3)
-        self.label_338.setObjectName(u"label_338")
-        self.label_338.setFont(font16)
-        self.label_338.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_338.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_424.addWidget(self.label_338)
-
-        self.stacked_cel_fah_temp_b_3.addWidget(self.celsius_bt_3)
-        self.fahrenheit_at_23 = QWidget()
-        self.fahrenheit_at_23.setObjectName(u"fahrenheit_at_23")
-        self.horizontalLayout_425 = QHBoxLayout(self.fahrenheit_at_23)
-        self.horizontalLayout_425.setObjectName(u"horizontalLayout_425")
-        self.horizontalLayout_425.setContentsMargins(0, 0, 0, 0)
-        self.label_339 = QLabel(self.fahrenheit_at_23)
-        self.label_339.setObjectName(u"label_339")
-        self.label_339.setFont(font16)
-        self.label_339.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_339.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_425.addWidget(self.label_339)
-
-        self.stacked_cel_fah_temp_b_3.addWidget(self.fahrenheit_at_23)
-
-        self.horizontalLayout_315.addWidget(self.stacked_cel_fah_temp_b_3)
-
-        self.horizontalLayout_315.setStretch(0, 3)
-        self.horizontalLayout_315.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_259, 4, 7, 1, 1)
-
-        self.line_26 = QFrame(self.widget_77)
-        self.line_26.setObjectName(u"line_26")
-        self.line_26.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
-        self.line_26.setFrameShape(QFrame.Shape.HLine)
-        self.line_26.setFrameShadow(QFrame.Shadow.Sunken)
-
-        self.gridLayout_3.addWidget(self.line_26, 6, 5, 1, 1)
-
-        self.line_27 = QFrame(self.widget_77)
-        self.line_27.setObjectName(u"line_27")
-        self.line_27.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
-        self.line_27.setFrameShape(QFrame.Shape.HLine)
-        self.line_27.setFrameShadow(QFrame.Shadow.Sunken)
-
-        self.gridLayout_3.addWidget(self.line_27, 6, 7, 1, 1)
-
-        self.line_28 = QFrame(self.widget_77)
-        self.line_28.setObjectName(u"line_28")
-        self.line_28.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
-        self.line_28.setFrameShape(QFrame.Shape.HLine)
-        self.line_28.setFrameShadow(QFrame.Shadow.Sunken)
-
-        self.gridLayout_3.addWidget(self.line_28, 6, 9, 1, 1)
-
-        self.line_19 = QFrame(self.widget_77)
-        self.line_19.setObjectName(u"line_19")
-        self.line_19.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
-        self.line_19.setFrameShape(QFrame.Shape.HLine)
-        self.line_19.setFrameShadow(QFrame.Shadow.Sunken)
-
-        self.gridLayout_3.addWidget(self.line_19, 3, 5, 1, 1)
-
-        self.line_23 = QFrame(self.widget_77)
-        self.line_23.setObjectName(u"line_23")
-        self.line_23.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
-        self.line_23.setFrameShape(QFrame.Shape.HLine)
-        self.line_23.setFrameShadow(QFrame.Shadow.Sunken)
-
-        self.gridLayout_3.addWidget(self.line_23, 3, 3, 1, 1)
-
-        self.line_20 = QFrame(self.widget_77)
-        self.line_20.setObjectName(u"line_20")
-        self.line_20.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
-        self.line_20.setFrameShape(QFrame.Shape.HLine)
-        self.line_20.setFrameShadow(QFrame.Shadow.Sunken)
-
-        self.gridLayout_3.addWidget(self.line_20, 3, 7, 1, 1)
-
-        self.line_21 = QFrame(self.widget_77)
-        self.line_21.setObjectName(u"line_21")
-        self.line_21.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
-        self.line_21.setFrameShape(QFrame.Shape.HLine)
-        self.line_21.setFrameShadow(QFrame.Shadow.Sunken)
-
-        self.gridLayout_3.addWidget(self.line_21, 3, 9, 1, 1)
-
-        self.widget_239 = QWidget(self.widget_77)
-        self.widget_239.setObjectName(u"widget_239")
-        self.horizontalLayout_190 = QHBoxLayout(self.widget_239)
-        self.horizontalLayout_190.setSpacing(3)
-        self.horizontalLayout_190.setObjectName(u"horizontalLayout_190")
-        self.horizontalLayout_190.setContentsMargins(10, 0, 10, 0)
-        self.widget_240 = QWidget(self.widget_239)
-        self.widget_240.setObjectName(u"widget_240")
-        self.widget_240.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_299 = QHBoxLayout(self.widget_240)
-        self.horizontalLayout_299.setObjectName(u"horizontalLayout_299")
-        self.horizontalLayout_299.setContentsMargins(2, 2, 2, 2)
-        self.at_h_alm_value = QDoubleSpinBox(self.widget_240)
-        self.at_h_alm_value.setObjectName(u"at_h_alm_value")
-        sizePolicy.setHeightForWidth(self.at_h_alm_value.sizePolicy().hasHeightForWidth())
-        self.at_h_alm_value.setSizePolicy(sizePolicy)
-        self.at_h_alm_value.setFont(font16)
-        self.at_h_alm_value.setStyleSheet(u"")
-        self.at_h_alm_value.setWrapping(False)
-        self.at_h_alm_value.setAlignment(Qt.AlignCenter)
-        self.at_h_alm_value.setReadOnly(False)
-        self.at_h_alm_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.at_h_alm_value.setDecimals(1)
-        self.at_h_alm_value.setMaximum(999.000000000000000)
-        self.at_h_alm_value.setValue(0.000000000000000)
-
-        self.horizontalLayout_299.addWidget(self.at_h_alm_value)
-
-
-        self.horizontalLayout_190.addWidget(self.widget_240)
-
-        self.stacked_cel_fah_temp_a_3 = QStackedWidget(self.widget_239)
-        self.stacked_cel_fah_temp_a_3.setObjectName(u"stacked_cel_fah_temp_a_3")
-        self.celsius_at_16 = QWidget()
-        self.celsius_at_16.setObjectName(u"celsius_at_16")
-        self.horizontalLayout_410 = QHBoxLayout(self.celsius_at_16)
-        self.horizontalLayout_410.setObjectName(u"horizontalLayout_410")
-        self.horizontalLayout_410.setContentsMargins(0, 0, 0, 0)
-        self.label_324 = QLabel(self.celsius_at_16)
-        self.label_324.setObjectName(u"label_324")
-        self.label_324.setFont(font16)
-        self.label_324.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_324.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_410.addWidget(self.label_324)
-
-        self.stacked_cel_fah_temp_a_3.addWidget(self.celsius_at_16)
-        self.fahrenheit_at_16 = QWidget()
-        self.fahrenheit_at_16.setObjectName(u"fahrenheit_at_16")
-        self.horizontalLayout_411 = QHBoxLayout(self.fahrenheit_at_16)
-        self.horizontalLayout_411.setObjectName(u"horizontalLayout_411")
-        self.horizontalLayout_411.setContentsMargins(0, 0, 0, 0)
-        self.label_325 = QLabel(self.fahrenheit_at_16)
-        self.label_325.setObjectName(u"label_325")
-        self.label_325.setFont(font16)
-        self.label_325.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_325.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_411.addWidget(self.label_325)
-
-        self.stacked_cel_fah_temp_a_3.addWidget(self.fahrenheit_at_16)
-
-        self.horizontalLayout_190.addWidget(self.stacked_cel_fah_temp_a_3)
-
-        self.horizontalLayout_190.setStretch(0, 3)
-        self.horizontalLayout_190.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_239, 4, 5, 1, 1)
-
-        self.widget_214 = QWidget(self.widget_77)
-        self.widget_214.setObjectName(u"widget_214")
-        self.horizontalLayout_307 = QHBoxLayout(self.widget_214)
-        self.horizontalLayout_307.setSpacing(3)
-        self.horizontalLayout_307.setObjectName(u"horizontalLayout_307")
-        self.horizontalLayout_307.setContentsMargins(10, 0, 10, 0)
-        self.widget_243 = QWidget(self.widget_214)
-        self.widget_243.setObjectName(u"widget_243")
-        self.widget_243.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_308 = QHBoxLayout(self.widget_243)
-        self.horizontalLayout_308.setObjectName(u"horizontalLayout_308")
-        self.horizontalLayout_308.setContentsMargins(2, 2, 2, 2)
-        self.ct_t2_offset_value = QDoubleSpinBox(self.widget_243)
-        self.ct_t2_offset_value.setObjectName(u"ct_t2_offset_value")
-        sizePolicy.setHeightForWidth(self.ct_t2_offset_value.sizePolicy().hasHeightForWidth())
-        self.ct_t2_offset_value.setSizePolicy(sizePolicy)
-        self.ct_t2_offset_value.setFont(font16)
-        self.ct_t2_offset_value.setStyleSheet(u"")
-        self.ct_t2_offset_value.setWrapping(False)
-        self.ct_t2_offset_value.setAlignment(Qt.AlignCenter)
-        self.ct_t2_offset_value.setReadOnly(False)
-        self.ct_t2_offset_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.ct_t2_offset_value.setDecimals(1)
-        self.ct_t2_offset_value.setMinimum(-100.000000000000000)
-        self.ct_t2_offset_value.setMaximum(100.000000000000000)
-        self.ct_t2_offset_value.setValue(0.000000000000000)
-
-        self.horizontalLayout_308.addWidget(self.ct_t2_offset_value)
-
-
-        self.horizontalLayout_307.addWidget(self.widget_243)
-
-        self.stacked_cel_fah_temp_c_6 = QStackedWidget(self.widget_214)
-        self.stacked_cel_fah_temp_c_6.setObjectName(u"stacked_cel_fah_temp_c_6")
-        self.celsius_ct_6 = QWidget()
-        self.celsius_ct_6.setObjectName(u"celsius_ct_6")
-        self.horizontalLayout_452 = QHBoxLayout(self.celsius_ct_6)
-        self.horizontalLayout_452.setObjectName(u"horizontalLayout_452")
-        self.horizontalLayout_452.setContentsMargins(0, 0, 0, 0)
-        self.label_360 = QLabel(self.celsius_ct_6)
-        self.label_360.setObjectName(u"label_360")
-        self.label_360.setFont(font16)
-        self.label_360.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_360.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_452.addWidget(self.label_360)
-
-        self.stacked_cel_fah_temp_c_6.addWidget(self.celsius_ct_6)
-        self.fahrenheit_ct_6 = QWidget()
-        self.fahrenheit_ct_6.setObjectName(u"fahrenheit_ct_6")
-        self.horizontalLayout_453 = QHBoxLayout(self.fahrenheit_ct_6)
-        self.horizontalLayout_453.setObjectName(u"horizontalLayout_453")
-        self.horizontalLayout_453.setContentsMargins(0, 0, 0, 0)
-        self.label_361 = QLabel(self.fahrenheit_ct_6)
-        self.label_361.setObjectName(u"label_361")
-        self.label_361.setFont(font16)
-        self.label_361.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_361.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_453.addWidget(self.label_361)
-
-        self.stacked_cel_fah_temp_c_6.addWidget(self.fahrenheit_ct_6)
-
-        self.horizontalLayout_307.addWidget(self.stacked_cel_fah_temp_c_6)
-
-        self.horizontalLayout_307.setStretch(0, 3)
-        self.horizontalLayout_307.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_214, 8, 9, 1, 1)
-
-        self.widget_208 = QWidget(self.widget_77)
-        self.widget_208.setObjectName(u"widget_208")
-        self.horizontalLayout_303 = QHBoxLayout(self.widget_208)
-        self.horizontalLayout_303.setSpacing(3)
-        self.horizontalLayout_303.setObjectName(u"horizontalLayout_303")
-        self.horizontalLayout_303.setContentsMargins(10, 0, 10, 0)
-        self.widget_209 = QWidget(self.widget_208)
-        self.widget_209.setObjectName(u"widget_209")
-        self.widget_209.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_304 = QHBoxLayout(self.widget_209)
-        self.horizontalLayout_304.setObjectName(u"horizontalLayout_304")
-        self.horizontalLayout_304.setContentsMargins(2, 2, 2, 2)
-        self.at_l_alm_value = QDoubleSpinBox(self.widget_209)
-        self.at_l_alm_value.setObjectName(u"at_l_alm_value")
-        sizePolicy.setHeightForWidth(self.at_l_alm_value.sizePolicy().hasHeightForWidth())
-        self.at_l_alm_value.setSizePolicy(sizePolicy)
-        self.at_l_alm_value.setFont(font16)
-        self.at_l_alm_value.setStyleSheet(u"")
-        self.at_l_alm_value.setWrapping(False)
-        self.at_l_alm_value.setAlignment(Qt.AlignCenter)
-        self.at_l_alm_value.setReadOnly(False)
-        self.at_l_alm_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.at_l_alm_value.setDecimals(1)
-        self.at_l_alm_value.setMaximum(999.000000000000000)
-        self.at_l_alm_value.setValue(0.000000000000000)
-
-        self.horizontalLayout_304.addWidget(self.at_l_alm_value)
-
-
-        self.horizontalLayout_303.addWidget(self.widget_209)
-
-        self.stacked_cel_fah_temp_a_4 = QStackedWidget(self.widget_208)
-        self.stacked_cel_fah_temp_a_4.setObjectName(u"stacked_cel_fah_temp_a_4")
-        self.celsius_at_17 = QWidget()
-        self.celsius_at_17.setObjectName(u"celsius_at_17")
-        self.horizontalLayout_412 = QHBoxLayout(self.celsius_at_17)
-        self.horizontalLayout_412.setObjectName(u"horizontalLayout_412")
-        self.horizontalLayout_412.setContentsMargins(0, 0, 0, 0)
-        self.label_326 = QLabel(self.celsius_at_17)
-        self.label_326.setObjectName(u"label_326")
-        self.label_326.setFont(font16)
-        self.label_326.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_326.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_412.addWidget(self.label_326)
-
-        self.stacked_cel_fah_temp_a_4.addWidget(self.celsius_at_17)
-        self.fahrenheit_at_17 = QWidget()
-        self.fahrenheit_at_17.setObjectName(u"fahrenheit_at_17")
-        self.horizontalLayout_413 = QHBoxLayout(self.fahrenheit_at_17)
-        self.horizontalLayout_413.setObjectName(u"horizontalLayout_413")
-        self.horizontalLayout_413.setContentsMargins(0, 0, 0, 0)
-        self.label_327 = QLabel(self.fahrenheit_at_17)
-        self.label_327.setObjectName(u"label_327")
-        self.label_327.setFont(font16)
-        self.label_327.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_327.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_413.addWidget(self.label_327)
-
-        self.stacked_cel_fah_temp_a_4.addWidget(self.fahrenheit_at_17)
-
-        self.horizontalLayout_303.addWidget(self.stacked_cel_fah_temp_a_4)
-
-        self.horizontalLayout_303.setStretch(0, 3)
-        self.horizontalLayout_303.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_208, 5, 5, 1, 1)
-
-        self.widget_254 = QWidget(self.widget_77)
-        self.widget_254.setObjectName(u"widget_254")
-        self.horizontalLayout_326 = QHBoxLayout(self.widget_254)
-        self.horizontalLayout_326.setSpacing(3)
-        self.horizontalLayout_326.setObjectName(u"horizontalLayout_326")
-        self.horizontalLayout_326.setContentsMargins(10, 0, 10, 0)
-        self.widget_263 = QWidget(self.widget_254)
-        self.widget_263.setObjectName(u"widget_263")
-        self.widget_263.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_327 = QHBoxLayout(self.widget_263)
-        self.horizontalLayout_327.setObjectName(u"horizontalLayout_327")
-        self.horizontalLayout_327.setContentsMargins(2, 2, 2, 2)
-        self.ct_t1_offset_value = QDoubleSpinBox(self.widget_263)
-        self.ct_t1_offset_value.setObjectName(u"ct_t1_offset_value")
-        sizePolicy.setHeightForWidth(self.ct_t1_offset_value.sizePolicy().hasHeightForWidth())
-        self.ct_t1_offset_value.setSizePolicy(sizePolicy)
-        self.ct_t1_offset_value.setFont(font16)
-        self.ct_t1_offset_value.setStyleSheet(u"")
-        self.ct_t1_offset_value.setWrapping(False)
-        self.ct_t1_offset_value.setAlignment(Qt.AlignCenter)
-        self.ct_t1_offset_value.setReadOnly(False)
-        self.ct_t1_offset_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.ct_t1_offset_value.setDecimals(1)
-        self.ct_t1_offset_value.setMinimum(-100.000000000000000)
-        self.ct_t1_offset_value.setMaximum(100.000000000000000)
-        self.ct_t1_offset_value.setValue(0.000000000000000)
-
-        self.horizontalLayout_327.addWidget(self.ct_t1_offset_value)
-
-
-        self.horizontalLayout_326.addWidget(self.widget_263)
-
-        self.stacked_cel_fah_temp_c_5 = QStackedWidget(self.widget_254)
-        self.stacked_cel_fah_temp_c_5.setObjectName(u"stacked_cel_fah_temp_c_5")
-        self.celsius_ct_5 = QWidget()
-        self.celsius_ct_5.setObjectName(u"celsius_ct_5")
-        self.horizontalLayout_450 = QHBoxLayout(self.celsius_ct_5)
-        self.horizontalLayout_450.setObjectName(u"horizontalLayout_450")
-        self.horizontalLayout_450.setContentsMargins(0, 0, 0, 0)
-        self.label_358 = QLabel(self.celsius_ct_5)
-        self.label_358.setObjectName(u"label_358")
-        self.label_358.setFont(font16)
-        self.label_358.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_358.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_450.addWidget(self.label_358)
-
-        self.stacked_cel_fah_temp_c_5.addWidget(self.celsius_ct_5)
-        self.fahrenheit_ct_5 = QWidget()
-        self.fahrenheit_ct_5.setObjectName(u"fahrenheit_ct_5")
-        self.horizontalLayout_451 = QHBoxLayout(self.fahrenheit_ct_5)
-        self.horizontalLayout_451.setObjectName(u"horizontalLayout_451")
-        self.horizontalLayout_451.setContentsMargins(0, 0, 0, 0)
-        self.label_359 = QLabel(self.fahrenheit_ct_5)
-        self.label_359.setObjectName(u"label_359")
-        self.label_359.setFont(font16)
-        self.label_359.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_359.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_451.addWidget(self.label_359)
-
-        self.stacked_cel_fah_temp_c_5.addWidget(self.fahrenheit_ct_5)
-
-        self.horizontalLayout_326.addWidget(self.stacked_cel_fah_temp_c_5)
-
-        self.horizontalLayout_326.setStretch(0, 3)
-        self.horizontalLayout_326.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_254, 7, 9, 1, 1)
-
-        self.widget_252 = QWidget(self.widget_77)
-        self.widget_252.setObjectName(u"widget_252")
-        self.horizontalLayout_324 = QHBoxLayout(self.widget_252)
-        self.horizontalLayout_324.setSpacing(3)
-        self.horizontalLayout_324.setObjectName(u"horizontalLayout_324")
-        self.horizontalLayout_324.setContentsMargins(10, 0, 10, 0)
-        self.widget_253 = QWidget(self.widget_252)
-        self.widget_253.setObjectName(u"widget_253")
-        self.widget_253.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_325 = QHBoxLayout(self.widget_253)
-        self.horizontalLayout_325.setObjectName(u"horizontalLayout_325")
-        self.horizontalLayout_325.setContentsMargins(2, 2, 2, 2)
-        self.bt_t1_offset_value = QDoubleSpinBox(self.widget_253)
-        self.bt_t1_offset_value.setObjectName(u"bt_t1_offset_value")
-        sizePolicy.setHeightForWidth(self.bt_t1_offset_value.sizePolicy().hasHeightForWidth())
-        self.bt_t1_offset_value.setSizePolicy(sizePolicy)
-        self.bt_t1_offset_value.setFont(font16)
-        self.bt_t1_offset_value.setStyleSheet(u"")
-        self.bt_t1_offset_value.setWrapping(False)
-        self.bt_t1_offset_value.setAlignment(Qt.AlignCenter)
-        self.bt_t1_offset_value.setReadOnly(False)
-        self.bt_t1_offset_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.bt_t1_offset_value.setDecimals(1)
-        self.bt_t1_offset_value.setMinimum(-100.000000000000000)
-        self.bt_t1_offset_value.setMaximum(100.000000000000000)
-        self.bt_t1_offset_value.setValue(0.000000000000000)
-
-        self.horizontalLayout_325.addWidget(self.bt_t1_offset_value)
-
-
-        self.horizontalLayout_324.addWidget(self.widget_253)
-
-        self.stacked_cel_fah_temp_b_5 = QStackedWidget(self.widget_252)
-        self.stacked_cel_fah_temp_b_5.setObjectName(u"stacked_cel_fah_temp_b_5")
-        self.celsius_bt_6 = QWidget()
-        self.celsius_bt_6.setObjectName(u"celsius_bt_6")
-        self.horizontalLayout_430 = QHBoxLayout(self.celsius_bt_6)
-        self.horizontalLayout_430.setObjectName(u"horizontalLayout_430")
-        self.horizontalLayout_430.setContentsMargins(0, 0, 0, 0)
-        self.label_344 = QLabel(self.celsius_bt_6)
-        self.label_344.setObjectName(u"label_344")
-        self.label_344.setFont(font16)
-        self.label_344.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_344.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_430.addWidget(self.label_344)
-
-        self.stacked_cel_fah_temp_b_5.addWidget(self.celsius_bt_6)
-        self.fahrenheit_at_26 = QWidget()
-        self.fahrenheit_at_26.setObjectName(u"fahrenheit_at_26")
-        self.horizontalLayout_431 = QHBoxLayout(self.fahrenheit_at_26)
-        self.horizontalLayout_431.setObjectName(u"horizontalLayout_431")
-        self.horizontalLayout_431.setContentsMargins(0, 0, 0, 0)
-        self.label_345 = QLabel(self.fahrenheit_at_26)
-        self.label_345.setObjectName(u"label_345")
-        self.label_345.setFont(font16)
-        self.label_345.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_345.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_431.addWidget(self.label_345)
-
-        self.stacked_cel_fah_temp_b_5.addWidget(self.fahrenheit_at_26)
-
-        self.horizontalLayout_324.addWidget(self.stacked_cel_fah_temp_b_5)
-
-        self.horizontalLayout_324.setStretch(0, 3)
-        self.horizontalLayout_324.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_252, 7, 7, 1, 1)
-
-        self.widget_210 = QWidget(self.widget_77)
-        self.widget_210.setObjectName(u"widget_210")
-        self.horizontalLayout_305 = QHBoxLayout(self.widget_210)
-        self.horizontalLayout_305.setSpacing(3)
-        self.horizontalLayout_305.setObjectName(u"horizontalLayout_305")
-        self.horizontalLayout_305.setContentsMargins(10, 0, 10, 0)
-        self.widget_213 = QWidget(self.widget_210)
-        self.widget_213.setObjectName(u"widget_213")
-        self.widget_213.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_306 = QHBoxLayout(self.widget_213)
-        self.horizontalLayout_306.setObjectName(u"horizontalLayout_306")
-        self.horizontalLayout_306.setContentsMargins(2, 2, 2, 2)
-        self.bt_t2_offset_value = QDoubleSpinBox(self.widget_213)
-        self.bt_t2_offset_value.setObjectName(u"bt_t2_offset_value")
-        sizePolicy.setHeightForWidth(self.bt_t2_offset_value.sizePolicy().hasHeightForWidth())
-        self.bt_t2_offset_value.setSizePolicy(sizePolicy)
-        self.bt_t2_offset_value.setFont(font16)
-        self.bt_t2_offset_value.setStyleSheet(u"")
-        self.bt_t2_offset_value.setWrapping(False)
-        self.bt_t2_offset_value.setAlignment(Qt.AlignCenter)
-        self.bt_t2_offset_value.setReadOnly(False)
-        self.bt_t2_offset_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.bt_t2_offset_value.setDecimals(1)
-        self.bt_t2_offset_value.setMinimum(-100.000000000000000)
-        self.bt_t2_offset_value.setMaximum(100.000000000000000)
-        self.bt_t2_offset_value.setValue(0.000000000000000)
-
-        self.horizontalLayout_306.addWidget(self.bt_t2_offset_value)
-
-
-        self.horizontalLayout_305.addWidget(self.widget_213)
-
-        self.stacked_cel_fah_temp_b_6 = QStackedWidget(self.widget_210)
-        self.stacked_cel_fah_temp_b_6.setObjectName(u"stacked_cel_fah_temp_b_6")
-        self.celsius_bt_7 = QWidget()
-        self.celsius_bt_7.setObjectName(u"celsius_bt_7")
-        self.horizontalLayout_435 = QHBoxLayout(self.celsius_bt_7)
-        self.horizontalLayout_435.setObjectName(u"horizontalLayout_435")
-        self.horizontalLayout_435.setContentsMargins(0, 0, 0, 0)
-        self.label_346 = QLabel(self.celsius_bt_7)
-        self.label_346.setObjectName(u"label_346")
-        self.label_346.setFont(font16)
-        self.label_346.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_346.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_435.addWidget(self.label_346)
-
-        self.stacked_cel_fah_temp_b_6.addWidget(self.celsius_bt_7)
-        self.fahrenheit_at_27 = QWidget()
-        self.fahrenheit_at_27.setObjectName(u"fahrenheit_at_27")
-        self.horizontalLayout_436 = QHBoxLayout(self.fahrenheit_at_27)
-        self.horizontalLayout_436.setObjectName(u"horizontalLayout_436")
-        self.horizontalLayout_436.setContentsMargins(0, 0, 0, 0)
-        self.label_347 = QLabel(self.fahrenheit_at_27)
-        self.label_347.setObjectName(u"label_347")
-        self.label_347.setFont(font16)
-        self.label_347.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_347.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_436.addWidget(self.label_347)
-
-        self.stacked_cel_fah_temp_b_6.addWidget(self.fahrenheit_at_27)
-
-        self.horizontalLayout_305.addWidget(self.stacked_cel_fah_temp_b_6)
-
-        self.horizontalLayout_305.setStretch(0, 3)
-        self.horizontalLayout_305.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_210, 8, 7, 1, 1)
-
-        self.label_139 = QLabel(self.widget_77)
-        self.label_139.setObjectName(u"label_139")
-        sizePolicy.setHeightForWidth(self.label_139.sizePolicy().hasHeightForWidth())
-        self.label_139.setSizePolicy(sizePolicy)
-        self.label_139.setFont(font17)
-        self.label_139.setStyleSheet(u"color: rgb(0, 0, 0);")
-        self.label_139.setAlignment(Qt.AlignCenter)
-
-        self.gridLayout_3.addWidget(self.label_139, 0, 3, 1, 1)
-
-        self.label_183 = QLabel(self.widget_77)
-        self.label_183.setObjectName(u"label_183")
-        sizePolicy.setHeightForWidth(self.label_183.sizePolicy().hasHeightForWidth())
-        self.label_183.setSizePolicy(sizePolicy)
-        self.label_183.setFont(font17)
-        self.label_183.setStyleSheet(u"color: #6F00FF;")
-        self.label_183.setAlignment(Qt.AlignCenter)
-
-        self.gridLayout_3.addWidget(self.label_183, 0, 9, 1, 1)
-
-        self.label_173 = QLabel(self.widget_77)
-        self.label_173.setObjectName(u"label_173")
-        sizePolicy.setHeightForWidth(self.label_173.sizePolicy().hasHeightForWidth())
-        self.label_173.setSizePolicy(sizePolicy)
-        self.label_173.setFont(font17)
-        self.label_173.setStyleSheet(u"color: rgb(251, 140, 0);")
-        self.label_173.setAlignment(Qt.AlignCenter)
-
-        self.gridLayout_3.addWidget(self.label_173, 0, 7, 1, 1)
+        self.gridLayout_3.addWidget(self.label_123, 1, 0, 1, 1)
 
         self.line_18 = QFrame(self.widget_77)
         self.line_18.setObjectName(u"line_18")
@@ -6428,822 +5242,7 @@ class Ui_MainWindow(object):
         self.line_18.setFrameShape(QFrame.Shape.VLine)
         self.line_18.setFrameShadow(QFrame.Shadow.Sunken)
 
-        self.gridLayout_3.addWidget(self.line_18, 1, 2, 9, 1)
-
-        self.line_25 = QFrame(self.widget_77)
-        self.line_25.setObjectName(u"line_25")
-        self.line_25.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
-        self.line_25.setFrameShape(QFrame.Shape.HLine)
-        self.line_25.setFrameShadow(QFrame.Shadow.Sunken)
-
-        self.gridLayout_3.addWidget(self.line_25, 6, 3, 1, 1)
-
-        self.line_12 = QFrame(self.widget_77)
-        self.line_12.setObjectName(u"line_12")
-        self.line_12.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
-        self.line_12.setFrameShape(QFrame.Shape.VLine)
-        self.line_12.setFrameShadow(QFrame.Shadow.Sunken)
-
-        self.gridLayout_3.addWidget(self.line_12, 1, 8, 9, 1)
-
-        self.widget_277 = QWidget(self.widget_77)
-        self.widget_277.setObjectName(u"widget_277")
-        self.horizontalLayout_330 = QHBoxLayout(self.widget_277)
-        self.horizontalLayout_330.setSpacing(3)
-        self.horizontalLayout_330.setObjectName(u"horizontalLayout_330")
-        self.horizontalLayout_330.setContentsMargins(10, 0, 10, 0)
-        self.widget_278 = QWidget(self.widget_277)
-        self.widget_278.setObjectName(u"widget_278")
-        self.widget_278.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_331 = QHBoxLayout(self.widget_278)
-        self.horizontalLayout_331.setObjectName(u"horizontalLayout_331")
-        self.horizontalLayout_331.setContentsMargins(2, 2, 2, 2)
-        self.ct_sv = QDoubleSpinBox(self.widget_278)
-        self.ct_sv.setObjectName(u"ct_sv")
-        sizePolicy.setHeightForWidth(self.ct_sv.sizePolicy().hasHeightForWidth())
-        self.ct_sv.setSizePolicy(sizePolicy)
-        self.ct_sv.setFont(font16)
-        self.ct_sv.setStyleSheet(u"")
-        self.ct_sv.setWrapping(False)
-        self.ct_sv.setAlignment(Qt.AlignCenter)
-        self.ct_sv.setReadOnly(False)
-        self.ct_sv.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.ct_sv.setDecimals(1)
-        self.ct_sv.setMaximum(999.000000000000000)
-        self.ct_sv.setValue(0.000000000000000)
-
-        self.horizontalLayout_331.addWidget(self.ct_sv)
-
-
-        self.horizontalLayout_330.addWidget(self.widget_278)
-
-        self.stacked_cel_fah_temp_c_2 = QStackedWidget(self.widget_277)
-        self.stacked_cel_fah_temp_c_2.setObjectName(u"stacked_cel_fah_temp_c_2")
-        self.celsius_ct_2 = QWidget()
-        self.celsius_ct_2.setObjectName(u"celsius_ct_2")
-        self.horizontalLayout_444 = QHBoxLayout(self.celsius_ct_2)
-        self.horizontalLayout_444.setObjectName(u"horizontalLayout_444")
-        self.horizontalLayout_444.setContentsMargins(0, 0, 0, 0)
-        self.label_352 = QLabel(self.celsius_ct_2)
-        self.label_352.setObjectName(u"label_352")
-        self.label_352.setFont(font16)
-        self.label_352.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_352.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_444.addWidget(self.label_352)
-
-        self.stacked_cel_fah_temp_c_2.addWidget(self.celsius_ct_2)
-        self.fahrenheit_ct_2 = QWidget()
-        self.fahrenheit_ct_2.setObjectName(u"fahrenheit_ct_2")
-        self.horizontalLayout_445 = QHBoxLayout(self.fahrenheit_ct_2)
-        self.horizontalLayout_445.setObjectName(u"horizontalLayout_445")
-        self.horizontalLayout_445.setContentsMargins(0, 0, 0, 0)
-        self.label_353 = QLabel(self.fahrenheit_ct_2)
-        self.label_353.setObjectName(u"label_353")
-        self.label_353.setFont(font16)
-        self.label_353.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_353.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_445.addWidget(self.label_353)
-
-        self.stacked_cel_fah_temp_c_2.addWidget(self.fahrenheit_ct_2)
-
-        self.horizontalLayout_330.addWidget(self.stacked_cel_fah_temp_c_2)
-
-        self.horizontalLayout_330.setStretch(0, 3)
-        self.horizontalLayout_330.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_277, 2, 9, 1, 1)
-
-        self.widget_220 = QWidget(self.widget_77)
-        self.widget_220.setObjectName(u"widget_220")
-        self.horizontalLayout_167 = QHBoxLayout(self.widget_220)
-        self.horizontalLayout_167.setSpacing(3)
-        self.horizontalLayout_167.setObjectName(u"horizontalLayout_167")
-        self.horizontalLayout_167.setContentsMargins(10, 0, 10, 0)
-        self.widget_222 = QWidget(self.widget_220)
-        self.widget_222.setObjectName(u"widget_222")
-        self.widget_222.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_297 = QHBoxLayout(self.widget_222)
-        self.horizontalLayout_297.setObjectName(u"horizontalLayout_297")
-        self.horizontalLayout_297.setContentsMargins(2, 2, 2, 2)
-        self.at_pv = QDoubleSpinBox(self.widget_222)
-        self.at_pv.setObjectName(u"at_pv")
-        sizePolicy.setHeightForWidth(self.at_pv.sizePolicy().hasHeightForWidth())
-        self.at_pv.setSizePolicy(sizePolicy)
-        self.at_pv.setFont(font16)
-        self.at_pv.setStyleSheet(u"")
-        self.at_pv.setWrapping(True)
-        self.at_pv.setAlignment(Qt.AlignCenter)
-        self.at_pv.setReadOnly(True)
-        self.at_pv.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.at_pv.setDecimals(1)
-        self.at_pv.setMaximum(999.000000000000000)
-        self.at_pv.setValue(0.000000000000000)
-
-        self.horizontalLayout_297.addWidget(self.at_pv)
-
-
-        self.horizontalLayout_167.addWidget(self.widget_222)
-
-        self.stacked_cel_fah_temp_a_1 = QStackedWidget(self.widget_220)
-        self.stacked_cel_fah_temp_a_1.setObjectName(u"stacked_cel_fah_temp_a_1")
-        self.celsius_at_14 = QWidget()
-        self.celsius_at_14.setObjectName(u"celsius_at_14")
-        self.horizontalLayout_406 = QHBoxLayout(self.celsius_at_14)
-        self.horizontalLayout_406.setObjectName(u"horizontalLayout_406")
-        self.horizontalLayout_406.setContentsMargins(0, 0, 0, 0)
-        self.label_320 = QLabel(self.celsius_at_14)
-        self.label_320.setObjectName(u"label_320")
-        self.label_320.setFont(font16)
-        self.label_320.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_320.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_406.addWidget(self.label_320)
-
-        self.stacked_cel_fah_temp_a_1.addWidget(self.celsius_at_14)
-        self.fahrenheit_at_14 = QWidget()
-        self.fahrenheit_at_14.setObjectName(u"fahrenheit_at_14")
-        self.horizontalLayout_407 = QHBoxLayout(self.fahrenheit_at_14)
-        self.horizontalLayout_407.setObjectName(u"horizontalLayout_407")
-        self.horizontalLayout_407.setContentsMargins(0, 0, 0, 0)
-        self.label_321 = QLabel(self.fahrenheit_at_14)
-        self.label_321.setObjectName(u"label_321")
-        self.label_321.setFont(font16)
-        self.label_321.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_321.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_407.addWidget(self.label_321)
-
-        self.stacked_cel_fah_temp_a_1.addWidget(self.fahrenheit_at_14)
-
-        self.horizontalLayout_167.addWidget(self.stacked_cel_fah_temp_a_1)
-
-        self.horizontalLayout_167.setStretch(0, 3)
-        self.horizontalLayout_167.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_220, 1, 5, 1, 1)
-
-        self.widget_279 = QWidget(self.widget_77)
-        self.widget_279.setObjectName(u"widget_279")
-        self.horizontalLayout_332 = QHBoxLayout(self.widget_279)
-        self.horizontalLayout_332.setSpacing(3)
-        self.horizontalLayout_332.setObjectName(u"horizontalLayout_332")
-        self.horizontalLayout_332.setContentsMargins(10, 0, 10, 0)
-        self.widget_280 = QWidget(self.widget_279)
-        self.widget_280.setObjectName(u"widget_280")
-        self.widget_280.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_333 = QHBoxLayout(self.widget_280)
-        self.horizontalLayout_333.setObjectName(u"horizontalLayout_333")
-        self.horizontalLayout_333.setContentsMargins(2, 2, 2, 2)
-        self.ct_h_alm_value = QDoubleSpinBox(self.widget_280)
-        self.ct_h_alm_value.setObjectName(u"ct_h_alm_value")
-        sizePolicy.setHeightForWidth(self.ct_h_alm_value.sizePolicy().hasHeightForWidth())
-        self.ct_h_alm_value.setSizePolicy(sizePolicy)
-        self.ct_h_alm_value.setFont(font16)
-        self.ct_h_alm_value.setStyleSheet(u"")
-        self.ct_h_alm_value.setWrapping(False)
-        self.ct_h_alm_value.setAlignment(Qt.AlignCenter)
-        self.ct_h_alm_value.setReadOnly(False)
-        self.ct_h_alm_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.ct_h_alm_value.setDecimals(1)
-        self.ct_h_alm_value.setMaximum(999.000000000000000)
-        self.ct_h_alm_value.setValue(0.000000000000000)
-
-        self.horizontalLayout_333.addWidget(self.ct_h_alm_value)
-
-
-        self.horizontalLayout_332.addWidget(self.widget_280)
-
-        self.stacked_cel_fah_temp_c_3 = QStackedWidget(self.widget_279)
-        self.stacked_cel_fah_temp_c_3.setObjectName(u"stacked_cel_fah_temp_c_3")
-        self.celsius_ct_3 = QWidget()
-        self.celsius_ct_3.setObjectName(u"celsius_ct_3")
-        self.horizontalLayout_446 = QHBoxLayout(self.celsius_ct_3)
-        self.horizontalLayout_446.setObjectName(u"horizontalLayout_446")
-        self.horizontalLayout_446.setContentsMargins(0, 0, 0, 0)
-        self.label_354 = QLabel(self.celsius_ct_3)
-        self.label_354.setObjectName(u"label_354")
-        self.label_354.setFont(font16)
-        self.label_354.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_354.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_446.addWidget(self.label_354)
-
-        self.stacked_cel_fah_temp_c_3.addWidget(self.celsius_ct_3)
-        self.fahrenheit_ct_3 = QWidget()
-        self.fahrenheit_ct_3.setObjectName(u"fahrenheit_ct_3")
-        self.horizontalLayout_447 = QHBoxLayout(self.fahrenheit_ct_3)
-        self.horizontalLayout_447.setObjectName(u"horizontalLayout_447")
-        self.horizontalLayout_447.setContentsMargins(0, 0, 0, 0)
-        self.label_355 = QLabel(self.fahrenheit_ct_3)
-        self.label_355.setObjectName(u"label_355")
-        self.label_355.setFont(font16)
-        self.label_355.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_355.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_447.addWidget(self.label_355)
-
-        self.stacked_cel_fah_temp_c_3.addWidget(self.fahrenheit_ct_3)
-
-        self.horizontalLayout_332.addWidget(self.stacked_cel_fah_temp_c_3)
-
-        self.horizontalLayout_332.setStretch(0, 3)
-        self.horizontalLayout_332.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_279, 4, 9, 1, 1)
-
-        self.widget_275 = QWidget(self.widget_77)
-        self.widget_275.setObjectName(u"widget_275")
-        self.horizontalLayout_173 = QHBoxLayout(self.widget_275)
-        self.horizontalLayout_173.setSpacing(3)
-        self.horizontalLayout_173.setObjectName(u"horizontalLayout_173")
-        self.horizontalLayout_173.setContentsMargins(10, 0, 10, 0)
-        self.widget_276 = QWidget(self.widget_275)
-        self.widget_276.setObjectName(u"widget_276")
-        self.widget_276.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_329 = QHBoxLayout(self.widget_276)
-        self.horizontalLayout_329.setObjectName(u"horizontalLayout_329")
-        self.horizontalLayout_329.setContentsMargins(2, 2, 2, 2)
-        self.ct_pv = QDoubleSpinBox(self.widget_276)
-        self.ct_pv.setObjectName(u"ct_pv")
-        sizePolicy.setHeightForWidth(self.ct_pv.sizePolicy().hasHeightForWidth())
-        self.ct_pv.setSizePolicy(sizePolicy)
-        self.ct_pv.setFont(font16)
-        self.ct_pv.setStyleSheet(u"")
-        self.ct_pv.setWrapping(True)
-        self.ct_pv.setAlignment(Qt.AlignCenter)
-        self.ct_pv.setReadOnly(True)
-        self.ct_pv.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.ct_pv.setDecimals(1)
-        self.ct_pv.setMaximum(999.000000000000000)
-        self.ct_pv.setValue(0.000000000000000)
-
-        self.horizontalLayout_329.addWidget(self.ct_pv)
-
-
-        self.horizontalLayout_173.addWidget(self.widget_276)
-
-        self.stacked_cel_fah_temp_c_1 = QStackedWidget(self.widget_275)
-        self.stacked_cel_fah_temp_c_1.setObjectName(u"stacked_cel_fah_temp_c_1")
-        self.celsius_ct_1 = QWidget()
-        self.celsius_ct_1.setObjectName(u"celsius_ct_1")
-        self.horizontalLayout_442 = QHBoxLayout(self.celsius_ct_1)
-        self.horizontalLayout_442.setObjectName(u"horizontalLayout_442")
-        self.horizontalLayout_442.setContentsMargins(0, 0, 0, 0)
-        self.label_350 = QLabel(self.celsius_ct_1)
-        self.label_350.setObjectName(u"label_350")
-        self.label_350.setFont(font16)
-        self.label_350.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_350.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_442.addWidget(self.label_350)
-
-        self.stacked_cel_fah_temp_c_1.addWidget(self.celsius_ct_1)
-        self.fahrenheit_ct_1 = QWidget()
-        self.fahrenheit_ct_1.setObjectName(u"fahrenheit_ct_1")
-        self.horizontalLayout_443 = QHBoxLayout(self.fahrenheit_ct_1)
-        self.horizontalLayout_443.setObjectName(u"horizontalLayout_443")
-        self.horizontalLayout_443.setContentsMargins(0, 0, 0, 0)
-        self.label_351 = QLabel(self.fahrenheit_ct_1)
-        self.label_351.setObjectName(u"label_351")
-        self.label_351.setFont(font16)
-        self.label_351.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_351.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_443.addWidget(self.label_351)
-
-        self.stacked_cel_fah_temp_c_1.addWidget(self.fahrenheit_ct_1)
-
-        self.horizontalLayout_173.addWidget(self.stacked_cel_fah_temp_c_1)
-
-        self.horizontalLayout_173.setStretch(0, 3)
-        self.horizontalLayout_173.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_275, 1, 9, 1, 1)
-
-        self.widget_228 = QWidget(self.widget_77)
-        self.widget_228.setObjectName(u"widget_228")
-        self.horizontalLayout_189 = QHBoxLayout(self.widget_228)
-        self.horizontalLayout_189.setSpacing(3)
-        self.horizontalLayout_189.setObjectName(u"horizontalLayout_189")
-        self.horizontalLayout_189.setContentsMargins(10, 0, 10, 0)
-        self.widget_230 = QWidget(self.widget_228)
-        self.widget_230.setObjectName(u"widget_230")
-        self.widget_230.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_298 = QHBoxLayout(self.widget_230)
-        self.horizontalLayout_298.setObjectName(u"horizontalLayout_298")
-        self.horizontalLayout_298.setContentsMargins(2, 2, 2, 2)
-        self.at_sv = QDoubleSpinBox(self.widget_230)
-        self.at_sv.setObjectName(u"at_sv")
-        sizePolicy.setHeightForWidth(self.at_sv.sizePolicy().hasHeightForWidth())
-        self.at_sv.setSizePolicy(sizePolicy)
-        self.at_sv.setFont(font16)
-        self.at_sv.setStyleSheet(u"")
-        self.at_sv.setWrapping(False)
-        self.at_sv.setAlignment(Qt.AlignCenter)
-        self.at_sv.setReadOnly(False)
-        self.at_sv.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.at_sv.setDecimals(1)
-        self.at_sv.setMaximum(999.000000000000000)
-        self.at_sv.setValue(0.000000000000000)
-
-        self.horizontalLayout_298.addWidget(self.at_sv)
-
-
-        self.horizontalLayout_189.addWidget(self.widget_230)
-
-        self.stacked_cel_fah_temp_a_2 = QStackedWidget(self.widget_228)
-        self.stacked_cel_fah_temp_a_2.setObjectName(u"stacked_cel_fah_temp_a_2")
-        self.celsius_at_15 = QWidget()
-        self.celsius_at_15.setObjectName(u"celsius_at_15")
-        self.horizontalLayout_408 = QHBoxLayout(self.celsius_at_15)
-        self.horizontalLayout_408.setObjectName(u"horizontalLayout_408")
-        self.horizontalLayout_408.setContentsMargins(0, 0, 0, 0)
-        self.label_322 = QLabel(self.celsius_at_15)
-        self.label_322.setObjectName(u"label_322")
-        self.label_322.setFont(font16)
-        self.label_322.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_322.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_408.addWidget(self.label_322)
-
-        self.stacked_cel_fah_temp_a_2.addWidget(self.celsius_at_15)
-        self.fahrenheit_at_15 = QWidget()
-        self.fahrenheit_at_15.setObjectName(u"fahrenheit_at_15")
-        self.horizontalLayout_409 = QHBoxLayout(self.fahrenheit_at_15)
-        self.horizontalLayout_409.setObjectName(u"horizontalLayout_409")
-        self.horizontalLayout_409.setContentsMargins(0, 0, 0, 0)
-        self.label_323 = QLabel(self.fahrenheit_at_15)
-        self.label_323.setObjectName(u"label_323")
-        self.label_323.setFont(font16)
-        self.label_323.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_323.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_409.addWidget(self.label_323)
-
-        self.stacked_cel_fah_temp_a_2.addWidget(self.fahrenheit_at_15)
-
-        self.horizontalLayout_189.addWidget(self.stacked_cel_fah_temp_a_2)
-
-        self.horizontalLayout_189.setStretch(0, 3)
-        self.horizontalLayout_189.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_228, 2, 5, 1, 1)
-
-        self.widget_250 = QWidget(self.widget_77)
-        self.widget_250.setObjectName(u"widget_250")
-        self.horizontalLayout_322 = QHBoxLayout(self.widget_250)
-        self.horizontalLayout_322.setSpacing(3)
-        self.horizontalLayout_322.setObjectName(u"horizontalLayout_322")
-        self.horizontalLayout_322.setContentsMargins(10, 0, 10, 0)
-        self.widget_251 = QWidget(self.widget_250)
-        self.widget_251.setObjectName(u"widget_251")
-        self.widget_251.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_323 = QHBoxLayout(self.widget_251)
-        self.horizontalLayout_323.setObjectName(u"horizontalLayout_323")
-        self.horizontalLayout_323.setContentsMargins(2, 2, 2, 2)
-        self.ct_l_alm_value = QDoubleSpinBox(self.widget_251)
-        self.ct_l_alm_value.setObjectName(u"ct_l_alm_value")
-        sizePolicy.setHeightForWidth(self.ct_l_alm_value.sizePolicy().hasHeightForWidth())
-        self.ct_l_alm_value.setSizePolicy(sizePolicy)
-        self.ct_l_alm_value.setFont(font16)
-        self.ct_l_alm_value.setStyleSheet(u"")
-        self.ct_l_alm_value.setWrapping(False)
-        self.ct_l_alm_value.setAlignment(Qt.AlignCenter)
-        self.ct_l_alm_value.setReadOnly(False)
-        self.ct_l_alm_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.ct_l_alm_value.setDecimals(1)
-        self.ct_l_alm_value.setMaximum(999.000000000000000)
-        self.ct_l_alm_value.setValue(0.000000000000000)
-
-        self.horizontalLayout_323.addWidget(self.ct_l_alm_value)
-
-
-        self.horizontalLayout_322.addWidget(self.widget_251)
-
-        self.stacked_cel_fah_temp_c_4 = QStackedWidget(self.widget_250)
-        self.stacked_cel_fah_temp_c_4.setObjectName(u"stacked_cel_fah_temp_c_4")
-        self.celsius_ct_4 = QWidget()
-        self.celsius_ct_4.setObjectName(u"celsius_ct_4")
-        self.horizontalLayout_448 = QHBoxLayout(self.celsius_ct_4)
-        self.horizontalLayout_448.setObjectName(u"horizontalLayout_448")
-        self.horizontalLayout_448.setContentsMargins(0, 0, 0, 0)
-        self.label_356 = QLabel(self.celsius_ct_4)
-        self.label_356.setObjectName(u"label_356")
-        self.label_356.setFont(font16)
-        self.label_356.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_356.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_448.addWidget(self.label_356)
-
-        self.stacked_cel_fah_temp_c_4.addWidget(self.celsius_ct_4)
-        self.fahrenheit_ct_4 = QWidget()
-        self.fahrenheit_ct_4.setObjectName(u"fahrenheit_ct_4")
-        self.horizontalLayout_449 = QHBoxLayout(self.fahrenheit_ct_4)
-        self.horizontalLayout_449.setObjectName(u"horizontalLayout_449")
-        self.horizontalLayout_449.setContentsMargins(0, 0, 0, 0)
-        self.label_357 = QLabel(self.fahrenheit_ct_4)
-        self.label_357.setObjectName(u"label_357")
-        self.label_357.setFont(font16)
-        self.label_357.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_357.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_449.addWidget(self.label_357)
-
-        self.stacked_cel_fah_temp_c_4.addWidget(self.fahrenheit_ct_4)
-
-        self.horizontalLayout_322.addWidget(self.stacked_cel_fah_temp_c_4)
-
-        self.horizontalLayout_322.setStretch(0, 3)
-        self.horizontalLayout_322.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_250, 5, 9, 1, 1)
-
-        self.widget_281 = QWidget(self.widget_77)
-        self.widget_281.setObjectName(u"widget_281")
-        self.horizontalLayout_334 = QHBoxLayout(self.widget_281)
-        self.horizontalLayout_334.setSpacing(3)
-        self.horizontalLayout_334.setObjectName(u"horizontalLayout_334")
-        self.horizontalLayout_334.setContentsMargins(10, 0, 10, 0)
-        self.widget_282 = QWidget(self.widget_281)
-        self.widget_282.setObjectName(u"widget_282")
-        self.widget_282.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_335 = QHBoxLayout(self.widget_282)
-        self.horizontalLayout_335.setObjectName(u"horizontalLayout_335")
-        self.horizontalLayout_335.setContentsMargins(2, 2, 2, 2)
-        self.ct_t3_offset_value = QDoubleSpinBox(self.widget_282)
-        self.ct_t3_offset_value.setObjectName(u"ct_t3_offset_value")
-        sizePolicy.setHeightForWidth(self.ct_t3_offset_value.sizePolicy().hasHeightForWidth())
-        self.ct_t3_offset_value.setSizePolicy(sizePolicy)
-        self.ct_t3_offset_value.setFont(font16)
-        self.ct_t3_offset_value.setStyleSheet(u"")
-        self.ct_t3_offset_value.setWrapping(False)
-        self.ct_t3_offset_value.setAlignment(Qt.AlignCenter)
-        self.ct_t3_offset_value.setReadOnly(False)
-        self.ct_t3_offset_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.ct_t3_offset_value.setDecimals(1)
-        self.ct_t3_offset_value.setMinimum(-100.000000000000000)
-        self.ct_t3_offset_value.setMaximum(100.000000000000000)
-        self.ct_t3_offset_value.setValue(0.000000000000000)
-
-        self.horizontalLayout_335.addWidget(self.ct_t3_offset_value)
-
-
-        self.horizontalLayout_334.addWidget(self.widget_282)
-
-        self.stacked_cel_fah_temp_c_7 = QStackedWidget(self.widget_281)
-        self.stacked_cel_fah_temp_c_7.setObjectName(u"stacked_cel_fah_temp_c_7")
-        self.celsius_ct_7 = QWidget()
-        self.celsius_ct_7.setObjectName(u"celsius_ct_7")
-        self.horizontalLayout_454 = QHBoxLayout(self.celsius_ct_7)
-        self.horizontalLayout_454.setObjectName(u"horizontalLayout_454")
-        self.horizontalLayout_454.setContentsMargins(0, 0, 0, 0)
-        self.label_362 = QLabel(self.celsius_ct_7)
-        self.label_362.setObjectName(u"label_362")
-        self.label_362.setFont(font16)
-        self.label_362.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_362.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_454.addWidget(self.label_362)
-
-        self.stacked_cel_fah_temp_c_7.addWidget(self.celsius_ct_7)
-        self.fahrenheit_ct_7 = QWidget()
-        self.fahrenheit_ct_7.setObjectName(u"fahrenheit_ct_7")
-        self.horizontalLayout_455 = QHBoxLayout(self.fahrenheit_ct_7)
-        self.horizontalLayout_455.setObjectName(u"horizontalLayout_455")
-        self.horizontalLayout_455.setContentsMargins(0, 0, 0, 0)
-        self.label_363 = QLabel(self.fahrenheit_ct_7)
-        self.label_363.setObjectName(u"label_363")
-        self.label_363.setFont(font16)
-        self.label_363.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_363.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_455.addWidget(self.label_363)
-
-        self.stacked_cel_fah_temp_c_7.addWidget(self.fahrenheit_ct_7)
-
-        self.horizontalLayout_334.addWidget(self.stacked_cel_fah_temp_c_7)
-
-        self.horizontalLayout_334.setStretch(0, 3)
-        self.horizontalLayout_334.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_281, 9, 9, 1, 1)
-
-        self.label_135 = QLabel(self.widget_77)
-        self.label_135.setObjectName(u"label_135")
-        self.label_135.setFont(font14)
-        self.label_135.setStyleSheet(u"\n"
-"	background: qlineargradient(\n"
-"                x1:0, y1:0,\n"
-"                x2:1, y2:0,\n"
-"                stop:0 #f8f9fc,\n"
-"                stop:1 #e3e6ee\n"
-"            );")
-        self.label_135.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignVCenter)
-
-        self.gridLayout_3.addWidget(self.label_135, 8, 1, 1, 1)
-
-        self.widget_266 = QWidget(self.widget_77)
-        self.widget_266.setObjectName(u"widget_266")
-        self.horizontalLayout_337 = QHBoxLayout(self.widget_266)
-        self.horizontalLayout_337.setSpacing(3)
-        self.horizontalLayout_337.setObjectName(u"horizontalLayout_337")
-        self.horizontalLayout_337.setContentsMargins(10, 0, 10, 0)
-        self.widget_267 = QWidget(self.widget_266)
-        self.widget_267.setObjectName(u"widget_267")
-        self.widget_267.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_338 = QHBoxLayout(self.widget_267)
-        self.horizontalLayout_338.setObjectName(u"horizontalLayout_338")
-        self.horizontalLayout_338.setContentsMargins(2, 2, 2, 2)
-        self.t0_offset_value = QDoubleSpinBox(self.widget_267)
-        self.t0_offset_value.setObjectName(u"t0_offset_value")
-        sizePolicy.setHeightForWidth(self.t0_offset_value.sizePolicy().hasHeightForWidth())
-        self.t0_offset_value.setSizePolicy(sizePolicy)
-        self.t0_offset_value.setFont(font16)
-        self.t0_offset_value.setStyleSheet(u"")
-        self.t0_offset_value.setWrapping(False)
-        self.t0_offset_value.setAlignment(Qt.AlignCenter)
-        self.t0_offset_value.setReadOnly(False)
-        self.t0_offset_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.t0_offset_value.setDecimals(1)
-        self.t0_offset_value.setMinimum(-100.000000000000000)
-        self.t0_offset_value.setMaximum(100.000000000000000)
-        self.t0_offset_value.setValue(0.000000000000000)
-
-        self.horizontalLayout_338.addWidget(self.t0_offset_value)
-
-
-        self.horizontalLayout_337.addWidget(self.widget_267)
-
-        self.stacked_cel_fah_temp_t0_5 = QStackedWidget(self.widget_266)
-        self.stacked_cel_fah_temp_t0_5.setObjectName(u"stacked_cel_fah_temp_t0_5")
-        self.celsius_t0_5 = QWidget()
-        self.celsius_t0_5.setObjectName(u"celsius_t0_5")
-        self.horizontalLayout_464 = QHBoxLayout(self.celsius_t0_5)
-        self.horizontalLayout_464.setObjectName(u"horizontalLayout_464")
-        self.horizontalLayout_464.setContentsMargins(0, 0, 0, 0)
-        self.label_364 = QLabel(self.celsius_t0_5)
-        self.label_364.setObjectName(u"label_364")
-        self.label_364.setFont(font16)
-        self.label_364.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_364.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_464.addWidget(self.label_364)
-
-        self.stacked_cel_fah_temp_t0_5.addWidget(self.celsius_t0_5)
-        self.fahrenheit_t0_5 = QWidget()
-        self.fahrenheit_t0_5.setObjectName(u"fahrenheit_t0_5")
-        self.horizontalLayout_465 = QHBoxLayout(self.fahrenheit_t0_5)
-        self.horizontalLayout_465.setObjectName(u"horizontalLayout_465")
-        self.horizontalLayout_465.setContentsMargins(0, 0, 0, 0)
-        self.label_365 = QLabel(self.fahrenheit_t0_5)
-        self.label_365.setObjectName(u"label_365")
-        self.label_365.setFont(font16)
-        self.label_365.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_365.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_465.addWidget(self.label_365)
-
-        self.stacked_cel_fah_temp_t0_5.addWidget(self.fahrenheit_t0_5)
-
-        self.horizontalLayout_337.addWidget(self.stacked_cel_fah_temp_t0_5)
-
-        self.horizontalLayout_337.setStretch(0, 3)
-        self.horizontalLayout_337.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_266, 7, 3, 2, 1)
-
-        self.widget_207 = QWidget(self.widget_77)
-        self.widget_207.setObjectName(u"widget_207")
-        self.horizontalLayout_296 = QHBoxLayout(self.widget_207)
-        self.horizontalLayout_296.setSpacing(3)
-        self.horizontalLayout_296.setObjectName(u"horizontalLayout_296")
-        self.horizontalLayout_296.setContentsMargins(10, 0, 10, 0)
-        self.widget_202 = QWidget(self.widget_207)
-        self.widget_202.setObjectName(u"widget_202")
-        self.widget_202.setStyleSheet(u"QWidget{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget:focus {\n"
-"    border: 2px solid #0B7EC8;\n"
-"}\n"
-"QDoubleSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}\n"
-"QSpinBox\n"
-"{\n"
-"    border: none;\n"
-"}")
-        self.horizontalLayout_302 = QHBoxLayout(self.widget_202)
-        self.horizontalLayout_302.setObjectName(u"horizontalLayout_302")
-        self.horizontalLayout_302.setContentsMargins(2, 2, 2, 2)
-        self.t0_l_alm_value = QDoubleSpinBox(self.widget_202)
-        self.t0_l_alm_value.setObjectName(u"t0_l_alm_value")
-        sizePolicy.setHeightForWidth(self.t0_l_alm_value.sizePolicy().hasHeightForWidth())
-        self.t0_l_alm_value.setSizePolicy(sizePolicy)
-        self.t0_l_alm_value.setFont(font16)
-        self.t0_l_alm_value.setStyleSheet(u"")
-        self.t0_l_alm_value.setWrapping(False)
-        self.t0_l_alm_value.setAlignment(Qt.AlignCenter)
-        self.t0_l_alm_value.setReadOnly(False)
-        self.t0_l_alm_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.t0_l_alm_value.setDecimals(1)
-        self.t0_l_alm_value.setMaximum(999.000000000000000)
-        self.t0_l_alm_value.setValue(0.000000000000000)
-
-        self.horizontalLayout_302.addWidget(self.t0_l_alm_value)
-
-
-        self.horizontalLayout_296.addWidget(self.widget_202)
-
-        self.stacked_cel_fah_temp_t0_4 = QStackedWidget(self.widget_207)
-        self.stacked_cel_fah_temp_t0_4.setObjectName(u"stacked_cel_fah_temp_t0_4")
-        self.celsius_t0_4 = QWidget()
-        self.celsius_t0_4.setObjectName(u"celsius_t0_4")
-        self.horizontalLayout_462 = QHBoxLayout(self.celsius_t0_4)
-        self.horizontalLayout_462.setObjectName(u"horizontalLayout_462")
-        self.horizontalLayout_462.setContentsMargins(0, 0, 0, 0)
-        self.label_259 = QLabel(self.celsius_t0_4)
-        self.label_259.setObjectName(u"label_259")
-        self.label_259.setFont(font16)
-        self.label_259.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_259.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_462.addWidget(self.label_259)
-
-        self.stacked_cel_fah_temp_t0_4.addWidget(self.celsius_t0_4)
-        self.fahrenheit_t0_4 = QWidget()
-        self.fahrenheit_t0_4.setObjectName(u"fahrenheit_t0_4")
-        self.horizontalLayout_463 = QHBoxLayout(self.fahrenheit_t0_4)
-        self.horizontalLayout_463.setObjectName(u"horizontalLayout_463")
-        self.horizontalLayout_463.setContentsMargins(0, 0, 0, 0)
-        self.label_260 = QLabel(self.fahrenheit_t0_4)
-        self.label_260.setObjectName(u"label_260")
-        self.label_260.setFont(font16)
-        self.label_260.setStyleSheet(u"QLabel{\n"
-"	color: rgb(97, 97, 97)\n"
-"}")
-        self.label_260.setAlignment(Qt.AlignCenter)
-
-        self.horizontalLayout_463.addWidget(self.label_260)
-
-        self.stacked_cel_fah_temp_t0_4.addWidget(self.fahrenheit_t0_4)
-
-        self.horizontalLayout_296.addWidget(self.stacked_cel_fah_temp_t0_4)
-
-        self.horizontalLayout_296.setStretch(0, 3)
-        self.horizontalLayout_296.setStretch(1, 1)
-
-        self.gridLayout_3.addWidget(self.widget_207, 5, 3, 1, 1)
+        self.gridLayout_3.addWidget(self.line_18, 1, 1, 12, 1)
 
         self.widget_185 = QWidget(self.widget_77)
         self.widget_185.setObjectName(u"widget_185")
@@ -7275,7 +5274,12 @@ class Ui_MainWindow(object):
         self.t0_pv.setObjectName(u"t0_pv")
         sizePolicy.setHeightForWidth(self.t0_pv.sizePolicy().hasHeightForWidth())
         self.t0_pv.setSizePolicy(sizePolicy)
-        self.t0_pv.setFont(font16)
+        font17 = QFont()
+        font17.setFamilies([u"Segoe UI"])
+        font17.setPointSize(14)
+        font17.setBold(True)
+        font17.setItalic(False)
+        self.t0_pv.setFont(font17)
         self.t0_pv.setStyleSheet(u"")
         self.t0_pv.setWrapping(True)
         self.t0_pv.setAlignment(Qt.AlignCenter)
@@ -7299,7 +5303,7 @@ class Ui_MainWindow(object):
         self.horizontalLayout_456.setContentsMargins(0, 0, 0, 0)
         self.label_249 = QLabel(self.celsius_t0_1)
         self.label_249.setObjectName(u"label_249")
-        self.label_249.setFont(font16)
+        self.label_249.setFont(font17)
         self.label_249.setStyleSheet(u"QLabel{\n"
 "	color: rgb(97, 97, 97)\n"
 "}")
@@ -7315,7 +5319,7 @@ class Ui_MainWindow(object):
         self.horizontalLayout_457.setContentsMargins(0, 0, 0, 0)
         self.label_250 = QLabel(self.fahrenheit_t0_1)
         self.label_250.setObjectName(u"label_250")
-        self.label_250.setFont(font16)
+        self.label_250.setFont(font17)
         self.label_250.setStyleSheet(u"QLabel{\n"
 "	color: rgb(97, 97, 97)\n"
 "}")
@@ -7330,7 +5334,306 @@ class Ui_MainWindow(object):
         self.horizontalLayout_163.setStretch(0, 3)
         self.horizontalLayout_163.setStretch(1, 1)
 
-        self.gridLayout_3.addWidget(self.widget_185, 1, 3, 1, 1)
+        self.gridLayout_3.addWidget(self.widget_185, 1, 2, 1, 1)
+
+        self.line_17 = QFrame(self.widget_77)
+        self.line_17.setObjectName(u"line_17")
+        self.line_17.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_17.setFrameShape(QFrame.Shape.VLine)
+        self.line_17.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_17, 1, 3, 12, 1)
+
+        self.widget_220 = QWidget(self.widget_77)
+        self.widget_220.setObjectName(u"widget_220")
+        self.horizontalLayout_167 = QHBoxLayout(self.widget_220)
+        self.horizontalLayout_167.setSpacing(3)
+        self.horizontalLayout_167.setObjectName(u"horizontalLayout_167")
+        self.horizontalLayout_167.setContentsMargins(10, 0, 10, 0)
+        self.widget_222 = QWidget(self.widget_220)
+        self.widget_222.setObjectName(u"widget_222")
+        self.widget_222.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_297 = QHBoxLayout(self.widget_222)
+        self.horizontalLayout_297.setObjectName(u"horizontalLayout_297")
+        self.horizontalLayout_297.setContentsMargins(2, 2, 2, 2)
+        self.at_pv = QDoubleSpinBox(self.widget_222)
+        self.at_pv.setObjectName(u"at_pv")
+        sizePolicy.setHeightForWidth(self.at_pv.sizePolicy().hasHeightForWidth())
+        self.at_pv.setSizePolicy(sizePolicy)
+        self.at_pv.setFont(font17)
+        self.at_pv.setStyleSheet(u"")
+        self.at_pv.setWrapping(True)
+        self.at_pv.setAlignment(Qt.AlignCenter)
+        self.at_pv.setReadOnly(True)
+        self.at_pv.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.at_pv.setDecimals(1)
+        self.at_pv.setMaximum(999.000000000000000)
+        self.at_pv.setValue(0.000000000000000)
+
+        self.horizontalLayout_297.addWidget(self.at_pv)
+
+
+        self.horizontalLayout_167.addWidget(self.widget_222)
+
+        self.stacked_cel_fah_temp_a_1 = QStackedWidget(self.widget_220)
+        self.stacked_cel_fah_temp_a_1.setObjectName(u"stacked_cel_fah_temp_a_1")
+        self.celsius_at_14 = QWidget()
+        self.celsius_at_14.setObjectName(u"celsius_at_14")
+        self.horizontalLayout_406 = QHBoxLayout(self.celsius_at_14)
+        self.horizontalLayout_406.setObjectName(u"horizontalLayout_406")
+        self.horizontalLayout_406.setContentsMargins(0, 0, 0, 0)
+        self.label_320 = QLabel(self.celsius_at_14)
+        self.label_320.setObjectName(u"label_320")
+        self.label_320.setFont(font17)
+        self.label_320.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_320.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_406.addWidget(self.label_320)
+
+        self.stacked_cel_fah_temp_a_1.addWidget(self.celsius_at_14)
+        self.fahrenheit_at_14 = QWidget()
+        self.fahrenheit_at_14.setObjectName(u"fahrenheit_at_14")
+        self.horizontalLayout_407 = QHBoxLayout(self.fahrenheit_at_14)
+        self.horizontalLayout_407.setObjectName(u"horizontalLayout_407")
+        self.horizontalLayout_407.setContentsMargins(0, 0, 0, 0)
+        self.label_321 = QLabel(self.fahrenheit_at_14)
+        self.label_321.setObjectName(u"label_321")
+        self.label_321.setFont(font17)
+        self.label_321.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_321.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_407.addWidget(self.label_321)
+
+        self.stacked_cel_fah_temp_a_1.addWidget(self.fahrenheit_at_14)
+
+        self.horizontalLayout_167.addWidget(self.stacked_cel_fah_temp_a_1)
+
+        self.horizontalLayout_167.setStretch(0, 3)
+        self.horizontalLayout_167.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_220, 1, 4, 1, 1)
+
+        self.line_13 = QFrame(self.widget_77)
+        self.line_13.setObjectName(u"line_13")
+        self.line_13.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_13.setFrameShape(QFrame.Shape.VLine)
+        self.line_13.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_13, 1, 5, 12, 1)
+
+        self.widget_255 = QWidget(self.widget_77)
+        self.widget_255.setObjectName(u"widget_255")
+        self.horizontalLayout_170 = QHBoxLayout(self.widget_255)
+        self.horizontalLayout_170.setSpacing(3)
+        self.horizontalLayout_170.setObjectName(u"horizontalLayout_170")
+        self.horizontalLayout_170.setContentsMargins(10, 0, 10, 0)
+        self.widget_256 = QWidget(self.widget_255)
+        self.widget_256.setObjectName(u"widget_256")
+        self.widget_256.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_312 = QHBoxLayout(self.widget_256)
+        self.horizontalLayout_312.setObjectName(u"horizontalLayout_312")
+        self.horizontalLayout_312.setContentsMargins(2, 2, 2, 2)
+        self.bt_pv = QDoubleSpinBox(self.widget_256)
+        self.bt_pv.setObjectName(u"bt_pv")
+        sizePolicy.setHeightForWidth(self.bt_pv.sizePolicy().hasHeightForWidth())
+        self.bt_pv.setSizePolicy(sizePolicy)
+        self.bt_pv.setFont(font17)
+        self.bt_pv.setStyleSheet(u"")
+        self.bt_pv.setWrapping(True)
+        self.bt_pv.setAlignment(Qt.AlignCenter)
+        self.bt_pv.setReadOnly(True)
+        self.bt_pv.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.bt_pv.setDecimals(1)
+        self.bt_pv.setMaximum(999.000000000000000)
+        self.bt_pv.setValue(0.000000000000000)
+
+        self.horizontalLayout_312.addWidget(self.bt_pv)
+
+
+        self.horizontalLayout_170.addWidget(self.widget_256)
+
+        self.stacked_cel_fah_temp_b_1 = QStackedWidget(self.widget_255)
+        self.stacked_cel_fah_temp_b_1.setObjectName(u"stacked_cel_fah_temp_b_1")
+        self.celsius_bt_1 = QWidget()
+        self.celsius_bt_1.setObjectName(u"celsius_bt_1")
+        self.horizontalLayout_420 = QHBoxLayout(self.celsius_bt_1)
+        self.horizontalLayout_420.setObjectName(u"horizontalLayout_420")
+        self.horizontalLayout_420.setContentsMargins(0, 0, 0, 0)
+        self.label_334 = QLabel(self.celsius_bt_1)
+        self.label_334.setObjectName(u"label_334")
+        self.label_334.setFont(font17)
+        self.label_334.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_334.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_420.addWidget(self.label_334)
+
+        self.stacked_cel_fah_temp_b_1.addWidget(self.celsius_bt_1)
+        self.fahrenheit_at_21 = QWidget()
+        self.fahrenheit_at_21.setObjectName(u"fahrenheit_at_21")
+        self.horizontalLayout_421 = QHBoxLayout(self.fahrenheit_at_21)
+        self.horizontalLayout_421.setObjectName(u"horizontalLayout_421")
+        self.horizontalLayout_421.setContentsMargins(0, 0, 0, 0)
+        self.label_335 = QLabel(self.fahrenheit_at_21)
+        self.label_335.setObjectName(u"label_335")
+        self.label_335.setFont(font17)
+        self.label_335.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_335.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_421.addWidget(self.label_335)
+
+        self.stacked_cel_fah_temp_b_1.addWidget(self.fahrenheit_at_21)
+
+        self.horizontalLayout_170.addWidget(self.stacked_cel_fah_temp_b_1)
+
+        self.horizontalLayout_170.setStretch(0, 3)
+        self.horizontalLayout_170.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_255, 1, 6, 1, 1)
+
+        self.line_12 = QFrame(self.widget_77)
+        self.line_12.setObjectName(u"line_12")
+        self.line_12.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_12.setFrameShape(QFrame.Shape.VLine)
+        self.line_12.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_12, 1, 7, 12, 1)
+
+        self.widget_275 = QWidget(self.widget_77)
+        self.widget_275.setObjectName(u"widget_275")
+        self.horizontalLayout_173 = QHBoxLayout(self.widget_275)
+        self.horizontalLayout_173.setSpacing(3)
+        self.horizontalLayout_173.setObjectName(u"horizontalLayout_173")
+        self.horizontalLayout_173.setContentsMargins(10, 0, 10, 0)
+        self.widget_276 = QWidget(self.widget_275)
+        self.widget_276.setObjectName(u"widget_276")
+        self.widget_276.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_329 = QHBoxLayout(self.widget_276)
+        self.horizontalLayout_329.setObjectName(u"horizontalLayout_329")
+        self.horizontalLayout_329.setContentsMargins(2, 2, 2, 2)
+        self.ct_pv = QDoubleSpinBox(self.widget_276)
+        self.ct_pv.setObjectName(u"ct_pv")
+        sizePolicy.setHeightForWidth(self.ct_pv.sizePolicy().hasHeightForWidth())
+        self.ct_pv.setSizePolicy(sizePolicy)
+        self.ct_pv.setFont(font17)
+        self.ct_pv.setStyleSheet(u"")
+        self.ct_pv.setWrapping(True)
+        self.ct_pv.setAlignment(Qt.AlignCenter)
+        self.ct_pv.setReadOnly(True)
+        self.ct_pv.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.ct_pv.setDecimals(1)
+        self.ct_pv.setMaximum(999.000000000000000)
+        self.ct_pv.setValue(0.000000000000000)
+
+        self.horizontalLayout_329.addWidget(self.ct_pv)
+
+
+        self.horizontalLayout_173.addWidget(self.widget_276)
+
+        self.stacked_cel_fah_temp_c_1 = QStackedWidget(self.widget_275)
+        self.stacked_cel_fah_temp_c_1.setObjectName(u"stacked_cel_fah_temp_c_1")
+        self.celsius_ct_1 = QWidget()
+        self.celsius_ct_1.setObjectName(u"celsius_ct_1")
+        self.horizontalLayout_442 = QHBoxLayout(self.celsius_ct_1)
+        self.horizontalLayout_442.setObjectName(u"horizontalLayout_442")
+        self.horizontalLayout_442.setContentsMargins(0, 0, 0, 0)
+        self.label_350 = QLabel(self.celsius_ct_1)
+        self.label_350.setObjectName(u"label_350")
+        self.label_350.setFont(font17)
+        self.label_350.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_350.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_442.addWidget(self.label_350)
+
+        self.stacked_cel_fah_temp_c_1.addWidget(self.celsius_ct_1)
+        self.fahrenheit_ct_1 = QWidget()
+        self.fahrenheit_ct_1.setObjectName(u"fahrenheit_ct_1")
+        self.horizontalLayout_443 = QHBoxLayout(self.fahrenheit_ct_1)
+        self.horizontalLayout_443.setObjectName(u"horizontalLayout_443")
+        self.horizontalLayout_443.setContentsMargins(0, 0, 0, 0)
+        self.label_351 = QLabel(self.fahrenheit_ct_1)
+        self.label_351.setObjectName(u"label_351")
+        self.label_351.setFont(font17)
+        self.label_351.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_351.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_443.addWidget(self.label_351)
+
+        self.stacked_cel_fah_temp_c_1.addWidget(self.fahrenheit_ct_1)
+
+        self.horizontalLayout_173.addWidget(self.stacked_cel_fah_temp_c_1)
+
+        self.horizontalLayout_173.setStretch(0, 3)
+        self.horizontalLayout_173.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_275, 1, 8, 1, 1)
+
+        self.label_124 = QLabel(self.widget_77)
+        self.label_124.setObjectName(u"label_124")
+        self.label_124.setFont(font14)
+        self.label_124.setStyleSheet(u"\n"
+"	background: qlineargradient(\n"
+"                x1:0, y1:0,\n"
+"                x2:1, y2:0,\n"
+"                stop:0 #f8f9fc,\n"
+"                stop:1 #e3e6ee\n"
+"            );")
+        self.label_124.setAlignment(Qt.AlignCenter)
+
+        self.gridLayout_3.addWidget(self.label_124, 2, 0, 1, 1)
 
         self.widget_193 = QWidget(self.widget_77)
         self.widget_193.setObjectName(u"widget_193")
@@ -7362,7 +5665,7 @@ class Ui_MainWindow(object):
         self.t0_sv.setObjectName(u"t0_sv")
         sizePolicy.setHeightForWidth(self.t0_sv.sizePolicy().hasHeightForWidth())
         self.t0_sv.setSizePolicy(sizePolicy)
-        self.t0_sv.setFont(font16)
+        self.t0_sv.setFont(font17)
         self.t0_sv.setStyleSheet(u"")
         self.t0_sv.setWrapping(False)
         self.t0_sv.setAlignment(Qt.AlignCenter)
@@ -7386,7 +5689,7 @@ class Ui_MainWindow(object):
         self.horizontalLayout_458.setContentsMargins(0, 0, 0, 0)
         self.label_251 = QLabel(self.celsius_t0_2)
         self.label_251.setObjectName(u"label_251")
-        self.label_251.setFont(font16)
+        self.label_251.setFont(font17)
         self.label_251.setStyleSheet(u"QLabel{\n"
 "	color: rgb(97, 97, 97)\n"
 "}")
@@ -7402,7 +5705,7 @@ class Ui_MainWindow(object):
         self.horizontalLayout_459.setContentsMargins(0, 0, 0, 0)
         self.label_252 = QLabel(self.fahrenheit_t0_2)
         self.label_252.setObjectName(u"label_252")
-        self.label_252.setFont(font16)
+        self.label_252.setFont(font17)
         self.label_252.setStyleSheet(u"QLabel{\n"
 "	color: rgb(97, 97, 97)\n"
 "}")
@@ -7417,7 +5720,322 @@ class Ui_MainWindow(object):
         self.horizontalLayout_182.setStretch(0, 3)
         self.horizontalLayout_182.setStretch(1, 1)
 
-        self.gridLayout_3.addWidget(self.widget_193, 2, 3, 1, 1)
+        self.gridLayout_3.addWidget(self.widget_193, 2, 2, 1, 1)
+
+        self.widget_228 = QWidget(self.widget_77)
+        self.widget_228.setObjectName(u"widget_228")
+        self.horizontalLayout_189 = QHBoxLayout(self.widget_228)
+        self.horizontalLayout_189.setSpacing(3)
+        self.horizontalLayout_189.setObjectName(u"horizontalLayout_189")
+        self.horizontalLayout_189.setContentsMargins(10, 0, 10, 0)
+        self.widget_230 = QWidget(self.widget_228)
+        self.widget_230.setObjectName(u"widget_230")
+        self.widget_230.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_298 = QHBoxLayout(self.widget_230)
+        self.horizontalLayout_298.setObjectName(u"horizontalLayout_298")
+        self.horizontalLayout_298.setContentsMargins(2, 2, 2, 2)
+        self.at_sv = QDoubleSpinBox(self.widget_230)
+        self.at_sv.setObjectName(u"at_sv")
+        sizePolicy.setHeightForWidth(self.at_sv.sizePolicy().hasHeightForWidth())
+        self.at_sv.setSizePolicy(sizePolicy)
+        self.at_sv.setFont(font17)
+        self.at_sv.setStyleSheet(u"")
+        self.at_sv.setWrapping(False)
+        self.at_sv.setAlignment(Qt.AlignCenter)
+        self.at_sv.setReadOnly(False)
+        self.at_sv.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.at_sv.setDecimals(1)
+        self.at_sv.setMaximum(999.000000000000000)
+        self.at_sv.setValue(0.000000000000000)
+
+        self.horizontalLayout_298.addWidget(self.at_sv)
+
+
+        self.horizontalLayout_189.addWidget(self.widget_230)
+
+        self.stacked_cel_fah_temp_a_2 = QStackedWidget(self.widget_228)
+        self.stacked_cel_fah_temp_a_2.setObjectName(u"stacked_cel_fah_temp_a_2")
+        self.celsius_at_15 = QWidget()
+        self.celsius_at_15.setObjectName(u"celsius_at_15")
+        self.horizontalLayout_408 = QHBoxLayout(self.celsius_at_15)
+        self.horizontalLayout_408.setObjectName(u"horizontalLayout_408")
+        self.horizontalLayout_408.setContentsMargins(0, 0, 0, 0)
+        self.label_322 = QLabel(self.celsius_at_15)
+        self.label_322.setObjectName(u"label_322")
+        self.label_322.setFont(font17)
+        self.label_322.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_322.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_408.addWidget(self.label_322)
+
+        self.stacked_cel_fah_temp_a_2.addWidget(self.celsius_at_15)
+        self.fahrenheit_at_15 = QWidget()
+        self.fahrenheit_at_15.setObjectName(u"fahrenheit_at_15")
+        self.horizontalLayout_409 = QHBoxLayout(self.fahrenheit_at_15)
+        self.horizontalLayout_409.setObjectName(u"horizontalLayout_409")
+        self.horizontalLayout_409.setContentsMargins(0, 0, 0, 0)
+        self.label_323 = QLabel(self.fahrenheit_at_15)
+        self.label_323.setObjectName(u"label_323")
+        self.label_323.setFont(font17)
+        self.label_323.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_323.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_409.addWidget(self.label_323)
+
+        self.stacked_cel_fah_temp_a_2.addWidget(self.fahrenheit_at_15)
+
+        self.horizontalLayout_189.addWidget(self.stacked_cel_fah_temp_a_2)
+
+        self.horizontalLayout_189.setStretch(0, 3)
+        self.horizontalLayout_189.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_228, 2, 4, 1, 1)
+
+        self.widget_257 = QWidget(self.widget_77)
+        self.widget_257.setObjectName(u"widget_257")
+        self.horizontalLayout_313 = QHBoxLayout(self.widget_257)
+        self.horizontalLayout_313.setSpacing(3)
+        self.horizontalLayout_313.setObjectName(u"horizontalLayout_313")
+        self.horizontalLayout_313.setContentsMargins(10, 0, 10, 0)
+        self.widget_258 = QWidget(self.widget_257)
+        self.widget_258.setObjectName(u"widget_258")
+        self.widget_258.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_314 = QHBoxLayout(self.widget_258)
+        self.horizontalLayout_314.setObjectName(u"horizontalLayout_314")
+        self.horizontalLayout_314.setContentsMargins(2, 2, 2, 2)
+        self.bt_sv = QDoubleSpinBox(self.widget_258)
+        self.bt_sv.setObjectName(u"bt_sv")
+        sizePolicy.setHeightForWidth(self.bt_sv.sizePolicy().hasHeightForWidth())
+        self.bt_sv.setSizePolicy(sizePolicy)
+        self.bt_sv.setFont(font17)
+        self.bt_sv.setStyleSheet(u"")
+        self.bt_sv.setWrapping(False)
+        self.bt_sv.setAlignment(Qt.AlignCenter)
+        self.bt_sv.setReadOnly(False)
+        self.bt_sv.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.bt_sv.setDecimals(1)
+        self.bt_sv.setMaximum(999.000000000000000)
+        self.bt_sv.setValue(0.000000000000000)
+
+        self.horizontalLayout_314.addWidget(self.bt_sv)
+
+
+        self.horizontalLayout_313.addWidget(self.widget_258)
+
+        self.stacked_cel_fah_temp_b_2 = QStackedWidget(self.widget_257)
+        self.stacked_cel_fah_temp_b_2.setObjectName(u"stacked_cel_fah_temp_b_2")
+        self.celsius_bt_2 = QWidget()
+        self.celsius_bt_2.setObjectName(u"celsius_bt_2")
+        self.horizontalLayout_422 = QHBoxLayout(self.celsius_bt_2)
+        self.horizontalLayout_422.setObjectName(u"horizontalLayout_422")
+        self.horizontalLayout_422.setContentsMargins(0, 0, 0, 0)
+        self.label_336 = QLabel(self.celsius_bt_2)
+        self.label_336.setObjectName(u"label_336")
+        self.label_336.setFont(font17)
+        self.label_336.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_336.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_422.addWidget(self.label_336)
+
+        self.stacked_cel_fah_temp_b_2.addWidget(self.celsius_bt_2)
+        self.fahrenheit_at_22 = QWidget()
+        self.fahrenheit_at_22.setObjectName(u"fahrenheit_at_22")
+        self.horizontalLayout_423 = QHBoxLayout(self.fahrenheit_at_22)
+        self.horizontalLayout_423.setObjectName(u"horizontalLayout_423")
+        self.horizontalLayout_423.setContentsMargins(0, 0, 0, 0)
+        self.label_337 = QLabel(self.fahrenheit_at_22)
+        self.label_337.setObjectName(u"label_337")
+        self.label_337.setFont(font17)
+        self.label_337.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_337.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_423.addWidget(self.label_337)
+
+        self.stacked_cel_fah_temp_b_2.addWidget(self.fahrenheit_at_22)
+
+        self.horizontalLayout_313.addWidget(self.stacked_cel_fah_temp_b_2)
+
+        self.horizontalLayout_313.setStretch(0, 3)
+        self.horizontalLayout_313.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_257, 2, 6, 1, 1)
+
+        self.widget_277 = QWidget(self.widget_77)
+        self.widget_277.setObjectName(u"widget_277")
+        self.horizontalLayout_330 = QHBoxLayout(self.widget_277)
+        self.horizontalLayout_330.setSpacing(3)
+        self.horizontalLayout_330.setObjectName(u"horizontalLayout_330")
+        self.horizontalLayout_330.setContentsMargins(10, 0, 10, 0)
+        self.widget_278 = QWidget(self.widget_277)
+        self.widget_278.setObjectName(u"widget_278")
+        self.widget_278.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_331 = QHBoxLayout(self.widget_278)
+        self.horizontalLayout_331.setObjectName(u"horizontalLayout_331")
+        self.horizontalLayout_331.setContentsMargins(2, 2, 2, 2)
+        self.ct_sv = QDoubleSpinBox(self.widget_278)
+        self.ct_sv.setObjectName(u"ct_sv")
+        sizePolicy.setHeightForWidth(self.ct_sv.sizePolicy().hasHeightForWidth())
+        self.ct_sv.setSizePolicy(sizePolicy)
+        self.ct_sv.setFont(font17)
+        self.ct_sv.setStyleSheet(u"")
+        self.ct_sv.setWrapping(False)
+        self.ct_sv.setAlignment(Qt.AlignCenter)
+        self.ct_sv.setReadOnly(False)
+        self.ct_sv.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.ct_sv.setDecimals(1)
+        self.ct_sv.setMaximum(999.000000000000000)
+        self.ct_sv.setValue(0.000000000000000)
+
+        self.horizontalLayout_331.addWidget(self.ct_sv)
+
+
+        self.horizontalLayout_330.addWidget(self.widget_278)
+
+        self.stacked_cel_fah_temp_c_2 = QStackedWidget(self.widget_277)
+        self.stacked_cel_fah_temp_c_2.setObjectName(u"stacked_cel_fah_temp_c_2")
+        self.celsius_ct_2 = QWidget()
+        self.celsius_ct_2.setObjectName(u"celsius_ct_2")
+        self.horizontalLayout_444 = QHBoxLayout(self.celsius_ct_2)
+        self.horizontalLayout_444.setObjectName(u"horizontalLayout_444")
+        self.horizontalLayout_444.setContentsMargins(0, 0, 0, 0)
+        self.label_352 = QLabel(self.celsius_ct_2)
+        self.label_352.setObjectName(u"label_352")
+        self.label_352.setFont(font17)
+        self.label_352.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_352.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_444.addWidget(self.label_352)
+
+        self.stacked_cel_fah_temp_c_2.addWidget(self.celsius_ct_2)
+        self.fahrenheit_ct_2 = QWidget()
+        self.fahrenheit_ct_2.setObjectName(u"fahrenheit_ct_2")
+        self.horizontalLayout_445 = QHBoxLayout(self.fahrenheit_ct_2)
+        self.horizontalLayout_445.setObjectName(u"horizontalLayout_445")
+        self.horizontalLayout_445.setContentsMargins(0, 0, 0, 0)
+        self.label_353 = QLabel(self.fahrenheit_ct_2)
+        self.label_353.setObjectName(u"label_353")
+        self.label_353.setFont(font17)
+        self.label_353.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_353.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_445.addWidget(self.label_353)
+
+        self.stacked_cel_fah_temp_c_2.addWidget(self.fahrenheit_ct_2)
+
+        self.horizontalLayout_330.addWidget(self.stacked_cel_fah_temp_c_2)
+
+        self.horizontalLayout_330.setStretch(0, 3)
+        self.horizontalLayout_330.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_277, 2, 8, 1, 1)
+
+        self.line_38 = QFrame(self.widget_77)
+        self.line_38.setObjectName(u"line_38")
+        self.line_38.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_38.setFrameShape(QFrame.Shape.HLine)
+        self.line_38.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_38, 3, 0, 1, 1)
+
+        self.line_35 = QFrame(self.widget_77)
+        self.line_35.setObjectName(u"line_35")
+        self.line_35.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_35.setFrameShape(QFrame.Shape.HLine)
+        self.line_35.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_35, 3, 2, 1, 1)
+
+        self.line_34 = QFrame(self.widget_77)
+        self.line_34.setObjectName(u"line_34")
+        self.line_34.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_34.setFrameShape(QFrame.Shape.HLine)
+        self.line_34.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_34, 3, 4, 1, 1)
+
+        self.line_33 = QFrame(self.widget_77)
+        self.line_33.setObjectName(u"line_33")
+        self.line_33.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_33.setFrameShape(QFrame.Shape.HLine)
+        self.line_33.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_33, 3, 6, 1, 1)
+
+        self.line_29 = QFrame(self.widget_77)
+        self.line_29.setObjectName(u"line_29")
+        self.line_29.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_29.setFrameShape(QFrame.Shape.HLine)
+        self.line_29.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_29, 3, 8, 1, 1)
+
+        self.label_125 = QLabel(self.widget_77)
+        self.label_125.setObjectName(u"label_125")
+        self.label_125.setFont(font14)
+        self.label_125.setStyleSheet(u"\n"
+"	background: qlineargradient(\n"
+"                x1:0, y1:0,\n"
+"                x2:1, y2:0,\n"
+"                stop:0 #f8f9fc,\n"
+"                stop:1 #e3e6ee\n"
+"            );")
+        self.label_125.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignVCenter)
+
+        self.gridLayout_3.addWidget(self.label_125, 4, 0, 1, 1)
 
         self.widget_195 = QWidget(self.widget_77)
         self.widget_195.setObjectName(u"widget_195")
@@ -7449,7 +6067,7 @@ class Ui_MainWindow(object):
         self.t0_h_alm_value.setObjectName(u"t0_h_alm_value")
         sizePolicy.setHeightForWidth(self.t0_h_alm_value.sizePolicy().hasHeightForWidth())
         self.t0_h_alm_value.setSizePolicy(sizePolicy)
-        self.t0_h_alm_value.setFont(font16)
+        self.t0_h_alm_value.setFont(font17)
         self.t0_h_alm_value.setStyleSheet(u"")
         self.t0_h_alm_value.setWrapping(False)
         self.t0_h_alm_value.setAlignment(Qt.AlignCenter)
@@ -7473,7 +6091,7 @@ class Ui_MainWindow(object):
         self.horizontalLayout_460.setContentsMargins(0, 0, 0, 0)
         self.label_257 = QLabel(self.celsius_t0_3)
         self.label_257.setObjectName(u"label_257")
-        self.label_257.setFont(font16)
+        self.label_257.setFont(font17)
         self.label_257.setStyleSheet(u"QLabel{\n"
 "	color: rgb(97, 97, 97)\n"
 "}")
@@ -7489,7 +6107,7 @@ class Ui_MainWindow(object):
         self.horizontalLayout_461.setContentsMargins(0, 0, 0, 0)
         self.label_258 = QLabel(self.fahrenheit_t0_3)
         self.label_258.setObjectName(u"label_258")
-        self.label_258.setFont(font16)
+        self.label_258.setFont(font17)
         self.label_258.setStyleSheet(u"QLabel{\n"
 "	color: rgb(97, 97, 97)\n"
 "}")
@@ -7504,7 +6122,684 @@ class Ui_MainWindow(object):
         self.horizontalLayout_184.setStretch(0, 3)
         self.horizontalLayout_184.setStretch(1, 1)
 
-        self.gridLayout_3.addWidget(self.widget_195, 4, 3, 1, 1)
+        self.gridLayout_3.addWidget(self.widget_195, 4, 2, 1, 1)
+
+        self.widget_239 = QWidget(self.widget_77)
+        self.widget_239.setObjectName(u"widget_239")
+        self.horizontalLayout_190 = QHBoxLayout(self.widget_239)
+        self.horizontalLayout_190.setSpacing(3)
+        self.horizontalLayout_190.setObjectName(u"horizontalLayout_190")
+        self.horizontalLayout_190.setContentsMargins(10, 0, 10, 0)
+        self.widget_240 = QWidget(self.widget_239)
+        self.widget_240.setObjectName(u"widget_240")
+        self.widget_240.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_299 = QHBoxLayout(self.widget_240)
+        self.horizontalLayout_299.setObjectName(u"horizontalLayout_299")
+        self.horizontalLayout_299.setContentsMargins(2, 2, 2, 2)
+        self.at_h_alm_value = QDoubleSpinBox(self.widget_240)
+        self.at_h_alm_value.setObjectName(u"at_h_alm_value")
+        sizePolicy.setHeightForWidth(self.at_h_alm_value.sizePolicy().hasHeightForWidth())
+        self.at_h_alm_value.setSizePolicy(sizePolicy)
+        self.at_h_alm_value.setFont(font17)
+        self.at_h_alm_value.setStyleSheet(u"")
+        self.at_h_alm_value.setWrapping(False)
+        self.at_h_alm_value.setAlignment(Qt.AlignCenter)
+        self.at_h_alm_value.setReadOnly(False)
+        self.at_h_alm_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.at_h_alm_value.setDecimals(1)
+        self.at_h_alm_value.setMaximum(999.000000000000000)
+        self.at_h_alm_value.setValue(0.000000000000000)
+
+        self.horizontalLayout_299.addWidget(self.at_h_alm_value)
+
+
+        self.horizontalLayout_190.addWidget(self.widget_240)
+
+        self.stacked_cel_fah_temp_a_3 = QStackedWidget(self.widget_239)
+        self.stacked_cel_fah_temp_a_3.setObjectName(u"stacked_cel_fah_temp_a_3")
+        self.celsius_at_16 = QWidget()
+        self.celsius_at_16.setObjectName(u"celsius_at_16")
+        self.horizontalLayout_410 = QHBoxLayout(self.celsius_at_16)
+        self.horizontalLayout_410.setObjectName(u"horizontalLayout_410")
+        self.horizontalLayout_410.setContentsMargins(0, 0, 0, 0)
+        self.label_324 = QLabel(self.celsius_at_16)
+        self.label_324.setObjectName(u"label_324")
+        self.label_324.setFont(font17)
+        self.label_324.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_324.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_410.addWidget(self.label_324)
+
+        self.stacked_cel_fah_temp_a_3.addWidget(self.celsius_at_16)
+        self.fahrenheit_at_16 = QWidget()
+        self.fahrenheit_at_16.setObjectName(u"fahrenheit_at_16")
+        self.horizontalLayout_411 = QHBoxLayout(self.fahrenheit_at_16)
+        self.horizontalLayout_411.setObjectName(u"horizontalLayout_411")
+        self.horizontalLayout_411.setContentsMargins(0, 0, 0, 0)
+        self.label_325 = QLabel(self.fahrenheit_at_16)
+        self.label_325.setObjectName(u"label_325")
+        self.label_325.setFont(font17)
+        self.label_325.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_325.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_411.addWidget(self.label_325)
+
+        self.stacked_cel_fah_temp_a_3.addWidget(self.fahrenheit_at_16)
+
+        self.horizontalLayout_190.addWidget(self.stacked_cel_fah_temp_a_3)
+
+        self.horizontalLayout_190.setStretch(0, 3)
+        self.horizontalLayout_190.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_239, 4, 4, 1, 1)
+
+        self.widget_259 = QWidget(self.widget_77)
+        self.widget_259.setObjectName(u"widget_259")
+        self.horizontalLayout_315 = QHBoxLayout(self.widget_259)
+        self.horizontalLayout_315.setSpacing(3)
+        self.horizontalLayout_315.setObjectName(u"horizontalLayout_315")
+        self.horizontalLayout_315.setContentsMargins(10, 0, 10, 0)
+        self.widget_260 = QWidget(self.widget_259)
+        self.widget_260.setObjectName(u"widget_260")
+        self.widget_260.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_316 = QHBoxLayout(self.widget_260)
+        self.horizontalLayout_316.setObjectName(u"horizontalLayout_316")
+        self.horizontalLayout_316.setContentsMargins(2, 2, 2, 2)
+        self.bt_h_alm_value = QDoubleSpinBox(self.widget_260)
+        self.bt_h_alm_value.setObjectName(u"bt_h_alm_value")
+        sizePolicy.setHeightForWidth(self.bt_h_alm_value.sizePolicy().hasHeightForWidth())
+        self.bt_h_alm_value.setSizePolicy(sizePolicy)
+        self.bt_h_alm_value.setFont(font17)
+        self.bt_h_alm_value.setStyleSheet(u"")
+        self.bt_h_alm_value.setWrapping(False)
+        self.bt_h_alm_value.setAlignment(Qt.AlignCenter)
+        self.bt_h_alm_value.setReadOnly(False)
+        self.bt_h_alm_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.bt_h_alm_value.setDecimals(1)
+        self.bt_h_alm_value.setMaximum(999.000000000000000)
+        self.bt_h_alm_value.setValue(0.000000000000000)
+
+        self.horizontalLayout_316.addWidget(self.bt_h_alm_value)
+
+
+        self.horizontalLayout_315.addWidget(self.widget_260)
+
+        self.stacked_cel_fah_temp_b_3 = QStackedWidget(self.widget_259)
+        self.stacked_cel_fah_temp_b_3.setObjectName(u"stacked_cel_fah_temp_b_3")
+        self.celsius_bt_3 = QWidget()
+        self.celsius_bt_3.setObjectName(u"celsius_bt_3")
+        self.horizontalLayout_424 = QHBoxLayout(self.celsius_bt_3)
+        self.horizontalLayout_424.setObjectName(u"horizontalLayout_424")
+        self.horizontalLayout_424.setContentsMargins(0, 0, 0, 0)
+        self.label_338 = QLabel(self.celsius_bt_3)
+        self.label_338.setObjectName(u"label_338")
+        self.label_338.setFont(font17)
+        self.label_338.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_338.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_424.addWidget(self.label_338)
+
+        self.stacked_cel_fah_temp_b_3.addWidget(self.celsius_bt_3)
+        self.fahrenheit_at_23 = QWidget()
+        self.fahrenheit_at_23.setObjectName(u"fahrenheit_at_23")
+        self.horizontalLayout_425 = QHBoxLayout(self.fahrenheit_at_23)
+        self.horizontalLayout_425.setObjectName(u"horizontalLayout_425")
+        self.horizontalLayout_425.setContentsMargins(0, 0, 0, 0)
+        self.label_339 = QLabel(self.fahrenheit_at_23)
+        self.label_339.setObjectName(u"label_339")
+        self.label_339.setFont(font17)
+        self.label_339.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_339.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_425.addWidget(self.label_339)
+
+        self.stacked_cel_fah_temp_b_3.addWidget(self.fahrenheit_at_23)
+
+        self.horizontalLayout_315.addWidget(self.stacked_cel_fah_temp_b_3)
+
+        self.horizontalLayout_315.setStretch(0, 3)
+        self.horizontalLayout_315.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_259, 4, 6, 1, 1)
+
+        self.widget_279 = QWidget(self.widget_77)
+        self.widget_279.setObjectName(u"widget_279")
+        self.horizontalLayout_332 = QHBoxLayout(self.widget_279)
+        self.horizontalLayout_332.setSpacing(3)
+        self.horizontalLayout_332.setObjectName(u"horizontalLayout_332")
+        self.horizontalLayout_332.setContentsMargins(10, 0, 10, 0)
+        self.widget_280 = QWidget(self.widget_279)
+        self.widget_280.setObjectName(u"widget_280")
+        self.widget_280.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_333 = QHBoxLayout(self.widget_280)
+        self.horizontalLayout_333.setObjectName(u"horizontalLayout_333")
+        self.horizontalLayout_333.setContentsMargins(2, 2, 2, 2)
+        self.ct_h_alm_value = QDoubleSpinBox(self.widget_280)
+        self.ct_h_alm_value.setObjectName(u"ct_h_alm_value")
+        sizePolicy.setHeightForWidth(self.ct_h_alm_value.sizePolicy().hasHeightForWidth())
+        self.ct_h_alm_value.setSizePolicy(sizePolicy)
+        self.ct_h_alm_value.setFont(font17)
+        self.ct_h_alm_value.setStyleSheet(u"")
+        self.ct_h_alm_value.setWrapping(False)
+        self.ct_h_alm_value.setAlignment(Qt.AlignCenter)
+        self.ct_h_alm_value.setReadOnly(False)
+        self.ct_h_alm_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.ct_h_alm_value.setDecimals(1)
+        self.ct_h_alm_value.setMaximum(999.000000000000000)
+        self.ct_h_alm_value.setValue(0.000000000000000)
+
+        self.horizontalLayout_333.addWidget(self.ct_h_alm_value)
+
+
+        self.horizontalLayout_332.addWidget(self.widget_280)
+
+        self.stacked_cel_fah_temp_c_3 = QStackedWidget(self.widget_279)
+        self.stacked_cel_fah_temp_c_3.setObjectName(u"stacked_cel_fah_temp_c_3")
+        self.celsius_ct_3 = QWidget()
+        self.celsius_ct_3.setObjectName(u"celsius_ct_3")
+        self.horizontalLayout_446 = QHBoxLayout(self.celsius_ct_3)
+        self.horizontalLayout_446.setObjectName(u"horizontalLayout_446")
+        self.horizontalLayout_446.setContentsMargins(0, 0, 0, 0)
+        self.label_354 = QLabel(self.celsius_ct_3)
+        self.label_354.setObjectName(u"label_354")
+        self.label_354.setFont(font17)
+        self.label_354.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_354.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_446.addWidget(self.label_354)
+
+        self.stacked_cel_fah_temp_c_3.addWidget(self.celsius_ct_3)
+        self.fahrenheit_ct_3 = QWidget()
+        self.fahrenheit_ct_3.setObjectName(u"fahrenheit_ct_3")
+        self.horizontalLayout_447 = QHBoxLayout(self.fahrenheit_ct_3)
+        self.horizontalLayout_447.setObjectName(u"horizontalLayout_447")
+        self.horizontalLayout_447.setContentsMargins(0, 0, 0, 0)
+        self.label_355 = QLabel(self.fahrenheit_ct_3)
+        self.label_355.setObjectName(u"label_355")
+        self.label_355.setFont(font17)
+        self.label_355.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_355.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_447.addWidget(self.label_355)
+
+        self.stacked_cel_fah_temp_c_3.addWidget(self.fahrenheit_ct_3)
+
+        self.horizontalLayout_332.addWidget(self.stacked_cel_fah_temp_c_3)
+
+        self.horizontalLayout_332.setStretch(0, 3)
+        self.horizontalLayout_332.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_279, 4, 8, 1, 1)
+
+        self.label_126 = QLabel(self.widget_77)
+        self.label_126.setObjectName(u"label_126")
+        self.label_126.setFont(font14)
+        self.label_126.setStyleSheet(u"\n"
+"	background: qlineargradient(\n"
+"                x1:0, y1:0,\n"
+"                x2:1, y2:0,\n"
+"                stop:0 #f8f9fc,\n"
+"                stop:1 #e3e6ee\n"
+"            );")
+        self.label_126.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignVCenter)
+
+        self.gridLayout_3.addWidget(self.label_126, 5, 0, 1, 1)
+
+        self.widget_207 = QWidget(self.widget_77)
+        self.widget_207.setObjectName(u"widget_207")
+        self.horizontalLayout_296 = QHBoxLayout(self.widget_207)
+        self.horizontalLayout_296.setSpacing(3)
+        self.horizontalLayout_296.setObjectName(u"horizontalLayout_296")
+        self.horizontalLayout_296.setContentsMargins(10, 0, 10, 0)
+        self.widget_202 = QWidget(self.widget_207)
+        self.widget_202.setObjectName(u"widget_202")
+        self.widget_202.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_302 = QHBoxLayout(self.widget_202)
+        self.horizontalLayout_302.setObjectName(u"horizontalLayout_302")
+        self.horizontalLayout_302.setContentsMargins(2, 2, 2, 2)
+        self.t0_l_alm_value = QDoubleSpinBox(self.widget_202)
+        self.t0_l_alm_value.setObjectName(u"t0_l_alm_value")
+        sizePolicy.setHeightForWidth(self.t0_l_alm_value.sizePolicy().hasHeightForWidth())
+        self.t0_l_alm_value.setSizePolicy(sizePolicy)
+        self.t0_l_alm_value.setFont(font17)
+        self.t0_l_alm_value.setStyleSheet(u"")
+        self.t0_l_alm_value.setWrapping(False)
+        self.t0_l_alm_value.setAlignment(Qt.AlignCenter)
+        self.t0_l_alm_value.setReadOnly(False)
+        self.t0_l_alm_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.t0_l_alm_value.setDecimals(1)
+        self.t0_l_alm_value.setMaximum(999.000000000000000)
+        self.t0_l_alm_value.setValue(0.000000000000000)
+
+        self.horizontalLayout_302.addWidget(self.t0_l_alm_value)
+
+
+        self.horizontalLayout_296.addWidget(self.widget_202)
+
+        self.stacked_cel_fah_temp_t0_4 = QStackedWidget(self.widget_207)
+        self.stacked_cel_fah_temp_t0_4.setObjectName(u"stacked_cel_fah_temp_t0_4")
+        self.celsius_t0_4 = QWidget()
+        self.celsius_t0_4.setObjectName(u"celsius_t0_4")
+        self.horizontalLayout_462 = QHBoxLayout(self.celsius_t0_4)
+        self.horizontalLayout_462.setObjectName(u"horizontalLayout_462")
+        self.horizontalLayout_462.setContentsMargins(0, 0, 0, 0)
+        self.label_259 = QLabel(self.celsius_t0_4)
+        self.label_259.setObjectName(u"label_259")
+        self.label_259.setFont(font17)
+        self.label_259.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_259.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_462.addWidget(self.label_259)
+
+        self.stacked_cel_fah_temp_t0_4.addWidget(self.celsius_t0_4)
+        self.fahrenheit_t0_4 = QWidget()
+        self.fahrenheit_t0_4.setObjectName(u"fahrenheit_t0_4")
+        self.horizontalLayout_463 = QHBoxLayout(self.fahrenheit_t0_4)
+        self.horizontalLayout_463.setObjectName(u"horizontalLayout_463")
+        self.horizontalLayout_463.setContentsMargins(0, 0, 0, 0)
+        self.label_260 = QLabel(self.fahrenheit_t0_4)
+        self.label_260.setObjectName(u"label_260")
+        self.label_260.setFont(font17)
+        self.label_260.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_260.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_463.addWidget(self.label_260)
+
+        self.stacked_cel_fah_temp_t0_4.addWidget(self.fahrenheit_t0_4)
+
+        self.horizontalLayout_296.addWidget(self.stacked_cel_fah_temp_t0_4)
+
+        self.horizontalLayout_296.setStretch(0, 3)
+        self.horizontalLayout_296.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_207, 5, 2, 1, 1)
+
+        self.widget_208 = QWidget(self.widget_77)
+        self.widget_208.setObjectName(u"widget_208")
+        self.horizontalLayout_303 = QHBoxLayout(self.widget_208)
+        self.horizontalLayout_303.setSpacing(3)
+        self.horizontalLayout_303.setObjectName(u"horizontalLayout_303")
+        self.horizontalLayout_303.setContentsMargins(10, 0, 10, 0)
+        self.widget_209 = QWidget(self.widget_208)
+        self.widget_209.setObjectName(u"widget_209")
+        self.widget_209.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_304 = QHBoxLayout(self.widget_209)
+        self.horizontalLayout_304.setObjectName(u"horizontalLayout_304")
+        self.horizontalLayout_304.setContentsMargins(2, 2, 2, 2)
+        self.at_l_alm_value = QDoubleSpinBox(self.widget_209)
+        self.at_l_alm_value.setObjectName(u"at_l_alm_value")
+        sizePolicy.setHeightForWidth(self.at_l_alm_value.sizePolicy().hasHeightForWidth())
+        self.at_l_alm_value.setSizePolicy(sizePolicy)
+        self.at_l_alm_value.setFont(font17)
+        self.at_l_alm_value.setStyleSheet(u"")
+        self.at_l_alm_value.setWrapping(False)
+        self.at_l_alm_value.setAlignment(Qt.AlignCenter)
+        self.at_l_alm_value.setReadOnly(False)
+        self.at_l_alm_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.at_l_alm_value.setDecimals(1)
+        self.at_l_alm_value.setMaximum(999.000000000000000)
+        self.at_l_alm_value.setValue(0.000000000000000)
+
+        self.horizontalLayout_304.addWidget(self.at_l_alm_value)
+
+
+        self.horizontalLayout_303.addWidget(self.widget_209)
+
+        self.stacked_cel_fah_temp_a_4 = QStackedWidget(self.widget_208)
+        self.stacked_cel_fah_temp_a_4.setObjectName(u"stacked_cel_fah_temp_a_4")
+        self.celsius_at_17 = QWidget()
+        self.celsius_at_17.setObjectName(u"celsius_at_17")
+        self.horizontalLayout_412 = QHBoxLayout(self.celsius_at_17)
+        self.horizontalLayout_412.setObjectName(u"horizontalLayout_412")
+        self.horizontalLayout_412.setContentsMargins(0, 0, 0, 0)
+        self.label_326 = QLabel(self.celsius_at_17)
+        self.label_326.setObjectName(u"label_326")
+        self.label_326.setFont(font17)
+        self.label_326.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_326.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_412.addWidget(self.label_326)
+
+        self.stacked_cel_fah_temp_a_4.addWidget(self.celsius_at_17)
+        self.fahrenheit_at_17 = QWidget()
+        self.fahrenheit_at_17.setObjectName(u"fahrenheit_at_17")
+        self.horizontalLayout_413 = QHBoxLayout(self.fahrenheit_at_17)
+        self.horizontalLayout_413.setObjectName(u"horizontalLayout_413")
+        self.horizontalLayout_413.setContentsMargins(0, 0, 0, 0)
+        self.label_327 = QLabel(self.fahrenheit_at_17)
+        self.label_327.setObjectName(u"label_327")
+        self.label_327.setFont(font17)
+        self.label_327.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_327.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_413.addWidget(self.label_327)
+
+        self.stacked_cel_fah_temp_a_4.addWidget(self.fahrenheit_at_17)
+
+        self.horizontalLayout_303.addWidget(self.stacked_cel_fah_temp_a_4)
+
+        self.horizontalLayout_303.setStretch(0, 3)
+        self.horizontalLayout_303.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_208, 5, 4, 1, 1)
+
+        self.widget_248 = QWidget(self.widget_77)
+        self.widget_248.setObjectName(u"widget_248")
+        self.horizontalLayout_320 = QHBoxLayout(self.widget_248)
+        self.horizontalLayout_320.setSpacing(3)
+        self.horizontalLayout_320.setObjectName(u"horizontalLayout_320")
+        self.horizontalLayout_320.setContentsMargins(10, 0, 10, 0)
+        self.widget_249 = QWidget(self.widget_248)
+        self.widget_249.setObjectName(u"widget_249")
+        self.widget_249.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_321 = QHBoxLayout(self.widget_249)
+        self.horizontalLayout_321.setObjectName(u"horizontalLayout_321")
+        self.horizontalLayout_321.setContentsMargins(2, 2, 2, 2)
+        self.bt_l_alm_value = QDoubleSpinBox(self.widget_249)
+        self.bt_l_alm_value.setObjectName(u"bt_l_alm_value")
+        sizePolicy.setHeightForWidth(self.bt_l_alm_value.sizePolicy().hasHeightForWidth())
+        self.bt_l_alm_value.setSizePolicy(sizePolicy)
+        self.bt_l_alm_value.setFont(font17)
+        self.bt_l_alm_value.setStyleSheet(u"")
+        self.bt_l_alm_value.setWrapping(False)
+        self.bt_l_alm_value.setAlignment(Qt.AlignCenter)
+        self.bt_l_alm_value.setReadOnly(False)
+        self.bt_l_alm_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.bt_l_alm_value.setDecimals(1)
+        self.bt_l_alm_value.setMaximum(999.000000000000000)
+        self.bt_l_alm_value.setValue(0.000000000000000)
+
+        self.horizontalLayout_321.addWidget(self.bt_l_alm_value)
+
+
+        self.horizontalLayout_320.addWidget(self.widget_249)
+
+        self.stacked_cel_fah_temp_b_4 = QStackedWidget(self.widget_248)
+        self.stacked_cel_fah_temp_b_4.setObjectName(u"stacked_cel_fah_temp_b_4")
+        self.celsius_bt_5 = QWidget()
+        self.celsius_bt_5.setObjectName(u"celsius_bt_5")
+        self.horizontalLayout_428 = QHBoxLayout(self.celsius_bt_5)
+        self.horizontalLayout_428.setObjectName(u"horizontalLayout_428")
+        self.horizontalLayout_428.setContentsMargins(0, 0, 0, 0)
+        self.label_342 = QLabel(self.celsius_bt_5)
+        self.label_342.setObjectName(u"label_342")
+        self.label_342.setFont(font17)
+        self.label_342.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_342.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_428.addWidget(self.label_342)
+
+        self.stacked_cel_fah_temp_b_4.addWidget(self.celsius_bt_5)
+        self.fahrenheit_at_25 = QWidget()
+        self.fahrenheit_at_25.setObjectName(u"fahrenheit_at_25")
+        self.horizontalLayout_429 = QHBoxLayout(self.fahrenheit_at_25)
+        self.horizontalLayout_429.setObjectName(u"horizontalLayout_429")
+        self.horizontalLayout_429.setContentsMargins(0, 0, 0, 0)
+        self.label_343 = QLabel(self.fahrenheit_at_25)
+        self.label_343.setObjectName(u"label_343")
+        self.label_343.setFont(font17)
+        self.label_343.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_343.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_429.addWidget(self.label_343)
+
+        self.stacked_cel_fah_temp_b_4.addWidget(self.fahrenheit_at_25)
+
+        self.horizontalLayout_320.addWidget(self.stacked_cel_fah_temp_b_4)
+
+        self.horizontalLayout_320.setStretch(0, 3)
+        self.horizontalLayout_320.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_248, 5, 6, 1, 1)
+
+        self.widget_250 = QWidget(self.widget_77)
+        self.widget_250.setObjectName(u"widget_250")
+        self.horizontalLayout_322 = QHBoxLayout(self.widget_250)
+        self.horizontalLayout_322.setSpacing(3)
+        self.horizontalLayout_322.setObjectName(u"horizontalLayout_322")
+        self.horizontalLayout_322.setContentsMargins(10, 0, 10, 0)
+        self.widget_251 = QWidget(self.widget_250)
+        self.widget_251.setObjectName(u"widget_251")
+        self.widget_251.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_323 = QHBoxLayout(self.widget_251)
+        self.horizontalLayout_323.setObjectName(u"horizontalLayout_323")
+        self.horizontalLayout_323.setContentsMargins(2, 2, 2, 2)
+        self.ct_l_alm_value = QDoubleSpinBox(self.widget_251)
+        self.ct_l_alm_value.setObjectName(u"ct_l_alm_value")
+        sizePolicy.setHeightForWidth(self.ct_l_alm_value.sizePolicy().hasHeightForWidth())
+        self.ct_l_alm_value.setSizePolicy(sizePolicy)
+        self.ct_l_alm_value.setFont(font17)
+        self.ct_l_alm_value.setStyleSheet(u"")
+        self.ct_l_alm_value.setWrapping(False)
+        self.ct_l_alm_value.setAlignment(Qt.AlignCenter)
+        self.ct_l_alm_value.setReadOnly(False)
+        self.ct_l_alm_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.ct_l_alm_value.setDecimals(1)
+        self.ct_l_alm_value.setMaximum(999.000000000000000)
+        self.ct_l_alm_value.setValue(0.000000000000000)
+
+        self.horizontalLayout_323.addWidget(self.ct_l_alm_value)
+
+
+        self.horizontalLayout_322.addWidget(self.widget_251)
+
+        self.stacked_cel_fah_temp_c_4 = QStackedWidget(self.widget_250)
+        self.stacked_cel_fah_temp_c_4.setObjectName(u"stacked_cel_fah_temp_c_4")
+        self.celsius_ct_4 = QWidget()
+        self.celsius_ct_4.setObjectName(u"celsius_ct_4")
+        self.horizontalLayout_448 = QHBoxLayout(self.celsius_ct_4)
+        self.horizontalLayout_448.setObjectName(u"horizontalLayout_448")
+        self.horizontalLayout_448.setContentsMargins(0, 0, 0, 0)
+        self.label_356 = QLabel(self.celsius_ct_4)
+        self.label_356.setObjectName(u"label_356")
+        self.label_356.setFont(font17)
+        self.label_356.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_356.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_448.addWidget(self.label_356)
+
+        self.stacked_cel_fah_temp_c_4.addWidget(self.celsius_ct_4)
+        self.fahrenheit_ct_4 = QWidget()
+        self.fahrenheit_ct_4.setObjectName(u"fahrenheit_ct_4")
+        self.horizontalLayout_449 = QHBoxLayout(self.fahrenheit_ct_4)
+        self.horizontalLayout_449.setObjectName(u"horizontalLayout_449")
+        self.horizontalLayout_449.setContentsMargins(0, 0, 0, 0)
+        self.label_357 = QLabel(self.fahrenheit_ct_4)
+        self.label_357.setObjectName(u"label_357")
+        self.label_357.setFont(font17)
+        self.label_357.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_357.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_449.addWidget(self.label_357)
+
+        self.stacked_cel_fah_temp_c_4.addWidget(self.fahrenheit_ct_4)
+
+        self.horizontalLayout_322.addWidget(self.stacked_cel_fah_temp_c_4)
+
+        self.horizontalLayout_322.setStretch(0, 3)
+        self.horizontalLayout_322.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_250, 5, 8, 1, 1)
+
+        self.line_22 = QFrame(self.widget_77)
+        self.line_22.setObjectName(u"line_22")
+        self.line_22.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_22.setFrameShape(QFrame.Shape.HLine)
+        self.line_22.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_22, 6, 0, 1, 1)
+
+        self.line_23 = QFrame(self.widget_77)
+        self.line_23.setObjectName(u"line_23")
+        self.line_23.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_23.setFrameShape(QFrame.Shape.HLine)
+        self.line_23.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_23, 6, 2, 1, 1)
+
+        self.line_19 = QFrame(self.widget_77)
+        self.line_19.setObjectName(u"line_19")
+        self.line_19.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_19.setFrameShape(QFrame.Shape.HLine)
+        self.line_19.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_19, 6, 4, 1, 1)
+
+        self.line_20 = QFrame(self.widget_77)
+        self.line_20.setObjectName(u"line_20")
+        self.line_20.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_20.setFrameShape(QFrame.Shape.HLine)
+        self.line_20.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_20, 6, 6, 1, 1)
+
+        self.line_21 = QFrame(self.widget_77)
+        self.line_21.setObjectName(u"line_21")
+        self.line_21.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_21.setFrameShape(QFrame.Shape.HLine)
+        self.line_21.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_21, 6, 8, 1, 1)
+
+        self.label_133 = QLabel(self.widget_77)
+        self.label_133.setObjectName(u"label_133")
+        self.label_133.setFont(font14)
+        self.label_133.setStyleSheet(u"\n"
+"	background: qlineargradient(\n"
+"                x1:0, y1:0,\n"
+"                x2:1, y2:0,\n"
+"                stop:0 #f8f9fc,\n"
+"                stop:1 #e3e6ee\n"
+"            );")
+        self.label_133.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignVCenter)
+
+        self.gridLayout_3.addWidget(self.label_133, 7, 0, 1, 1)
 
         self.widget_246 = QWidget(self.widget_77)
         self.widget_246.setObjectName(u"widget_246")
@@ -7536,7 +6831,7 @@ class Ui_MainWindow(object):
         self.at_t1_offset_value.setObjectName(u"at_t1_offset_value")
         sizePolicy.setHeightForWidth(self.at_t1_offset_value.sizePolicy().hasHeightForWidth())
         self.at_t1_offset_value.setSizePolicy(sizePolicy)
-        self.at_t1_offset_value.setFont(font16)
+        self.at_t1_offset_value.setFont(font17)
         self.at_t1_offset_value.setStyleSheet(u"")
         self.at_t1_offset_value.setWrapping(False)
         self.at_t1_offset_value.setAlignment(Qt.AlignCenter)
@@ -7561,7 +6856,7 @@ class Ui_MainWindow(object):
         self.horizontalLayout_414.setContentsMargins(0, 0, 0, 0)
         self.label_328 = QLabel(self.celsius_at_18)
         self.label_328.setObjectName(u"label_328")
-        self.label_328.setFont(font16)
+        self.label_328.setFont(font17)
         self.label_328.setStyleSheet(u"QLabel{\n"
 "	color: rgb(97, 97, 97)\n"
 "}")
@@ -7577,7 +6872,7 @@ class Ui_MainWindow(object):
         self.horizontalLayout_415.setContentsMargins(0, 0, 0, 0)
         self.label_329 = QLabel(self.fahrenheit_at_18)
         self.label_329.setObjectName(u"label_329")
-        self.label_329.setFont(font16)
+        self.label_329.setFont(font17)
         self.label_329.setStyleSheet(u"QLabel{\n"
 "	color: rgb(97, 97, 97)\n"
 "}")
@@ -7592,7 +6887,197 @@ class Ui_MainWindow(object):
         self.horizontalLayout_311.setStretch(0, 3)
         self.horizontalLayout_311.setStretch(1, 1)
 
-        self.gridLayout_3.addWidget(self.widget_246, 7, 5, 1, 1)
+        self.gridLayout_3.addWidget(self.widget_246, 7, 4, 1, 1)
+
+        self.widget_252 = QWidget(self.widget_77)
+        self.widget_252.setObjectName(u"widget_252")
+        self.horizontalLayout_324 = QHBoxLayout(self.widget_252)
+        self.horizontalLayout_324.setSpacing(3)
+        self.horizontalLayout_324.setObjectName(u"horizontalLayout_324")
+        self.horizontalLayout_324.setContentsMargins(10, 0, 10, 0)
+        self.widget_253 = QWidget(self.widget_252)
+        self.widget_253.setObjectName(u"widget_253")
+        self.widget_253.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_325 = QHBoxLayout(self.widget_253)
+        self.horizontalLayout_325.setObjectName(u"horizontalLayout_325")
+        self.horizontalLayout_325.setContentsMargins(2, 2, 2, 2)
+        self.bt_t1_offset_value = QDoubleSpinBox(self.widget_253)
+        self.bt_t1_offset_value.setObjectName(u"bt_t1_offset_value")
+        sizePolicy.setHeightForWidth(self.bt_t1_offset_value.sizePolicy().hasHeightForWidth())
+        self.bt_t1_offset_value.setSizePolicy(sizePolicy)
+        self.bt_t1_offset_value.setFont(font17)
+        self.bt_t1_offset_value.setStyleSheet(u"")
+        self.bt_t1_offset_value.setWrapping(False)
+        self.bt_t1_offset_value.setAlignment(Qt.AlignCenter)
+        self.bt_t1_offset_value.setReadOnly(False)
+        self.bt_t1_offset_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.bt_t1_offset_value.setDecimals(1)
+        self.bt_t1_offset_value.setMinimum(-100.000000000000000)
+        self.bt_t1_offset_value.setMaximum(100.000000000000000)
+        self.bt_t1_offset_value.setValue(0.000000000000000)
+
+        self.horizontalLayout_325.addWidget(self.bt_t1_offset_value)
+
+
+        self.horizontalLayout_324.addWidget(self.widget_253)
+
+        self.stacked_cel_fah_temp_b_5 = QStackedWidget(self.widget_252)
+        self.stacked_cel_fah_temp_b_5.setObjectName(u"stacked_cel_fah_temp_b_5")
+        self.celsius_bt_6 = QWidget()
+        self.celsius_bt_6.setObjectName(u"celsius_bt_6")
+        self.horizontalLayout_430 = QHBoxLayout(self.celsius_bt_6)
+        self.horizontalLayout_430.setObjectName(u"horizontalLayout_430")
+        self.horizontalLayout_430.setContentsMargins(0, 0, 0, 0)
+        self.label_344 = QLabel(self.celsius_bt_6)
+        self.label_344.setObjectName(u"label_344")
+        self.label_344.setFont(font17)
+        self.label_344.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_344.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_430.addWidget(self.label_344)
+
+        self.stacked_cel_fah_temp_b_5.addWidget(self.celsius_bt_6)
+        self.fahrenheit_at_26 = QWidget()
+        self.fahrenheit_at_26.setObjectName(u"fahrenheit_at_26")
+        self.horizontalLayout_431 = QHBoxLayout(self.fahrenheit_at_26)
+        self.horizontalLayout_431.setObjectName(u"horizontalLayout_431")
+        self.horizontalLayout_431.setContentsMargins(0, 0, 0, 0)
+        self.label_345 = QLabel(self.fahrenheit_at_26)
+        self.label_345.setObjectName(u"label_345")
+        self.label_345.setFont(font17)
+        self.label_345.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_345.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_431.addWidget(self.label_345)
+
+        self.stacked_cel_fah_temp_b_5.addWidget(self.fahrenheit_at_26)
+
+        self.horizontalLayout_324.addWidget(self.stacked_cel_fah_temp_b_5)
+
+        self.horizontalLayout_324.setStretch(0, 3)
+        self.horizontalLayout_324.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_252, 7, 6, 1, 1)
+
+        self.widget_254 = QWidget(self.widget_77)
+        self.widget_254.setObjectName(u"widget_254")
+        self.horizontalLayout_326 = QHBoxLayout(self.widget_254)
+        self.horizontalLayout_326.setSpacing(3)
+        self.horizontalLayout_326.setObjectName(u"horizontalLayout_326")
+        self.horizontalLayout_326.setContentsMargins(10, 0, 10, 0)
+        self.widget_263 = QWidget(self.widget_254)
+        self.widget_263.setObjectName(u"widget_263")
+        self.widget_263.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_327 = QHBoxLayout(self.widget_263)
+        self.horizontalLayout_327.setObjectName(u"horizontalLayout_327")
+        self.horizontalLayout_327.setContentsMargins(2, 2, 2, 2)
+        self.ct_t1_offset_value = QDoubleSpinBox(self.widget_263)
+        self.ct_t1_offset_value.setObjectName(u"ct_t1_offset_value")
+        sizePolicy.setHeightForWidth(self.ct_t1_offset_value.sizePolicy().hasHeightForWidth())
+        self.ct_t1_offset_value.setSizePolicy(sizePolicy)
+        self.ct_t1_offset_value.setFont(font17)
+        self.ct_t1_offset_value.setStyleSheet(u"")
+        self.ct_t1_offset_value.setWrapping(False)
+        self.ct_t1_offset_value.setAlignment(Qt.AlignCenter)
+        self.ct_t1_offset_value.setReadOnly(False)
+        self.ct_t1_offset_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.ct_t1_offset_value.setDecimals(1)
+        self.ct_t1_offset_value.setMinimum(-100.000000000000000)
+        self.ct_t1_offset_value.setMaximum(100.000000000000000)
+        self.ct_t1_offset_value.setValue(0.000000000000000)
+
+        self.horizontalLayout_327.addWidget(self.ct_t1_offset_value)
+
+
+        self.horizontalLayout_326.addWidget(self.widget_263)
+
+        self.stacked_cel_fah_temp_c_5 = QStackedWidget(self.widget_254)
+        self.stacked_cel_fah_temp_c_5.setObjectName(u"stacked_cel_fah_temp_c_5")
+        self.celsius_ct_5 = QWidget()
+        self.celsius_ct_5.setObjectName(u"celsius_ct_5")
+        self.horizontalLayout_450 = QHBoxLayout(self.celsius_ct_5)
+        self.horizontalLayout_450.setObjectName(u"horizontalLayout_450")
+        self.horizontalLayout_450.setContentsMargins(0, 0, 0, 0)
+        self.label_358 = QLabel(self.celsius_ct_5)
+        self.label_358.setObjectName(u"label_358")
+        self.label_358.setFont(font17)
+        self.label_358.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_358.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_450.addWidget(self.label_358)
+
+        self.stacked_cel_fah_temp_c_5.addWidget(self.celsius_ct_5)
+        self.fahrenheit_ct_5 = QWidget()
+        self.fahrenheit_ct_5.setObjectName(u"fahrenheit_ct_5")
+        self.horizontalLayout_451 = QHBoxLayout(self.fahrenheit_ct_5)
+        self.horizontalLayout_451.setObjectName(u"horizontalLayout_451")
+        self.horizontalLayout_451.setContentsMargins(0, 0, 0, 0)
+        self.label_359 = QLabel(self.fahrenheit_ct_5)
+        self.label_359.setObjectName(u"label_359")
+        self.label_359.setFont(font17)
+        self.label_359.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_359.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_451.addWidget(self.label_359)
+
+        self.stacked_cel_fah_temp_c_5.addWidget(self.fahrenheit_ct_5)
+
+        self.horizontalLayout_326.addWidget(self.stacked_cel_fah_temp_c_5)
+
+        self.horizontalLayout_326.setStretch(0, 3)
+        self.horizontalLayout_326.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_254, 7, 8, 1, 1)
+
+        self.label_135 = QLabel(self.widget_77)
+        self.label_135.setObjectName(u"label_135")
+        self.label_135.setFont(font14)
+        self.label_135.setStyleSheet(u"\n"
+"	background: qlineargradient(\n"
+"                x1:0, y1:0,\n"
+"                x2:1, y2:0,\n"
+"                stop:0 #f8f9fc,\n"
+"                stop:1 #e3e6ee\n"
+"            );")
+        self.label_135.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignVCenter)
+
+        self.gridLayout_3.addWidget(self.label_135, 8, 0, 1, 1)
 
         self.widget_244 = QWidget(self.widget_77)
         self.widget_244.setObjectName(u"widget_244")
@@ -7624,7 +7109,7 @@ class Ui_MainWindow(object):
         self.at_t2_offset_value.setObjectName(u"at_t2_offset_value")
         sizePolicy.setHeightForWidth(self.at_t2_offset_value.sizePolicy().hasHeightForWidth())
         self.at_t2_offset_value.setSizePolicy(sizePolicy)
-        self.at_t2_offset_value.setFont(font16)
+        self.at_t2_offset_value.setFont(font17)
         self.at_t2_offset_value.setStyleSheet(u"")
         self.at_t2_offset_value.setWrapping(False)
         self.at_t2_offset_value.setAlignment(Qt.AlignCenter)
@@ -7649,7 +7134,7 @@ class Ui_MainWindow(object):
         self.horizontalLayout_416.setContentsMargins(0, 0, 0, 0)
         self.label_330 = QLabel(self.celsius_at_19)
         self.label_330.setObjectName(u"label_330")
-        self.label_330.setFont(font16)
+        self.label_330.setFont(font17)
         self.label_330.setStyleSheet(u"QLabel{\n"
 "	color: rgb(97, 97, 97)\n"
 "}")
@@ -7665,7 +7150,7 @@ class Ui_MainWindow(object):
         self.horizontalLayout_417.setContentsMargins(0, 0, 0, 0)
         self.label_331 = QLabel(self.fahrenheit_at_19)
         self.label_331.setObjectName(u"label_331")
-        self.label_331.setFont(font16)
+        self.label_331.setFont(font17)
         self.label_331.setStyleSheet(u"QLabel{\n"
 "	color: rgb(97, 97, 97)\n"
 "}")
@@ -7680,21 +7165,183 @@ class Ui_MainWindow(object):
         self.horizontalLayout_309.setStretch(0, 3)
         self.horizontalLayout_309.setStretch(1, 1)
 
-        self.gridLayout_3.addWidget(self.widget_244, 8, 5, 1, 1)
+        self.gridLayout_3.addWidget(self.widget_244, 8, 4, 1, 1)
 
-        self.label_133 = QLabel(self.widget_77)
-        self.label_133.setObjectName(u"label_133")
-        self.label_133.setFont(font14)
-        self.label_133.setStyleSheet(u"\n"
-"	background: qlineargradient(\n"
-"                x1:0, y1:0,\n"
-"                x2:1, y2:0,\n"
-"                stop:0 #f8f9fc,\n"
-"                stop:1 #e3e6ee\n"
-"            );")
-        self.label_133.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignVCenter)
+        self.widget_210 = QWidget(self.widget_77)
+        self.widget_210.setObjectName(u"widget_210")
+        self.horizontalLayout_305 = QHBoxLayout(self.widget_210)
+        self.horizontalLayout_305.setSpacing(3)
+        self.horizontalLayout_305.setObjectName(u"horizontalLayout_305")
+        self.horizontalLayout_305.setContentsMargins(10, 0, 10, 0)
+        self.widget_213 = QWidget(self.widget_210)
+        self.widget_213.setObjectName(u"widget_213")
+        self.widget_213.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_306 = QHBoxLayout(self.widget_213)
+        self.horizontalLayout_306.setObjectName(u"horizontalLayout_306")
+        self.horizontalLayout_306.setContentsMargins(2, 2, 2, 2)
+        self.bt_t2_offset_value = QDoubleSpinBox(self.widget_213)
+        self.bt_t2_offset_value.setObjectName(u"bt_t2_offset_value")
+        sizePolicy.setHeightForWidth(self.bt_t2_offset_value.sizePolicy().hasHeightForWidth())
+        self.bt_t2_offset_value.setSizePolicy(sizePolicy)
+        self.bt_t2_offset_value.setFont(font17)
+        self.bt_t2_offset_value.setStyleSheet(u"")
+        self.bt_t2_offset_value.setWrapping(False)
+        self.bt_t2_offset_value.setAlignment(Qt.AlignCenter)
+        self.bt_t2_offset_value.setReadOnly(False)
+        self.bt_t2_offset_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.bt_t2_offset_value.setDecimals(1)
+        self.bt_t2_offset_value.setMinimum(-100.000000000000000)
+        self.bt_t2_offset_value.setMaximum(100.000000000000000)
+        self.bt_t2_offset_value.setValue(0.000000000000000)
 
-        self.gridLayout_3.addWidget(self.label_133, 7, 1, 1, 1)
+        self.horizontalLayout_306.addWidget(self.bt_t2_offset_value)
+
+
+        self.horizontalLayout_305.addWidget(self.widget_213)
+
+        self.stacked_cel_fah_temp_b_6 = QStackedWidget(self.widget_210)
+        self.stacked_cel_fah_temp_b_6.setObjectName(u"stacked_cel_fah_temp_b_6")
+        self.celsius_bt_7 = QWidget()
+        self.celsius_bt_7.setObjectName(u"celsius_bt_7")
+        self.horizontalLayout_435 = QHBoxLayout(self.celsius_bt_7)
+        self.horizontalLayout_435.setObjectName(u"horizontalLayout_435")
+        self.horizontalLayout_435.setContentsMargins(0, 0, 0, 0)
+        self.label_346 = QLabel(self.celsius_bt_7)
+        self.label_346.setObjectName(u"label_346")
+        self.label_346.setFont(font17)
+        self.label_346.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_346.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_435.addWidget(self.label_346)
+
+        self.stacked_cel_fah_temp_b_6.addWidget(self.celsius_bt_7)
+        self.fahrenheit_at_27 = QWidget()
+        self.fahrenheit_at_27.setObjectName(u"fahrenheit_at_27")
+        self.horizontalLayout_436 = QHBoxLayout(self.fahrenheit_at_27)
+        self.horizontalLayout_436.setObjectName(u"horizontalLayout_436")
+        self.horizontalLayout_436.setContentsMargins(0, 0, 0, 0)
+        self.label_347 = QLabel(self.fahrenheit_at_27)
+        self.label_347.setObjectName(u"label_347")
+        self.label_347.setFont(font17)
+        self.label_347.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_347.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_436.addWidget(self.label_347)
+
+        self.stacked_cel_fah_temp_b_6.addWidget(self.fahrenheit_at_27)
+
+        self.horizontalLayout_305.addWidget(self.stacked_cel_fah_temp_b_6)
+
+        self.horizontalLayout_305.setStretch(0, 3)
+        self.horizontalLayout_305.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_210, 8, 6, 1, 1)
+
+        self.widget_214 = QWidget(self.widget_77)
+        self.widget_214.setObjectName(u"widget_214")
+        self.horizontalLayout_307 = QHBoxLayout(self.widget_214)
+        self.horizontalLayout_307.setSpacing(3)
+        self.horizontalLayout_307.setObjectName(u"horizontalLayout_307")
+        self.horizontalLayout_307.setContentsMargins(10, 0, 10, 0)
+        self.widget_243 = QWidget(self.widget_214)
+        self.widget_243.setObjectName(u"widget_243")
+        self.widget_243.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_308 = QHBoxLayout(self.widget_243)
+        self.horizontalLayout_308.setObjectName(u"horizontalLayout_308")
+        self.horizontalLayout_308.setContentsMargins(2, 2, 2, 2)
+        self.ct_t2_offset_value = QDoubleSpinBox(self.widget_243)
+        self.ct_t2_offset_value.setObjectName(u"ct_t2_offset_value")
+        sizePolicy.setHeightForWidth(self.ct_t2_offset_value.sizePolicy().hasHeightForWidth())
+        self.ct_t2_offset_value.setSizePolicy(sizePolicy)
+        self.ct_t2_offset_value.setFont(font17)
+        self.ct_t2_offset_value.setStyleSheet(u"")
+        self.ct_t2_offset_value.setWrapping(False)
+        self.ct_t2_offset_value.setAlignment(Qt.AlignCenter)
+        self.ct_t2_offset_value.setReadOnly(False)
+        self.ct_t2_offset_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.ct_t2_offset_value.setDecimals(1)
+        self.ct_t2_offset_value.setMinimum(-100.000000000000000)
+        self.ct_t2_offset_value.setMaximum(100.000000000000000)
+        self.ct_t2_offset_value.setValue(0.000000000000000)
+
+        self.horizontalLayout_308.addWidget(self.ct_t2_offset_value)
+
+
+        self.horizontalLayout_307.addWidget(self.widget_243)
+
+        self.stacked_cel_fah_temp_c_6 = QStackedWidget(self.widget_214)
+        self.stacked_cel_fah_temp_c_6.setObjectName(u"stacked_cel_fah_temp_c_6")
+        self.celsius_ct_6 = QWidget()
+        self.celsius_ct_6.setObjectName(u"celsius_ct_6")
+        self.horizontalLayout_452 = QHBoxLayout(self.celsius_ct_6)
+        self.horizontalLayout_452.setObjectName(u"horizontalLayout_452")
+        self.horizontalLayout_452.setContentsMargins(0, 0, 0, 0)
+        self.label_360 = QLabel(self.celsius_ct_6)
+        self.label_360.setObjectName(u"label_360")
+        self.label_360.setFont(font17)
+        self.label_360.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_360.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_452.addWidget(self.label_360)
+
+        self.stacked_cel_fah_temp_c_6.addWidget(self.celsius_ct_6)
+        self.fahrenheit_ct_6 = QWidget()
+        self.fahrenheit_ct_6.setObjectName(u"fahrenheit_ct_6")
+        self.horizontalLayout_453 = QHBoxLayout(self.fahrenheit_ct_6)
+        self.horizontalLayout_453.setObjectName(u"horizontalLayout_453")
+        self.horizontalLayout_453.setContentsMargins(0, 0, 0, 0)
+        self.label_361 = QLabel(self.fahrenheit_ct_6)
+        self.label_361.setObjectName(u"label_361")
+        self.label_361.setFont(font17)
+        self.label_361.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_361.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_453.addWidget(self.label_361)
+
+        self.stacked_cel_fah_temp_c_6.addWidget(self.fahrenheit_ct_6)
+
+        self.horizontalLayout_307.addWidget(self.stacked_cel_fah_temp_c_6)
+
+        self.horizontalLayout_307.setStretch(0, 3)
+        self.horizontalLayout_307.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_214, 8, 8, 1, 1)
 
         self.label_134 = QLabel(self.widget_77)
         self.label_134.setObjectName(u"label_134")
@@ -7708,7 +7355,861 @@ class Ui_MainWindow(object):
 "            );")
         self.label_134.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignVCenter)
 
-        self.gridLayout_3.addWidget(self.label_134, 9, 1, 1, 1)
+        self.gridLayout_3.addWidget(self.label_134, 9, 0, 1, 1)
+
+        self.widget_241 = QWidget(self.widget_77)
+        self.widget_241.setObjectName(u"widget_241")
+        self.horizontalLayout_300 = QHBoxLayout(self.widget_241)
+        self.horizontalLayout_300.setSpacing(3)
+        self.horizontalLayout_300.setObjectName(u"horizontalLayout_300")
+        self.horizontalLayout_300.setContentsMargins(10, 0, 10, 0)
+        self.widget_242 = QWidget(self.widget_241)
+        self.widget_242.setObjectName(u"widget_242")
+        self.widget_242.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_301 = QHBoxLayout(self.widget_242)
+        self.horizontalLayout_301.setObjectName(u"horizontalLayout_301")
+        self.horizontalLayout_301.setContentsMargins(2, 2, 2, 2)
+        self.at_t3_offset_value = QDoubleSpinBox(self.widget_242)
+        self.at_t3_offset_value.setObjectName(u"at_t3_offset_value")
+        sizePolicy.setHeightForWidth(self.at_t3_offset_value.sizePolicy().hasHeightForWidth())
+        self.at_t3_offset_value.setSizePolicy(sizePolicy)
+        self.at_t3_offset_value.setFont(font17)
+        self.at_t3_offset_value.setStyleSheet(u"")
+        self.at_t3_offset_value.setWrapping(False)
+        self.at_t3_offset_value.setAlignment(Qt.AlignCenter)
+        self.at_t3_offset_value.setReadOnly(False)
+        self.at_t3_offset_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.at_t3_offset_value.setDecimals(1)
+        self.at_t3_offset_value.setMinimum(-100.000000000000000)
+        self.at_t3_offset_value.setMaximum(100.000000000000000)
+        self.at_t3_offset_value.setValue(0.000000000000000)
+
+        self.horizontalLayout_301.addWidget(self.at_t3_offset_value)
+
+
+        self.horizontalLayout_300.addWidget(self.widget_242)
+
+        self.stacked_cel_fah_temp_a_7 = QStackedWidget(self.widget_241)
+        self.stacked_cel_fah_temp_a_7.setObjectName(u"stacked_cel_fah_temp_a_7")
+        self.celsius_at_20 = QWidget()
+        self.celsius_at_20.setObjectName(u"celsius_at_20")
+        self.horizontalLayout_418 = QHBoxLayout(self.celsius_at_20)
+        self.horizontalLayout_418.setObjectName(u"horizontalLayout_418")
+        self.horizontalLayout_418.setContentsMargins(0, 0, 0, 0)
+        self.label_332 = QLabel(self.celsius_at_20)
+        self.label_332.setObjectName(u"label_332")
+        self.label_332.setFont(font17)
+        self.label_332.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_332.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_418.addWidget(self.label_332)
+
+        self.stacked_cel_fah_temp_a_7.addWidget(self.celsius_at_20)
+        self.fahrenheit_at_20 = QWidget()
+        self.fahrenheit_at_20.setObjectName(u"fahrenheit_at_20")
+        self.horizontalLayout_419 = QHBoxLayout(self.fahrenheit_at_20)
+        self.horizontalLayout_419.setObjectName(u"horizontalLayout_419")
+        self.horizontalLayout_419.setContentsMargins(0, 0, 0, 0)
+        self.label_333 = QLabel(self.fahrenheit_at_20)
+        self.label_333.setObjectName(u"label_333")
+        self.label_333.setFont(font17)
+        self.label_333.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_333.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_419.addWidget(self.label_333)
+
+        self.stacked_cel_fah_temp_a_7.addWidget(self.fahrenheit_at_20)
+
+        self.horizontalLayout_300.addWidget(self.stacked_cel_fah_temp_a_7)
+
+        self.horizontalLayout_300.setStretch(0, 3)
+        self.horizontalLayout_300.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_241, 9, 4, 1, 1)
+
+        self.widget_261 = QWidget(self.widget_77)
+        self.widget_261.setObjectName(u"widget_261")
+        self.horizontalLayout_317 = QHBoxLayout(self.widget_261)
+        self.horizontalLayout_317.setSpacing(3)
+        self.horizontalLayout_317.setObjectName(u"horizontalLayout_317")
+        self.horizontalLayout_317.setContentsMargins(10, 0, 10, 0)
+        self.widget_262 = QWidget(self.widget_261)
+        self.widget_262.setObjectName(u"widget_262")
+        self.widget_262.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_318 = QHBoxLayout(self.widget_262)
+        self.horizontalLayout_318.setObjectName(u"horizontalLayout_318")
+        self.horizontalLayout_318.setContentsMargins(2, 2, 2, 2)
+        self.bt_t3_offset_value = QDoubleSpinBox(self.widget_262)
+        self.bt_t3_offset_value.setObjectName(u"bt_t3_offset_value")
+        sizePolicy.setHeightForWidth(self.bt_t3_offset_value.sizePolicy().hasHeightForWidth())
+        self.bt_t3_offset_value.setSizePolicy(sizePolicy)
+        self.bt_t3_offset_value.setFont(font17)
+        self.bt_t3_offset_value.setStyleSheet(u"")
+        self.bt_t3_offset_value.setWrapping(False)
+        self.bt_t3_offset_value.setAlignment(Qt.AlignCenter)
+        self.bt_t3_offset_value.setReadOnly(False)
+        self.bt_t3_offset_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.bt_t3_offset_value.setDecimals(1)
+        self.bt_t3_offset_value.setMinimum(-100.000000000000000)
+        self.bt_t3_offset_value.setMaximum(100.000000000000000)
+        self.bt_t3_offset_value.setValue(0.000000000000000)
+
+        self.horizontalLayout_318.addWidget(self.bt_t3_offset_value)
+
+
+        self.horizontalLayout_317.addWidget(self.widget_262)
+
+        self.stacked_cel_fah_temp_b_7 = QStackedWidget(self.widget_261)
+        self.stacked_cel_fah_temp_b_7.setObjectName(u"stacked_cel_fah_temp_b_7")
+        self.celsius_bt_8 = QWidget()
+        self.celsius_bt_8.setObjectName(u"celsius_bt_8")
+        self.horizontalLayout_437 = QHBoxLayout(self.celsius_bt_8)
+        self.horizontalLayout_437.setObjectName(u"horizontalLayout_437")
+        self.horizontalLayout_437.setContentsMargins(0, 0, 0, 0)
+        self.label_348 = QLabel(self.celsius_bt_8)
+        self.label_348.setObjectName(u"label_348")
+        self.label_348.setFont(font17)
+        self.label_348.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_348.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_437.addWidget(self.label_348)
+
+        self.stacked_cel_fah_temp_b_7.addWidget(self.celsius_bt_8)
+        self.fahrenheit_at_28 = QWidget()
+        self.fahrenheit_at_28.setObjectName(u"fahrenheit_at_28")
+        self.horizontalLayout_438 = QHBoxLayout(self.fahrenheit_at_28)
+        self.horizontalLayout_438.setObjectName(u"horizontalLayout_438")
+        self.horizontalLayout_438.setContentsMargins(0, 0, 0, 0)
+        self.label_349 = QLabel(self.fahrenheit_at_28)
+        self.label_349.setObjectName(u"label_349")
+        self.label_349.setFont(font17)
+        self.label_349.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_349.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_438.addWidget(self.label_349)
+
+        self.stacked_cel_fah_temp_b_7.addWidget(self.fahrenheit_at_28)
+
+        self.horizontalLayout_317.addWidget(self.stacked_cel_fah_temp_b_7)
+
+        self.horizontalLayout_317.setStretch(0, 3)
+        self.horizontalLayout_317.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_261, 9, 6, 1, 1)
+
+        self.widget_281 = QWidget(self.widget_77)
+        self.widget_281.setObjectName(u"widget_281")
+        self.horizontalLayout_334 = QHBoxLayout(self.widget_281)
+        self.horizontalLayout_334.setSpacing(3)
+        self.horizontalLayout_334.setObjectName(u"horizontalLayout_334")
+        self.horizontalLayout_334.setContentsMargins(10, 0, 10, 0)
+        self.widget_282 = QWidget(self.widget_281)
+        self.widget_282.setObjectName(u"widget_282")
+        self.widget_282.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_335 = QHBoxLayout(self.widget_282)
+        self.horizontalLayout_335.setObjectName(u"horizontalLayout_335")
+        self.horizontalLayout_335.setContentsMargins(2, 2, 2, 2)
+        self.ct_t3_offset_value = QDoubleSpinBox(self.widget_282)
+        self.ct_t3_offset_value.setObjectName(u"ct_t3_offset_value")
+        sizePolicy.setHeightForWidth(self.ct_t3_offset_value.sizePolicy().hasHeightForWidth())
+        self.ct_t3_offset_value.setSizePolicy(sizePolicy)
+        self.ct_t3_offset_value.setFont(font17)
+        self.ct_t3_offset_value.setStyleSheet(u"")
+        self.ct_t3_offset_value.setWrapping(False)
+        self.ct_t3_offset_value.setAlignment(Qt.AlignCenter)
+        self.ct_t3_offset_value.setReadOnly(False)
+        self.ct_t3_offset_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.ct_t3_offset_value.setDecimals(1)
+        self.ct_t3_offset_value.setMinimum(-100.000000000000000)
+        self.ct_t3_offset_value.setMaximum(100.000000000000000)
+        self.ct_t3_offset_value.setValue(0.000000000000000)
+
+        self.horizontalLayout_335.addWidget(self.ct_t3_offset_value)
+
+
+        self.horizontalLayout_334.addWidget(self.widget_282)
+
+        self.stacked_cel_fah_temp_c_7 = QStackedWidget(self.widget_281)
+        self.stacked_cel_fah_temp_c_7.setObjectName(u"stacked_cel_fah_temp_c_7")
+        self.celsius_ct_7 = QWidget()
+        self.celsius_ct_7.setObjectName(u"celsius_ct_7")
+        self.horizontalLayout_454 = QHBoxLayout(self.celsius_ct_7)
+        self.horizontalLayout_454.setObjectName(u"horizontalLayout_454")
+        self.horizontalLayout_454.setContentsMargins(0, 0, 0, 0)
+        self.label_362 = QLabel(self.celsius_ct_7)
+        self.label_362.setObjectName(u"label_362")
+        self.label_362.setFont(font17)
+        self.label_362.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_362.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_454.addWidget(self.label_362)
+
+        self.stacked_cel_fah_temp_c_7.addWidget(self.celsius_ct_7)
+        self.fahrenheit_ct_7 = QWidget()
+        self.fahrenheit_ct_7.setObjectName(u"fahrenheit_ct_7")
+        self.horizontalLayout_455 = QHBoxLayout(self.fahrenheit_ct_7)
+        self.horizontalLayout_455.setObjectName(u"horizontalLayout_455")
+        self.horizontalLayout_455.setContentsMargins(0, 0, 0, 0)
+        self.label_363 = QLabel(self.fahrenheit_ct_7)
+        self.label_363.setObjectName(u"label_363")
+        self.label_363.setFont(font17)
+        self.label_363.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_363.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_455.addWidget(self.label_363)
+
+        self.stacked_cel_fah_temp_c_7.addWidget(self.fahrenheit_ct_7)
+
+        self.horizontalLayout_334.addWidget(self.stacked_cel_fah_temp_c_7)
+
+        self.horizontalLayout_334.setStretch(0, 3)
+        self.horizontalLayout_334.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_281, 9, 8, 1, 1)
+
+        self.line_24 = QFrame(self.widget_77)
+        self.line_24.setObjectName(u"line_24")
+        self.line_24.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_24.setFrameShape(QFrame.Shape.HLine)
+        self.line_24.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_24, 10, 0, 1, 1)
+
+        self.line_25 = QFrame(self.widget_77)
+        self.line_25.setObjectName(u"line_25")
+        self.line_25.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_25.setFrameShape(QFrame.Shape.HLine)
+        self.line_25.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_25, 10, 2, 1, 1)
+
+        self.line_26 = QFrame(self.widget_77)
+        self.line_26.setObjectName(u"line_26")
+        self.line_26.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_26.setFrameShape(QFrame.Shape.HLine)
+        self.line_26.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_26, 10, 4, 1, 1)
+
+        self.line_27 = QFrame(self.widget_77)
+        self.line_27.setObjectName(u"line_27")
+        self.line_27.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_27.setFrameShape(QFrame.Shape.HLine)
+        self.line_27.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_27, 10, 6, 1, 1)
+
+        self.line_28 = QFrame(self.widget_77)
+        self.line_28.setObjectName(u"line_28")
+        self.line_28.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_28.setFrameShape(QFrame.Shape.HLine)
+        self.line_28.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.gridLayout_3.addWidget(self.line_28, 10, 8, 1, 1)
+
+        self.label_127 = QLabel(self.widget_77)
+        self.label_127.setObjectName(u"label_127")
+        self.label_127.setFont(font14)
+        self.label_127.setStyleSheet(u"\n"
+"	background: qlineargradient(\n"
+"                x1:0, y1:0,\n"
+"                x2:1, y2:0,\n"
+"                stop:0 #f8f9fc,\n"
+"                stop:1 #e3e6ee\n"
+"            );")
+        self.label_127.setAlignment(Qt.AlignCenter)
+
+        self.gridLayout_3.addWidget(self.label_127, 11, 0, 1, 1)
+
+        self.widget_221 = QWidget(self.widget_77)
+        self.widget_221.setObjectName(u"widget_221")
+        self.horizontalLayout_168 = QHBoxLayout(self.widget_221)
+        self.horizontalLayout_168.setSpacing(3)
+        self.horizontalLayout_168.setObjectName(u"horizontalLayout_168")
+        self.horizontalLayout_168.setContentsMargins(10, 0, 10, 0)
+        self.widget_223 = QWidget(self.widget_221)
+        self.widget_223.setObjectName(u"widget_223")
+        self.widget_223.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_352 = QHBoxLayout(self.widget_223)
+        self.horizontalLayout_352.setObjectName(u"horizontalLayout_352")
+        self.horizontalLayout_352.setContentsMargins(2, 2, 2, 2)
+        self.at_tube_pv = QDoubleSpinBox(self.widget_223)
+        self.at_tube_pv.setObjectName(u"at_tube_pv")
+        sizePolicy.setHeightForWidth(self.at_tube_pv.sizePolicy().hasHeightForWidth())
+        self.at_tube_pv.setSizePolicy(sizePolicy)
+        self.at_tube_pv.setFont(font17)
+        self.at_tube_pv.setStyleSheet(u"")
+        self.at_tube_pv.setWrapping(True)
+        self.at_tube_pv.setAlignment(Qt.AlignCenter)
+        self.at_tube_pv.setReadOnly(True)
+        self.at_tube_pv.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.at_tube_pv.setDecimals(1)
+        self.at_tube_pv.setMaximum(999.000000000000000)
+        self.at_tube_pv.setValue(0.000000000000000)
+
+        self.horizontalLayout_352.addWidget(self.at_tube_pv)
+
+
+        self.horizontalLayout_168.addWidget(self.widget_223)
+
+        self.stacked_cel_fah_temp_a_8 = QStackedWidget(self.widget_221)
+        self.stacked_cel_fah_temp_a_8.setObjectName(u"stacked_cel_fah_temp_a_8")
+        self.celsius_at_21 = QWidget()
+        self.celsius_at_21.setObjectName(u"celsius_at_21")
+        self.horizontalLayout_426 = QHBoxLayout(self.celsius_at_21)
+        self.horizontalLayout_426.setObjectName(u"horizontalLayout_426")
+        self.horizontalLayout_426.setContentsMargins(0, 0, 0, 0)
+        self.label_341 = QLabel(self.celsius_at_21)
+        self.label_341.setObjectName(u"label_341")
+        self.label_341.setFont(font17)
+        self.label_341.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_341.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_426.addWidget(self.label_341)
+
+        self.stacked_cel_fah_temp_a_8.addWidget(self.celsius_at_21)
+        self.fahrenheit_at_24 = QWidget()
+        self.fahrenheit_at_24.setObjectName(u"fahrenheit_at_24")
+        self.horizontalLayout_427 = QHBoxLayout(self.fahrenheit_at_24)
+        self.horizontalLayout_427.setObjectName(u"horizontalLayout_427")
+        self.horizontalLayout_427.setContentsMargins(0, 0, 0, 0)
+        self.label_367 = QLabel(self.fahrenheit_at_24)
+        self.label_367.setObjectName(u"label_367")
+        self.label_367.setFont(font17)
+        self.label_367.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_367.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_427.addWidget(self.label_367)
+
+        self.stacked_cel_fah_temp_a_8.addWidget(self.fahrenheit_at_24)
+
+        self.horizontalLayout_168.addWidget(self.stacked_cel_fah_temp_a_8)
+
+        self.horizontalLayout_168.setStretch(0, 3)
+        self.horizontalLayout_168.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_221, 11, 4, 1, 1)
+
+        self.widget_269 = QWidget(self.widget_77)
+        self.widget_269.setObjectName(u"widget_269")
+        self.horizontalLayout_171 = QHBoxLayout(self.widget_269)
+        self.horizontalLayout_171.setSpacing(3)
+        self.horizontalLayout_171.setObjectName(u"horizontalLayout_171")
+        self.horizontalLayout_171.setContentsMargins(10, 0, 10, 0)
+        self.widget_283 = QWidget(self.widget_269)
+        self.widget_283.setObjectName(u"widget_283")
+        self.widget_283.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_354 = QHBoxLayout(self.widget_283)
+        self.horizontalLayout_354.setObjectName(u"horizontalLayout_354")
+        self.horizontalLayout_354.setContentsMargins(2, 2, 2, 2)
+        self.bt_tube_pv = QDoubleSpinBox(self.widget_283)
+        self.bt_tube_pv.setObjectName(u"bt_tube_pv")
+        sizePolicy.setHeightForWidth(self.bt_tube_pv.sizePolicy().hasHeightForWidth())
+        self.bt_tube_pv.setSizePolicy(sizePolicy)
+        self.bt_tube_pv.setFont(font17)
+        self.bt_tube_pv.setStyleSheet(u"")
+        self.bt_tube_pv.setWrapping(True)
+        self.bt_tube_pv.setAlignment(Qt.AlignCenter)
+        self.bt_tube_pv.setReadOnly(True)
+        self.bt_tube_pv.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.bt_tube_pv.setDecimals(1)
+        self.bt_tube_pv.setMaximum(999.000000000000000)
+        self.bt_tube_pv.setValue(0.000000000000000)
+
+        self.horizontalLayout_354.addWidget(self.bt_tube_pv)
+
+
+        self.horizontalLayout_171.addWidget(self.widget_283)
+
+        self.stacked_cel_fah_temp_b_8 = QStackedWidget(self.widget_269)
+        self.stacked_cel_fah_temp_b_8.setObjectName(u"stacked_cel_fah_temp_b_8")
+        self.celsius_bt_4 = QWidget()
+        self.celsius_bt_4.setObjectName(u"celsius_bt_4")
+        self.horizontalLayout_434 = QHBoxLayout(self.celsius_bt_4)
+        self.horizontalLayout_434.setObjectName(u"horizontalLayout_434")
+        self.horizontalLayout_434.setContentsMargins(0, 0, 0, 0)
+        self.label_370 = QLabel(self.celsius_bt_4)
+        self.label_370.setObjectName(u"label_370")
+        self.label_370.setFont(font17)
+        self.label_370.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_370.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_434.addWidget(self.label_370)
+
+        self.stacked_cel_fah_temp_b_8.addWidget(self.celsius_bt_4)
+        self.fahrenheit_at_30 = QWidget()
+        self.fahrenheit_at_30.setObjectName(u"fahrenheit_at_30")
+        self.horizontalLayout_440 = QHBoxLayout(self.fahrenheit_at_30)
+        self.horizontalLayout_440.setObjectName(u"horizontalLayout_440")
+        self.horizontalLayout_440.setContentsMargins(0, 0, 0, 0)
+        self.label_371 = QLabel(self.fahrenheit_at_30)
+        self.label_371.setObjectName(u"label_371")
+        self.label_371.setFont(font17)
+        self.label_371.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_371.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_440.addWidget(self.label_371)
+
+        self.stacked_cel_fah_temp_b_8.addWidget(self.fahrenheit_at_30)
+
+        self.horizontalLayout_171.addWidget(self.stacked_cel_fah_temp_b_8)
+
+        self.horizontalLayout_171.setStretch(0, 3)
+        self.horizontalLayout_171.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_269, 11, 6, 1, 1)
+
+        self.widget_305 = QWidget(self.widget_77)
+        self.widget_305.setObjectName(u"widget_305")
+        self.horizontalLayout_174 = QHBoxLayout(self.widget_305)
+        self.horizontalLayout_174.setSpacing(3)
+        self.horizontalLayout_174.setObjectName(u"horizontalLayout_174")
+        self.horizontalLayout_174.setContentsMargins(10, 0, 10, 0)
+        self.widget_306 = QWidget(self.widget_305)
+        self.widget_306.setObjectName(u"widget_306")
+        self.widget_306.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_357 = QHBoxLayout(self.widget_306)
+        self.horizontalLayout_357.setObjectName(u"horizontalLayout_357")
+        self.horizontalLayout_357.setContentsMargins(2, 2, 2, 2)
+        self.ct_tube_pv = QDoubleSpinBox(self.widget_306)
+        self.ct_tube_pv.setObjectName(u"ct_tube_pv")
+        sizePolicy.setHeightForWidth(self.ct_tube_pv.sizePolicy().hasHeightForWidth())
+        self.ct_tube_pv.setSizePolicy(sizePolicy)
+        self.ct_tube_pv.setFont(font17)
+        self.ct_tube_pv.setStyleSheet(u"")
+        self.ct_tube_pv.setWrapping(True)
+        self.ct_tube_pv.setAlignment(Qt.AlignCenter)
+        self.ct_tube_pv.setReadOnly(True)
+        self.ct_tube_pv.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.ct_tube_pv.setDecimals(1)
+        self.ct_tube_pv.setMaximum(999.000000000000000)
+        self.ct_tube_pv.setValue(0.000000000000000)
+
+        self.horizontalLayout_357.addWidget(self.ct_tube_pv)
+
+
+        self.horizontalLayout_174.addWidget(self.widget_306)
+
+        self.stacked_cel_fah_temp_c_8 = QStackedWidget(self.widget_305)
+        self.stacked_cel_fah_temp_c_8.setObjectName(u"stacked_cel_fah_temp_c_8")
+        self.celsius_ct_8 = QWidget()
+        self.celsius_ct_8.setObjectName(u"celsius_ct_8")
+        self.horizontalLayout_468 = QHBoxLayout(self.celsius_ct_8)
+        self.horizontalLayout_468.setObjectName(u"horizontalLayout_468")
+        self.horizontalLayout_468.setContentsMargins(0, 0, 0, 0)
+        self.label_374 = QLabel(self.celsius_ct_8)
+        self.label_374.setObjectName(u"label_374")
+        self.label_374.setFont(font17)
+        self.label_374.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_374.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_468.addWidget(self.label_374)
+
+        self.stacked_cel_fah_temp_c_8.addWidget(self.celsius_ct_8)
+        self.fahrenheit_ct_8 = QWidget()
+        self.fahrenheit_ct_8.setObjectName(u"fahrenheit_ct_8")
+        self.horizontalLayout_469 = QHBoxLayout(self.fahrenheit_ct_8)
+        self.horizontalLayout_469.setObjectName(u"horizontalLayout_469")
+        self.horizontalLayout_469.setContentsMargins(0, 0, 0, 0)
+        self.label_375 = QLabel(self.fahrenheit_ct_8)
+        self.label_375.setObjectName(u"label_375")
+        self.label_375.setFont(font17)
+        self.label_375.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_375.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_469.addWidget(self.label_375)
+
+        self.stacked_cel_fah_temp_c_8.addWidget(self.fahrenheit_ct_8)
+
+        self.horizontalLayout_174.addWidget(self.stacked_cel_fah_temp_c_8)
+
+        self.horizontalLayout_174.setStretch(0, 3)
+        self.horizontalLayout_174.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_305, 11, 8, 1, 1)
+
+        self.label_128 = QLabel(self.widget_77)
+        self.label_128.setObjectName(u"label_128")
+        self.label_128.setFont(font14)
+        self.label_128.setStyleSheet(u"\n"
+"	background: qlineargradient(\n"
+"                x1:0, y1:0,\n"
+"                x2:1, y2:0,\n"
+"                stop:0 #f8f9fc,\n"
+"                stop:1 #e3e6ee\n"
+"            );")
+        self.label_128.setAlignment(Qt.AlignCenter)
+
+        self.gridLayout_3.addWidget(self.label_128, 12, 0, 1, 1)
+
+        self.widget_229 = QWidget(self.widget_77)
+        self.widget_229.setObjectName(u"widget_229")
+        self.horizontalLayout_191 = QHBoxLayout(self.widget_229)
+        self.horizontalLayout_191.setSpacing(3)
+        self.horizontalLayout_191.setObjectName(u"horizontalLayout_191")
+        self.horizontalLayout_191.setContentsMargins(10, 0, 10, 0)
+        self.widget_268 = QWidget(self.widget_229)
+        self.widget_268.setObjectName(u"widget_268")
+        self.widget_268.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_353 = QHBoxLayout(self.widget_268)
+        self.horizontalLayout_353.setObjectName(u"horizontalLayout_353")
+        self.horizontalLayout_353.setContentsMargins(2, 2, 2, 2)
+        self.at_tube_sv = QDoubleSpinBox(self.widget_268)
+        self.at_tube_sv.setObjectName(u"at_tube_sv")
+        sizePolicy.setHeightForWidth(self.at_tube_sv.sizePolicy().hasHeightForWidth())
+        self.at_tube_sv.setSizePolicy(sizePolicy)
+        self.at_tube_sv.setFont(font17)
+        self.at_tube_sv.setStyleSheet(u"")
+        self.at_tube_sv.setWrapping(False)
+        self.at_tube_sv.setAlignment(Qt.AlignCenter)
+        self.at_tube_sv.setReadOnly(False)
+        self.at_tube_sv.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.at_tube_sv.setDecimals(1)
+        self.at_tube_sv.setMaximum(999.000000000000000)
+        self.at_tube_sv.setValue(0.000000000000000)
+
+        self.horizontalLayout_353.addWidget(self.at_tube_sv)
+
+
+        self.horizontalLayout_191.addWidget(self.widget_268)
+
+        self.stacked_cel_fah_temp_a_9 = QStackedWidget(self.widget_229)
+        self.stacked_cel_fah_temp_a_9.setObjectName(u"stacked_cel_fah_temp_a_9")
+        self.celsius_at_22 = QWidget()
+        self.celsius_at_22.setObjectName(u"celsius_at_22")
+        self.horizontalLayout_432 = QHBoxLayout(self.celsius_at_22)
+        self.horizontalLayout_432.setObjectName(u"horizontalLayout_432")
+        self.horizontalLayout_432.setContentsMargins(0, 0, 0, 0)
+        self.label_368 = QLabel(self.celsius_at_22)
+        self.label_368.setObjectName(u"label_368")
+        self.label_368.setFont(font17)
+        self.label_368.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_368.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_432.addWidget(self.label_368)
+
+        self.stacked_cel_fah_temp_a_9.addWidget(self.celsius_at_22)
+        self.fahrenheit_at_29 = QWidget()
+        self.fahrenheit_at_29.setObjectName(u"fahrenheit_at_29")
+        self.horizontalLayout_433 = QHBoxLayout(self.fahrenheit_at_29)
+        self.horizontalLayout_433.setObjectName(u"horizontalLayout_433")
+        self.horizontalLayout_433.setContentsMargins(0, 0, 0, 0)
+        self.label_369 = QLabel(self.fahrenheit_at_29)
+        self.label_369.setObjectName(u"label_369")
+        self.label_369.setFont(font17)
+        self.label_369.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_369.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_433.addWidget(self.label_369)
+
+        self.stacked_cel_fah_temp_a_9.addWidget(self.fahrenheit_at_29)
+
+        self.horizontalLayout_191.addWidget(self.stacked_cel_fah_temp_a_9)
+
+        self.horizontalLayout_191.setStretch(0, 3)
+        self.horizontalLayout_191.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_229, 12, 4, 1, 1)
+
+        self.widget_302 = QWidget(self.widget_77)
+        self.widget_302.setObjectName(u"widget_302")
+        self.horizontalLayout_355 = QHBoxLayout(self.widget_302)
+        self.horizontalLayout_355.setSpacing(3)
+        self.horizontalLayout_355.setObjectName(u"horizontalLayout_355")
+        self.horizontalLayout_355.setContentsMargins(10, 0, 10, 0)
+        self.widget_304 = QWidget(self.widget_302)
+        self.widget_304.setObjectName(u"widget_304")
+        self.widget_304.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_356 = QHBoxLayout(self.widget_304)
+        self.horizontalLayout_356.setObjectName(u"horizontalLayout_356")
+        self.horizontalLayout_356.setContentsMargins(2, 2, 2, 2)
+        self.bt_tube_sv = QDoubleSpinBox(self.widget_304)
+        self.bt_tube_sv.setObjectName(u"bt_tube_sv")
+        sizePolicy.setHeightForWidth(self.bt_tube_sv.sizePolicy().hasHeightForWidth())
+        self.bt_tube_sv.setSizePolicy(sizePolicy)
+        self.bt_tube_sv.setFont(font17)
+        self.bt_tube_sv.setStyleSheet(u"")
+        self.bt_tube_sv.setWrapping(False)
+        self.bt_tube_sv.setAlignment(Qt.AlignCenter)
+        self.bt_tube_sv.setReadOnly(False)
+        self.bt_tube_sv.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.bt_tube_sv.setDecimals(1)
+        self.bt_tube_sv.setMaximum(999.000000000000000)
+        self.bt_tube_sv.setValue(0.000000000000000)
+
+        self.horizontalLayout_356.addWidget(self.bt_tube_sv)
+
+
+        self.horizontalLayout_355.addWidget(self.widget_304)
+
+        self.stacked_cel_fah_temp_b_9 = QStackedWidget(self.widget_302)
+        self.stacked_cel_fah_temp_b_9.setObjectName(u"stacked_cel_fah_temp_b_9")
+        self.celsius_bt_9 = QWidget()
+        self.celsius_bt_9.setObjectName(u"celsius_bt_9")
+        self.horizontalLayout_466 = QHBoxLayout(self.celsius_bt_9)
+        self.horizontalLayout_466.setObjectName(u"horizontalLayout_466")
+        self.horizontalLayout_466.setContentsMargins(0, 0, 0, 0)
+        self.label_372 = QLabel(self.celsius_bt_9)
+        self.label_372.setObjectName(u"label_372")
+        self.label_372.setFont(font17)
+        self.label_372.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_372.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_466.addWidget(self.label_372)
+
+        self.stacked_cel_fah_temp_b_9.addWidget(self.celsius_bt_9)
+        self.fahrenheit_at_31 = QWidget()
+        self.fahrenheit_at_31.setObjectName(u"fahrenheit_at_31")
+        self.horizontalLayout_467 = QHBoxLayout(self.fahrenheit_at_31)
+        self.horizontalLayout_467.setObjectName(u"horizontalLayout_467")
+        self.horizontalLayout_467.setContentsMargins(0, 0, 0, 0)
+        self.label_373 = QLabel(self.fahrenheit_at_31)
+        self.label_373.setObjectName(u"label_373")
+        self.label_373.setFont(font17)
+        self.label_373.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_373.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_467.addWidget(self.label_373)
+
+        self.stacked_cel_fah_temp_b_9.addWidget(self.fahrenheit_at_31)
+
+        self.horizontalLayout_355.addWidget(self.stacked_cel_fah_temp_b_9)
+
+        self.horizontalLayout_355.setStretch(0, 3)
+        self.horizontalLayout_355.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_302, 12, 6, 1, 1)
+
+        self.widget_307 = QWidget(self.widget_77)
+        self.widget_307.setObjectName(u"widget_307")
+        self.horizontalLayout_358 = QHBoxLayout(self.widget_307)
+        self.horizontalLayout_358.setSpacing(3)
+        self.horizontalLayout_358.setObjectName(u"horizontalLayout_358")
+        self.horizontalLayout_358.setContentsMargins(10, 0, 10, 0)
+        self.widget_308 = QWidget(self.widget_307)
+        self.widget_308.setObjectName(u"widget_308")
+        self.widget_308.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_359 = QHBoxLayout(self.widget_308)
+        self.horizontalLayout_359.setObjectName(u"horizontalLayout_359")
+        self.horizontalLayout_359.setContentsMargins(2, 2, 2, 2)
+        self.ct_tube_sv = QDoubleSpinBox(self.widget_308)
+        self.ct_tube_sv.setObjectName(u"ct_tube_sv")
+        sizePolicy.setHeightForWidth(self.ct_tube_sv.sizePolicy().hasHeightForWidth())
+        self.ct_tube_sv.setSizePolicy(sizePolicy)
+        self.ct_tube_sv.setFont(font17)
+        self.ct_tube_sv.setStyleSheet(u"")
+        self.ct_tube_sv.setWrapping(False)
+        self.ct_tube_sv.setAlignment(Qt.AlignCenter)
+        self.ct_tube_sv.setReadOnly(False)
+        self.ct_tube_sv.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.ct_tube_sv.setDecimals(1)
+        self.ct_tube_sv.setMaximum(999.000000000000000)
+        self.ct_tube_sv.setValue(0.000000000000000)
+
+        self.horizontalLayout_359.addWidget(self.ct_tube_sv)
+
+
+        self.horizontalLayout_358.addWidget(self.widget_308)
+
+        self.stacked_cel_fah_temp_c_9 = QStackedWidget(self.widget_307)
+        self.stacked_cel_fah_temp_c_9.setObjectName(u"stacked_cel_fah_temp_c_9")
+        self.celsius_ct_9 = QWidget()
+        self.celsius_ct_9.setObjectName(u"celsius_ct_9")
+        self.horizontalLayout_472 = QHBoxLayout(self.celsius_ct_9)
+        self.horizontalLayout_472.setObjectName(u"horizontalLayout_472")
+        self.horizontalLayout_472.setContentsMargins(0, 0, 0, 0)
+        self.label_376 = QLabel(self.celsius_ct_9)
+        self.label_376.setObjectName(u"label_376")
+        self.label_376.setFont(font17)
+        self.label_376.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_376.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_472.addWidget(self.label_376)
+
+        self.stacked_cel_fah_temp_c_9.addWidget(self.celsius_ct_9)
+        self.fahrenheit_ct_9 = QWidget()
+        self.fahrenheit_ct_9.setObjectName(u"fahrenheit_ct_9")
+        self.horizontalLayout_475 = QHBoxLayout(self.fahrenheit_ct_9)
+        self.horizontalLayout_475.setObjectName(u"horizontalLayout_475")
+        self.horizontalLayout_475.setContentsMargins(0, 0, 0, 0)
+        self.label_377 = QLabel(self.fahrenheit_ct_9)
+        self.label_377.setObjectName(u"label_377")
+        self.label_377.setFont(font17)
+        self.label_377.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_377.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_475.addWidget(self.label_377)
+
+        self.stacked_cel_fah_temp_c_9.addWidget(self.fahrenheit_ct_9)
+
+        self.horizontalLayout_358.addWidget(self.stacked_cel_fah_temp_c_9)
+
+        self.horizontalLayout_358.setStretch(0, 3)
+        self.horizontalLayout_358.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_307, 12, 8, 1, 1)
 
         self.widget_18 = QWidget(self.widget_77)
         self.widget_18.setObjectName(u"widget_18")
@@ -7798,7 +8299,95 @@ class Ui_MainWindow(object):
         self.horizontalLayout_33.addWidget(self.heat_t0_stacked)
 
 
-        self.gridLayout_3.addWidget(self.widget_18, 9, 3, 1, 1)
+        self.gridLayout_3.addWidget(self.widget_18, 11, 2, 2, 1)
+
+        self.widget_266 = QWidget(self.widget_77)
+        self.widget_266.setObjectName(u"widget_266")
+        self.horizontalLayout_337 = QHBoxLayout(self.widget_266)
+        self.horizontalLayout_337.setSpacing(3)
+        self.horizontalLayout_337.setObjectName(u"horizontalLayout_337")
+        self.horizontalLayout_337.setContentsMargins(10, 0, 10, 0)
+        self.widget_267 = QWidget(self.widget_266)
+        self.widget_267.setObjectName(u"widget_267")
+        self.widget_267.setStyleSheet(u"QWidget{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"}\n"
+"QDoubleSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}\n"
+"QSpinBox\n"
+"{\n"
+"    border: none;\n"
+"}")
+        self.horizontalLayout_338 = QHBoxLayout(self.widget_267)
+        self.horizontalLayout_338.setObjectName(u"horizontalLayout_338")
+        self.horizontalLayout_338.setContentsMargins(2, 2, 2, 2)
+        self.t0_offset_value = QDoubleSpinBox(self.widget_267)
+        self.t0_offset_value.setObjectName(u"t0_offset_value")
+        sizePolicy.setHeightForWidth(self.t0_offset_value.sizePolicy().hasHeightForWidth())
+        self.t0_offset_value.setSizePolicy(sizePolicy)
+        self.t0_offset_value.setFont(font17)
+        self.t0_offset_value.setStyleSheet(u"")
+        self.t0_offset_value.setWrapping(False)
+        self.t0_offset_value.setAlignment(Qt.AlignCenter)
+        self.t0_offset_value.setReadOnly(False)
+        self.t0_offset_value.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.t0_offset_value.setDecimals(1)
+        self.t0_offset_value.setMinimum(-100.000000000000000)
+        self.t0_offset_value.setMaximum(100.000000000000000)
+        self.t0_offset_value.setValue(0.000000000000000)
+
+        self.horizontalLayout_338.addWidget(self.t0_offset_value)
+
+
+        self.horizontalLayout_337.addWidget(self.widget_267)
+
+        self.stacked_cel_fah_temp_t0_5 = QStackedWidget(self.widget_266)
+        self.stacked_cel_fah_temp_t0_5.setObjectName(u"stacked_cel_fah_temp_t0_5")
+        self.celsius_t0_5 = QWidget()
+        self.celsius_t0_5.setObjectName(u"celsius_t0_5")
+        self.horizontalLayout_464 = QHBoxLayout(self.celsius_t0_5)
+        self.horizontalLayout_464.setObjectName(u"horizontalLayout_464")
+        self.horizontalLayout_464.setContentsMargins(0, 0, 0, 0)
+        self.label_364 = QLabel(self.celsius_t0_5)
+        self.label_364.setObjectName(u"label_364")
+        self.label_364.setFont(font17)
+        self.label_364.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_364.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_464.addWidget(self.label_364)
+
+        self.stacked_cel_fah_temp_t0_5.addWidget(self.celsius_t0_5)
+        self.fahrenheit_t0_5 = QWidget()
+        self.fahrenheit_t0_5.setObjectName(u"fahrenheit_t0_5")
+        self.horizontalLayout_465 = QHBoxLayout(self.fahrenheit_t0_5)
+        self.horizontalLayout_465.setObjectName(u"horizontalLayout_465")
+        self.horizontalLayout_465.setContentsMargins(0, 0, 0, 0)
+        self.label_365 = QLabel(self.fahrenheit_t0_5)
+        self.label_365.setObjectName(u"label_365")
+        self.label_365.setFont(font17)
+        self.label_365.setStyleSheet(u"QLabel{\n"
+"	color: rgb(97, 97, 97)\n"
+"}")
+        self.label_365.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_465.addWidget(self.label_365)
+
+        self.stacked_cel_fah_temp_t0_5.addWidget(self.fahrenheit_t0_5)
+
+        self.horizontalLayout_337.addWidget(self.stacked_cel_fah_temp_t0_5)
+
+        self.horizontalLayout_337.setStretch(0, 3)
+        self.horizontalLayout_337.setStretch(1, 1)
+
+        self.gridLayout_3.addWidget(self.widget_266, 7, 2, 3, 1)
 
 
         self.verticalLayout_56.addWidget(self.widget_77)
@@ -7808,18 +8397,6 @@ class Ui_MainWindow(object):
 
         self.verticalLayout_8.setStretch(0, 8)
         self.stackedWidget.addWidget(self.temperature_page)
-        self.page = QWidget()
-        self.page.setObjectName(u"page")
-        self.page.setStyleSheet(u"image: url(:/Icons/Industrial_Furnace.PNG);")
-        self.verticalLayout_29 = QVBoxLayout(self.page)
-        self.verticalLayout_29.setObjectName(u"verticalLayout_29")
-        self.verticalLayout_29.setContentsMargins(0, 0, 0, 0)
-        self.widget_4 = QWidget(self.page)
-        self.widget_4.setObjectName(u"widget_4")
-
-        self.verticalLayout_29.addWidget(self.widget_4)
-
-        self.stackedWidget.addWidget(self.page)
 
         self.verticalLayout_12.addWidget(self.stackedWidget)
 
@@ -7827,12 +8404,7 @@ class Ui_MainWindow(object):
         self.menu_page = QWidget()
         self.menu_page.setObjectName(u"menu_page")
         self.menu_page.setStyleSheet(u"QFrame {	\n"
-"	background: qlineargradient(\n"
-"                x1:0, y1:0,\n"
-"                x2:1, y2:0,\n"
-"                stop:0 #f8f9fc,\n"
-"                stop:1 #bfe2f7\n"
-"            );\n"
+"	background: #E6F1FA;\n"
 "	border-radius: 20px;\n"
 "}\n"
 "QFrame:hover {	\n"
@@ -7963,13 +8535,15 @@ class Ui_MainWindow(object):
         self.plc_io_btn.setStyleSheet(u"font-size: 24px; \n"
 "color: #0B7EC8;\n"
 "border: none;\n"
-"image:url(:/Icons/Image_20260416155332_127_10.png)")
+"image: url(:/Icons/s7_1200_oven_pressure.png);")
 
         self.connection_status_layout.addWidget(self.plc_io_btn)
 
 
         self.verticalLayout_24.addLayout(self.connection_status_layout)
 
+        self.horizontalLayout_63 = QHBoxLayout()
+        self.horizontalLayout_63.setObjectName(u"horizontalLayout_63")
         self.widget_15 = QWidget(self.device_frame)
         self.widget_15.setObjectName(u"widget_15")
         self.widget_15.setStyleSheet(u"")
@@ -8035,9 +8609,8 @@ class Ui_MainWindow(object):
 "    background-color: white;\n"
 "}")
         self.gridLayout_4 = QGridLayout(self.connection_group)
+        self.gridLayout_4.setSpacing(10)
         self.gridLayout_4.setObjectName(u"gridLayout_4")
-        self.gridLayout_4.setHorizontalSpacing(50)
-        self.gridLayout_4.setVerticalSpacing(10)
         self.gridLayout_4.setContentsMargins(10, 15, 10, 15)
         self.read_plc_label = QPushButton(self.connection_group)
         self.read_plc_label.setObjectName(u"read_plc_label")
@@ -8045,7 +8618,7 @@ class Ui_MainWindow(object):
         self.read_plc_label.setSizePolicy(sizePolicy)
         font18 = QFont()
         font18.setFamilies([u"MS Shell Dlg 2"])
-        font18.setPointSize(12)
+        font18.setPointSize(11)
         font18.setBold(True)
         self.read_plc_label.setFont(font18)
         self.read_plc_label.setStyleSheet(u"QPushButton {\n"
@@ -8074,39 +8647,6 @@ class Ui_MainWindow(object):
         self.write_plc_label.setCheckable(True)
 
         self.gridLayout_4.addWidget(self.write_plc_label, 1, 0, 1, 1)
-
-        self.table_write_cycle = QDoubleSpinBox(self.connection_group)
-        self.table_write_cycle.setObjectName(u"table_write_cycle")
-        sizePolicy.setHeightForWidth(self.table_write_cycle.sizePolicy().hasHeightForWidth())
-        self.table_write_cycle.setSizePolicy(sizePolicy)
-        self.table_write_cycle.setMinimumSize(QSize(0, 0))
-        self.table_write_cycle.setFont(font7)
-        self.table_write_cycle.setAlignment(Qt.AlignCenter)
-        self.table_write_cycle.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.table_write_cycle.setDecimals(1)
-        self.table_write_cycle.setSingleStep(0.200000000000000)
-        self.table_write_cycle.setValue(1.000000000000000)
-
-        self.gridLayout_4.addWidget(self.table_write_cycle, 2, 1, 1, 1)
-
-        self.write_table_label = QPushButton(self.connection_group)
-        self.write_table_label.setObjectName(u"write_table_label")
-        sizePolicy.setHeightForWidth(self.write_table_label.sizePolicy().hasHeightForWidth())
-        self.write_table_label.setSizePolicy(sizePolicy)
-        self.write_table_label.setFont(font18)
-        self.write_table_label.setStyleSheet(u"QPushButton {\n"
-"    color: black;\n"
-"    background-color: transparent;\n"
-"    border: none;\n"
-"    text-align: left;\n"
-"}")
-        icon22 = QIcon()
-        icon22.addFile(u":/Icons/to-do-list.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.write_table_label.setIcon(icon22)
-        self.write_table_label.setIconSize(QSize(24, 24))
-        self.write_table_label.setCheckable(True)
-
-        self.gridLayout_4.addWidget(self.write_table_label, 2, 0, 1, 1)
 
         self.total_cycle_label_c = QPushButton(self.connection_group)
         self.total_cycle_label_c.setObjectName(u"total_cycle_label_c")
@@ -8140,6 +8680,22 @@ class Ui_MainWindow(object):
 
         self.gridLayout_4.addWidget(self.total_cycle_label_b, 4, 0, 1, 1)
 
+        self.total_cycle_label_a = QPushButton(self.connection_group)
+        self.total_cycle_label_a.setObjectName(u"total_cycle_label_a")
+        sizePolicy.setHeightForWidth(self.total_cycle_label_a.sizePolicy().hasHeightForWidth())
+        self.total_cycle_label_a.setSizePolicy(sizePolicy)
+        self.total_cycle_label_a.setFont(font18)
+        self.total_cycle_label_a.setStyleSheet(u"QPushButton {\n"
+"    color: rgb(30, 136, 229);\n"
+"    background-color: transparent;\n"
+"    border: none;\n"
+"    text-align: left;\n"
+"}")
+        self.total_cycle_label_a.setIconSize(QSize(55, 55))
+        self.total_cycle_label_a.setCheckable(True)
+
+        self.gridLayout_4.addWidget(self.total_cycle_label_a, 3, 0, 1, 1)
+
         self.widget_37 = QWidget(self.connection_group)
         self.widget_37.setObjectName(u"widget_37")
         self.widget_37.setStyleSheet(u"QSpinBox\n"
@@ -8159,7 +8715,7 @@ class Ui_MainWindow(object):
         self.cycle_c_displ_3.setObjectName(u"cycle_c_displ_3")
         sizePolicy.setHeightForWidth(self.cycle_c_displ_3.sizePolicy().hasHeightForWidth())
         self.cycle_c_displ_3.setSizePolicy(sizePolicy)
-        self.cycle_c_displ_3.setFont(font9)
+        self.cycle_c_displ_3.setFont(font14)
         self.cycle_c_displ_3.setStyleSheet(u"color: #6F00FF;\n"
 "padding-left: 20px;")
         self.cycle_c_displ_3.setLocale(QLocale(QLocale.English, QLocale.UnitedStates))
@@ -8178,12 +8734,8 @@ class Ui_MainWindow(object):
         self.reset_cycle_c_btn.setObjectName(u"reset_cycle_c_btn")
         sizePolicy.setHeightForWidth(self.reset_cycle_c_btn.sizePolicy().hasHeightForWidth())
         self.reset_cycle_c_btn.setSizePolicy(sizePolicy)
-        self.reset_cycle_c_btn.setMinimumSize(QSize(75, 0))
-        font19 = QFont()
-        font19.setFamilies([u"Segoe UI"])
-        font19.setPointSize(12)
-        font19.setBold(True)
-        self.reset_cycle_c_btn.setFont(font19)
+        self.reset_cycle_c_btn.setMinimumSize(QSize(45, 0))
+        self.reset_cycle_c_btn.setFont(font3)
         self.reset_cycle_c_btn.setStyleSheet(u"QPushButton {\n"
 "    background-color: white;\n"
 "    color: #0B7EC8;\n"
@@ -8196,15 +8748,15 @@ class Ui_MainWindow(object):
 "QPushButton:pressed {\n"
 "    background-color: #E0F2FE;\n"
 "}")
-        icon23 = QIcon()
-        icon23.addFile(u":/Icons/broom.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.reset_cycle_c_btn.setIcon(icon23)
+        icon22 = QIcon()
+        icon22.addFile(u":/Icons/broom.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.reset_cycle_c_btn.setIcon(icon22)
         self.reset_cycle_c_btn.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_48.addWidget(self.reset_cycle_c_btn)
 
         self.horizontalLayout_48.setStretch(0, 3)
-        self.horizontalLayout_48.setStretch(1, 2)
+        self.horizontalLayout_48.setStretch(1, 1)
 
         self.gridLayout_4.addWidget(self.widget_37, 5, 1, 1, 1)
 
@@ -8228,7 +8780,7 @@ class Ui_MainWindow(object):
         self.cycle_b_displ_3.setObjectName(u"cycle_b_displ_3")
         sizePolicy.setHeightForWidth(self.cycle_b_displ_3.sizePolicy().hasHeightForWidth())
         self.cycle_b_displ_3.setSizePolicy(sizePolicy)
-        self.cycle_b_displ_3.setFont(font9)
+        self.cycle_b_displ_3.setFont(font14)
         self.cycle_b_displ_3.setStyleSheet(u"color: rgb(251, 140, 0);\n"
 "padding-left: 20px;")
         self.cycle_b_displ_3.setWrapping(True)
@@ -8246,8 +8798,8 @@ class Ui_MainWindow(object):
         self.reset_cycle_b_btn.setObjectName(u"reset_cycle_b_btn")
         sizePolicy.setHeightForWidth(self.reset_cycle_b_btn.sizePolicy().hasHeightForWidth())
         self.reset_cycle_b_btn.setSizePolicy(sizePolicy)
-        self.reset_cycle_b_btn.setMinimumSize(QSize(75, 0))
-        self.reset_cycle_b_btn.setFont(font19)
+        self.reset_cycle_b_btn.setMinimumSize(QSize(45, 0))
+        self.reset_cycle_b_btn.setFont(font3)
         self.reset_cycle_b_btn.setStyleSheet(u"QPushButton {\n"
 "    background-color: white;\n"
 "    color: #0B7EC8;\n"
@@ -8260,13 +8812,13 @@ class Ui_MainWindow(object):
 "QPushButton:pressed {\n"
 "    background-color: #E0F2FE;\n"
 "}")
-        self.reset_cycle_b_btn.setIcon(icon23)
+        self.reset_cycle_b_btn.setIcon(icon22)
         self.reset_cycle_b_btn.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_46.addWidget(self.reset_cycle_b_btn)
 
         self.horizontalLayout_46.setStretch(0, 3)
-        self.horizontalLayout_46.setStretch(1, 2)
+        self.horizontalLayout_46.setStretch(1, 1)
 
         self.gridLayout_4.addWidget(self.widget_36, 4, 1, 1, 1)
 
@@ -8291,10 +8843,10 @@ class Ui_MainWindow(object):
         self.pushButton_4.setObjectName(u"pushButton_4")
         sizePolicy.setHeightForWidth(self.pushButton_4.sizePolicy().hasHeightForWidth())
         self.pushButton_4.setSizePolicy(sizePolicy)
-        font20 = QFont()
-        font20.setPointSize(12)
-        font20.setBold(True)
-        self.pushButton_4.setFont(font20)
+        font19 = QFont()
+        font19.setPointSize(11)
+        font19.setBold(True)
+        self.pushButton_4.setFont(font19)
         self.pushButton_4.setStyleSheet(u"QPushButton{	\n"
 "	border: 2px solid #E5E5E5; \n"
 "	border-radius: 10px;\n"
@@ -8319,7 +8871,7 @@ class Ui_MainWindow(object):
         self.pushButton_21.setObjectName(u"pushButton_21")
         sizePolicy.setHeightForWidth(self.pushButton_21.sizePolicy().hasHeightForWidth())
         self.pushButton_21.setSizePolicy(sizePolicy)
-        self.pushButton_21.setFont(font20)
+        self.pushButton_21.setFont(font19)
         self.pushButton_21.setStyleSheet(u"border: 2px solid #E5E5E5; \n"
 "border-radius: 10px;\n"
 "color: #F90A0A; \n"
@@ -8339,14 +8891,14 @@ class Ui_MainWindow(object):
         self.pushButton_24.setObjectName(u"pushButton_24")
         sizePolicy.setHeightForWidth(self.pushButton_24.sizePolicy().hasHeightForWidth())
         self.pushButton_24.setSizePolicy(sizePolicy)
-        self.pushButton_24.setFont(font20)
+        self.pushButton_24.setFont(font19)
         self.pushButton_24.setStyleSheet(u"border: 2px solid #E5E5E5; \n"
 "border-radius: 10px;\n"
 "color: orange; \n"
 "padding-right: 3px;")
-        icon24 = QIcon()
-        icon24.addFile(u":/Icons/record-button (2).png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.pushButton_24.setIcon(icon24)
+        icon23 = QIcon()
+        icon23.addFile(u":/Icons/record-button (2).png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.pushButton_24.setIcon(icon23)
         self.pushButton_24.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_7.addWidget(self.pushButton_24)
@@ -8360,7 +8912,7 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.read_time_input.sizePolicy().hasHeightForWidth())
         self.read_time_input.setSizePolicy(sizePolicy)
         self.read_time_input.setMinimumSize(QSize(0, 0))
-        self.read_time_input.setFont(font7)
+        self.read_time_input.setFont(font3)
         self.read_time_input.setAlignment(Qt.AlignCenter)
         self.read_time_input.setButtonSymbols(QAbstractSpinBox.NoButtons)
         self.read_time_input.setMinimum(16)
@@ -8373,6 +8925,67 @@ class Ui_MainWindow(object):
         self.horizontalLayout_31.setStretch(1, 2)
 
         self.gridLayout_4.addWidget(self.widget_28, 0, 1, 1, 1)
+
+        self.widget_35 = QWidget(self.connection_group)
+        self.widget_35.setObjectName(u"widget_35")
+        self.widget_35.setStyleSheet(u"QSpinBox\n"
+"{\n"
+"    border: 2px solid #D1D5DB;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QWidget\n"
+"{\n"
+"	background-color: rgb(255, 255, 255);\n"
+"	border-radius: 15px;\n"
+"}")
+        self.horizontalLayout_44 = QHBoxLayout(self.widget_35)
+        self.horizontalLayout_44.setSpacing(10)
+        self.horizontalLayout_44.setObjectName(u"horizontalLayout_44")
+        self.horizontalLayout_44.setContentsMargins(0, 0, 0, 0)
+        self.cycle_a_displ_3 = QSpinBox(self.widget_35)
+        self.cycle_a_displ_3.setObjectName(u"cycle_a_displ_3")
+        sizePolicy.setHeightForWidth(self.cycle_a_displ_3.sizePolicy().hasHeightForWidth())
+        self.cycle_a_displ_3.setSizePolicy(sizePolicy)
+        self.cycle_a_displ_3.setFont(font14)
+        self.cycle_a_displ_3.setStyleSheet(u"color: rgb(30, 136, 229);\n"
+"padding-left: 20px;")
+        self.cycle_a_displ_3.setWrapping(True)
+        self.cycle_a_displ_3.setFrame(False)
+        self.cycle_a_displ_3.setAlignment(Qt.AlignCenter)
+        self.cycle_a_displ_3.setReadOnly(True)
+        self.cycle_a_displ_3.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.cycle_a_displ_3.setMaximum(9999999)
+        self.cycle_a_displ_3.setValue(0)
+
+        self.horizontalLayout_44.addWidget(self.cycle_a_displ_3)
+
+        self.reset_cycle_a_btn = QPushButton(self.widget_35)
+        self.reset_cycle_a_btn.setObjectName(u"reset_cycle_a_btn")
+        sizePolicy.setHeightForWidth(self.reset_cycle_a_btn.sizePolicy().hasHeightForWidth())
+        self.reset_cycle_a_btn.setSizePolicy(sizePolicy)
+        self.reset_cycle_a_btn.setMinimumSize(QSize(45, 0))
+        self.reset_cycle_a_btn.setFont(font3)
+        self.reset_cycle_a_btn.setStyleSheet(u"QPushButton {\n"
+"    background-color: white;\n"
+"    color: #0B7EC8;\n"
+"    border: 1px solid #0B7EC8;\n"
+"    border-radius: 15px;\n"
+"}\n"
+"QPushButton:hover {\n"
+"    background-color: #F0F9FF;\n"
+"}\n"
+"QPushButton:pressed {\n"
+"    background-color: #E0F2FE;\n"
+"}")
+        self.reset_cycle_a_btn.setIcon(icon22)
+        self.reset_cycle_a_btn.setIconSize(QSize(24, 24))
+
+        self.horizontalLayout_44.addWidget(self.reset_cycle_a_btn)
+
+        self.horizontalLayout_44.setStretch(0, 3)
+        self.horizontalLayout_44.setStretch(1, 1)
+
+        self.gridLayout_4.addWidget(self.widget_35, 3, 1, 1, 1)
 
         self.widget_31 = QWidget(self.connection_group)
         self.widget_31.setObjectName(u"widget_31")
@@ -8394,7 +9007,7 @@ class Ui_MainWindow(object):
         self.pushButton_6.setObjectName(u"pushButton_6")
         sizePolicy.setHeightForWidth(self.pushButton_6.sizePolicy().hasHeightForWidth())
         self.pushButton_6.setSizePolicy(sizePolicy)
-        self.pushButton_6.setFont(font20)
+        self.pushButton_6.setFont(font19)
         self.pushButton_6.setStyleSheet(u"border: 2px solid #E5E5E5; \n"
 "border-radius: 10px;\n"
 "color: #10B981; \n"
@@ -8414,7 +9027,7 @@ class Ui_MainWindow(object):
         self.pushButton_23.setObjectName(u"pushButton_23")
         sizePolicy.setHeightForWidth(self.pushButton_23.sizePolicy().hasHeightForWidth())
         self.pushButton_23.setSizePolicy(sizePolicy)
-        self.pushButton_23.setFont(font20)
+        self.pushButton_23.setFont(font19)
         self.pushButton_23.setStyleSheet(u"QPushButton{	\n"
 "	border: 2px solid #E5E5E5; \n"
 "	border-radius: 10px;\n"
@@ -8440,12 +9053,12 @@ class Ui_MainWindow(object):
         self.pushButton_22.setObjectName(u"pushButton_22")
         sizePolicy.setHeightForWidth(self.pushButton_22.sizePolicy().hasHeightForWidth())
         self.pushButton_22.setSizePolicy(sizePolicy)
-        self.pushButton_22.setFont(font20)
+        self.pushButton_22.setFont(font19)
         self.pushButton_22.setStyleSheet(u"border: 2px solid #E5E5E5; \n"
 "border-radius: 10px;\n"
 "color: orange; \n"
 "padding-right: 3px;")
-        self.pushButton_22.setIcon(icon24)
+        self.pushButton_22.setIcon(icon23)
         self.pushButton_22.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_8.addWidget(self.pushButton_22)
@@ -8459,7 +9072,7 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.write_time_input.sizePolicy().hasHeightForWidth())
         self.write_time_input.setSizePolicy(sizePolicy)
         self.write_time_input.setMinimumSize(QSize(0, 0))
-        self.write_time_input.setFont(font7)
+        self.write_time_input.setFont(font3)
         self.write_time_input.setAlignment(Qt.AlignCenter)
         self.write_time_input.setButtonSymbols(QAbstractSpinBox.NoButtons)
         self.write_time_input.setMinimum(16)
@@ -8473,82 +9086,38 @@ class Ui_MainWindow(object):
 
         self.gridLayout_4.addWidget(self.widget_31, 1, 1, 1, 1)
 
-        self.widget_35 = QWidget(self.connection_group)
-        self.widget_35.setObjectName(u"widget_35")
-        self.widget_35.setStyleSheet(u"QSpinBox\n"
-"{\n"
-"    border: 2px solid #D1D5DB;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QWidget\n"
-"{\n"
-"	background-color: rgb(255, 255, 255);\n"
-"	border-radius: 15px;\n"
-"}")
-        self.horizontalLayout_44 = QHBoxLayout(self.widget_35)
-        self.horizontalLayout_44.setSpacing(10)
-        self.horizontalLayout_44.setObjectName(u"horizontalLayout_44")
-        self.horizontalLayout_44.setContentsMargins(0, 0, 0, 0)
-        self.cycle_a_displ_3 = QSpinBox(self.widget_35)
-        self.cycle_a_displ_3.setObjectName(u"cycle_a_displ_3")
-        sizePolicy.setHeightForWidth(self.cycle_a_displ_3.sizePolicy().hasHeightForWidth())
-        self.cycle_a_displ_3.setSizePolicy(sizePolicy)
-        self.cycle_a_displ_3.setFont(font9)
-        self.cycle_a_displ_3.setStyleSheet(u"color: rgb(30, 136, 229);\n"
-"padding-left: 20px;")
-        self.cycle_a_displ_3.setWrapping(True)
-        self.cycle_a_displ_3.setFrame(False)
-        self.cycle_a_displ_3.setAlignment(Qt.AlignCenter)
-        self.cycle_a_displ_3.setReadOnly(True)
-        self.cycle_a_displ_3.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.cycle_a_displ_3.setMaximum(9999999)
-        self.cycle_a_displ_3.setValue(0)
+        self.table_write_cycle = QDoubleSpinBox(self.connection_group)
+        self.table_write_cycle.setObjectName(u"table_write_cycle")
+        sizePolicy.setHeightForWidth(self.table_write_cycle.sizePolicy().hasHeightForWidth())
+        self.table_write_cycle.setSizePolicy(sizePolicy)
+        self.table_write_cycle.setMinimumSize(QSize(0, 0))
+        self.table_write_cycle.setFont(font3)
+        self.table_write_cycle.setAlignment(Qt.AlignCenter)
+        self.table_write_cycle.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.table_write_cycle.setDecimals(1)
+        self.table_write_cycle.setSingleStep(0.200000000000000)
+        self.table_write_cycle.setValue(1.000000000000000)
 
-        self.horizontalLayout_44.addWidget(self.cycle_a_displ_3)
+        self.gridLayout_4.addWidget(self.table_write_cycle, 2, 1, 1, 1)
 
-        self.reset_cycle_a_btn = QPushButton(self.widget_35)
-        self.reset_cycle_a_btn.setObjectName(u"reset_cycle_a_btn")
-        sizePolicy.setHeightForWidth(self.reset_cycle_a_btn.sizePolicy().hasHeightForWidth())
-        self.reset_cycle_a_btn.setSizePolicy(sizePolicy)
-        self.reset_cycle_a_btn.setMinimumSize(QSize(75, 0))
-        self.reset_cycle_a_btn.setFont(font19)
-        self.reset_cycle_a_btn.setStyleSheet(u"QPushButton {\n"
-"    background-color: white;\n"
-"    color: #0B7EC8;\n"
-"    border: 1px solid #0B7EC8;\n"
-"    border-radius: 15px;\n"
-"}\n"
-"QPushButton:hover {\n"
-"    background-color: #F0F9FF;\n"
-"}\n"
-"QPushButton:pressed {\n"
-"    background-color: #E0F2FE;\n"
-"}")
-        self.reset_cycle_a_btn.setIcon(icon23)
-        self.reset_cycle_a_btn.setIconSize(QSize(24, 24))
-
-        self.horizontalLayout_44.addWidget(self.reset_cycle_a_btn)
-
-        self.horizontalLayout_44.setStretch(0, 3)
-        self.horizontalLayout_44.setStretch(1, 2)
-
-        self.gridLayout_4.addWidget(self.widget_35, 3, 1, 1, 1)
-
-        self.total_cycle_label_a = QPushButton(self.connection_group)
-        self.total_cycle_label_a.setObjectName(u"total_cycle_label_a")
-        sizePolicy.setHeightForWidth(self.total_cycle_label_a.sizePolicy().hasHeightForWidth())
-        self.total_cycle_label_a.setSizePolicy(sizePolicy)
-        self.total_cycle_label_a.setFont(font18)
-        self.total_cycle_label_a.setStyleSheet(u"QPushButton {\n"
-"    color: rgb(30, 136, 229);\n"
+        self.write_table_label = QPushButton(self.connection_group)
+        self.write_table_label.setObjectName(u"write_table_label")
+        sizePolicy.setHeightForWidth(self.write_table_label.sizePolicy().hasHeightForWidth())
+        self.write_table_label.setSizePolicy(sizePolicy)
+        self.write_table_label.setFont(font18)
+        self.write_table_label.setStyleSheet(u"QPushButton {\n"
+"    color: black;\n"
 "    background-color: transparent;\n"
 "    border: none;\n"
 "    text-align: left;\n"
 "}")
-        self.total_cycle_label_a.setIconSize(QSize(55, 55))
-        self.total_cycle_label_a.setCheckable(True)
+        icon24 = QIcon()
+        icon24.addFile(u":/Icons/to-do-list.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.write_table_label.setIcon(icon24)
+        self.write_table_label.setIconSize(QSize(24, 24))
+        self.write_table_label.setCheckable(True)
 
-        self.gridLayout_4.addWidget(self.total_cycle_label_a, 3, 0, 1, 1)
+        self.gridLayout_4.addWidget(self.write_table_label, 2, 0, 1, 1)
 
         self.gridLayout_4.setRowStretch(0, 1)
         self.gridLayout_4.setRowStretch(1, 1)
@@ -8556,12 +9125,252 @@ class Ui_MainWindow(object):
         self.gridLayout_4.setRowStretch(3, 1)
         self.gridLayout_4.setRowStretch(4, 1)
         self.gridLayout_4.setRowStretch(5, 1)
-        self.gridLayout_4.setColumnStretch(1, 1)
 
         self.verticalLayout_9.addWidget(self.connection_group)
 
 
-        self.verticalLayout_24.addWidget(self.widget_15)
+        self.horizontalLayout_63.addWidget(self.widget_15)
+
+        self.widget_16 = QWidget(self.device_frame)
+        self.widget_16.setObjectName(u"widget_16")
+        self.widget_16.setStyleSheet(u"")
+        self.verticalLayout_30 = QVBoxLayout(self.widget_16)
+        self.verticalLayout_30.setSpacing(5)
+        self.verticalLayout_30.setObjectName(u"verticalLayout_30")
+        self.verticalLayout_30.setContentsMargins(5, 5, 5, 5)
+        self.connection_group_2 = QGroupBox(self.widget_16)
+        self.connection_group_2.setObjectName(u"connection_group_2")
+        sizePolicy1.setHeightForWidth(self.connection_group_2.sizePolicy().hasHeightForWidth())
+        self.connection_group_2.setSizePolicy(sizePolicy1)
+        self.connection_group_2.setFont(font7)
+        self.connection_group_2.setStyleSheet(u"QGroupBox {\n"
+"    border: 2px solid #E5E5E5;\n"
+"    border-radius: 6px;\n"
+"    margin-top: 10px;\n"
+"    padding-top: 10px;\n"
+"}\n"
+"QGroupBox::title {\n"
+"    subcontrol-origin: margin;\n"
+"    left: 10px;\n"
+"    padding: 0 5px 0 5px;\n"
+"    color: #374151;\n"
+"}\n"
+"\n"
+"QLabel {\n"
+"	color: black;\n"
+"	border: none;\n"
+"}\n"
+"\n"
+"QSpinBox {\n"
+"	color: black;\n"
+"    border: 1px solid #D1D5DB;\n"
+"    border-radius: 6px;\n"
+"    padding: 8px 12px;\n"
+"    background-color: #F9FAFB;\n"
+"}\n"
+"QSpinBox:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"    background-color: white;\n"
+"}\n"
+"QDoubleSpinBox {\n"
+"	color: black;\n"
+"    border: 1px solid #D1D5DB;\n"
+"    border-radius: 6px;\n"
+"    padding: 8px 12px;\n"
+"    background-color: #F9FAFB;\n"
+"}\n"
+"QDoubleSpinBox:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"    background-color: white;\n"
+"}\n"
+"QLineEdit {\n"
+"	color: black;\n"
+"    border: 1px solid #D1D5DB;\n"
+"    border-radius: 6px;\n"
+"    padding: 8px 12px;\n"
+"    background-color: #F9"
+                        "FAFB;\n"
+"}\n"
+"QLineEdit:focus {\n"
+"    border: 2px solid #0B7EC8;\n"
+"    background-color: white;\n"
+"}")
+        self.gridLayout_10 = QGridLayout(self.connection_group_2)
+        self.gridLayout_10.setSpacing(10)
+        self.gridLayout_10.setObjectName(u"gridLayout_10")
+        self.gridLayout_10.setContentsMargins(10, 15, 10, 15)
+        self.total_run_time_lbl = QPushButton(self.connection_group_2)
+        self.total_run_time_lbl.setObjectName(u"total_run_time_lbl")
+        sizePolicy.setHeightForWidth(self.total_run_time_lbl.sizePolicy().hasHeightForWidth())
+        self.total_run_time_lbl.setSizePolicy(sizePolicy)
+        self.total_run_time_lbl.setFont(font18)
+        self.total_run_time_lbl.setStyleSheet(u"QPushButton {\n"
+"    color: black;\n"
+"    background-color: transparent;\n"
+"    border: none;\n"
+"    text-align: left;\n"
+"}")
+        self.total_run_time_lbl.setIconSize(QSize(55, 55))
+        self.total_run_time_lbl.setCheckable(True)
+
+        self.gridLayout_10.addWidget(self.total_run_time_lbl, 0, 0, 1, 1)
+
+        self.heat_up_time_lbl = QPushButton(self.connection_group_2)
+        self.heat_up_time_lbl.setObjectName(u"heat_up_time_lbl")
+        sizePolicy.setHeightForWidth(self.heat_up_time_lbl.sizePolicy().hasHeightForWidth())
+        self.heat_up_time_lbl.setSizePolicy(sizePolicy)
+        self.heat_up_time_lbl.setFont(font18)
+        self.heat_up_time_lbl.setStyleSheet(u"QPushButton {\n"
+"    color: black;\n"
+"    background-color: transparent;\n"
+"    border: none;\n"
+"    text-align: left;\n"
+"}")
+        self.heat_up_time_lbl.setIconSize(QSize(0, 0))
+        self.heat_up_time_lbl.setCheckable(True)
+
+        self.gridLayout_10.addWidget(self.heat_up_time_lbl, 2, 0, 1, 1)
+
+        self.total_run_time_val = QLineEdit(self.connection_group_2)
+        self.total_run_time_val.setObjectName(u"total_run_time_val")
+        sizePolicy.setHeightForWidth(self.total_run_time_val.sizePolicy().hasHeightForWidth())
+        self.total_run_time_val.setSizePolicy(sizePolicy)
+        self.total_run_time_val.setFont(font3)
+        self.total_run_time_val.setFocusPolicy(Qt.NoFocus)
+        self.total_run_time_val.setAlignment(Qt.AlignCenter)
+        self.total_run_time_val.setReadOnly(True)
+
+        self.gridLayout_10.addWidget(self.total_run_time_val, 0, 1, 1, 1)
+
+        self.since_start_time_lbl = QPushButton(self.connection_group_2)
+        self.since_start_time_lbl.setObjectName(u"since_start_time_lbl")
+        sizePolicy.setHeightForWidth(self.since_start_time_lbl.sizePolicy().hasHeightForWidth())
+        self.since_start_time_lbl.setSizePolicy(sizePolicy)
+        self.since_start_time_lbl.setFont(font18)
+        self.since_start_time_lbl.setStyleSheet(u"QPushButton {\n"
+"    color: black;\n"
+"    background-color: transparent;\n"
+"    border: none;\n"
+"    text-align: left;\n"
+"}")
+        self.since_start_time_lbl.setIconSize(QSize(55, 55))
+        self.since_start_time_lbl.setCheckable(True)
+
+        self.gridLayout_10.addWidget(self.since_start_time_lbl, 1, 0, 1, 1)
+
+        self.heat_up_time_val = QLineEdit(self.connection_group_2)
+        self.heat_up_time_val.setObjectName(u"heat_up_time_val")
+        sizePolicy.setHeightForWidth(self.heat_up_time_val.sizePolicy().hasHeightForWidth())
+        self.heat_up_time_val.setSizePolicy(sizePolicy)
+        self.heat_up_time_val.setFont(font3)
+        self.heat_up_time_val.setFocusPolicy(Qt.NoFocus)
+        self.heat_up_time_val.setAlignment(Qt.AlignCenter)
+        self.heat_up_time_val.setReadOnly(True)
+
+        self.gridLayout_10.addWidget(self.heat_up_time_val, 2, 1, 1, 1)
+
+        self.since_start_time_val = QLineEdit(self.connection_group_2)
+        self.since_start_time_val.setObjectName(u"since_start_time_val")
+        sizePolicy.setHeightForWidth(self.since_start_time_val.sizePolicy().hasHeightForWidth())
+        self.since_start_time_val.setSizePolicy(sizePolicy)
+        self.since_start_time_val.setFont(font3)
+        self.since_start_time_val.setFocusPolicy(Qt.NoFocus)
+        self.since_start_time_val.setAlignment(Qt.AlignCenter)
+        self.since_start_time_val.setReadOnly(True)
+
+        self.gridLayout_10.addWidget(self.since_start_time_val, 1, 1, 1, 1)
+
+        self.a_heat_up_time_lbl = QPushButton(self.connection_group_2)
+        self.a_heat_up_time_lbl.setObjectName(u"a_heat_up_time_lbl")
+        sizePolicy.setHeightForWidth(self.a_heat_up_time_lbl.sizePolicy().hasHeightForWidth())
+        self.a_heat_up_time_lbl.setSizePolicy(sizePolicy)
+        self.a_heat_up_time_lbl.setFont(font18)
+        self.a_heat_up_time_lbl.setStyleSheet(u"QPushButton {\n"
+"    color: rgb(30, 136, 229);\n"
+"    background-color: transparent;\n"
+"    border: none;\n"
+"    text-align: left;\n"
+"}")
+        self.a_heat_up_time_lbl.setIconSize(QSize(0, 0))
+        self.a_heat_up_time_lbl.setCheckable(True)
+
+        self.gridLayout_10.addWidget(self.a_heat_up_time_lbl, 3, 0, 1, 1)
+
+        self.b_heat_up_time_lbl = QPushButton(self.connection_group_2)
+        self.b_heat_up_time_lbl.setObjectName(u"b_heat_up_time_lbl")
+        sizePolicy.setHeightForWidth(self.b_heat_up_time_lbl.sizePolicy().hasHeightForWidth())
+        self.b_heat_up_time_lbl.setSizePolicy(sizePolicy)
+        self.b_heat_up_time_lbl.setFont(font18)
+        self.b_heat_up_time_lbl.setStyleSheet(u"QPushButton {\n"
+"    color: rgb(251, 140, 0);\n"
+"    background-color: transparent;\n"
+"    border: none;\n"
+"    text-align: left;\n"
+"}")
+        self.b_heat_up_time_lbl.setIconSize(QSize(0, 0))
+        self.b_heat_up_time_lbl.setCheckable(True)
+
+        self.gridLayout_10.addWidget(self.b_heat_up_time_lbl, 4, 0, 1, 1)
+
+        self.a_heat_up_time_val = QLineEdit(self.connection_group_2)
+        self.a_heat_up_time_val.setObjectName(u"a_heat_up_time_val")
+        sizePolicy.setHeightForWidth(self.a_heat_up_time_val.sizePolicy().hasHeightForWidth())
+        self.a_heat_up_time_val.setSizePolicy(sizePolicy)
+        self.a_heat_up_time_val.setFont(font3)
+        self.a_heat_up_time_val.setFocusPolicy(Qt.NoFocus)
+        self.a_heat_up_time_val.setAlignment(Qt.AlignCenter)
+        self.a_heat_up_time_val.setReadOnly(True)
+
+        self.gridLayout_10.addWidget(self.a_heat_up_time_val, 3, 1, 1, 1)
+
+        self.b_heat_up_time_val = QLineEdit(self.connection_group_2)
+        self.b_heat_up_time_val.setObjectName(u"b_heat_up_time_val")
+        sizePolicy.setHeightForWidth(self.b_heat_up_time_val.sizePolicy().hasHeightForWidth())
+        self.b_heat_up_time_val.setSizePolicy(sizePolicy)
+        self.b_heat_up_time_val.setFont(font3)
+        self.b_heat_up_time_val.setFocusPolicy(Qt.NoFocus)
+        self.b_heat_up_time_val.setAlignment(Qt.AlignCenter)
+        self.b_heat_up_time_val.setReadOnly(True)
+
+        self.gridLayout_10.addWidget(self.b_heat_up_time_val, 4, 1, 1, 1)
+
+        self.c_heat_up_time_lbl = QPushButton(self.connection_group_2)
+        self.c_heat_up_time_lbl.setObjectName(u"c_heat_up_time_lbl")
+        sizePolicy.setHeightForWidth(self.c_heat_up_time_lbl.sizePolicy().hasHeightForWidth())
+        self.c_heat_up_time_lbl.setSizePolicy(sizePolicy)
+        self.c_heat_up_time_lbl.setFont(font18)
+        self.c_heat_up_time_lbl.setStyleSheet(u"QPushButton {\n"
+"    color: #6F00FF;\n"
+"    background-color: transparent;\n"
+"    border: none;\n"
+"    text-align: left;\n"
+"}")
+        self.c_heat_up_time_lbl.setIconSize(QSize(0, 0))
+        self.c_heat_up_time_lbl.setCheckable(True)
+
+        self.gridLayout_10.addWidget(self.c_heat_up_time_lbl, 5, 0, 1, 1)
+
+        self.c_heat_up_time_val = QLineEdit(self.connection_group_2)
+        self.c_heat_up_time_val.setObjectName(u"c_heat_up_time_val")
+        sizePolicy.setHeightForWidth(self.c_heat_up_time_val.sizePolicy().hasHeightForWidth())
+        self.c_heat_up_time_val.setSizePolicy(sizePolicy)
+        self.c_heat_up_time_val.setFont(font3)
+        self.c_heat_up_time_val.setFocusPolicy(Qt.NoFocus)
+        self.c_heat_up_time_val.setAlignment(Qt.AlignCenter)
+        self.c_heat_up_time_val.setReadOnly(True)
+
+        self.gridLayout_10.addWidget(self.c_heat_up_time_val, 5, 1, 1, 1)
+
+
+        self.verticalLayout_30.addWidget(self.connection_group_2)
+
+
+        self.horizontalLayout_63.addWidget(self.widget_16)
+
+        self.horizontalLayout_63.setStretch(0, 1)
+        self.horizontalLayout_63.setStretch(1, 1)
+
+        self.verticalLayout_24.addLayout(self.horizontalLayout_63)
 
         self.verticalLayout_24.setStretch(0, 4)
         self.verticalLayout_24.setStretch(1, 7)
@@ -8598,7 +9407,11 @@ class Ui_MainWindow(object):
         self.horizontalLayout_43.setContentsMargins(10, 0, 10, 10)
         self.i_o_group_2 = QGroupBox(self.widget_3)
         self.i_o_group_2.setObjectName(u"i_o_group_2")
-        self.i_o_group_2.setFont(font19)
+        font20 = QFont()
+        font20.setFamilies([u"Segoe UI"])
+        font20.setPointSize(12)
+        font20.setBold(True)
+        self.i_o_group_2.setFont(font20)
         self.i_o_group_2.setStyleSheet(u"")
         self.gridLayout_6 = QGridLayout(self.i_o_group_2)
         self.gridLayout_6.setSpacing(10)
@@ -8608,7 +9421,10 @@ class Ui_MainWindow(object):
         self.db_file_path_edit.setObjectName(u"db_file_path_edit")
         sizePolicy.setHeightForWidth(self.db_file_path_edit.sizePolicy().hasHeightForWidth())
         self.db_file_path_edit.setSizePolicy(sizePolicy)
-        self.db_file_path_edit.setFont(font20)
+        font21 = QFont()
+        font21.setPointSize(12)
+        font21.setBold(True)
+        self.db_file_path_edit.setFont(font21)
         self.db_file_path_edit.setReadOnly(True)
         self.db_file_path_edit.setPlaceholderText(u" Path Folder")
 
@@ -8618,10 +9434,10 @@ class Ui_MainWindow(object):
         self.cmd_btn.setObjectName(u"cmd_btn")
         sizePolicy.setHeightForWidth(self.cmd_btn.sizePolicy().hasHeightForWidth())
         self.cmd_btn.setSizePolicy(sizePolicy)
-        font21 = QFont()
-        font21.setPointSize(19)
-        font21.setBold(True)
-        self.cmd_btn.setFont(font21)
+        font22 = QFont()
+        font22.setPointSize(19)
+        font22.setBold(True)
+        self.cmd_btn.setFont(font22)
         self.cmd_btn.setStyleSheet(u"QPushButton {\n"
 "    color: black;\n"
 "    background-color: transparent;\n"
@@ -8651,7 +9467,7 @@ class Ui_MainWindow(object):
         self.plc_ip_address_edit.setObjectName(u"plc_ip_address_edit")
         sizePolicy.setHeightForWidth(self.plc_ip_address_edit.sizePolicy().hasHeightForWidth())
         self.plc_ip_address_edit.setSizePolicy(sizePolicy)
-        self.plc_ip_address_edit.setFont(font20)
+        self.plc_ip_address_edit.setFont(font21)
         self.plc_ip_address_edit.setReadOnly(True)
         self.plc_ip_address_edit.setPlaceholderText(u" IP: 172.16.100.***")
 
@@ -8661,7 +9477,11 @@ class Ui_MainWindow(object):
         self.db_file_path.setObjectName(u"db_file_path")
         sizePolicy.setHeightForWidth(self.db_file_path.sizePolicy().hasHeightForWidth())
         self.db_file_path.setSizePolicy(sizePolicy)
-        self.db_file_path.setFont(font18)
+        font23 = QFont()
+        font23.setFamilies([u"MS Shell Dlg 2"])
+        font23.setPointSize(12)
+        font23.setBold(True)
+        self.db_file_path.setFont(font23)
         self.db_file_path.setStyleSheet(u"QPushButton {\n"
 "    color: black;\n"
 "    background-color: transparent;\n"
@@ -8680,7 +9500,7 @@ class Ui_MainWindow(object):
         self.ip_plc_address.setObjectName(u"ip_plc_address")
         sizePolicy.setHeightForWidth(self.ip_plc_address.sizePolicy().hasHeightForWidth())
         self.ip_plc_address.setSizePolicy(sizePolicy)
-        self.ip_plc_address.setFont(font18)
+        self.ip_plc_address.setFont(font23)
         self.ip_plc_address.setStyleSheet(u"QPushButton {\n"
 "    color: black;\n"
 "    background-color: transparent;\n"
@@ -8699,7 +9519,7 @@ class Ui_MainWindow(object):
         self.port_label.setObjectName(u"port_label")
         sizePolicy.setHeightForWidth(self.port_label.sizePolicy().hasHeightForWidth())
         self.port_label.setSizePolicy(sizePolicy)
-        self.port_label.setFont(font18)
+        self.port_label.setFont(font23)
         self.port_label.setStyleSheet(u"QPushButton {\n"
 "    color: black;\n"
 "    background-color: transparent;\n"
@@ -8716,7 +9536,7 @@ class Ui_MainWindow(object):
         self.port_display.setObjectName(u"port_display")
         sizePolicy.setHeightForWidth(self.port_display.sizePolicy().hasHeightForWidth())
         self.port_display.setSizePolicy(sizePolicy)
-        self.port_display.setFont(font18)
+        self.port_display.setFont(font23)
         self.port_display.setStyleSheet(u"QPushButton {\n"
 "    color: black;\n"
 "    background-color: transparent;\n"
@@ -8744,7 +9564,7 @@ class Ui_MainWindow(object):
         self.horizontalLayout_24.setContentsMargins(10, 0, 10, 10)
         self.i_o_group_1 = QGroupBox(self.i_o_group_widget)
         self.i_o_group_1.setObjectName(u"i_o_group_1")
-        self.i_o_group_1.setFont(font19)
+        self.i_o_group_1.setFont(font20)
         self.i_o_group_1.setStyleSheet(u"")
         self.gridLayout_7 = QGridLayout(self.i_o_group_1)
         self.gridLayout_7.setObjectName(u"gridLayout_7")
@@ -8767,10 +9587,7 @@ class Ui_MainWindow(object):
         self.pushButton_59.setObjectName(u"pushButton_59")
         sizePolicy.setHeightForWidth(self.pushButton_59.sizePolicy().hasHeightForWidth())
         self.pushButton_59.setSizePolicy(sizePolicy)
-        font22 = QFont()
-        font22.setPointSize(11)
-        font22.setBold(True)
-        self.pushButton_59.setFont(font22)
+        self.pushButton_59.setFont(font19)
         self.pushButton_59.setIcon(icon9)
         self.pushButton_59.setIconSize(QSize(24, 24))
 
@@ -8786,10 +9603,10 @@ class Ui_MainWindow(object):
         self.pushButton_58.setObjectName(u"pushButton_58")
         sizePolicy.setHeightForWidth(self.pushButton_58.sizePolicy().hasHeightForWidth())
         self.pushButton_58.setSizePolicy(sizePolicy)
-        font23 = QFont()
-        font23.setPointSize(15)
-        font23.setBold(True)
-        self.pushButton_58.setFont(font23)
+        font24 = QFont()
+        font24.setPointSize(15)
+        font24.setBold(True)
+        self.pushButton_58.setFont(font24)
         self.pushButton_58.setIcon(icon10)
         self.pushButton_58.setIconSize(QSize(24, 24))
 
@@ -8805,8 +9622,8 @@ class Ui_MainWindow(object):
         self.pushButton_80.setObjectName(u"pushButton_80")
         sizePolicy.setHeightForWidth(self.pushButton_80.sizePolicy().hasHeightForWidth())
         self.pushButton_80.setSizePolicy(sizePolicy)
-        self.pushButton_80.setFont(font22)
-        self.pushButton_80.setIcon(icon24)
+        self.pushButton_80.setFont(font19)
+        self.pushButton_80.setIcon(icon23)
         self.pushButton_80.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_50.addWidget(self.pushButton_80)
@@ -8831,7 +9648,7 @@ class Ui_MainWindow(object):
         self.pushButton_63.setObjectName(u"pushButton_63")
         sizePolicy.setHeightForWidth(self.pushButton_63.sizePolicy().hasHeightForWidth())
         self.pushButton_63.setSizePolicy(sizePolicy)
-        self.pushButton_63.setFont(font22)
+        self.pushButton_63.setFont(font19)
         self.pushButton_63.setIcon(icon9)
         self.pushButton_63.setIconSize(QSize(24, 24))
 
@@ -8847,7 +9664,7 @@ class Ui_MainWindow(object):
         self.pushButton_62.setObjectName(u"pushButton_62")
         sizePolicy.setHeightForWidth(self.pushButton_62.sizePolicy().hasHeightForWidth())
         self.pushButton_62.setSizePolicy(sizePolicy)
-        self.pushButton_62.setFont(font23)
+        self.pushButton_62.setFont(font24)
         self.pushButton_62.setIcon(icon10)
         self.pushButton_62.setIconSize(QSize(24, 24))
 
@@ -8873,7 +9690,7 @@ class Ui_MainWindow(object):
         self.pushButton_65.setObjectName(u"pushButton_65")
         sizePolicy.setHeightForWidth(self.pushButton_65.sizePolicy().hasHeightForWidth())
         self.pushButton_65.setSizePolicy(sizePolicy)
-        self.pushButton_65.setFont(font22)
+        self.pushButton_65.setFont(font19)
         self.pushButton_65.setIcon(icon9)
         self.pushButton_65.setIconSize(QSize(24, 24))
 
@@ -8889,7 +9706,7 @@ class Ui_MainWindow(object):
         self.pushButton_64.setObjectName(u"pushButton_64")
         sizePolicy.setHeightForWidth(self.pushButton_64.sizePolicy().hasHeightForWidth())
         self.pushButton_64.setSizePolicy(sizePolicy)
-        self.pushButton_64.setFont(font23)
+        self.pushButton_64.setFont(font24)
         self.pushButton_64.setIcon(icon10)
         self.pushButton_64.setIconSize(QSize(24, 24))
 
@@ -8915,7 +9732,7 @@ class Ui_MainWindow(object):
         self.pushButton_67.setObjectName(u"pushButton_67")
         sizePolicy.setHeightForWidth(self.pushButton_67.sizePolicy().hasHeightForWidth())
         self.pushButton_67.setSizePolicy(sizePolicy)
-        self.pushButton_67.setFont(font22)
+        self.pushButton_67.setFont(font19)
         self.pushButton_67.setIcon(icon9)
         self.pushButton_67.setIconSize(QSize(24, 24))
 
@@ -8931,7 +9748,7 @@ class Ui_MainWindow(object):
         self.pushButton_66.setObjectName(u"pushButton_66")
         sizePolicy.setHeightForWidth(self.pushButton_66.sizePolicy().hasHeightForWidth())
         self.pushButton_66.setSizePolicy(sizePolicy)
-        self.pushButton_66.setFont(font23)
+        self.pushButton_66.setFont(font24)
         self.pushButton_66.setIcon(icon10)
         self.pushButton_66.setIconSize(QSize(24, 24))
 
@@ -8947,8 +9764,8 @@ class Ui_MainWindow(object):
         self.pushButton_83.setObjectName(u"pushButton_83")
         sizePolicy.setHeightForWidth(self.pushButton_83.sizePolicy().hasHeightForWidth())
         self.pushButton_83.setSizePolicy(sizePolicy)
-        self.pushButton_83.setFont(font22)
-        self.pushButton_83.setIcon(icon24)
+        self.pushButton_83.setFont(font19)
+        self.pushButton_83.setIcon(icon23)
         self.pushButton_83.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_59.addWidget(self.pushButton_83)
@@ -8973,7 +9790,7 @@ class Ui_MainWindow(object):
         self.pushButton_57.setObjectName(u"pushButton_57")
         sizePolicy.setHeightForWidth(self.pushButton_57.sizePolicy().hasHeightForWidth())
         self.pushButton_57.setSizePolicy(sizePolicy)
-        self.pushButton_57.setFont(font22)
+        self.pushButton_57.setFont(font19)
         self.pushButton_57.setIcon(icon9)
         self.pushButton_57.setIconSize(QSize(24, 24))
 
@@ -8989,7 +9806,7 @@ class Ui_MainWindow(object):
         self.pushButton_56.setObjectName(u"pushButton_56")
         sizePolicy.setHeightForWidth(self.pushButton_56.sizePolicy().hasHeightForWidth())
         self.pushButton_56.setSizePolicy(sizePolicy)
-        self.pushButton_56.setFont(font23)
+        self.pushButton_56.setFont(font24)
         self.pushButton_56.setIcon(icon10)
         self.pushButton_56.setIconSize(QSize(24, 24))
 
@@ -9001,7 +9818,7 @@ class Ui_MainWindow(object):
 
         self.di_name_1 = QLabel(self.i_o_group_1)
         self.di_name_1.setObjectName(u"di_name_1")
-        self.di_name_1.setFont(font20)
+        self.di_name_1.setFont(font21)
 
         self.gridLayout_7.addWidget(self.di_name_1, 0, 0, 1, 1)
 
@@ -9021,7 +9838,7 @@ class Ui_MainWindow(object):
         self.pushButton_43.setObjectName(u"pushButton_43")
         sizePolicy.setHeightForWidth(self.pushButton_43.sizePolicy().hasHeightForWidth())
         self.pushButton_43.setSizePolicy(sizePolicy)
-        self.pushButton_43.setFont(font22)
+        self.pushButton_43.setFont(font19)
         self.pushButton_43.setIcon(icon9)
         self.pushButton_43.setIconSize(QSize(24, 24))
 
@@ -9037,7 +9854,7 @@ class Ui_MainWindow(object):
         self.pushButton_42.setObjectName(u"pushButton_42")
         sizePolicy.setHeightForWidth(self.pushButton_42.sizePolicy().hasHeightForWidth())
         self.pushButton_42.setSizePolicy(sizePolicy)
-        self.pushButton_42.setFont(font23)
+        self.pushButton_42.setFont(font24)
         self.pushButton_42.setIcon(icon10)
         self.pushButton_42.setIconSize(QSize(24, 24))
 
@@ -9053,8 +9870,8 @@ class Ui_MainWindow(object):
         self.pushButton_44.setObjectName(u"pushButton_44")
         sizePolicy.setHeightForWidth(self.pushButton_44.sizePolicy().hasHeightForWidth())
         self.pushButton_44.setSizePolicy(sizePolicy)
-        self.pushButton_44.setFont(font23)
-        self.pushButton_44.setIcon(icon24)
+        self.pushButton_44.setFont(font24)
+        self.pushButton_44.setIcon(icon23)
         self.pushButton_44.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_47.addWidget(self.pushButton_44)
@@ -9079,7 +9896,7 @@ class Ui_MainWindow(object):
         self.pushButton_61.setObjectName(u"pushButton_61")
         sizePolicy.setHeightForWidth(self.pushButton_61.sizePolicy().hasHeightForWidth())
         self.pushButton_61.setSizePolicy(sizePolicy)
-        self.pushButton_61.setFont(font22)
+        self.pushButton_61.setFont(font19)
         self.pushButton_61.setIcon(icon9)
         self.pushButton_61.setIconSize(QSize(24, 24))
 
@@ -9095,7 +9912,7 @@ class Ui_MainWindow(object):
         self.pushButton_60.setObjectName(u"pushButton_60")
         sizePolicy.setHeightForWidth(self.pushButton_60.sizePolicy().hasHeightForWidth())
         self.pushButton_60.setSizePolicy(sizePolicy)
-        self.pushButton_60.setFont(font23)
+        self.pushButton_60.setFont(font24)
         self.pushButton_60.setIcon(icon10)
         self.pushButton_60.setIconSize(QSize(24, 24))
 
@@ -9111,8 +9928,8 @@ class Ui_MainWindow(object):
         self.pushButton_84.setObjectName(u"pushButton_84")
         sizePolicy.setHeightForWidth(self.pushButton_84.sizePolicy().hasHeightForWidth())
         self.pushButton_84.setSizePolicy(sizePolicy)
-        self.pushButton_84.setFont(font22)
-        self.pushButton_84.setIcon(icon24)
+        self.pushButton_84.setFont(font19)
+        self.pushButton_84.setIcon(icon23)
         self.pushButton_84.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_55.addWidget(self.pushButton_84)
@@ -9123,13 +9940,13 @@ class Ui_MainWindow(object):
 
         self.di_name_2 = QLabel(self.i_o_group_1)
         self.di_name_2.setObjectName(u"di_name_2")
-        self.di_name_2.setFont(font20)
+        self.di_name_2.setFont(font21)
 
         self.gridLayout_7.addWidget(self.di_name_2, 1, 0, 1, 1)
 
         self.di_name_3 = QLabel(self.i_o_group_1)
         self.di_name_3.setObjectName(u"di_name_3")
-        self.di_name_3.setFont(font20)
+        self.di_name_3.setFont(font21)
 
         self.gridLayout_7.addWidget(self.di_name_3, 2, 0, 1, 1)
 
@@ -9149,7 +9966,7 @@ class Ui_MainWindow(object):
         self.pushButton_69.setObjectName(u"pushButton_69")
         sizePolicy.setHeightForWidth(self.pushButton_69.sizePolicy().hasHeightForWidth())
         self.pushButton_69.setSizePolicy(sizePolicy)
-        self.pushButton_69.setFont(font22)
+        self.pushButton_69.setFont(font19)
         self.pushButton_69.setIcon(icon9)
         self.pushButton_69.setIconSize(QSize(24, 24))
 
@@ -9165,7 +9982,7 @@ class Ui_MainWindow(object):
         self.pushButton_68.setObjectName(u"pushButton_68")
         sizePolicy.setHeightForWidth(self.pushButton_68.sizePolicy().hasHeightForWidth())
         self.pushButton_68.setSizePolicy(sizePolicy)
-        self.pushButton_68.setFont(font23)
+        self.pushButton_68.setFont(font24)
         self.pushButton_68.setIcon(icon10)
         self.pushButton_68.setIconSize(QSize(24, 24))
 
@@ -9181,8 +9998,8 @@ class Ui_MainWindow(object):
         self.pushButton_81.setObjectName(u"pushButton_81")
         sizePolicy.setHeightForWidth(self.pushButton_81.sizePolicy().hasHeightForWidth())
         self.pushButton_81.setSizePolicy(sizePolicy)
-        self.pushButton_81.setFont(font22)
-        self.pushButton_81.setIcon(icon24)
+        self.pushButton_81.setFont(font19)
+        self.pushButton_81.setIcon(icon23)
         self.pushButton_81.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_60.addWidget(self.pushButton_81)
@@ -9193,37 +10010,37 @@ class Ui_MainWindow(object):
 
         self.di_name_4 = QLabel(self.i_o_group_1)
         self.di_name_4.setObjectName(u"di_name_4")
-        self.di_name_4.setFont(font20)
+        self.di_name_4.setFont(font21)
 
         self.gridLayout_7.addWidget(self.di_name_4, 3, 0, 1, 1)
 
         self.di_name_5 = QLabel(self.i_o_group_1)
         self.di_name_5.setObjectName(u"di_name_5")
-        self.di_name_5.setFont(font20)
+        self.di_name_5.setFont(font21)
 
         self.gridLayout_7.addWidget(self.di_name_5, 4, 0, 1, 1)
 
         self.di_name_6 = QLabel(self.i_o_group_1)
         self.di_name_6.setObjectName(u"di_name_6")
-        self.di_name_6.setFont(font20)
+        self.di_name_6.setFont(font21)
 
         self.gridLayout_7.addWidget(self.di_name_6, 5, 0, 1, 1)
 
         self.di_name_7 = QLabel(self.i_o_group_1)
         self.di_name_7.setObjectName(u"di_name_7")
-        self.di_name_7.setFont(font20)
+        self.di_name_7.setFont(font21)
 
         self.gridLayout_7.addWidget(self.di_name_7, 6, 0, 1, 1)
 
         self.di_name_8 = QLabel(self.i_o_group_1)
         self.di_name_8.setObjectName(u"di_name_8")
-        self.di_name_8.setFont(font20)
+        self.di_name_8.setFont(font21)
 
         self.gridLayout_7.addWidget(self.di_name_8, 7, 0, 1, 1)
 
         self.di_name_11 = QLabel(self.i_o_group_1)
         self.di_name_11.setObjectName(u"di_name_11")
-        self.di_name_11.setFont(font20)
+        self.di_name_11.setFont(font21)
 
         self.gridLayout_7.addWidget(self.di_name_11, 10, 0, 1, 1)
 
@@ -9243,7 +10060,7 @@ class Ui_MainWindow(object):
         self.pushButton_74.setObjectName(u"pushButton_74")
         sizePolicy.setHeightForWidth(self.pushButton_74.sizePolicy().hasHeightForWidth())
         self.pushButton_74.setSizePolicy(sizePolicy)
-        self.pushButton_74.setFont(font22)
+        self.pushButton_74.setFont(font19)
         self.pushButton_74.setIcon(icon9)
         self.pushButton_74.setIconSize(QSize(24, 24))
 
@@ -9259,7 +10076,7 @@ class Ui_MainWindow(object):
         self.pushButton_75.setObjectName(u"pushButton_75")
         sizePolicy.setHeightForWidth(self.pushButton_75.sizePolicy().hasHeightForWidth())
         self.pushButton_75.setSizePolicy(sizePolicy)
-        self.pushButton_75.setFont(font23)
+        self.pushButton_75.setFont(font24)
         self.pushButton_75.setIcon(icon10)
         self.pushButton_75.setIconSize(QSize(24, 24))
 
@@ -9275,8 +10092,8 @@ class Ui_MainWindow(object):
         self.pushButton_85.setObjectName(u"pushButton_85")
         sizePolicy.setHeightForWidth(self.pushButton_85.sizePolicy().hasHeightForWidth())
         self.pushButton_85.setSizePolicy(sizePolicy)
-        self.pushButton_85.setFont(font22)
-        self.pushButton_85.setIcon(icon24)
+        self.pushButton_85.setFont(font19)
+        self.pushButton_85.setIcon(icon23)
         self.pushButton_85.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_62.addWidget(self.pushButton_85)
@@ -9287,19 +10104,19 @@ class Ui_MainWindow(object):
 
         self.di_name_12 = QLabel(self.i_o_group_1)
         self.di_name_12.setObjectName(u"di_name_12")
-        self.di_name_12.setFont(font20)
+        self.di_name_12.setFont(font21)
 
         self.gridLayout_7.addWidget(self.di_name_12, 11, 0, 1, 1)
 
         self.di_name_9 = QLabel(self.i_o_group_1)
         self.di_name_9.setObjectName(u"di_name_9")
-        self.di_name_9.setFont(font20)
+        self.di_name_9.setFont(font21)
 
         self.gridLayout_7.addWidget(self.di_name_9, 8, 0, 1, 1)
 
         self.di_name_10 = QLabel(self.i_o_group_1)
         self.di_name_10.setObjectName(u"di_name_10")
-        self.di_name_10.setFont(font20)
+        self.di_name_10.setFont(font21)
 
         self.gridLayout_7.addWidget(self.di_name_10, 9, 0, 1, 1)
 
@@ -9319,7 +10136,7 @@ class Ui_MainWindow(object):
         self.pushButton_70.setObjectName(u"pushButton_70")
         sizePolicy.setHeightForWidth(self.pushButton_70.sizePolicy().hasHeightForWidth())
         self.pushButton_70.setSizePolicy(sizePolicy)
-        self.pushButton_70.setFont(font22)
+        self.pushButton_70.setFont(font19)
         self.pushButton_70.setIcon(icon9)
         self.pushButton_70.setIconSize(QSize(24, 24))
 
@@ -9335,7 +10152,7 @@ class Ui_MainWindow(object):
         self.pushButton_71.setObjectName(u"pushButton_71")
         sizePolicy.setHeightForWidth(self.pushButton_71.sizePolicy().hasHeightForWidth())
         self.pushButton_71.setSizePolicy(sizePolicy)
-        self.pushButton_71.setFont(font23)
+        self.pushButton_71.setFont(font24)
         self.pushButton_71.setIcon(icon10)
         self.pushButton_71.setIconSize(QSize(24, 24))
 
@@ -9361,7 +10178,7 @@ class Ui_MainWindow(object):
         self.pushButton_72.setObjectName(u"pushButton_72")
         sizePolicy.setHeightForWidth(self.pushButton_72.sizePolicy().hasHeightForWidth())
         self.pushButton_72.setSizePolicy(sizePolicy)
-        self.pushButton_72.setFont(font22)
+        self.pushButton_72.setFont(font19)
         self.pushButton_72.setIcon(icon9)
         self.pushButton_72.setIconSize(QSize(24, 24))
 
@@ -9377,7 +10194,7 @@ class Ui_MainWindow(object):
         self.pushButton_73.setObjectName(u"pushButton_73")
         sizePolicy.setHeightForWidth(self.pushButton_73.sizePolicy().hasHeightForWidth())
         self.pushButton_73.setSizePolicy(sizePolicy)
-        self.pushButton_73.setFont(font23)
+        self.pushButton_73.setFont(font24)
         self.pushButton_73.setIcon(icon10)
         self.pushButton_73.setIconSize(QSize(24, 24))
 
@@ -9393,8 +10210,8 @@ class Ui_MainWindow(object):
         self.pushButton_82.setObjectName(u"pushButton_82")
         sizePolicy.setHeightForWidth(self.pushButton_82.sizePolicy().hasHeightForWidth())
         self.pushButton_82.setSizePolicy(sizePolicy)
-        self.pushButton_82.setFont(font22)
-        self.pushButton_82.setIcon(icon24)
+        self.pushButton_82.setFont(font19)
+        self.pushButton_82.setIcon(icon23)
         self.pushButton_82.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_61.addWidget(self.pushButton_82)
@@ -9405,7 +10222,7 @@ class Ui_MainWindow(object):
 
         self.di_name_13 = QLabel(self.i_o_group_1)
         self.di_name_13.setObjectName(u"di_name_13")
-        self.di_name_13.setFont(font20)
+        self.di_name_13.setFont(font21)
 
         self.gridLayout_7.addWidget(self.di_name_13, 12, 0, 1, 1)
 
@@ -9425,7 +10242,7 @@ class Ui_MainWindow(object):
         self.pushButton_76.setObjectName(u"pushButton_76")
         sizePolicy.setHeightForWidth(self.pushButton_76.sizePolicy().hasHeightForWidth())
         self.pushButton_76.setSizePolicy(sizePolicy)
-        self.pushButton_76.setFont(font22)
+        self.pushButton_76.setFont(font19)
         self.pushButton_76.setIcon(icon9)
         self.pushButton_76.setIconSize(QSize(24, 24))
 
@@ -9441,7 +10258,7 @@ class Ui_MainWindow(object):
         self.pushButton_77.setObjectName(u"pushButton_77")
         sizePolicy.setHeightForWidth(self.pushButton_77.sizePolicy().hasHeightForWidth())
         self.pushButton_77.setSizePolicy(sizePolicy)
-        self.pushButton_77.setFont(font23)
+        self.pushButton_77.setFont(font24)
         self.pushButton_77.setIcon(icon10)
         self.pushButton_77.setIconSize(QSize(24, 24))
 
@@ -9467,7 +10284,7 @@ class Ui_MainWindow(object):
         self.pushButton_78.setObjectName(u"pushButton_78")
         sizePolicy.setHeightForWidth(self.pushButton_78.sizePolicy().hasHeightForWidth())
         self.pushButton_78.setSizePolicy(sizePolicy)
-        self.pushButton_78.setFont(font22)
+        self.pushButton_78.setFont(font19)
         self.pushButton_78.setIcon(icon9)
         self.pushButton_78.setIconSize(QSize(24, 24))
 
@@ -9483,7 +10300,7 @@ class Ui_MainWindow(object):
         self.pushButton_79.setObjectName(u"pushButton_79")
         sizePolicy.setHeightForWidth(self.pushButton_79.sizePolicy().hasHeightForWidth())
         self.pushButton_79.setSizePolicy(sizePolicy)
-        self.pushButton_79.setFont(font23)
+        self.pushButton_79.setFont(font24)
         self.pushButton_79.setIcon(icon10)
         self.pushButton_79.setIconSize(QSize(24, 24))
 
@@ -9499,7 +10316,7 @@ class Ui_MainWindow(object):
 
         self.i_o_group_3 = QGroupBox(self.i_o_group_widget)
         self.i_o_group_3.setObjectName(u"i_o_group_3")
-        self.i_o_group_3.setFont(font19)
+        self.i_o_group_3.setFont(font20)
         self.i_o_group_3.setStyleSheet(u"")
         self.gridLayout_5 = QGridLayout(self.i_o_group_3)
         self.gridLayout_5.setSpacing(10)
@@ -9521,7 +10338,7 @@ class Ui_MainWindow(object):
 
         self.ai_name_1 = QLabel(self.i_o_group_3)
         self.ai_name_1.setObjectName(u"ai_name_1")
-        self.ai_name_1.setFont(font20)
+        self.ai_name_1.setFont(font21)
 
         self.gridLayout_5.addWidget(self.ai_name_1, 0, 0, 1, 1)
 
@@ -9541,91 +10358,91 @@ class Ui_MainWindow(object):
 
         self.ai_name_15 = QLabel(self.i_o_group_3)
         self.ai_name_15.setObjectName(u"ai_name_15")
-        self.ai_name_15.setFont(font20)
+        self.ai_name_15.setFont(font21)
 
         self.gridLayout_5.addWidget(self.ai_name_15, 7, 2, 1, 1)
 
         self.ai_name_14 = QLabel(self.i_o_group_3)
         self.ai_name_14.setObjectName(u"ai_name_14")
-        self.ai_name_14.setFont(font20)
+        self.ai_name_14.setFont(font21)
 
         self.gridLayout_5.addWidget(self.ai_name_14, 6, 2, 1, 1)
 
         self.ai_name_12 = QLabel(self.i_o_group_3)
         self.ai_name_12.setObjectName(u"ai_name_12")
-        self.ai_name_12.setFont(font20)
+        self.ai_name_12.setFont(font21)
 
         self.gridLayout_5.addWidget(self.ai_name_12, 7, 0, 1, 1)
 
         self.ai_name_13 = QLabel(self.i_o_group_3)
         self.ai_name_13.setObjectName(u"ai_name_13")
-        self.ai_name_13.setFont(font20)
+        self.ai_name_13.setFont(font21)
 
         self.gridLayout_5.addWidget(self.ai_name_13, 9, 0, 1, 1)
 
         self.ai_name_16 = QLabel(self.i_o_group_3)
         self.ai_name_16.setObjectName(u"ai_name_16")
-        self.ai_name_16.setFont(font20)
+        self.ai_name_16.setFont(font21)
 
         self.gridLayout_5.addWidget(self.ai_name_16, 9, 2, 1, 1)
 
         self.ai_name_4 = QLabel(self.i_o_group_3)
         self.ai_name_4.setObjectName(u"ai_name_4")
-        self.ai_name_4.setFont(font20)
+        self.ai_name_4.setFont(font21)
 
         self.gridLayout_5.addWidget(self.ai_name_4, 1, 2, 1, 1)
 
         self.ai_name_3 = QLabel(self.i_o_group_3)
         self.ai_name_3.setObjectName(u"ai_name_3")
-        self.ai_name_3.setFont(font20)
+        self.ai_name_3.setFont(font21)
 
         self.gridLayout_5.addWidget(self.ai_name_3, 1, 0, 1, 1)
 
         self.ai_name_5 = QLabel(self.i_o_group_3)
         self.ai_name_5.setObjectName(u"ai_name_5")
-        self.ai_name_5.setFont(font20)
+        self.ai_name_5.setFont(font21)
 
         self.gridLayout_5.addWidget(self.ai_name_5, 2, 0, 1, 1)
 
         self.ai_name_2 = QLabel(self.i_o_group_3)
         self.ai_name_2.setObjectName(u"ai_name_2")
-        self.ai_name_2.setFont(font20)
+        self.ai_name_2.setFont(font21)
 
         self.gridLayout_5.addWidget(self.ai_name_2, 0, 2, 1, 1)
 
         self.ai_name_6 = QLabel(self.i_o_group_3)
         self.ai_name_6.setObjectName(u"ai_name_6")
-        self.ai_name_6.setFont(font20)
+        self.ai_name_6.setFont(font21)
 
         self.gridLayout_5.addWidget(self.ai_name_6, 2, 2, 1, 1)
 
         self.ai_name_7 = QLabel(self.i_o_group_3)
         self.ai_name_7.setObjectName(u"ai_name_7")
-        self.ai_name_7.setFont(font20)
+        self.ai_name_7.setFont(font21)
 
         self.gridLayout_5.addWidget(self.ai_name_7, 3, 0, 1, 1)
 
         self.ai_name_8 = QLabel(self.i_o_group_3)
         self.ai_name_8.setObjectName(u"ai_name_8")
-        self.ai_name_8.setFont(font20)
+        self.ai_name_8.setFont(font21)
 
         self.gridLayout_5.addWidget(self.ai_name_8, 3, 2, 1, 1)
 
         self.ai_name_9 = QLabel(self.i_o_group_3)
         self.ai_name_9.setObjectName(u"ai_name_9")
-        self.ai_name_9.setFont(font20)
+        self.ai_name_9.setFont(font21)
 
         self.gridLayout_5.addWidget(self.ai_name_9, 4, 0, 1, 1)
 
         self.ai_name_10 = QLabel(self.i_o_group_3)
         self.ai_name_10.setObjectName(u"ai_name_10")
-        self.ai_name_10.setFont(font20)
+        self.ai_name_10.setFont(font21)
 
         self.gridLayout_5.addWidget(self.ai_name_10, 4, 2, 1, 1)
 
         self.ai_name_11 = QLabel(self.i_o_group_3)
         self.ai_name_11.setObjectName(u"ai_name_11")
-        self.ai_name_11.setFont(font20)
+        self.ai_name_11.setFont(font21)
 
         self.gridLayout_5.addWidget(self.ai_name_11, 6, 0, 1, 1)
 
@@ -9828,7 +10645,7 @@ class Ui_MainWindow(object):
         self.i_o_group_4.setObjectName(u"i_o_group_4")
         sizePolicy.setHeightForWidth(self.i_o_group_4.sizePolicy().hasHeightForWidth())
         self.i_o_group_4.setSizePolicy(sizePolicy)
-        self.i_o_group_4.setFont(font19)
+        self.i_o_group_4.setFont(font20)
         self.i_o_group_4.setStyleSheet(u"")
         self.gridLayout_8 = QGridLayout(self.i_o_group_4)
         self.gridLayout_8.setSpacing(10)
@@ -9850,7 +10667,7 @@ class Ui_MainWindow(object):
 
         self.serial_label_7 = QLabel(self.i_o_group_4)
         self.serial_label_7.setObjectName(u"serial_label_7")
-        self.serial_label_7.setFont(font20)
+        self.serial_label_7.setFont(font21)
 
         self.gridLayout_8.addWidget(self.serial_label_7, 7, 0, 1, 1)
 
@@ -9884,7 +10701,7 @@ class Ui_MainWindow(object):
 
         self.serial_label_6 = QLabel(self.i_o_group_4)
         self.serial_label_6.setObjectName(u"serial_label_6")
-        self.serial_label_6.setFont(font20)
+        self.serial_label_6.setFont(font21)
 
         self.gridLayout_8.addWidget(self.serial_label_6, 6, 0, 1, 1)
 
@@ -9918,7 +10735,7 @@ class Ui_MainWindow(object):
 
         self.serial_label_2 = QLabel(self.i_o_group_4)
         self.serial_label_2.setObjectName(u"serial_label_2")
-        self.serial_label_2.setFont(font20)
+        self.serial_label_2.setFont(font21)
 
         self.gridLayout_8.addWidget(self.serial_label_2, 1, 0, 1, 1)
 
@@ -9937,13 +10754,13 @@ class Ui_MainWindow(object):
 
         self.serial_label_3 = QLabel(self.i_o_group_4)
         self.serial_label_3.setObjectName(u"serial_label_3")
-        self.serial_label_3.setFont(font20)
+        self.serial_label_3.setFont(font21)
 
         self.gridLayout_8.addWidget(self.serial_label_3, 2, 0, 1, 1)
 
         self.serial_label_4 = QLabel(self.i_o_group_4)
         self.serial_label_4.setObjectName(u"serial_label_4")
-        self.serial_label_4.setFont(font20)
+        self.serial_label_4.setFont(font21)
 
         self.gridLayout_8.addWidget(self.serial_label_4, 3, 0, 1, 1)
 
@@ -9963,19 +10780,19 @@ class Ui_MainWindow(object):
 
         self.serial_label_5 = QLabel(self.i_o_group_4)
         self.serial_label_5.setObjectName(u"serial_label_5")
-        self.serial_label_5.setFont(font20)
+        self.serial_label_5.setFont(font21)
 
         self.gridLayout_8.addWidget(self.serial_label_5, 4, 0, 1, 1)
 
         self.serial_label_1 = QLabel(self.i_o_group_4)
         self.serial_label_1.setObjectName(u"serial_label_1")
-        self.serial_label_1.setFont(font20)
+        self.serial_label_1.setFont(font21)
 
         self.gridLayout_8.addWidget(self.serial_label_1, 0, 0, 1, 1)
 
         self.serial_label_8 = QLabel(self.i_o_group_4)
         self.serial_label_8.setObjectName(u"serial_label_8")
-        self.serial_label_8.setFont(font20)
+        self.serial_label_8.setFont(font21)
 
         self.gridLayout_8.addWidget(self.serial_label_8, 8, 0, 1, 1)
 
@@ -10103,10 +10920,10 @@ class Ui_MainWindow(object):
         self.search_data.setObjectName(u"search_data")
         sizePolicy.setHeightForWidth(self.search_data.sizePolicy().hasHeightForWidth())
         self.search_data.setSizePolicy(sizePolicy)
-        font24 = QFont()
-        font24.setPointSize(10)
-        font24.setBold(True)
-        self.search_data.setFont(font24)
+        font25 = QFont()
+        font25.setPointSize(10)
+        font25.setBold(True)
+        self.search_data.setFont(font25)
         self.search_data.setStyleSheet(u"QLineEdit {\n"
 "    background-color: transparent; \n"
 "	border: none; \n"
@@ -10142,7 +10959,7 @@ class Ui_MainWindow(object):
 
         self.search_data_start_label_2 = QLabel(self.multi_search_data)
         self.search_data_start_label_2.setObjectName(u"search_data_start_label_2")
-        self.search_data_start_label_2.setFont(font24)
+        self.search_data_start_label_2.setFont(font25)
         self.search_data_start_label_2.setStyleSheet(u"QLabel {\n"
 "    background-color: transparent; \n"
 "	border: none; \n"
@@ -10163,11 +10980,11 @@ class Ui_MainWindow(object):
         self.select_group_name.setObjectName(u"select_group_name")
         sizePolicy.setHeightForWidth(self.select_group_name.sizePolicy().hasHeightForWidth())
         self.select_group_name.setSizePolicy(sizePolicy)
-        font25 = QFont()
-        font25.setFamilies([u"Segoe UI"])
-        font25.setPointSize(10)
-        font25.setBold(True)
-        self.select_group_name.setFont(font25)
+        font26 = QFont()
+        font26.setFamilies([u"Segoe UI"])
+        font26.setPointSize(10)
+        font26.setBold(True)
+        self.select_group_name.setFont(font26)
 
         self.horizontalLayout_4.addWidget(self.select_group_name)
 
@@ -10184,7 +11001,7 @@ class Ui_MainWindow(object):
 
         self.search_data_start_label = QLabel(self.multi_search_data)
         self.search_data_start_label.setObjectName(u"search_data_start_label")
-        self.search_data_start_label.setFont(font24)
+        self.search_data_start_label.setFont(font25)
         self.search_data_start_label.setStyleSheet(u"QLabel {\n"
 "    background-color: transparent; \n"
 "	border: none; \n"
@@ -10201,7 +11018,7 @@ class Ui_MainWindow(object):
         self.search_data_start_edit.setObjectName(u"search_data_start_edit")
         sizePolicy.setHeightForWidth(self.search_data_start_edit.sizePolicy().hasHeightForWidth())
         self.search_data_start_edit.setSizePolicy(sizePolicy)
-        self.search_data_start_edit.setFont(font24)
+        self.search_data_start_edit.setFont(font25)
         self.search_data_start_edit.setStyleSheet(u"QDateTimeEdit{\n"
 "	border: 2px solid rgb(191, 191, 191);\n"
 "	border-radius: 5px;\n"
@@ -10315,7 +11132,7 @@ class Ui_MainWindow(object):
 
         self.search_data_end_label = QLabel(self.multi_search_data)
         self.search_data_end_label.setObjectName(u"search_data_end_label")
-        self.search_data_end_label.setFont(font24)
+        self.search_data_end_label.setFont(font25)
         self.search_data_end_label.setAlignment(Qt.AlignRight|Qt.AlignTrailing|Qt.AlignVCenter)
 
         self.horizontalLayout_4.addWidget(self.search_data_end_label)
@@ -10324,7 +11141,7 @@ class Ui_MainWindow(object):
         self.search_data_end_edit.setObjectName(u"search_data_end_edit")
         sizePolicy.setHeightForWidth(self.search_data_end_edit.sizePolicy().hasHeightForWidth())
         self.search_data_end_edit.setSizePolicy(sizePolicy)
-        self.search_data_end_edit.setFont(font24)
+        self.search_data_end_edit.setFont(font25)
         self.search_data_end_edit.setStyleSheet(u"QDateTimeEdit{\n"
 "	border: 2px solid rgb(191, 191, 191);\n"
 "	border-radius: 5px;\n"
@@ -10430,10 +11247,10 @@ class Ui_MainWindow(object):
 
         self.label_info = QLabel(self.widget_2)
         self.label_info.setObjectName(u"label_info")
-        font26 = QFont()
-        font26.setPointSize(13)
-        font26.setItalic(True)
-        self.label_info.setFont(font26)
+        font27 = QFont()
+        font27.setPointSize(13)
+        font27.setItalic(True)
+        self.label_info.setFont(font27)
 
         self.horizontalLayout_3.addWidget(self.label_info)
 
@@ -10456,7 +11273,7 @@ class Ui_MainWindow(object):
         self.export_all_tables_to_excel_btn.setObjectName(u"export_all_tables_to_excel_btn")
         sizePolicy.setHeightForWidth(self.export_all_tables_to_excel_btn.sizePolicy().hasHeightForWidth())
         self.export_all_tables_to_excel_btn.setSizePolicy(sizePolicy)
-        self.export_all_tables_to_excel_btn.setFont(font24)
+        self.export_all_tables_to_excel_btn.setFont(font25)
         self.export_all_tables_to_excel_btn.setStyleSheet(u"QPushButton {\n"
 "    background-color: #0B7EC8;\n"
 "    color: white;\n"
@@ -10521,7 +11338,7 @@ class Ui_MainWindow(object):
         __qtablewidgetitem8 = QTableWidgetItem()
         self.list_history.setHorizontalHeaderItem(8, __qtablewidgetitem8)
         self.list_history.setObjectName(u"list_history")
-        self.list_history.setFont(font22)
+        self.list_history.setFont(font19)
         self.list_history.setStyleSheet(u"QTableWidget {\n"
 "    border: 1px solid #BFC8D3; \n"
 "    border-radius: 8px;\n"
@@ -10599,7 +11416,7 @@ class Ui_MainWindow(object):
         __qtablewidgetitem17 = QTableWidgetItem()
         self.list_history_2.setHorizontalHeaderItem(8, __qtablewidgetitem17)
         self.list_history_2.setObjectName(u"list_history_2")
-        self.list_history_2.setFont(font22)
+        self.list_history_2.setFont(font19)
         self.list_history_2.setStyleSheet(u"QTableWidget {\n"
 "    background-color: #ffffff; border: 1px solid #BFC8D3; border-radius: 8px;\n"
 "    gridline-color: #BFC8D3; color: #334155;\n"
@@ -10665,7 +11482,7 @@ class Ui_MainWindow(object):
         __qtablewidgetitem22 = QTableWidgetItem()
         self.list_alarm.setHorizontalHeaderItem(4, __qtablewidgetitem22)
         self.list_alarm.setObjectName(u"list_alarm")
-        self.list_alarm.setFont(font22)
+        self.list_alarm.setFont(font19)
         self.list_alarm.setStyleSheet(u"QTableWidget {\n"
 "    background-color: #ffffff; border: 1px solid #BFC8D3; border-radius: 8px;\n"
 "    gridline-color: #BFC8D3; color: #334155;\n"
@@ -10714,17 +11531,16 @@ class Ui_MainWindow(object):
         self.verticalLayout.addWidget(self.body_frame)
 
         self.verticalLayout.setStretch(0, 1)
-        self.verticalLayout.setStretch(1, 8)
         MainWindow.setCentralWidget(self.centralwidget)
 
         self.retranslateUi(MainWindow)
 
         self.stackedWidget_2.setCurrentIndex(0)
         self.sys_state_stacked_wid_39.setCurrentIndex(0)
-        self.stackedWidget.setCurrentIndex(1)
-        self.stacked_pressure_sv_a_11.setCurrentIndex(1)
-        self.stacked_pressure_sv_c_11.setCurrentIndex(1)
-        self.stacked_pressure_sv_b_11.setCurrentIndex(1)
+        self.stackedWidget.setCurrentIndex(0)
+        self.stacked_pressure_sv_a_11.setCurrentIndex(0)
+        self.stacked_pressure_sv_c_11.setCurrentIndex(0)
+        self.stacked_pressure_sv_b_11.setCurrentIndex(0)
         self.stacked_cel_fah_press_a_1.setCurrentIndex(0)
         self.stacked_cel_fah_press_c_4.setCurrentIndex(0)
         self.stacked_cel_fah_press_b_4.setCurrentIndex(0)
@@ -10738,34 +11554,40 @@ class Ui_MainWindow(object):
         self.stacked_cel_fah_press_a_3.setCurrentIndex(0)
         self.stacked_cel_fah_press_a_2.setCurrentIndex(0)
         self.start_stop_stacked.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_b_4.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_b_7.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_b_2.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_b_1.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_a_7.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_b_3.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_a_3.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_c_6.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_a_4.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_c_5.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_b_5.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_b_6.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_c_2.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_a_1.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_c_3.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_c_1.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_a_2.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_c_4.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_c_7.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_t0_5.setCurrentIndex(0)
-        self.stacked_cel_fah_temp_t0_4.setCurrentIndex(0)
         self.stacked_cel_fah_temp_t0_1.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_a_1.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_b_1.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_c_1.setCurrentIndex(0)
         self.stacked_cel_fah_temp_t0_2.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_a_2.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_b_2.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_c_2.setCurrentIndex(0)
         self.stacked_cel_fah_temp_t0_3.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_a_3.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_b_3.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_c_3.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_t0_4.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_a_4.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_b_4.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_c_4.setCurrentIndex(0)
         self.stacked_cel_fah_temp_a_5.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_b_5.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_c_5.setCurrentIndex(0)
         self.stacked_cel_fah_temp_a_6.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_b_6.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_c_6.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_a_7.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_b_7.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_c_7.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_a_8.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_b_8.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_c_8.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_a_9.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_b_9.setCurrentIndex(0)
+        self.stacked_cel_fah_temp_c_9.setCurrentIndex(0)
         self.heat_t0_stacked.setCurrentIndex(0)
-        self.stackedWidget_3.setCurrentIndex(1)
+        self.stacked_cel_fah_temp_t0_5.setCurrentIndex(0)
+        self.stackedWidget_3.setCurrentIndex(0)
         self.sys_state_stacked_wid_40.setCurrentIndex(2)
         self.sys_state_stacked_wid_42.setCurrentIndex(2)
         self.i_o_group_1_switch_3.setCurrentIndex(0)
@@ -11013,123 +11835,149 @@ class Ui_MainWindow(object):
         self.label_380.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
         self.start_stop_btn.setText(QCoreApplication.translate("MainWindow", u" Start", None))
         self.stop_start_btn.setText(QCoreApplication.translate("MainWindow", u" Stop", None))
-        self.bt_l_alm_value.setPrefix("")
-        self.bt_l_alm_value.setSuffix("")
-        self.label_342.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_343.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.bt_t3_offset_value.setPrefix("")
-        self.bt_t3_offset_value.setSuffix("")
-        self.label_348.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_349.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.bt_sv.setPrefix("")
-        self.bt_sv.setSuffix("")
-        self.label_336.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_337.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.bt_pv.setPrefix("")
-        self.bt_pv.setSuffix("")
-        self.label_334.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_335.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.label_150.setText(QCoreApplication.translate("MainWindow", u"Temperature A", None))
-        self.label_123.setText(QCoreApplication.translate("MainWindow", u"PV:", None))
-        self.label_124.setText(QCoreApplication.translate("MainWindow", u"SV:", None))
-        self.label_125.setText(QCoreApplication.translate("MainWindow", u"H.Alm Value:", None))
-        self.label_126.setText(QCoreApplication.translate("MainWindow", u"L.Alm Value:", None))
-        self.at_t3_offset_value.setPrefix("")
-        self.at_t3_offset_value.setSuffix("")
-        self.label_332.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_333.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.bt_h_alm_value.setPrefix("")
-        self.bt_h_alm_value.setSuffix("")
-        self.label_338.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_339.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.at_h_alm_value.setPrefix("")
-        self.at_h_alm_value.setSuffix("")
-        self.label_324.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_325.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.ct_t2_offset_value.setPrefix("")
-        self.ct_t2_offset_value.setSuffix("")
-        self.label_360.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_361.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.at_l_alm_value.setPrefix("")
-        self.at_l_alm_value.setSuffix("")
-        self.label_326.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_327.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.ct_t1_offset_value.setPrefix("")
-        self.ct_t1_offset_value.setSuffix("")
-        self.label_358.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_359.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.bt_t1_offset_value.setPrefix("")
-        self.bt_t1_offset_value.setSuffix("")
-        self.label_344.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_345.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.bt_t2_offset_value.setPrefix("")
-        self.bt_t2_offset_value.setSuffix("")
-        self.label_346.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_347.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
         self.label_139.setText(QCoreApplication.translate("MainWindow", u"Furnace", None))
-        self.label_183.setText(QCoreApplication.translate("MainWindow", u"Temperature C", None))
+        self.label_150.setText(QCoreApplication.translate("MainWindow", u"Temperature A", None))
         self.label_173.setText(QCoreApplication.translate("MainWindow", u"Temperature B", None))
-        self.ct_sv.setPrefix("")
-        self.ct_sv.setSuffix("")
-        self.label_352.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_353.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.at_pv.setPrefix("")
-        self.at_pv.setSuffix("")
-        self.label_320.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_321.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.ct_h_alm_value.setPrefix("")
-        self.ct_h_alm_value.setSuffix("")
-        self.label_354.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_355.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.ct_pv.setPrefix("")
-        self.ct_pv.setSuffix("")
-        self.label_350.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_351.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.at_sv.setPrefix("")
-        self.at_sv.setSuffix("")
-        self.label_322.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_323.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.ct_l_alm_value.setPrefix("")
-        self.ct_l_alm_value.setSuffix("")
-        self.label_356.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_357.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.ct_t3_offset_value.setPrefix("")
-        self.ct_t3_offset_value.setSuffix("")
-        self.label_362.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_363.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.label_135.setText(QCoreApplication.translate("MainWindow", u"Offset Mid:", None))
-        self.t0_offset_value.setPrefix("")
-        self.t0_offset_value.setSuffix("")
-        self.label_364.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_365.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.t0_l_alm_value.setPrefix("")
-        self.t0_l_alm_value.setSuffix("")
-        self.label_259.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
-        self.label_260.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.label_183.setText(QCoreApplication.translate("MainWindow", u"Temperature C", None))
+        self.label_123.setText(QCoreApplication.translate("MainWindow", u"PV:", None))
         self.t0_pv.setPrefix("")
         self.t0_pv.setSuffix("")
         self.label_249.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
         self.label_250.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.at_pv.setPrefix("")
+        self.at_pv.setSuffix("")
+        self.label_320.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_321.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.bt_pv.setPrefix("")
+        self.bt_pv.setSuffix("")
+        self.label_334.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_335.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.ct_pv.setPrefix("")
+        self.ct_pv.setSuffix("")
+        self.label_350.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_351.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.label_124.setText(QCoreApplication.translate("MainWindow", u"SV:", None))
         self.t0_sv.setPrefix("")
         self.t0_sv.setSuffix("")
         self.label_251.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
         self.label_252.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.at_sv.setPrefix("")
+        self.at_sv.setSuffix("")
+        self.label_322.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_323.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.bt_sv.setPrefix("")
+        self.bt_sv.setSuffix("")
+        self.label_336.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_337.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.ct_sv.setPrefix("")
+        self.ct_sv.setSuffix("")
+        self.label_352.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_353.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.label_125.setText(QCoreApplication.translate("MainWindow", u"H.Alm Value:", None))
         self.t0_h_alm_value.setPrefix("")
         self.t0_h_alm_value.setSuffix("")
         self.label_257.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
         self.label_258.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.at_h_alm_value.setPrefix("")
+        self.at_h_alm_value.setSuffix("")
+        self.label_324.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_325.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.bt_h_alm_value.setPrefix("")
+        self.bt_h_alm_value.setSuffix("")
+        self.label_338.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_339.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.ct_h_alm_value.setPrefix("")
+        self.ct_h_alm_value.setSuffix("")
+        self.label_354.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_355.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.label_126.setText(QCoreApplication.translate("MainWindow", u"L.Alm Value:", None))
+        self.t0_l_alm_value.setPrefix("")
+        self.t0_l_alm_value.setSuffix("")
+        self.label_259.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_260.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.at_l_alm_value.setPrefix("")
+        self.at_l_alm_value.setSuffix("")
+        self.label_326.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_327.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.bt_l_alm_value.setPrefix("")
+        self.bt_l_alm_value.setSuffix("")
+        self.label_342.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_343.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.ct_l_alm_value.setPrefix("")
+        self.ct_l_alm_value.setSuffix("")
+        self.label_356.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_357.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.label_133.setText(QCoreApplication.translate("MainWindow", u"Offset Front:", None))
         self.at_t1_offset_value.setPrefix("")
         self.at_t1_offset_value.setSuffix("")
         self.label_328.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
         self.label_329.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.bt_t1_offset_value.setPrefix("")
+        self.bt_t1_offset_value.setSuffix("")
+        self.label_344.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_345.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.ct_t1_offset_value.setPrefix("")
+        self.ct_t1_offset_value.setSuffix("")
+        self.label_358.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_359.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.label_135.setText(QCoreApplication.translate("MainWindow", u"Offset Mid:", None))
         self.at_t2_offset_value.setPrefix("")
         self.at_t2_offset_value.setSuffix("")
         self.label_330.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
         self.label_331.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
-        self.label_133.setText(QCoreApplication.translate("MainWindow", u"Offset Front:", None))
+        self.bt_t2_offset_value.setPrefix("")
+        self.bt_t2_offset_value.setSuffix("")
+        self.label_346.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_347.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.ct_t2_offset_value.setPrefix("")
+        self.ct_t2_offset_value.setSuffix("")
+        self.label_360.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_361.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
         self.label_134.setText(QCoreApplication.translate("MainWindow", u"Offset End:", None))
+        self.at_t3_offset_value.setPrefix("")
+        self.at_t3_offset_value.setSuffix("")
+        self.label_332.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_333.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.bt_t3_offset_value.setPrefix("")
+        self.bt_t3_offset_value.setSuffix("")
+        self.label_348.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_349.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.ct_t3_offset_value.setPrefix("")
+        self.ct_t3_offset_value.setSuffix("")
+        self.label_362.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_363.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.label_127.setText(QCoreApplication.translate("MainWindow", u"Air Heater PV: ", None))
+        self.at_tube_pv.setPrefix("")
+        self.at_tube_pv.setSuffix("")
+        self.label_341.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_367.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.bt_tube_pv.setPrefix("")
+        self.bt_tube_pv.setSuffix("")
+        self.label_370.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_371.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.ct_tube_pv.setPrefix("")
+        self.ct_tube_pv.setSuffix("")
+        self.label_374.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_375.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.label_128.setText(QCoreApplication.translate("MainWindow", u"Air Heater SV: ", None))
+        self.at_tube_sv.setPrefix("")
+        self.at_tube_sv.setSuffix("")
+        self.label_368.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_369.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.bt_tube_sv.setPrefix("")
+        self.bt_tube_sv.setSuffix("")
+        self.label_372.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_373.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.ct_tube_sv.setPrefix("")
+        self.ct_tube_sv.setSuffix("")
+        self.label_376.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_377.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
         self.heat_on_btn_t0.setText(QCoreApplication.translate("MainWindow", u" Heating T0", None))
         self.heat_off_btn_t0.setText(QCoreApplication.translate("MainWindow", u" Stopping T0", None))
+        self.t0_offset_value.setPrefix("")
+        self.t0_offset_value.setSuffix("")
+        self.label_364.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
+        self.label_365.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
 #if QT_CONFIG(tooltip)
         self.plc_io_btn.setToolTip(QCoreApplication.translate("MainWindow", u"H\u00ea s\u1edd l\u00f4", None))
 #endif // QT_CONFIG(tooltip)
@@ -11137,10 +11985,9 @@ class Ui_MainWindow(object):
         self.connection_group.setTitle(QCoreApplication.translate("MainWindow", u"Connection Settings", None))
         self.read_plc_label.setText(QCoreApplication.translate("MainWindow", u" PLC Read:", None))
         self.write_plc_label.setText(QCoreApplication.translate("MainWindow", u" PLC Write:", None))
-        self.table_write_cycle.setSuffix(QCoreApplication.translate("MainWindow", u" s", None))
-        self.write_table_label.setText(QCoreApplication.translate("MainWindow", u" History Cycle:", None))
-        self.total_cycle_label_c.setText(QCoreApplication.translate("MainWindow", u" Total Test Time C:", None))
-        self.total_cycle_label_b.setText(QCoreApplication.translate("MainWindow", u" Total Test Time B:", None))
+        self.total_cycle_label_c.setText(QCoreApplication.translate("MainWindow", u" Total Count C:", None))
+        self.total_cycle_label_b.setText(QCoreApplication.translate("MainWindow", u" Total Count B:", None))
+        self.total_cycle_label_a.setText(QCoreApplication.translate("MainWindow", u" Total Count A:", None))
         self.cycle_c_displ_3.setSuffix("")
         self.cycle_c_displ_3.setPrefix("")
         self.reset_cycle_c_btn.setText("")
@@ -11149,16 +11996,30 @@ class Ui_MainWindow(object):
         self.reset_cycle_b_btn.setText("")
         self.pushButton_4.setText(QCoreApplication.translate("MainWindow", u"Online", None))
         self.pushButton_21.setText(QCoreApplication.translate("MainWindow", u"Offline", None))
-        self.pushButton_24.setText(QCoreApplication.translate("MainWindow", u"Try Connecting...", None))
+        self.pushButton_24.setText(QCoreApplication.translate("MainWindow", u"Reconnecting", None))
         self.read_time_input.setSuffix(QCoreApplication.translate("MainWindow", u" ms", None))
-        self.pushButton_6.setText(QCoreApplication.translate("MainWindow", u"Online", None))
-        self.pushButton_23.setText(QCoreApplication.translate("MainWindow", u"Offline", None))
-        self.pushButton_22.setText(QCoreApplication.translate("MainWindow", u"Try Connecting...", None))
-        self.write_time_input.setSuffix(QCoreApplication.translate("MainWindow", u" ms", None))
         self.cycle_a_displ_3.setSuffix("")
         self.cycle_a_displ_3.setPrefix("")
         self.reset_cycle_a_btn.setText("")
-        self.total_cycle_label_a.setText(QCoreApplication.translate("MainWindow", u" Total Test Time A:", None))
+        self.pushButton_6.setText(QCoreApplication.translate("MainWindow", u"Online", None))
+        self.pushButton_23.setText(QCoreApplication.translate("MainWindow", u"Offline", None))
+        self.pushButton_22.setText(QCoreApplication.translate("MainWindow", u"Reconnecting", None))
+        self.write_time_input.setSuffix(QCoreApplication.translate("MainWindow", u" ms", None))
+        self.table_write_cycle.setSuffix(QCoreApplication.translate("MainWindow", u" s", None))
+        self.write_table_label.setText(QCoreApplication.translate("MainWindow", u" History:", None))
+        self.connection_group_2.setTitle(QCoreApplication.translate("MainWindow", u"	System Runtime", None))
+        self.total_run_time_lbl.setText(QCoreApplication.translate("MainWindow", u" Total Run Time:", None))
+        self.heat_up_time_lbl.setText(QCoreApplication.translate("MainWindow", u" Heat Up Time:", None))
+        self.total_run_time_val.setText(QCoreApplication.translate("MainWindow", u"0 h 00 m", None))
+        self.since_start_time_lbl.setText(QCoreApplication.translate("MainWindow", u" Cur.Run Time:", None))
+        self.heat_up_time_val.setText(QCoreApplication.translate("MainWindow", u"00:00:00", None))
+        self.since_start_time_val.setText(QCoreApplication.translate("MainWindow", u"00:00:00", None))
+        self.a_heat_up_time_lbl.setText(QCoreApplication.translate("MainWindow", u" A Heat Up Time:", None))
+        self.b_heat_up_time_lbl.setText(QCoreApplication.translate("MainWindow", u" B Heat Up Time:", None))
+        self.a_heat_up_time_val.setText(QCoreApplication.translate("MainWindow", u"00:00:00", None))
+        self.b_heat_up_time_val.setText(QCoreApplication.translate("MainWindow", u"00:00:00", None))
+        self.c_heat_up_time_lbl.setText(QCoreApplication.translate("MainWindow", u" C Heat Up Time:", None))
+        self.c_heat_up_time_val.setText(QCoreApplication.translate("MainWindow", u"00:00:00", None))
         self.i_o_group_2.setTitle(QCoreApplication.translate("MainWindow", u"Communication", None))
         self.db_file_path_edit.setText("")
         self.cmd_btn.setText("")

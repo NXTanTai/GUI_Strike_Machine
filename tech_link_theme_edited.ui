@@ -107,7 +107,7 @@ QComboBox QAbstractItemView {
      <height>16777215</height>
     </size>
    </property>
-   <layout class="QVBoxLayout" name="verticalLayout" stretch="1,1">
+   <layout class="QVBoxLayout" name="verticalLayout" stretch="1,0">
     <property name="spacing">
      <number>2</number>
     </property>
@@ -910,7 +910,7 @@ QPushButton:pressed{
            <item>
             <widget class="QStackedWidget" name="stackedWidget_2">
              <property name="currentIndex">
-              <number>1</number>
+              <number>0</number>
              </property>
              <widget class="QWidget" name="temp_press_page">
               <layout class="QVBoxLayout" name="verticalLayout_12" stretch="0,0">
@@ -17861,7 +17861,7 @@ QFrame:hover {
                  <item>
                   <widget class="QStackedWidget" name="stackedWidget_3">
                    <property name="currentIndex">
-                    <number>0</number>
+                    <number>1</number>
                    </property>
                    <widget class="QWidget" name="connection_page">
                     <layout class="QVBoxLayout" name="verticalLayout_27">
@@ -20251,7 +20251,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (1).png</normaloff>:/Icons/record-button (1).png</iconset>
+                                      <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -20407,7 +20407,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (1).png</normaloff>:/Icons/record-button (1).png</iconset>
+                                      <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -20517,7 +20517,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (1).png</normaloff>:/Icons/record-button (1).png</iconset>
+                                      <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -20627,7 +20627,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (1).png</normaloff>:/Icons/record-button (1).png</iconset>
+                                      <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -20783,7 +20783,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (1).png</normaloff>:/Icons/record-button (1).png</iconset>
+                                      <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -20907,7 +20907,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (1).png</normaloff>:/Icons/record-button (1).png</iconset>
+                                      <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -21063,7 +21063,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (1).png</normaloff>:/Icons/record-button (1).png</iconset>
+                                      <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -21247,7 +21247,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (1).png</normaloff>:/Icons/record-button (1).png</iconset>
+                                      <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -21487,7 +21487,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (1).png</normaloff>:/Icons/record-button (1).png</iconset>
+                                      <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -21685,7 +21685,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (1).png</normaloff>:/Icons/record-button (1).png</iconset>
+                                      <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -21795,7 +21795,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (1).png</normaloff>:/Icons/record-button (1).png</iconset>
+                                      <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -21965,7 +21965,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (1).png</normaloff>:/Icons/record-button (1).png</iconset>
+                                      <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -22075,7 +22075,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (1).png</normaloff>:/Icons/record-button (1).png</iconset>
+                                      <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>

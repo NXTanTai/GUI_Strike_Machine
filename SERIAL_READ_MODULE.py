@@ -154,6 +154,12 @@ class HYFWSerialRead(QObject):
         self._last_error_log_time: float = 0.0
         self._last_scan_log_time:  float = 0.0
 
+        # Đọc gộp toàn bộ REALTIME_REGISTERS bằng 1 lệnh Modbus.
+        # None = chưa thử, True = thiết bị hỗ trợ, False = không hỗ trợ → đọc từng thanh ghi
+        self._block_ok: Optional[bool] = None
+        self._block_start = min(c["address"] for c in REALTIME_REGISTERS.values())
+        self._block_count = max(c["address"] + c["count"] for c in REALTIME_REGISTERS.values()) - self._block_start
+
     def _init_logger(self):
         if not self.folder:
             self.logger = None
@@ -451,7 +457,60 @@ class HYFWSerialRead(QObject):
         if result.isError():
             raise ModbusException(f"Loi ghi thanh ghi @{address}: {result}")
 
+    def _decode(self, cfg: dict, raw: int) -> float:
+        if cfg["signed"]:
+            raw = decode_i16(raw)
+        value = raw / cfg["scale"]
+        if self._apply_ct and cfg.get("apply_ct", False):
+            value *= self._ct_ratio
+        return value
+
     def _read_all(self) -> dict:
+        """
+        Đọc toàn bộ REALTIME_REGISTERS.
+
+        Ưu tiên đọc gộp 1 lệnh (4096..4126, ~31 thanh ghi): ở 9600 baud mất
+        ~100 ms thay vì ~0.5-0.8 s khi gửi 11 lệnh riêng lẻ. Nếu thiết bị
+        không cho đọc vắt qua vùng địa chỉ trống thì tự chuyển về đọc từng
+        thanh ghi như cũ.
+        """
+        if self._block_ok is not False:
+            try:
+                regs = self._read_input_registers(self._block_start, self._block_count)
+                if len(regs) < self._block_count:
+                    raise ModbusException(f"Thiếu dữ liệu: nhận {len(regs)}/{self._block_count} thanh ghi")
+                data = {
+                    name: self._decode(cfg, regs[cfg["address"] - self._block_start])
+                    for name, cfg in REALTIME_REGISTERS.items()
+                }
+                if self._block_ok is None and self.logger:
+                    self.logger.info(
+                        f"[SERIAL READ {self._name_module}]: Đọc gộp %d thanh ghi @%d OK",
+                        self._block_count, self._block_start,
+                    )
+                self._block_ok = True
+                return data
+            except Exception as exc:
+                if self._block_ok:
+                    # Đọc gộp vốn chạy tốt → đây là lỗi đường truyền/mất thiết bị.
+                    # Báo lỗi ngay để reconnect, không thử 11 lệnh lẻ (mỗi lệnh chờ timeout).
+                    raise
+                # Chưa từng đọc gộp OK → thử đọc từng thanh ghi. Nếu cách này đọc
+                # được thì thiết bị không hỗ trợ đọc gộp; nếu cũng lỗi hết
+                # (thiết bị tắt/mất kết nối) thì _read_each raise, giữ _block_ok = None
+                # để lần kết nối sau thử đọc gộp lại.
+                data = self._read_each()
+                self._block_ok = False
+                if self.logger:
+                    self.logger.warning(
+                        f"[SERIAL READ {self._name_module}]: Không đọc gộp được (%s) "
+                        f"-> chuyển sang đọc từng thanh ghi", exc,
+                    )
+                return data
+
+        return self._read_each()
+
+    def _read_each(self) -> dict:
         data: dict[str, Any] = {}
         fail_count = 0
         total = len(REALTIME_REGISTERS)
@@ -461,15 +520,7 @@ class HYFWSerialRead(QObject):
                 return data
             try:
                 regs = self._read_input_registers(cfg["address"], cfg["count"])
-                raw = regs[0]
-                if cfg["signed"]:
-                    raw = decode_i16(raw)
-
-                value = raw / cfg["scale"]
-                if self._apply_ct and cfg.get("apply_ct", False):
-                    value *= self._ct_ratio
-
-                data[name] = value
+                data[name] = self._decode(cfg, regs[0])
             except Exception as exc:
                 data[name] = None
                 fail_count += 1
