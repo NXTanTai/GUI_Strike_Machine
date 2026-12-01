@@ -126,7 +126,7 @@ QComboBox QAbstractItemView {
     <item>
      <widget class="QFrame" name="header_frame">
       <property name="sizePolicy">
-       <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+       <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
         <horstretch>0</horstretch>
         <verstretch>0</verstretch>
        </sizepolicy>
@@ -910,9 +910,15 @@ QPushButton:pressed{
            <item>
             <widget class="QStackedWidget" name="stackedWidget_2">
              <property name="currentIndex">
-              <number>0</number>
+              <number>1</number>
              </property>
              <widget class="QWidget" name="temp_press_page">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <layout class="QVBoxLayout" name="verticalLayout_12" stretch="0,0">
                <property name="spacing">
                 <number>5</number>
@@ -1288,7 +1294,7 @@ QPushButton:hover {
                          </widget>
                         </item>
                         <item>
-                         <widget class="QPushButton" name="new_data_btn">
+                         <widget class="QPushButton" name="setup_step_btn">
                           <property name="sizePolicy">
                            <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
                             <horstretch>0</horstretch>
@@ -1304,7 +1310,7 @@ QPushButton:hover {
                            </font>
                           </property>
                           <property name="text">
-                           <string> Import Data</string>
+                           <string> Setup Step</string>
                           </property>
                           <property name="icon">
                            <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
@@ -2456,7 +2462,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -2517,7 +2523,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -2641,7 +2647,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -2702,7 +2708,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -2826,7 +2832,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -2887,7 +2893,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -3571,7 +3577,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -3632,7 +3638,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -3756,7 +3762,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -3817,7 +3823,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -4065,7 +4071,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -4126,7 +4132,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -4545,7 +4551,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -4606,7 +4612,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -4730,7 +4736,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -4791,7 +4797,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -5106,7 +5112,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -5167,7 +5173,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -5338,7 +5344,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -5399,7 +5405,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -6423,7 +6429,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -6484,7 +6490,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -6608,7 +6614,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -6669,7 +6675,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -6793,7 +6799,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -6854,7 +6860,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -7025,7 +7031,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -7086,7 +7092,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -7210,7 +7216,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -7271,7 +7277,7 @@ QSpinBox
                                      <string/>
                                     </property>
                                     <property name="decimals">
-                                     <number>1</number>
+                                     <number>2</number>
                                     </property>
                                     <property name="maximum">
                                      <double>999.000000000000000</double>
@@ -10693,7 +10699,7 @@ border-radius: 15px;</string>
                        <number>0</number>
                       </property>
                       <property name="topMargin">
-                       <number>5</number>
+                       <number>0</number>
                       </property>
                       <property name="rightMargin">
                        <number>0</number>
@@ -17668,7 +17674,1026 @@ QSpinBox
                </item>
               </layout>
              </widget>
+             <widget class="QWidget" name="step_setting_page">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_29">
+               <property name="spacing">
+                <number>0</number>
+               </property>
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <item>
+                <widget class="QWidget" name="step_setting_widget" native="true">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>0</height>
+                  </size>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">QWidget#step_setting_widget {
+    background-color: white;
+    border-left: 4px solid rgb(22, 93, 200);
+    border-radius: 6px;
+}</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="verticalLayout_32">
+                  <property name="spacing">
+                   <number>2</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>0</number>
+                  </property>
+                  <item>
+                   <layout class="QVBoxLayout" name="verticalLayout_31" stretch="0,1,0">
+                    <property name="leftMargin">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <layout class="QHBoxLayout" name="horizontalLayout_64">
+                      <property name="spacing">
+                       <number>10</number>
+                      </property>
+                      <property name="leftMargin">
+                       <number>5</number>
+                      </property>
+                      <property name="topMargin">
+                       <number>5</number>
+                      </property>
+                      <property name="rightMargin">
+                       <number>5</number>
+                      </property>
+                      <property name="bottomMargin">
+                       <number>5</number>
+                      </property>
+                      <item>
+                       <layout class="QHBoxLayout" name="horizontalLayout_67" stretch="0,0">
+                        <item>
+                         <widget class="QLabel" name="step_cycle_lbl">
+                          <property name="sizePolicy">
+                           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                           </sizepolicy>
+                          </property>
+                          <property name="font">
+                           <font>
+                            <pointsize>-1</pointsize>
+                            <weight>75</weight>
+                            <bold>true</bold>
+                           </font>
+                          </property>
+                          <property name="styleSheet">
+                           <string notr="true">font-size: 18px;
+font-weight: 600;
+color: #1E293B;
+margin-top: 5px;
+margin-bottom: 5px;
+border: none;</string>
+                          </property>
+                          <property name="text">
+                           <string>Step Cycle:</string>
+                          </property>
+                          <property name="alignment">
+                           <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="QSpinBox" name="step_cycle_val">
+                          <property name="sizePolicy">
+                           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                           </sizepolicy>
+                          </property>
+                          <property name="font">
+                           <font>
+                            <family>Segoe UI</family>
+                            <pointsize>11</pointsize>
+                            <weight>75</weight>
+                            <bold>true</bold>
+                           </font>
+                          </property>
+                          <property name="styleSheet">
+                           <string notr="true">QSpinBox{
+	border: none;
+	border-radius: 10px;
+}
+QSpinBox:hover{
+    border: 2px solid #43A047;
+}</string>
+                          </property>
+                          <property name="alignment">
+                           <set>Qt::AlignCenter</set>
+                          </property>
+                          <property name="buttonSymbols">
+                           <enum>QAbstractSpinBox::NoButtons</enum>
+                          </property>
+                          <property name="suffix">
+                           <string/>
+                          </property>
+                          <property name="minimum">
+                           <number>0</number>
+                          </property>
+                          <property name="maximum">
+                           <number>9999999</number>
+                          </property>
+                          <property name="value">
+                           <number>100000</number>
+                          </property>
+                         </widget>
+                        </item>
+                       </layout>
+                      </item>
+                      <item>
+                       <widget class="Line" name="line_42">
+                        <property name="styleSheet">
+                         <string notr="true">border: 1px solid rgb(22, 93, 200)</string>
+                        </property>
+                        <property name="orientation">
+                         <enum>Qt::Vertical</enum>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <layout class="QHBoxLayout" name="horizontalLayout_66" stretch="0,0">
+                        <item>
+                         <widget class="QLabel" name="group_select_lbl">
+                          <property name="sizePolicy">
+                           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                           </sizepolicy>
+                          </property>
+                          <property name="styleSheet">
+                           <string notr="true">font-size: 18px;
+font-weight: 600;
+color: #1E293B;
+margin-top: 5px;
+margin-bottom: 5px;
+border: none;</string>
+                          </property>
+                          <property name="text">
+                           <string>Group:</string>
+                          </property>
+                          <property name="alignment">
+                           <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <layout class="QHBoxLayout" name="horizontalLayout_69">
+                          <property name="spacing">
+                           <number>8</number>
+                          </property>
+                          <item>
+                           <widget class="QPushButton" name="a_select_btn">
+                            <property name="sizePolicy">
+                             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                              <horstretch>0</horstretch>
+                              <verstretch>0</verstretch>
+                             </sizepolicy>
+                            </property>
+                            <property name="font">
+                             <font>
+                              <family>Segoe UI</family>
+                              <pointsize>10</pointsize>
+                              <weight>75</weight>
+                              <bold>true</bold>
+                             </font>
+                            </property>
+                            <property name="styleSheet">
+                             <string notr="true">QPushButton {
+    background-color: white;
+    color: #0B7EC8;
+    border: 1px solid #0B7EC8;
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+QPushButton:hover {
+    background-color: #F0F9FF;
+}
+QPushButton:pressed {
+    background-color: #E0F2FE;
+}
+QPushButton:checked {
+    background-color: rgb(71, 213, 0);
+	color: rgb(255, 255, 255);
+}</string>
+                            </property>
+                            <property name="text">
+                             <string>A</string>
+                            </property>
+                            <property name="checkable">
+                             <bool>true</bool>
+                            </property>
+                            <property name="checked">
+                             <bool>false</bool>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QPushButton" name="b_select_btn">
+                            <property name="sizePolicy">
+                             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                              <horstretch>0</horstretch>
+                              <verstretch>0</verstretch>
+                             </sizepolicy>
+                            </property>
+                            <property name="font">
+                             <font>
+                              <family>Segoe UI</family>
+                              <pointsize>10</pointsize>
+                              <weight>75</weight>
+                              <bold>true</bold>
+                             </font>
+                            </property>
+                            <property name="styleSheet">
+                             <string notr="true">QPushButton {
+    background-color: white;
+    color: #0B7EC8;
+    border: 1px solid #0B7EC8;
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+QPushButton:hover {
+    background-color: #F0F9FF;
+}
+QPushButton:pressed {
+    background-color: #E0F2FE;
+}
+QPushButton:checked {
+    background-color: rgb(71, 213, 0);
+	color: rgb(255, 255, 255);
+}</string>
+                            </property>
+                            <property name="text">
+                             <string>B</string>
+                            </property>
+                            <property name="checkable">
+                             <bool>true</bool>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QPushButton" name="c_select_btn">
+                            <property name="sizePolicy">
+                             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                              <horstretch>0</horstretch>
+                              <verstretch>0</verstretch>
+                             </sizepolicy>
+                            </property>
+                            <property name="font">
+                             <font>
+                              <family>Segoe UI</family>
+                              <pointsize>10</pointsize>
+                              <weight>75</weight>
+                              <bold>true</bold>
+                             </font>
+                            </property>
+                            <property name="styleSheet">
+                             <string notr="true">QPushButton {
+    background-color: white;
+    color: #0B7EC8;
+    border: 1px solid #0B7EC8;
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+QPushButton:hover {
+    background-color: #F0F9FF;
+}
+QPushButton:pressed {
+    background-color: #E0F2FE;
+}
+QPushButton:checked {
+    background-color: rgb(71, 213, 0);
+	color: rgb(255, 255, 255);
+}</string>
+                            </property>
+                            <property name="text">
+                             <string>C</string>
+                            </property>
+                            <property name="checkable">
+                             <bool>false</bool>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </item>
+                       </layout>
+                      </item>
+                      <item>
+                       <widget class="Line" name="line_48">
+                        <property name="styleSheet">
+                         <string notr="true">border: 1px solid rgb(22, 93, 200)</string>
+                        </property>
+                        <property name="orientation">
+                         <enum>Qt::Vertical</enum>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QWidget" name="box_selection_layout" native="true">
+                        <layout class="QHBoxLayout" name="horizontalLayout_65">
+                         <property name="leftMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="topMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="rightMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="bottomMargin">
+                          <number>0</number>
+                         </property>
+                         <item>
+                          <layout class="QHBoxLayout" name="horizontalLayout_70" stretch="1,1,1">
+                           <property name="spacing">
+                            <number>8</number>
+                           </property>
+                           <item>
+                            <widget class="QPushButton" name="reset_data_btn">
+                             <property name="sizePolicy">
+                              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                               <horstretch>0</horstretch>
+                               <verstretch>0</verstretch>
+                              </sizepolicy>
+                             </property>
+                             <property name="font">
+                              <font>
+                               <family>Segoe UI</family>
+                               <pointsize>10</pointsize>
+                               <weight>75</weight>
+                               <bold>true</bold>
+                              </font>
+                             </property>
+                             <property name="styleSheet">
+                              <string notr="true">QPushButton {
+    background-color: #0B7EC8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+QPushButton:hover {
+    background-color: #0968A3;
+}
+QPushButton:pressed {
+    background-color: #085A91;
+}
+QPushButton:disabled {
+    background-color: #94A3B8;
+    color: #CBD5E1;
+}</string>
+                             </property>
+                             <property name="inputMethodHints">
+                              <set>Qt::ImhNone</set>
+                             </property>
+                             <property name="text">
+                              <string>Clear</string>
+                             </property>
+                             <property name="icon">
+                              <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                               <normaloff>:/Icons/eraser_normal.png</normaloff>:/Icons/eraser_normal.png</iconset>
+                             </property>
+                             <property name="iconSize">
+                              <size>
+                               <width>24</width>
+                               <height>24</height>
+                              </size>
+                             </property>
+                            </widget>
+                           </item>
+                           <item>
+                            <widget class="QPushButton" name="add_step_btn">
+                             <property name="sizePolicy">
+                              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                               <horstretch>0</horstretch>
+                               <verstretch>0</verstretch>
+                              </sizepolicy>
+                             </property>
+                             <property name="font">
+                              <font>
+                               <family>Segoe UI</family>
+                               <pointsize>10</pointsize>
+                               <weight>75</weight>
+                               <bold>true</bold>
+                              </font>
+                             </property>
+                             <property name="styleSheet">
+                              <string notr="true">QPushButton {
+    background-color: #0B7EC8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+QPushButton:hover {
+    background-color: #0968A3;
+}
+QPushButton:pressed {
+    background-color: #085A91;
+}
+QPushButton:disabled {
+    background-color: #94A3B8;
+    color: #CBD5E1;
+}</string>
+                             </property>
+                             <property name="text">
+                              <string> Add</string>
+                             </property>
+                             <property name="icon">
+                              <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                               <normaloff>:/Icons/add.png</normaloff>:/Icons/add.png</iconset>
+                             </property>
+                             <property name="iconSize">
+                              <size>
+                               <width>24</width>
+                               <height>24</height>
+                              </size>
+                             </property>
+                            </widget>
+                           </item>
+                           <item>
+                            <widget class="QPushButton" name="remove_step_btn">
+                             <property name="sizePolicy">
+                              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                               <horstretch>0</horstretch>
+                               <verstretch>0</verstretch>
+                              </sizepolicy>
+                             </property>
+                             <property name="font">
+                              <font>
+                               <family>Segoe UI</family>
+                               <pointsize>10</pointsize>
+                               <weight>75</weight>
+                               <bold>true</bold>
+                              </font>
+                             </property>
+                             <property name="styleSheet">
+                              <string notr="true">QPushButton {
+    background-color: #0B7EC8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+QPushButton:hover {
+    background-color: #0968A3;
+}
+QPushButton:pressed {
+    background-color: #085A91;
+}
+QPushButton:disabled {
+    background-color: #94A3B8;
+    color: #CBD5E1;
+}</string>
+                             </property>
+                             <property name="text">
+                              <string> Remove</string>
+                             </property>
+                             <property name="icon">
+                              <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                               <normaloff>:/Icons/minus.png</normaloff>:/Icons/minus.png</iconset>
+                             </property>
+                             <property name="iconSize">
+                              <size>
+                               <width>24</width>
+                               <height>24</height>
+                              </size>
+                             </property>
+                            </widget>
+                           </item>
+                          </layout>
+                         </item>
+                        </layout>
+                       </widget>
+                      </item>
+                     </layout>
+                    </item>
+                    <item>
+                     <widget class="QTableWidget" name="list_step">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="palette">
+                       <palette>
+                        <active>
+                         <colorrole role="WindowText">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>51</red>
+                            <green>65</green>
+                            <blue>85</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="Button">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>255</red>
+                            <green>255</green>
+                            <blue>255</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="Text">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>51</red>
+                            <green>65</green>
+                            <blue>85</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="ButtonText">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>51</red>
+                            <green>65</green>
+                            <blue>85</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="Base">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>255</red>
+                            <green>255</green>
+                            <blue>255</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="Window">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>255</red>
+                            <green>255</green>
+                            <blue>255</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="Highlight">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>219</red>
+                            <green>234</green>
+                            <blue>254</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="HighlightedText">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>30</red>
+                            <green>64</green>
+                            <blue>175</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                        </active>
+                        <inactive>
+                         <colorrole role="WindowText">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>51</red>
+                            <green>65</green>
+                            <blue>85</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="Button">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>255</red>
+                            <green>255</green>
+                            <blue>255</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="Text">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>51</red>
+                            <green>65</green>
+                            <blue>85</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="ButtonText">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>51</red>
+                            <green>65</green>
+                            <blue>85</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="Base">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>255</red>
+                            <green>255</green>
+                            <blue>255</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="Window">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>255</red>
+                            <green>255</green>
+                            <blue>255</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="Highlight">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>219</red>
+                            <green>234</green>
+                            <blue>254</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="HighlightedText">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>30</red>
+                            <green>64</green>
+                            <blue>175</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                        </inactive>
+                        <disabled>
+                         <colorrole role="WindowText">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>51</red>
+                            <green>65</green>
+                            <blue>85</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="Button">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>255</red>
+                            <green>255</green>
+                            <blue>255</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="Text">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>51</red>
+                            <green>65</green>
+                            <blue>85</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="ButtonText">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>51</red>
+                            <green>65</green>
+                            <blue>85</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="Base">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>255</red>
+                            <green>255</green>
+                            <blue>255</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="Window">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>255</red>
+                            <green>255</green>
+                            <blue>255</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="Highlight">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>219</red>
+                            <green>234</green>
+                            <blue>254</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                         <colorrole role="HighlightedText">
+                          <brush brushstyle="SolidPattern">
+                           <color alpha="255">
+                            <red>30</red>
+                            <green>64</green>
+                            <blue>175</blue>
+                           </color>
+                          </brush>
+                         </colorrole>
+                        </disabled>
+                       </palette>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">QTableWidget {
+    background-color: #ffffff; border: 1px solid #BFC8D3; border-radius: 8px;
+    gridline-color: #BFC8D3; color: #334155;
+    selection-background-color: #dbeafe; selection-color: #1e40af; outline: none;
+}
+QTableWidget::item { padding: 4px 6px; border-bottom: 1px solid #f1f5f9; }
+QTableWidget::item:selected { background-color: #dbeafe; color: #1e40af; }
+QTableWidget::item:hover { background-color: rgb(222, 225, 226); }
+QHeaderView::section {
+    background-color: #f8fafc; color: #1e40af; font-family: &quot;Segoe UI&quot;;
+    font-size: 16px; font-weight: 700; letter-spacing: 1.5px;
+    padding: 4px 6px; border: none; border-bottom: 2px solid #3b82f6;
+    border-right: 1px solid #e2e8f0;
+}
+QHeaderView::section:last { border-right: none; }
+QScrollBar:vertical { background: #f8fafc; width: 15px; border-radius: 4px; }
+QScrollBar::handle:vertical { background: #cbd5e1; border-radius: 4px; min-height: 24px; }
+QScrollBar::handle:vertical:hover { background: #94a3b8; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; }
+QScrollBar:horizontal { background: #f8fafc; height: 15px; border-radius: 4px; }
+QScrollBar::handle:horizontal { background: #cbd5e1; border-radius: 4px; min-width: 24px; }
+QScrollBar::handle:horizontal:hover { background: #94a3b8; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }</string>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::NoFrame</enum>
+                      </property>
+                      <property name="verticalScrollBarPolicy">
+                       <enum>Qt::ScrollBarAlwaysOn</enum>
+                      </property>
+                      <property name="sizeAdjustPolicy">
+                       <enum>QAbstractScrollArea::AdjustToContents</enum>
+                      </property>
+                      <property name="editTriggers">
+                       <set>QAbstractItemView::DoubleClicked</set>
+                      </property>
+                      <property name="alternatingRowColors">
+                       <bool>false</bool>
+                      </property>
+                      <property name="selectionMode">
+                       <enum>QAbstractItemView::NoSelection</enum>
+                      </property>
+                      <property name="selectionBehavior">
+                       <enum>QAbstractItemView::SelectRows</enum>
+                      </property>
+                      <property name="showGrid">
+                       <bool>true</bool>
+                      </property>
+                      <property name="gridStyle">
+                       <enum>Qt::SolidLine</enum>
+                      </property>
+                      <property name="sortingEnabled">
+                       <bool>false</bool>
+                      </property>
+                      <property name="rowCount">
+                       <number>0</number>
+                      </property>
+                      <attribute name="horizontalHeaderVisible">
+                       <bool>true</bool>
+                      </attribute>
+                      <attribute name="horizontalHeaderCascadingSectionResizes">
+                       <bool>false</bool>
+                      </attribute>
+                      <attribute name="horizontalHeaderDefaultSectionSize">
+                       <number>150</number>
+                      </attribute>
+                      <attribute name="horizontalHeaderStretchLastSection">
+                       <bool>true</bool>
+                      </attribute>
+                      <attribute name="verticalHeaderVisible">
+                       <bool>false</bool>
+                      </attribute>
+                      <attribute name="verticalHeaderCascadingSectionResizes">
+                       <bool>false</bool>
+                      </attribute>
+                      <attribute name="verticalHeaderDefaultSectionSize">
+                       <number>40</number>
+                      </attribute>
+                      <attribute name="verticalHeaderHighlightSections">
+                       <bool>true</bool>
+                      </attribute>
+                      <attribute name="verticalHeaderMinimumSectionSize">
+                       <number>30</number>
+                      </attribute>
+                      <attribute name="verticalHeaderStretchLastSection">
+                       <bool>false</bool>
+                      </attribute>
+                      <column>
+                       <property name="text">
+                        <string notr="true">Step Num.</string>
+                       </property>
+                       <property name="toolTip">
+                        <string notr="true"/>
+                       </property>
+                       <property name="whatsThis">
+                        <string notr="true"/>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string notr="true">Group Name.</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string>Start Cycle.</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string notr="true">Temp Value.</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string notr="true">Pressure Value.</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string>A.Fill Time.</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string>A.Hold Time.</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string>A.Bleed Time.</string>
+                       </property>
+                      </column>
+                     </widget>
+                    </item>
+                    <item>
+                     <layout class="QHBoxLayout" name="horizontalLayout_68">
+                      <property name="spacing">
+                       <number>8</number>
+                      </property>
+                      <property name="leftMargin">
+                       <number>5</number>
+                      </property>
+                      <property name="rightMargin">
+                       <number>5</number>
+                      </property>
+                      <property name="bottomMargin">
+                       <number>5</number>
+                      </property>
+                      <item>
+                       <widget class="QPushButton" name="return_page_btn">
+                        <property name="sizePolicy">
+                         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                         </sizepolicy>
+                        </property>
+                        <property name="font">
+                         <font>
+                          <family>Segoe UI</family>
+                          <pointsize>13</pointsize>
+                          <weight>75</weight>
+                          <bold>true</bold>
+                         </font>
+                        </property>
+                        <property name="styleSheet">
+                         <string notr="true">QPushButton {
+    background-color: #0B7EC8;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+QPushButton:hover {
+    background-color: #0968A3;
+}
+QPushButton:pressed {
+    background-color: #085A91;
+}
+QPushButton:disabled {
+    background-color: #94A3B8;
+    color: #CBD5E1;
+}</string>
+                        </property>
+                        <property name="text">
+                         <string> Monitor Page</string>
+                        </property>
+                        <property name="icon">
+                         <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                          <normaloff>:/Icons/arrow.png</normaloff>:/Icons/arrow.png</iconset>
+                        </property>
+                        <property name="iconSize">
+                         <size>
+                          <width>25</width>
+                          <height>25</height>
+                         </size>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QPushButton" name="save_step_btn">
+                        <property name="sizePolicy">
+                         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                         </sizepolicy>
+                        </property>
+                        <property name="font">
+                         <font>
+                          <family>Segoe UI</family>
+                          <pointsize>13</pointsize>
+                          <weight>75</weight>
+                          <bold>true</bold>
+                         </font>
+                        </property>
+                        <property name="styleSheet">
+                         <string notr="true">QPushButton {
+    background-color: #0B7EC8;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+QPushButton:hover {
+    background-color: #0968A3;
+}
+QPushButton:pressed {
+    background-color: #085A91;
+}
+QPushButton:disabled {
+    background-color: #94A3B8;
+    color: #CBD5E1;
+}</string>
+                        </property>
+                        <property name="text">
+                         <string> Save</string>
+                        </property>
+                        <property name="icon">
+                         <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                          <normaloff>:/Icons/folder-upload.png</normaloff>:/Icons/folder-upload.png</iconset>
+                        </property>
+                        <property name="iconSize">
+                         <size>
+                          <width>25</width>
+                          <height>25</height>
+                         </size>
+                        </property>
+                       </widget>
+                      </item>
+                     </layout>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+              </layout>
+             </widget>
              <widget class="QWidget" name="menu_page">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="styleSheet">
                <string notr="true">QFrame {	
 	background: #E6F1FA;
@@ -17843,6 +18868,12 @@ QFrame:hover {
               </layout>
              </widget>
              <widget class="QWidget" name="device_page">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <layout class="QVBoxLayout" name="verticalLayout_5">
                <property name="leftMargin">
                 <number>0</number>
@@ -23532,6 +24563,12 @@ QPushButton:checked {
               </layout>
              </widget>
              <widget class="QWidget" name="history_page">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <layout class="QVBoxLayout" name="verticalLayout_13">
                <property name="leftMargin">
                 <number>0</number>
@@ -24500,6 +25537,12 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
               </layout>
              </widget>
              <widget class="QWidget" name="alarm_page">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <layout class="QVBoxLayout" name="verticalLayout_16">
                <property name="leftMargin">
                 <number>0</number>
@@ -24629,7 +25672,7 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
  </resources>
  <connections/>
  <buttongroups>
-  <buttongroup name="language_group_btn"/>
   <buttongroup name="left_side_btn_group"/>
+  <buttongroup name="language_group_btn"/>
  </buttongroups>
 </ui>

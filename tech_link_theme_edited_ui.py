@@ -98,8 +98,11 @@ class Ui_MainWindow(object):
         self.verticalLayout.setContentsMargins(0, 0, 0, 0)
         self.header_frame = QFrame(self.centralwidget)
         self.header_frame.setObjectName(u"header_frame")
-        sizePolicy.setHeightForWidth(self.header_frame.sizePolicy().hasHeightForWidth())
-        self.header_frame.setSizePolicy(sizePolicy)
+        sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
+        sizePolicy1.setHorizontalStretch(0)
+        sizePolicy1.setVerticalStretch(0)
+        sizePolicy1.setHeightForWidth(self.header_frame.sizePolicy().hasHeightForWidth())
+        self.header_frame.setSizePolicy(sizePolicy1)
         self.header_frame.setMinimumSize(QSize(0, 50))
         self.header_frame.setMaximumSize(QSize(16777215, 60))
         self.header_frame.setStyleSheet(u"QFrame {\n"
@@ -307,9 +310,6 @@ class Ui_MainWindow(object):
 
         self.body_frame = QFrame(self.centralwidget)
         self.body_frame.setObjectName(u"body_frame")
-        sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
-        sizePolicy1.setHorizontalStretch(0)
-        sizePolicy1.setVerticalStretch(0)
         sizePolicy1.setHeightForWidth(self.body_frame.sizePolicy().hasHeightForWidth())
         self.body_frame.setSizePolicy(sizePolicy1)
         self.body_frame.setStyleSheet(u"QFrame#body_frame {\n"
@@ -495,6 +495,11 @@ class Ui_MainWindow(object):
         self.stackedWidget_2.setObjectName(u"stackedWidget_2")
         self.temp_press_page = QWidget()
         self.temp_press_page.setObjectName(u"temp_press_page")
+        sizePolicy3 = QSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)
+        sizePolicy3.setHorizontalStretch(0)
+        sizePolicy3.setVerticalStretch(0)
+        sizePolicy3.setHeightForWidth(self.temp_press_page.sizePolicy().hasHeightForWidth())
+        self.temp_press_page.setSizePolicy(sizePolicy3)
         self.verticalLayout_12 = QVBoxLayout(self.temp_press_page)
         self.verticalLayout_12.setSpacing(5)
         self.verticalLayout_12.setObjectName(u"verticalLayout_12")
@@ -661,17 +666,17 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_9.addWidget(self.clear_data_btn)
 
-        self.new_data_btn = QPushButton(self.widget_56)
-        self.new_data_btn.setObjectName(u"new_data_btn")
-        sizePolicy.setHeightForWidth(self.new_data_btn.sizePolicy().hasHeightForWidth())
-        self.new_data_btn.setSizePolicy(sizePolicy)
-        self.new_data_btn.setFont(font7)
+        self.setup_step_btn = QPushButton(self.widget_56)
+        self.setup_step_btn.setObjectName(u"setup_step_btn")
+        sizePolicy.setHeightForWidth(self.setup_step_btn.sizePolicy().hasHeightForWidth())
+        self.setup_step_btn.setSizePolicy(sizePolicy)
+        self.setup_step_btn.setFont(font7)
         icon12 = QIcon()
         icon12.addFile(u":/Icons/folder-upload.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.new_data_btn.setIcon(icon12)
-        self.new_data_btn.setIconSize(QSize(24, 24))
+        self.setup_step_btn.setIcon(icon12)
+        self.setup_step_btn.setIconSize(QSize(24, 24))
 
-        self.horizontalLayout_9.addWidget(self.new_data_btn)
+        self.horizontalLayout_9.addWidget(self.setup_step_btn)
 
 
         self.horizontalLayout_15.addWidget(self.widget_56)
@@ -1244,7 +1249,7 @@ class Ui_MainWindow(object):
         self.pressure_pv_a_9.setAlignment(Qt.AlignCenter)
         self.pressure_pv_a_9.setReadOnly(True)
         self.pressure_pv_a_9.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_pv_a_9.setDecimals(1)
+        self.pressure_pv_a_9.setDecimals(2)
         self.pressure_pv_a_9.setMaximum(999.000000000000000)
         self.pressure_pv_a_9.setValue(0.000000000000000)
 
@@ -1270,7 +1275,7 @@ class Ui_MainWindow(object):
         self.pressure_sv_a_9.setAlignment(Qt.AlignCenter)
         self.pressure_sv_a_9.setReadOnly(False)
         self.pressure_sv_a_9.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_sv_a_9.setDecimals(1)
+        self.pressure_sv_a_9.setDecimals(2)
         self.pressure_sv_a_9.setMaximum(999.000000000000000)
         self.pressure_sv_a_9.setValue(0.000000000000000)
 
@@ -1334,7 +1339,7 @@ class Ui_MainWindow(object):
         self.pressure_pv_a_10.setAlignment(Qt.AlignCenter)
         self.pressure_pv_a_10.setReadOnly(True)
         self.pressure_pv_a_10.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_pv_a_10.setDecimals(1)
+        self.pressure_pv_a_10.setDecimals(2)
         self.pressure_pv_a_10.setMaximum(999.000000000000000)
         self.pressure_pv_a_10.setValue(0.000000000000000)
 
@@ -1360,7 +1365,7 @@ class Ui_MainWindow(object):
         self.pressure_sv_a_10.setAlignment(Qt.AlignCenter)
         self.pressure_sv_a_10.setReadOnly(False)
         self.pressure_sv_a_10.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_sv_a_10.setDecimals(1)
+        self.pressure_sv_a_10.setDecimals(2)
         self.pressure_sv_a_10.setMaximum(999.000000000000000)
         self.pressure_sv_a_10.setValue(0.000000000000000)
 
@@ -1419,7 +1424,7 @@ class Ui_MainWindow(object):
         self.pressure_pv_c_9.setAlignment(Qt.AlignCenter)
         self.pressure_pv_c_9.setReadOnly(True)
         self.pressure_pv_c_9.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_pv_c_9.setDecimals(1)
+        self.pressure_pv_c_9.setDecimals(2)
         self.pressure_pv_c_9.setMaximum(999.000000000000000)
         self.pressure_pv_c_9.setValue(0.000000000000000)
 
@@ -1445,7 +1450,7 @@ class Ui_MainWindow(object):
         self.pressure_sv_c_9.setAlignment(Qt.AlignCenter)
         self.pressure_sv_c_9.setReadOnly(False)
         self.pressure_sv_c_9.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_sv_c_9.setDecimals(1)
+        self.pressure_sv_c_9.setDecimals(2)
         self.pressure_sv_c_9.setMaximum(999.000000000000000)
         self.pressure_sv_c_9.setValue(0.000000000000000)
 
@@ -1773,7 +1778,7 @@ class Ui_MainWindow(object):
         self.pressure_pv_b_10.setAlignment(Qt.AlignCenter)
         self.pressure_pv_b_10.setReadOnly(True)
         self.pressure_pv_b_10.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_pv_b_10.setDecimals(1)
+        self.pressure_pv_b_10.setDecimals(2)
         self.pressure_pv_b_10.setMaximum(999.000000000000000)
         self.pressure_pv_b_10.setValue(0.000000000000000)
 
@@ -1799,7 +1804,7 @@ class Ui_MainWindow(object):
         self.pressure_sv_b_10.setAlignment(Qt.AlignCenter)
         self.pressure_sv_b_10.setReadOnly(False)
         self.pressure_sv_b_10.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_sv_b_10.setDecimals(1)
+        self.pressure_sv_b_10.setDecimals(2)
         self.pressure_sv_b_10.setMaximum(999.000000000000000)
         self.pressure_sv_b_10.setValue(0.000000000000000)
 
@@ -1858,7 +1863,7 @@ class Ui_MainWindow(object):
         self.pressure_pv_b_9.setAlignment(Qt.AlignCenter)
         self.pressure_pv_b_9.setReadOnly(True)
         self.pressure_pv_b_9.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_pv_b_9.setDecimals(1)
+        self.pressure_pv_b_9.setDecimals(2)
         self.pressure_pv_b_9.setMaximum(999.000000000000000)
         self.pressure_pv_b_9.setValue(0.000000000000000)
 
@@ -1884,7 +1889,7 @@ class Ui_MainWindow(object):
         self.pressure_sv_b_9.setAlignment(Qt.AlignCenter)
         self.pressure_sv_b_9.setReadOnly(False)
         self.pressure_sv_b_9.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_sv_b_9.setDecimals(1)
+        self.pressure_sv_b_9.setDecimals(2)
         self.pressure_sv_b_9.setMaximum(999.000000000000000)
         self.pressure_sv_b_9.setValue(0.000000000000000)
 
@@ -2001,7 +2006,7 @@ class Ui_MainWindow(object):
         self.pressure_pv_c_10.setAlignment(Qt.AlignCenter)
         self.pressure_pv_c_10.setReadOnly(True)
         self.pressure_pv_c_10.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_pv_c_10.setDecimals(1)
+        self.pressure_pv_c_10.setDecimals(2)
         self.pressure_pv_c_10.setMaximum(999.000000000000000)
         self.pressure_pv_c_10.setValue(0.000000000000000)
 
@@ -2027,7 +2032,7 @@ class Ui_MainWindow(object):
         self.pressure_sv_c_10.setAlignment(Qt.AlignCenter)
         self.pressure_sv_c_10.setReadOnly(False)
         self.pressure_sv_c_10.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_sv_c_10.setDecimals(1)
+        self.pressure_sv_c_10.setDecimals(2)
         self.pressure_sv_c_10.setMaximum(999.000000000000000)
         self.pressure_sv_c_10.setValue(0.000000000000000)
 
@@ -2227,7 +2232,7 @@ class Ui_MainWindow(object):
         self.pressure_pv_a_7.setAlignment(Qt.AlignCenter)
         self.pressure_pv_a_7.setReadOnly(True)
         self.pressure_pv_a_7.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_pv_a_7.setDecimals(1)
+        self.pressure_pv_a_7.setDecimals(2)
         self.pressure_pv_a_7.setMaximum(999.000000000000000)
         self.pressure_pv_a_7.setValue(0.000000000000000)
 
@@ -2253,7 +2258,7 @@ class Ui_MainWindow(object):
         self.pressure_sv_a_7.setAlignment(Qt.AlignCenter)
         self.pressure_sv_a_7.setReadOnly(False)
         self.pressure_sv_a_7.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_sv_a_7.setDecimals(1)
+        self.pressure_sv_a_7.setDecimals(2)
         self.pressure_sv_a_7.setMaximum(999.000000000000000)
         self.pressure_sv_a_7.setValue(0.000000000000000)
 
@@ -2312,7 +2317,7 @@ class Ui_MainWindow(object):
         self.pressure_pv_a_6.setAlignment(Qt.AlignCenter)
         self.pressure_pv_a_6.setReadOnly(True)
         self.pressure_pv_a_6.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_pv_a_6.setDecimals(1)
+        self.pressure_pv_a_6.setDecimals(2)
         self.pressure_pv_a_6.setMaximum(999.000000000000000)
         self.pressure_pv_a_6.setValue(0.000000000000000)
 
@@ -2338,7 +2343,7 @@ class Ui_MainWindow(object):
         self.pressure_sv_a_6.setAlignment(Qt.AlignCenter)
         self.pressure_sv_a_6.setReadOnly(False)
         self.pressure_sv_a_6.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_sv_a_6.setDecimals(1)
+        self.pressure_sv_a_6.setDecimals(2)
         self.pressure_sv_a_6.setMaximum(999.000000000000000)
         self.pressure_sv_a_6.setValue(0.000000000000000)
 
@@ -2484,7 +2489,7 @@ class Ui_MainWindow(object):
         self.pressure_pv_c_6.setAlignment(Qt.AlignCenter)
         self.pressure_pv_c_6.setReadOnly(True)
         self.pressure_pv_c_6.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_pv_c_6.setDecimals(1)
+        self.pressure_pv_c_6.setDecimals(2)
         self.pressure_pv_c_6.setMaximum(999.000000000000000)
         self.pressure_pv_c_6.setValue(0.000000000000000)
 
@@ -2510,7 +2515,7 @@ class Ui_MainWindow(object):
         self.pressure_sv_c_6.setAlignment(Qt.AlignCenter)
         self.pressure_sv_c_6.setReadOnly(False)
         self.pressure_sv_c_6.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_sv_c_6.setDecimals(1)
+        self.pressure_sv_c_6.setDecimals(2)
         self.pressure_sv_c_6.setMaximum(999.000000000000000)
         self.pressure_sv_c_6.setValue(0.000000000000000)
 
@@ -2594,7 +2599,7 @@ class Ui_MainWindow(object):
         self.pressure_pv_b_6.setAlignment(Qt.AlignCenter)
         self.pressure_pv_b_6.setReadOnly(True)
         self.pressure_pv_b_6.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_pv_b_6.setDecimals(1)
+        self.pressure_pv_b_6.setDecimals(2)
         self.pressure_pv_b_6.setMaximum(999.000000000000000)
         self.pressure_pv_b_6.setValue(0.000000000000000)
 
@@ -2620,7 +2625,7 @@ class Ui_MainWindow(object):
         self.pressure_sv_b_6.setAlignment(Qt.AlignCenter)
         self.pressure_sv_b_6.setReadOnly(False)
         self.pressure_sv_b_6.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_sv_b_6.setDecimals(1)
+        self.pressure_sv_b_6.setDecimals(2)
         self.pressure_sv_b_6.setMaximum(999.000000000000000)
         self.pressure_sv_b_6.setValue(0.000000000000000)
 
@@ -3122,7 +3127,7 @@ class Ui_MainWindow(object):
         self.pressure_pv_b_7.setAlignment(Qt.AlignCenter)
         self.pressure_pv_b_7.setReadOnly(True)
         self.pressure_pv_b_7.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_pv_b_7.setDecimals(1)
+        self.pressure_pv_b_7.setDecimals(2)
         self.pressure_pv_b_7.setMaximum(999.000000000000000)
         self.pressure_pv_b_7.setValue(0.000000000000000)
 
@@ -3148,7 +3153,7 @@ class Ui_MainWindow(object):
         self.pressure_sv_b_7.setAlignment(Qt.AlignCenter)
         self.pressure_sv_b_7.setReadOnly(False)
         self.pressure_sv_b_7.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_sv_b_7.setDecimals(1)
+        self.pressure_sv_b_7.setDecimals(2)
         self.pressure_sv_b_7.setMaximum(999.000000000000000)
         self.pressure_sv_b_7.setValue(0.000000000000000)
 
@@ -3207,7 +3212,7 @@ class Ui_MainWindow(object):
         self.pressure_pv_b_8.setAlignment(Qt.AlignCenter)
         self.pressure_pv_b_8.setReadOnly(True)
         self.pressure_pv_b_8.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_pv_b_8.setDecimals(1)
+        self.pressure_pv_b_8.setDecimals(2)
         self.pressure_pv_b_8.setMaximum(999.000000000000000)
         self.pressure_pv_b_8.setValue(0.000000000000000)
 
@@ -3233,7 +3238,7 @@ class Ui_MainWindow(object):
         self.pressure_sv_b_8.setAlignment(Qt.AlignCenter)
         self.pressure_sv_b_8.setReadOnly(False)
         self.pressure_sv_b_8.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_sv_b_8.setDecimals(1)
+        self.pressure_sv_b_8.setDecimals(2)
         self.pressure_sv_b_8.setMaximum(999.000000000000000)
         self.pressure_sv_b_8.setValue(0.000000000000000)
 
@@ -3292,7 +3297,7 @@ class Ui_MainWindow(object):
         self.pressure_pv_c_7.setAlignment(Qt.AlignCenter)
         self.pressure_pv_c_7.setReadOnly(True)
         self.pressure_pv_c_7.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_pv_c_7.setDecimals(1)
+        self.pressure_pv_c_7.setDecimals(2)
         self.pressure_pv_c_7.setMaximum(999.000000000000000)
         self.pressure_pv_c_7.setValue(0.000000000000000)
 
@@ -3318,7 +3323,7 @@ class Ui_MainWindow(object):
         self.pressure_sv_c_7.setAlignment(Qt.AlignCenter)
         self.pressure_sv_c_7.setReadOnly(False)
         self.pressure_sv_c_7.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_sv_c_7.setDecimals(1)
+        self.pressure_sv_c_7.setDecimals(2)
         self.pressure_sv_c_7.setMaximum(999.000000000000000)
         self.pressure_sv_c_7.setValue(0.000000000000000)
 
@@ -3402,7 +3407,7 @@ class Ui_MainWindow(object):
         self.pressure_pv_a_8.setAlignment(Qt.AlignCenter)
         self.pressure_pv_a_8.setReadOnly(True)
         self.pressure_pv_a_8.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_pv_a_8.setDecimals(1)
+        self.pressure_pv_a_8.setDecimals(2)
         self.pressure_pv_a_8.setMaximum(999.000000000000000)
         self.pressure_pv_a_8.setValue(0.000000000000000)
 
@@ -3428,7 +3433,7 @@ class Ui_MainWindow(object):
         self.pressure_sv_a_8.setAlignment(Qt.AlignCenter)
         self.pressure_sv_a_8.setReadOnly(False)
         self.pressure_sv_a_8.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_sv_a_8.setDecimals(1)
+        self.pressure_sv_a_8.setDecimals(2)
         self.pressure_sv_a_8.setMaximum(999.000000000000000)
         self.pressure_sv_a_8.setValue(0.000000000000000)
 
@@ -3487,7 +3492,7 @@ class Ui_MainWindow(object):
         self.pressure_pv_c_8.setAlignment(Qt.AlignCenter)
         self.pressure_pv_c_8.setReadOnly(True)
         self.pressure_pv_c_8.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_pv_c_8.setDecimals(1)
+        self.pressure_pv_c_8.setDecimals(2)
         self.pressure_pv_c_8.setMaximum(999.000000000000000)
         self.pressure_pv_c_8.setValue(0.000000000000000)
 
@@ -3513,7 +3518,7 @@ class Ui_MainWindow(object):
         self.pressure_sv_c_8.setAlignment(Qt.AlignCenter)
         self.pressure_sv_c_8.setReadOnly(False)
         self.pressure_sv_c_8.setButtonSymbols(QAbstractSpinBox.NoButtons)
-        self.pressure_sv_c_8.setDecimals(1)
+        self.pressure_sv_c_8.setDecimals(2)
         self.pressure_sv_c_8.setMaximum(999.000000000000000)
         self.pressure_sv_c_8.setValue(0.000000000000000)
 
@@ -5156,7 +5161,7 @@ class Ui_MainWindow(object):
         self.verticalLayout_56 = QVBoxLayout(self.widget_temperature)
         self.verticalLayout_56.setSpacing(0)
         self.verticalLayout_56.setObjectName(u"verticalLayout_56")
-        self.verticalLayout_56.setContentsMargins(0, 5, 0, 0)
+        self.verticalLayout_56.setContentsMargins(0, 0, 0, 0)
         self.widget_77 = QWidget(self.widget_temperature)
         self.widget_77.setObjectName(u"widget_77")
         sizePolicy2.setHeightForWidth(self.widget_77.sizePolicy().hasHeightForWidth())
@@ -8401,8 +8406,485 @@ class Ui_MainWindow(object):
         self.verticalLayout_12.addWidget(self.stackedWidget)
 
         self.stackedWidget_2.addWidget(self.temp_press_page)
+        self.step_setting_page = QWidget()
+        self.step_setting_page.setObjectName(u"step_setting_page")
+        sizePolicy3.setHeightForWidth(self.step_setting_page.sizePolicy().hasHeightForWidth())
+        self.step_setting_page.setSizePolicy(sizePolicy3)
+        self.verticalLayout_29 = QVBoxLayout(self.step_setting_page)
+        self.verticalLayout_29.setSpacing(0)
+        self.verticalLayout_29.setObjectName(u"verticalLayout_29")
+        self.verticalLayout_29.setContentsMargins(0, 0, 0, 0)
+        self.step_setting_widget = QWidget(self.step_setting_page)
+        self.step_setting_widget.setObjectName(u"step_setting_widget")
+        self.step_setting_widget.setMinimumSize(QSize(0, 0))
+        self.step_setting_widget.setStyleSheet(u"QWidget#step_setting_widget {\n"
+"    background-color: white;\n"
+"    border-left: 4px solid rgb(22, 93, 200);\n"
+"    border-radius: 6px;\n"
+"}")
+        self.verticalLayout_32 = QVBoxLayout(self.step_setting_widget)
+        self.verticalLayout_32.setSpacing(2)
+        self.verticalLayout_32.setObjectName(u"verticalLayout_32")
+        self.verticalLayout_32.setContentsMargins(0, 0, 0, 0)
+        self.verticalLayout_31 = QVBoxLayout()
+        self.verticalLayout_31.setObjectName(u"verticalLayout_31")
+        self.verticalLayout_31.setContentsMargins(5, -1, -1, -1)
+        self.horizontalLayout_64 = QHBoxLayout()
+        self.horizontalLayout_64.setSpacing(10)
+        self.horizontalLayout_64.setObjectName(u"horizontalLayout_64")
+        self.horizontalLayout_64.setContentsMargins(5, 5, 5, 5)
+        self.horizontalLayout_67 = QHBoxLayout()
+        self.horizontalLayout_67.setObjectName(u"horizontalLayout_67")
+        self.step_cycle_lbl = QLabel(self.step_setting_widget)
+        self.step_cycle_lbl.setObjectName(u"step_cycle_lbl")
+        sizePolicy.setHeightForWidth(self.step_cycle_lbl.sizePolicy().hasHeightForWidth())
+        self.step_cycle_lbl.setSizePolicy(sizePolicy)
+        self.step_cycle_lbl.setFont(font5)
+        self.step_cycle_lbl.setStyleSheet(u"font-size: 18px;\n"
+"font-weight: 600;\n"
+"color: #1E293B;\n"
+"margin-top: 5px;\n"
+"margin-bottom: 5px;\n"
+"border: none;")
+        self.step_cycle_lbl.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignVCenter)
+
+        self.horizontalLayout_67.addWidget(self.step_cycle_lbl)
+
+        self.step_cycle_val = QSpinBox(self.step_setting_widget)
+        self.step_cycle_val.setObjectName(u"step_cycle_val")
+        sizePolicy.setHeightForWidth(self.step_cycle_val.sizePolicy().hasHeightForWidth())
+        self.step_cycle_val.setSizePolicy(sizePolicy)
+        self.step_cycle_val.setFont(font3)
+        self.step_cycle_val.setStyleSheet(u"QSpinBox{\n"
+"	border: none;\n"
+"	border-radius: 10px;\n"
+"}\n"
+"QSpinBox:hover{\n"
+"    border: 2px solid #43A047;\n"
+"}")
+        self.step_cycle_val.setAlignment(Qt.AlignCenter)
+        self.step_cycle_val.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.step_cycle_val.setMinimum(0)
+        self.step_cycle_val.setMaximum(9999999)
+        self.step_cycle_val.setValue(100000)
+
+        self.horizontalLayout_67.addWidget(self.step_cycle_val)
+
+
+        self.horizontalLayout_64.addLayout(self.horizontalLayout_67)
+
+        self.line_42 = QFrame(self.step_setting_widget)
+        self.line_42.setObjectName(u"line_42")
+        self.line_42.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_42.setFrameShape(QFrame.Shape.VLine)
+        self.line_42.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.horizontalLayout_64.addWidget(self.line_42)
+
+        self.horizontalLayout_66 = QHBoxLayout()
+        self.horizontalLayout_66.setObjectName(u"horizontalLayout_66")
+        self.group_select_lbl = QLabel(self.step_setting_widget)
+        self.group_select_lbl.setObjectName(u"group_select_lbl")
+        sizePolicy.setHeightForWidth(self.group_select_lbl.sizePolicy().hasHeightForWidth())
+        self.group_select_lbl.setSizePolicy(sizePolicy)
+        self.group_select_lbl.setStyleSheet(u"font-size: 18px;\n"
+"font-weight: 600;\n"
+"color: #1E293B;\n"
+"margin-top: 5px;\n"
+"margin-bottom: 5px;\n"
+"border: none;")
+        self.group_select_lbl.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignVCenter)
+
+        self.horizontalLayout_66.addWidget(self.group_select_lbl)
+
+        self.horizontalLayout_69 = QHBoxLayout()
+        self.horizontalLayout_69.setSpacing(8)
+        self.horizontalLayout_69.setObjectName(u"horizontalLayout_69")
+        self.a_select_btn = QPushButton(self.step_setting_widget)
+        self.a_select_btn.setObjectName(u"a_select_btn")
+        sizePolicy.setHeightForWidth(self.a_select_btn.sizePolicy().hasHeightForWidth())
+        self.a_select_btn.setSizePolicy(sizePolicy)
+        font18 = QFont()
+        font18.setFamilies([u"Segoe UI"])
+        font18.setPointSize(10)
+        font18.setBold(True)
+        self.a_select_btn.setFont(font18)
+        self.a_select_btn.setStyleSheet(u"QPushButton {\n"
+"    background-color: white;\n"
+"    color: #0B7EC8;\n"
+"    border: 1px solid #0B7EC8;\n"
+"    padding: 12px 24px;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"QPushButton:hover {\n"
+"    background-color: #F0F9FF;\n"
+"}\n"
+"QPushButton:pressed {\n"
+"    background-color: #E0F2FE;\n"
+"}\n"
+"QPushButton:checked {\n"
+"    background-color: rgb(71, 213, 0);\n"
+"	color: rgb(255, 255, 255);\n"
+"}")
+        self.a_select_btn.setCheckable(True)
+        self.a_select_btn.setChecked(False)
+
+        self.horizontalLayout_69.addWidget(self.a_select_btn)
+
+        self.b_select_btn = QPushButton(self.step_setting_widget)
+        self.b_select_btn.setObjectName(u"b_select_btn")
+        sizePolicy.setHeightForWidth(self.b_select_btn.sizePolicy().hasHeightForWidth())
+        self.b_select_btn.setSizePolicy(sizePolicy)
+        self.b_select_btn.setFont(font18)
+        self.b_select_btn.setStyleSheet(u"QPushButton {\n"
+"    background-color: white;\n"
+"    color: #0B7EC8;\n"
+"    border: 1px solid #0B7EC8;\n"
+"    padding: 12px 24px;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"QPushButton:hover {\n"
+"    background-color: #F0F9FF;\n"
+"}\n"
+"QPushButton:pressed {\n"
+"    background-color: #E0F2FE;\n"
+"}\n"
+"QPushButton:checked {\n"
+"    background-color: rgb(71, 213, 0);\n"
+"	color: rgb(255, 255, 255);\n"
+"}")
+        self.b_select_btn.setCheckable(True)
+
+        self.horizontalLayout_69.addWidget(self.b_select_btn)
+
+        self.c_select_btn = QPushButton(self.step_setting_widget)
+        self.c_select_btn.setObjectName(u"c_select_btn")
+        sizePolicy.setHeightForWidth(self.c_select_btn.sizePolicy().hasHeightForWidth())
+        self.c_select_btn.setSizePolicy(sizePolicy)
+        self.c_select_btn.setFont(font18)
+        self.c_select_btn.setStyleSheet(u"QPushButton {\n"
+"    background-color: white;\n"
+"    color: #0B7EC8;\n"
+"    border: 1px solid #0B7EC8;\n"
+"    padding: 12px 24px;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"QPushButton:hover {\n"
+"    background-color: #F0F9FF;\n"
+"}\n"
+"QPushButton:pressed {\n"
+"    background-color: #E0F2FE;\n"
+"}\n"
+"QPushButton:checked {\n"
+"    background-color: rgb(71, 213, 0);\n"
+"	color: rgb(255, 255, 255);\n"
+"}")
+        self.c_select_btn.setCheckable(False)
+
+        self.horizontalLayout_69.addWidget(self.c_select_btn)
+
+
+        self.horizontalLayout_66.addLayout(self.horizontalLayout_69)
+
+
+        self.horizontalLayout_64.addLayout(self.horizontalLayout_66)
+
+        self.line_48 = QFrame(self.step_setting_widget)
+        self.line_48.setObjectName(u"line_48")
+        self.line_48.setStyleSheet(u"border: 1px solid rgb(22, 93, 200)")
+        self.line_48.setFrameShape(QFrame.Shape.VLine)
+        self.line_48.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.horizontalLayout_64.addWidget(self.line_48)
+
+        self.box_selection_layout = QWidget(self.step_setting_widget)
+        self.box_selection_layout.setObjectName(u"box_selection_layout")
+        self.horizontalLayout_65 = QHBoxLayout(self.box_selection_layout)
+        self.horizontalLayout_65.setObjectName(u"horizontalLayout_65")
+        self.horizontalLayout_65.setContentsMargins(0, 0, 0, 0)
+        self.horizontalLayout_70 = QHBoxLayout()
+        self.horizontalLayout_70.setSpacing(8)
+        self.horizontalLayout_70.setObjectName(u"horizontalLayout_70")
+        self.reset_data_btn = QPushButton(self.box_selection_layout)
+        self.reset_data_btn.setObjectName(u"reset_data_btn")
+        sizePolicy.setHeightForWidth(self.reset_data_btn.sizePolicy().hasHeightForWidth())
+        self.reset_data_btn.setSizePolicy(sizePolicy)
+        self.reset_data_btn.setFont(font18)
+        self.reset_data_btn.setStyleSheet(u"QPushButton {\n"
+"    background-color: #0B7EC8;\n"
+"    color: white;\n"
+"    border: none;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"QPushButton:hover {\n"
+"    background-color: #0968A3;\n"
+"}\n"
+"QPushButton:pressed {\n"
+"    background-color: #085A91;\n"
+"}\n"
+"QPushButton:disabled {\n"
+"    background-color: #94A3B8;\n"
+"    color: #CBD5E1;\n"
+"}")
+        self.reset_data_btn.setInputMethodHints(Qt.ImhNone)
+        icon22 = QIcon()
+        icon22.addFile(u":/Icons/eraser_normal.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.reset_data_btn.setIcon(icon22)
+        self.reset_data_btn.setIconSize(QSize(24, 24))
+
+        self.horizontalLayout_70.addWidget(self.reset_data_btn)
+
+        self.add_step_btn = QPushButton(self.box_selection_layout)
+        self.add_step_btn.setObjectName(u"add_step_btn")
+        sizePolicy.setHeightForWidth(self.add_step_btn.sizePolicy().hasHeightForWidth())
+        self.add_step_btn.setSizePolicy(sizePolicy)
+        self.add_step_btn.setFont(font18)
+        self.add_step_btn.setStyleSheet(u"QPushButton {\n"
+"    background-color: #0B7EC8;\n"
+"    color: white;\n"
+"    border: none;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"QPushButton:hover {\n"
+"    background-color: #0968A3;\n"
+"}\n"
+"QPushButton:pressed {\n"
+"    background-color: #085A91;\n"
+"}\n"
+"QPushButton:disabled {\n"
+"    background-color: #94A3B8;\n"
+"    color: #CBD5E1;\n"
+"}")
+        icon23 = QIcon()
+        icon23.addFile(u":/Icons/add.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.add_step_btn.setIcon(icon23)
+        self.add_step_btn.setIconSize(QSize(24, 24))
+
+        self.horizontalLayout_70.addWidget(self.add_step_btn)
+
+        self.remove_step_btn = QPushButton(self.box_selection_layout)
+        self.remove_step_btn.setObjectName(u"remove_step_btn")
+        sizePolicy.setHeightForWidth(self.remove_step_btn.sizePolicy().hasHeightForWidth())
+        self.remove_step_btn.setSizePolicy(sizePolicy)
+        self.remove_step_btn.setFont(font18)
+        self.remove_step_btn.setStyleSheet(u"QPushButton {\n"
+"    background-color: #0B7EC8;\n"
+"    color: white;\n"
+"    border: none;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"QPushButton:hover {\n"
+"    background-color: #0968A3;\n"
+"}\n"
+"QPushButton:pressed {\n"
+"    background-color: #085A91;\n"
+"}\n"
+"QPushButton:disabled {\n"
+"    background-color: #94A3B8;\n"
+"    color: #CBD5E1;\n"
+"}")
+        icon24 = QIcon()
+        icon24.addFile(u":/Icons/minus.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.remove_step_btn.setIcon(icon24)
+        self.remove_step_btn.setIconSize(QSize(24, 24))
+
+        self.horizontalLayout_70.addWidget(self.remove_step_btn)
+
+        self.horizontalLayout_70.setStretch(0, 1)
+        self.horizontalLayout_70.setStretch(1, 1)
+        self.horizontalLayout_70.setStretch(2, 1)
+
+        self.horizontalLayout_65.addLayout(self.horizontalLayout_70)
+
+
+        self.horizontalLayout_64.addWidget(self.box_selection_layout)
+
+
+        self.verticalLayout_31.addLayout(self.horizontalLayout_64)
+
+        self.list_step = QTableWidget(self.step_setting_widget)
+        if (self.list_step.columnCount() < 8):
+            self.list_step.setColumnCount(8)
+        __qtablewidgetitem = QTableWidgetItem()
+        __qtablewidgetitem.setText(u"Step Num.")
+        self.list_step.setHorizontalHeaderItem(0, __qtablewidgetitem)
+        __qtablewidgetitem1 = QTableWidgetItem()
+        __qtablewidgetitem1.setText(u"Group Name.")
+        self.list_step.setHorizontalHeaderItem(1, __qtablewidgetitem1)
+        __qtablewidgetitem2 = QTableWidgetItem()
+        self.list_step.setHorizontalHeaderItem(2, __qtablewidgetitem2)
+        __qtablewidgetitem3 = QTableWidgetItem()
+        __qtablewidgetitem3.setText(u"Temp Value.")
+        self.list_step.setHorizontalHeaderItem(3, __qtablewidgetitem3)
+        __qtablewidgetitem4 = QTableWidgetItem()
+        __qtablewidgetitem4.setText(u"Pressure Value.")
+        self.list_step.setHorizontalHeaderItem(4, __qtablewidgetitem4)
+        __qtablewidgetitem5 = QTableWidgetItem()
+        self.list_step.setHorizontalHeaderItem(5, __qtablewidgetitem5)
+        __qtablewidgetitem6 = QTableWidgetItem()
+        self.list_step.setHorizontalHeaderItem(6, __qtablewidgetitem6)
+        __qtablewidgetitem7 = QTableWidgetItem()
+        self.list_step.setHorizontalHeaderItem(7, __qtablewidgetitem7)
+        self.list_step.setObjectName(u"list_step")
+        sizePolicy.setHeightForWidth(self.list_step.sizePolicy().hasHeightForWidth())
+        self.list_step.setSizePolicy(sizePolicy)
+        palette = QPalette()
+        brush = QBrush(QColor(51, 65, 85, 255))
+        brush.setStyle(Qt.BrushStyle.SolidPattern)
+        palette.setBrush(QPalette.ColorGroup.Active, QPalette.ColorRole.WindowText, brush)
+        brush1 = QBrush(QColor(255, 255, 255, 255))
+        brush1.setStyle(Qt.BrushStyle.SolidPattern)
+        palette.setBrush(QPalette.ColorGroup.Active, QPalette.ColorRole.Button, brush1)
+        palette.setBrush(QPalette.ColorGroup.Active, QPalette.ColorRole.Text, brush)
+        palette.setBrush(QPalette.ColorGroup.Active, QPalette.ColorRole.ButtonText, brush)
+        palette.setBrush(QPalette.ColorGroup.Active, QPalette.ColorRole.Base, brush1)
+        palette.setBrush(QPalette.ColorGroup.Active, QPalette.ColorRole.Window, brush1)
+        brush2 = QBrush(QColor(219, 234, 254, 255))
+        brush2.setStyle(Qt.BrushStyle.SolidPattern)
+        palette.setBrush(QPalette.ColorGroup.Active, QPalette.ColorRole.Highlight, brush2)
+        brush3 = QBrush(QColor(30, 64, 175, 255))
+        brush3.setStyle(Qt.BrushStyle.SolidPattern)
+        palette.setBrush(QPalette.ColorGroup.Active, QPalette.ColorRole.HighlightedText, brush3)
+        palette.setBrush(QPalette.ColorGroup.Inactive, QPalette.ColorRole.WindowText, brush)
+        palette.setBrush(QPalette.ColorGroup.Inactive, QPalette.ColorRole.Button, brush1)
+        palette.setBrush(QPalette.ColorGroup.Inactive, QPalette.ColorRole.Text, brush)
+        palette.setBrush(QPalette.ColorGroup.Inactive, QPalette.ColorRole.ButtonText, brush)
+        palette.setBrush(QPalette.ColorGroup.Inactive, QPalette.ColorRole.Base, brush1)
+        palette.setBrush(QPalette.ColorGroup.Inactive, QPalette.ColorRole.Window, brush1)
+        palette.setBrush(QPalette.ColorGroup.Inactive, QPalette.ColorRole.Highlight, brush2)
+        palette.setBrush(QPalette.ColorGroup.Inactive, QPalette.ColorRole.HighlightedText, brush3)
+        palette.setBrush(QPalette.ColorGroup.Disabled, QPalette.ColorRole.WindowText, brush)
+        palette.setBrush(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Button, brush1)
+        palette.setBrush(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Text, brush)
+        palette.setBrush(QPalette.ColorGroup.Disabled, QPalette.ColorRole.ButtonText, brush)
+        palette.setBrush(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Base, brush1)
+        palette.setBrush(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Window, brush1)
+        palette.setBrush(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Highlight, brush2)
+        palette.setBrush(QPalette.ColorGroup.Disabled, QPalette.ColorRole.HighlightedText, brush3)
+        self.list_step.setPalette(palette)
+        self.list_step.setStyleSheet(u"QTableWidget {\n"
+"    background-color: #ffffff; border: 1px solid #BFC8D3; border-radius: 8px;\n"
+"    gridline-color: #BFC8D3; color: #334155;\n"
+"    selection-background-color: #dbeafe; selection-color: #1e40af; outline: none;\n"
+"}\n"
+"QTableWidget::item { padding: 4px 6px; border-bottom: 1px solid #f1f5f9; }\n"
+"QTableWidget::item:selected { background-color: #dbeafe; color: #1e40af; }\n"
+"QTableWidget::item:hover { background-color: rgb(222, 225, 226); }\n"
+"QHeaderView::section {\n"
+"    background-color: #f8fafc; color: #1e40af; font-family: \"Segoe UI\";\n"
+"    font-size: 16px; font-weight: 700; letter-spacing: 1.5px;\n"
+"    padding: 4px 6px; border: none; border-bottom: 2px solid #3b82f6;\n"
+"    border-right: 1px solid #e2e8f0;\n"
+"}\n"
+"QHeaderView::section:last { border-right: none; }\n"
+"QScrollBar:vertical { background: #f8fafc; width: 15px; border-radius: 4px; }\n"
+"QScrollBar::handle:vertical { background: #cbd5e1; border-radius: 4px; min-height: 24px; }\n"
+"QScrollBar::handle:vertical:hov"
+                        "er { background: #94a3b8; }\n"
+"QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; }\n"
+"QScrollBar:horizontal { background: #f8fafc; height: 15px; border-radius: 4px; }\n"
+"QScrollBar::handle:horizontal { background: #cbd5e1; border-radius: 4px; min-width: 24px; }\n"
+"QScrollBar::handle:horizontal:hover { background: #94a3b8; }\n"
+"QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }")
+        self.list_step.setFrameShape(QFrame.NoFrame)
+        self.list_step.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOn)
+        self.list_step.setSizeAdjustPolicy(QAbstractScrollArea.AdjustToContents)
+        self.list_step.setEditTriggers(QAbstractItemView.DoubleClicked)
+        self.list_step.setAlternatingRowColors(False)
+        self.list_step.setSelectionMode(QAbstractItemView.NoSelection)
+        self.list_step.setSelectionBehavior(QAbstractItemView.SelectRows)
+        self.list_step.setShowGrid(True)
+        self.list_step.setGridStyle(Qt.SolidLine)
+        self.list_step.setSortingEnabled(False)
+        self.list_step.setRowCount(0)
+        self.list_step.horizontalHeader().setVisible(True)
+        self.list_step.horizontalHeader().setCascadingSectionResizes(False)
+        self.list_step.horizontalHeader().setDefaultSectionSize(150)
+        self.list_step.horizontalHeader().setStretchLastSection(True)
+        self.list_step.verticalHeader().setVisible(False)
+        self.list_step.verticalHeader().setCascadingSectionResizes(False)
+        self.list_step.verticalHeader().setMinimumSectionSize(30)
+        self.list_step.verticalHeader().setDefaultSectionSize(40)
+        self.list_step.verticalHeader().setHighlightSections(True)
+        self.list_step.verticalHeader().setStretchLastSection(False)
+
+        self.verticalLayout_31.addWidget(self.list_step)
+
+        self.horizontalLayout_68 = QHBoxLayout()
+        self.horizontalLayout_68.setSpacing(8)
+        self.horizontalLayout_68.setObjectName(u"horizontalLayout_68")
+        self.horizontalLayout_68.setContentsMargins(5, -1, 5, 5)
+        self.return_page_btn = QPushButton(self.step_setting_widget)
+        self.return_page_btn.setObjectName(u"return_page_btn")
+        sizePolicy.setHeightForWidth(self.return_page_btn.sizePolicy().hasHeightForWidth())
+        self.return_page_btn.setSizePolicy(sizePolicy)
+        self.return_page_btn.setFont(font7)
+        self.return_page_btn.setStyleSheet(u"QPushButton {\n"
+"    background-color: #0B7EC8;\n"
+"    color: white;\n"
+"    border: none;\n"
+"    padding: 12px 24px;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"QPushButton:hover {\n"
+"    background-color: #0968A3;\n"
+"}\n"
+"QPushButton:pressed {\n"
+"    background-color: #085A91;\n"
+"}\n"
+"QPushButton:disabled {\n"
+"    background-color: #94A3B8;\n"
+"    color: #CBD5E1;\n"
+"}")
+        icon25 = QIcon()
+        icon25.addFile(u":/Icons/arrow.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.return_page_btn.setIcon(icon25)
+        self.return_page_btn.setIconSize(QSize(25, 25))
+
+        self.horizontalLayout_68.addWidget(self.return_page_btn)
+
+        self.save_step_btn = QPushButton(self.step_setting_widget)
+        self.save_step_btn.setObjectName(u"save_step_btn")
+        sizePolicy.setHeightForWidth(self.save_step_btn.sizePolicy().hasHeightForWidth())
+        self.save_step_btn.setSizePolicy(sizePolicy)
+        self.save_step_btn.setFont(font7)
+        self.save_step_btn.setStyleSheet(u"QPushButton {\n"
+"    background-color: #0B7EC8;\n"
+"    color: white;\n"
+"    border: none;\n"
+"    padding: 12px 24px;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"QPushButton:hover {\n"
+"    background-color: #0968A3;\n"
+"}\n"
+"QPushButton:pressed {\n"
+"    background-color: #085A91;\n"
+"}\n"
+"QPushButton:disabled {\n"
+"    background-color: #94A3B8;\n"
+"    color: #CBD5E1;\n"
+"}")
+        self.save_step_btn.setIcon(icon12)
+        self.save_step_btn.setIconSize(QSize(25, 25))
+
+        self.horizontalLayout_68.addWidget(self.save_step_btn)
+
+
+        self.verticalLayout_31.addLayout(self.horizontalLayout_68)
+
+        self.verticalLayout_31.setStretch(1, 1)
+
+        self.verticalLayout_32.addLayout(self.verticalLayout_31)
+
+
+        self.verticalLayout_29.addWidget(self.step_setting_widget)
+
+        self.stackedWidget_2.addWidget(self.step_setting_page)
         self.menu_page = QWidget()
         self.menu_page.setObjectName(u"menu_page")
+        sizePolicy3.setHeightForWidth(self.menu_page.sizePolicy().hasHeightForWidth())
+        self.menu_page.setSizePolicy(sizePolicy3)
         self.menu_page.setStyleSheet(u"QFrame {	\n"
 "	background: #E6F1FA;\n"
 "	border-radius: 20px;\n"
@@ -8495,6 +8977,8 @@ class Ui_MainWindow(object):
         self.stackedWidget_2.addWidget(self.menu_page)
         self.device_page = QWidget()
         self.device_page.setObjectName(u"device_page")
+        sizePolicy3.setHeightForWidth(self.device_page.sizePolicy().hasHeightForWidth())
+        self.device_page.setSizePolicy(sizePolicy3)
         self.verticalLayout_5 = QVBoxLayout(self.device_page)
         self.verticalLayout_5.setObjectName(u"verticalLayout_5")
         self.verticalLayout_5.setContentsMargins(0, 0, 0, 0)
@@ -8616,11 +9100,11 @@ class Ui_MainWindow(object):
         self.read_plc_label.setObjectName(u"read_plc_label")
         sizePolicy.setHeightForWidth(self.read_plc_label.sizePolicy().hasHeightForWidth())
         self.read_plc_label.setSizePolicy(sizePolicy)
-        font18 = QFont()
-        font18.setFamilies([u"MS Shell Dlg 2"])
-        font18.setPointSize(11)
-        font18.setBold(True)
-        self.read_plc_label.setFont(font18)
+        font19 = QFont()
+        font19.setFamilies([u"MS Shell Dlg 2"])
+        font19.setPointSize(11)
+        font19.setBold(True)
+        self.read_plc_label.setFont(font19)
         self.read_plc_label.setStyleSheet(u"QPushButton {\n"
 "    color: black;\n"
 "    background-color: transparent;\n"
@@ -8636,7 +9120,7 @@ class Ui_MainWindow(object):
         self.write_plc_label.setObjectName(u"write_plc_label")
         sizePolicy.setHeightForWidth(self.write_plc_label.sizePolicy().hasHeightForWidth())
         self.write_plc_label.setSizePolicy(sizePolicy)
-        self.write_plc_label.setFont(font18)
+        self.write_plc_label.setFont(font19)
         self.write_plc_label.setStyleSheet(u"QPushButton {\n"
 "    color: black;\n"
 "    background-color: transparent;\n"
@@ -8652,7 +9136,7 @@ class Ui_MainWindow(object):
         self.total_cycle_label_c.setObjectName(u"total_cycle_label_c")
         sizePolicy.setHeightForWidth(self.total_cycle_label_c.sizePolicy().hasHeightForWidth())
         self.total_cycle_label_c.setSizePolicy(sizePolicy)
-        self.total_cycle_label_c.setFont(font18)
+        self.total_cycle_label_c.setFont(font19)
         self.total_cycle_label_c.setStyleSheet(u"QPushButton {\n"
 "    color: #6F00FF;\n"
 "    background-color: transparent;\n"
@@ -8668,7 +9152,7 @@ class Ui_MainWindow(object):
         self.total_cycle_label_b.setObjectName(u"total_cycle_label_b")
         sizePolicy.setHeightForWidth(self.total_cycle_label_b.sizePolicy().hasHeightForWidth())
         self.total_cycle_label_b.setSizePolicy(sizePolicy)
-        self.total_cycle_label_b.setFont(font18)
+        self.total_cycle_label_b.setFont(font19)
         self.total_cycle_label_b.setStyleSheet(u"QPushButton {\n"
 "    color: rgb(251, 140, 0);\n"
 "    background-color: transparent;\n"
@@ -8684,7 +9168,7 @@ class Ui_MainWindow(object):
         self.total_cycle_label_a.setObjectName(u"total_cycle_label_a")
         sizePolicy.setHeightForWidth(self.total_cycle_label_a.sizePolicy().hasHeightForWidth())
         self.total_cycle_label_a.setSizePolicy(sizePolicy)
-        self.total_cycle_label_a.setFont(font18)
+        self.total_cycle_label_a.setFont(font19)
         self.total_cycle_label_a.setStyleSheet(u"QPushButton {\n"
 "    color: rgb(30, 136, 229);\n"
 "    background-color: transparent;\n"
@@ -8748,9 +9232,9 @@ class Ui_MainWindow(object):
 "QPushButton:pressed {\n"
 "    background-color: #E0F2FE;\n"
 "}")
-        icon22 = QIcon()
-        icon22.addFile(u":/Icons/broom.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.reset_cycle_c_btn.setIcon(icon22)
+        icon26 = QIcon()
+        icon26.addFile(u":/Icons/broom.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.reset_cycle_c_btn.setIcon(icon26)
         self.reset_cycle_c_btn.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_48.addWidget(self.reset_cycle_c_btn)
@@ -8812,7 +9296,7 @@ class Ui_MainWindow(object):
 "QPushButton:pressed {\n"
 "    background-color: #E0F2FE;\n"
 "}")
-        self.reset_cycle_b_btn.setIcon(icon22)
+        self.reset_cycle_b_btn.setIcon(icon26)
         self.reset_cycle_b_btn.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_46.addWidget(self.reset_cycle_b_btn)
@@ -8843,10 +9327,10 @@ class Ui_MainWindow(object):
         self.pushButton_4.setObjectName(u"pushButton_4")
         sizePolicy.setHeightForWidth(self.pushButton_4.sizePolicy().hasHeightForWidth())
         self.pushButton_4.setSizePolicy(sizePolicy)
-        font19 = QFont()
-        font19.setPointSize(11)
-        font19.setBold(True)
-        self.pushButton_4.setFont(font19)
+        font20 = QFont()
+        font20.setPointSize(11)
+        font20.setBold(True)
+        self.pushButton_4.setFont(font20)
         self.pushButton_4.setStyleSheet(u"QPushButton{	\n"
 "	border: 2px solid #E5E5E5; \n"
 "	border-radius: 10px;\n"
@@ -8871,7 +9355,7 @@ class Ui_MainWindow(object):
         self.pushButton_21.setObjectName(u"pushButton_21")
         sizePolicy.setHeightForWidth(self.pushButton_21.sizePolicy().hasHeightForWidth())
         self.pushButton_21.setSizePolicy(sizePolicy)
-        self.pushButton_21.setFont(font19)
+        self.pushButton_21.setFont(font20)
         self.pushButton_21.setStyleSheet(u"border: 2px solid #E5E5E5; \n"
 "border-radius: 10px;\n"
 "color: #F90A0A; \n"
@@ -8891,14 +9375,14 @@ class Ui_MainWindow(object):
         self.pushButton_24.setObjectName(u"pushButton_24")
         sizePolicy.setHeightForWidth(self.pushButton_24.sizePolicy().hasHeightForWidth())
         self.pushButton_24.setSizePolicy(sizePolicy)
-        self.pushButton_24.setFont(font19)
+        self.pushButton_24.setFont(font20)
         self.pushButton_24.setStyleSheet(u"border: 2px solid #E5E5E5; \n"
 "border-radius: 10px;\n"
 "color: orange; \n"
 "padding-right: 3px;")
-        icon23 = QIcon()
-        icon23.addFile(u":/Icons/record-button (2).png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.pushButton_24.setIcon(icon23)
+        icon27 = QIcon()
+        icon27.addFile(u":/Icons/record-button (2).png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.pushButton_24.setIcon(icon27)
         self.pushButton_24.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_7.addWidget(self.pushButton_24)
@@ -8977,7 +9461,7 @@ class Ui_MainWindow(object):
 "QPushButton:pressed {\n"
 "    background-color: #E0F2FE;\n"
 "}")
-        self.reset_cycle_a_btn.setIcon(icon22)
+        self.reset_cycle_a_btn.setIcon(icon26)
         self.reset_cycle_a_btn.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_44.addWidget(self.reset_cycle_a_btn)
@@ -9007,7 +9491,7 @@ class Ui_MainWindow(object):
         self.pushButton_6.setObjectName(u"pushButton_6")
         sizePolicy.setHeightForWidth(self.pushButton_6.sizePolicy().hasHeightForWidth())
         self.pushButton_6.setSizePolicy(sizePolicy)
-        self.pushButton_6.setFont(font19)
+        self.pushButton_6.setFont(font20)
         self.pushButton_6.setStyleSheet(u"border: 2px solid #E5E5E5; \n"
 "border-radius: 10px;\n"
 "color: #10B981; \n"
@@ -9027,7 +9511,7 @@ class Ui_MainWindow(object):
         self.pushButton_23.setObjectName(u"pushButton_23")
         sizePolicy.setHeightForWidth(self.pushButton_23.sizePolicy().hasHeightForWidth())
         self.pushButton_23.setSizePolicy(sizePolicy)
-        self.pushButton_23.setFont(font19)
+        self.pushButton_23.setFont(font20)
         self.pushButton_23.setStyleSheet(u"QPushButton{	\n"
 "	border: 2px solid #E5E5E5; \n"
 "	border-radius: 10px;\n"
@@ -9053,12 +9537,12 @@ class Ui_MainWindow(object):
         self.pushButton_22.setObjectName(u"pushButton_22")
         sizePolicy.setHeightForWidth(self.pushButton_22.sizePolicy().hasHeightForWidth())
         self.pushButton_22.setSizePolicy(sizePolicy)
-        self.pushButton_22.setFont(font19)
+        self.pushButton_22.setFont(font20)
         self.pushButton_22.setStyleSheet(u"border: 2px solid #E5E5E5; \n"
 "border-radius: 10px;\n"
 "color: orange; \n"
 "padding-right: 3px;")
-        self.pushButton_22.setIcon(icon23)
+        self.pushButton_22.setIcon(icon27)
         self.pushButton_22.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_8.addWidget(self.pushButton_22)
@@ -9104,16 +9588,16 @@ class Ui_MainWindow(object):
         self.write_table_label.setObjectName(u"write_table_label")
         sizePolicy.setHeightForWidth(self.write_table_label.sizePolicy().hasHeightForWidth())
         self.write_table_label.setSizePolicy(sizePolicy)
-        self.write_table_label.setFont(font18)
+        self.write_table_label.setFont(font19)
         self.write_table_label.setStyleSheet(u"QPushButton {\n"
 "    color: black;\n"
 "    background-color: transparent;\n"
 "    border: none;\n"
 "    text-align: left;\n"
 "}")
-        icon24 = QIcon()
-        icon24.addFile(u":/Icons/to-do-list.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.write_table_label.setIcon(icon24)
+        icon28 = QIcon()
+        icon28.addFile(u":/Icons/to-do-list.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.write_table_label.setIcon(icon28)
         self.write_table_label.setIconSize(QSize(24, 24))
         self.write_table_label.setCheckable(True)
 
@@ -9203,7 +9687,7 @@ class Ui_MainWindow(object):
         self.total_run_time_lbl.setObjectName(u"total_run_time_lbl")
         sizePolicy.setHeightForWidth(self.total_run_time_lbl.sizePolicy().hasHeightForWidth())
         self.total_run_time_lbl.setSizePolicy(sizePolicy)
-        self.total_run_time_lbl.setFont(font18)
+        self.total_run_time_lbl.setFont(font19)
         self.total_run_time_lbl.setStyleSheet(u"QPushButton {\n"
 "    color: black;\n"
 "    background-color: transparent;\n"
@@ -9219,7 +9703,7 @@ class Ui_MainWindow(object):
         self.heat_up_time_lbl.setObjectName(u"heat_up_time_lbl")
         sizePolicy.setHeightForWidth(self.heat_up_time_lbl.sizePolicy().hasHeightForWidth())
         self.heat_up_time_lbl.setSizePolicy(sizePolicy)
-        self.heat_up_time_lbl.setFont(font18)
+        self.heat_up_time_lbl.setFont(font19)
         self.heat_up_time_lbl.setStyleSheet(u"QPushButton {\n"
 "    color: black;\n"
 "    background-color: transparent;\n"
@@ -9246,7 +9730,7 @@ class Ui_MainWindow(object):
         self.since_start_time_lbl.setObjectName(u"since_start_time_lbl")
         sizePolicy.setHeightForWidth(self.since_start_time_lbl.sizePolicy().hasHeightForWidth())
         self.since_start_time_lbl.setSizePolicy(sizePolicy)
-        self.since_start_time_lbl.setFont(font18)
+        self.since_start_time_lbl.setFont(font19)
         self.since_start_time_lbl.setStyleSheet(u"QPushButton {\n"
 "    color: black;\n"
 "    background-color: transparent;\n"
@@ -9284,7 +9768,7 @@ class Ui_MainWindow(object):
         self.a_heat_up_time_lbl.setObjectName(u"a_heat_up_time_lbl")
         sizePolicy.setHeightForWidth(self.a_heat_up_time_lbl.sizePolicy().hasHeightForWidth())
         self.a_heat_up_time_lbl.setSizePolicy(sizePolicy)
-        self.a_heat_up_time_lbl.setFont(font18)
+        self.a_heat_up_time_lbl.setFont(font19)
         self.a_heat_up_time_lbl.setStyleSheet(u"QPushButton {\n"
 "    color: rgb(30, 136, 229);\n"
 "    background-color: transparent;\n"
@@ -9300,7 +9784,7 @@ class Ui_MainWindow(object):
         self.b_heat_up_time_lbl.setObjectName(u"b_heat_up_time_lbl")
         sizePolicy.setHeightForWidth(self.b_heat_up_time_lbl.sizePolicy().hasHeightForWidth())
         self.b_heat_up_time_lbl.setSizePolicy(sizePolicy)
-        self.b_heat_up_time_lbl.setFont(font18)
+        self.b_heat_up_time_lbl.setFont(font19)
         self.b_heat_up_time_lbl.setStyleSheet(u"QPushButton {\n"
 "    color: rgb(251, 140, 0);\n"
 "    background-color: transparent;\n"
@@ -9338,7 +9822,7 @@ class Ui_MainWindow(object):
         self.c_heat_up_time_lbl.setObjectName(u"c_heat_up_time_lbl")
         sizePolicy.setHeightForWidth(self.c_heat_up_time_lbl.sizePolicy().hasHeightForWidth())
         self.c_heat_up_time_lbl.setSizePolicy(sizePolicy)
-        self.c_heat_up_time_lbl.setFont(font18)
+        self.c_heat_up_time_lbl.setFont(font19)
         self.c_heat_up_time_lbl.setStyleSheet(u"QPushButton {\n"
 "    color: #6F00FF;\n"
 "    background-color: transparent;\n"
@@ -9407,11 +9891,11 @@ class Ui_MainWindow(object):
         self.horizontalLayout_43.setContentsMargins(10, 0, 10, 10)
         self.i_o_group_2 = QGroupBox(self.widget_3)
         self.i_o_group_2.setObjectName(u"i_o_group_2")
-        font20 = QFont()
-        font20.setFamilies([u"Segoe UI"])
-        font20.setPointSize(12)
-        font20.setBold(True)
-        self.i_o_group_2.setFont(font20)
+        font21 = QFont()
+        font21.setFamilies([u"Segoe UI"])
+        font21.setPointSize(12)
+        font21.setBold(True)
+        self.i_o_group_2.setFont(font21)
         self.i_o_group_2.setStyleSheet(u"")
         self.gridLayout_6 = QGridLayout(self.i_o_group_2)
         self.gridLayout_6.setSpacing(10)
@@ -9421,10 +9905,10 @@ class Ui_MainWindow(object):
         self.db_file_path_edit.setObjectName(u"db_file_path_edit")
         sizePolicy.setHeightForWidth(self.db_file_path_edit.sizePolicy().hasHeightForWidth())
         self.db_file_path_edit.setSizePolicy(sizePolicy)
-        font21 = QFont()
-        font21.setPointSize(12)
-        font21.setBold(True)
-        self.db_file_path_edit.setFont(font21)
+        font22 = QFont()
+        font22.setPointSize(12)
+        font22.setBold(True)
+        self.db_file_path_edit.setFont(font22)
         self.db_file_path_edit.setReadOnly(True)
         self.db_file_path_edit.setPlaceholderText(u" Path Folder")
 
@@ -9434,10 +9918,10 @@ class Ui_MainWindow(object):
         self.cmd_btn.setObjectName(u"cmd_btn")
         sizePolicy.setHeightForWidth(self.cmd_btn.sizePolicy().hasHeightForWidth())
         self.cmd_btn.setSizePolicy(sizePolicy)
-        font22 = QFont()
-        font22.setPointSize(19)
-        font22.setBold(True)
-        self.cmd_btn.setFont(font22)
+        font23 = QFont()
+        font23.setPointSize(19)
+        font23.setBold(True)
+        self.cmd_btn.setFont(font23)
         self.cmd_btn.setStyleSheet(u"QPushButton {\n"
 "    color: black;\n"
 "    background-color: transparent;\n"
@@ -9456,9 +9940,9 @@ class Ui_MainWindow(object):
 "	border-right: 5px solid #0AB1F9;\n"
 "	color: #0AB1F9;\n"
 "}")
-        icon25 = QIcon()
-        icon25.addFile(u":/Icons/square-terminal-pressed.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.cmd_btn.setIcon(icon25)
+        icon29 = QIcon()
+        icon29.addFile(u":/Icons/square-terminal-pressed.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.cmd_btn.setIcon(icon29)
         self.cmd_btn.setIconSize(QSize(60, 60))
 
         self.gridLayout_6.addWidget(self.cmd_btn, 0, 4, 2, 1)
@@ -9467,7 +9951,7 @@ class Ui_MainWindow(object):
         self.plc_ip_address_edit.setObjectName(u"plc_ip_address_edit")
         sizePolicy.setHeightForWidth(self.plc_ip_address_edit.sizePolicy().hasHeightForWidth())
         self.plc_ip_address_edit.setSizePolicy(sizePolicy)
-        self.plc_ip_address_edit.setFont(font21)
+        self.plc_ip_address_edit.setFont(font22)
         self.plc_ip_address_edit.setReadOnly(True)
         self.plc_ip_address_edit.setPlaceholderText(u" IP: 172.16.100.***")
 
@@ -9477,20 +9961,20 @@ class Ui_MainWindow(object):
         self.db_file_path.setObjectName(u"db_file_path")
         sizePolicy.setHeightForWidth(self.db_file_path.sizePolicy().hasHeightForWidth())
         self.db_file_path.setSizePolicy(sizePolicy)
-        font23 = QFont()
-        font23.setFamilies([u"MS Shell Dlg 2"])
-        font23.setPointSize(12)
-        font23.setBold(True)
-        self.db_file_path.setFont(font23)
+        font24 = QFont()
+        font24.setFamilies([u"MS Shell Dlg 2"])
+        font24.setPointSize(12)
+        font24.setBold(True)
+        self.db_file_path.setFont(font24)
         self.db_file_path.setStyleSheet(u"QPushButton {\n"
 "    color: black;\n"
 "    background-color: transparent;\n"
 "    border: none;\n"
 "    text-align: left;\n"
 "}")
-        icon26 = QIcon()
-        icon26.addFile(u":/Icons/search (1).png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.db_file_path.setIcon(icon26)
+        icon30 = QIcon()
+        icon30.addFile(u":/Icons/search (1).png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.db_file_path.setIcon(icon30)
         self.db_file_path.setIconSize(QSize(24, 24))
         self.db_file_path.setCheckable(True)
 
@@ -9500,16 +9984,16 @@ class Ui_MainWindow(object):
         self.ip_plc_address.setObjectName(u"ip_plc_address")
         sizePolicy.setHeightForWidth(self.ip_plc_address.sizePolicy().hasHeightForWidth())
         self.ip_plc_address.setSizePolicy(sizePolicy)
-        self.ip_plc_address.setFont(font23)
+        self.ip_plc_address.setFont(font24)
         self.ip_plc_address.setStyleSheet(u"QPushButton {\n"
 "    color: black;\n"
 "    background-color: transparent;\n"
 "    border: none;\n"
 "    text-align: left;\n"
 "}")
-        icon27 = QIcon()
-        icon27.addFile(u":/Icons/ip-address.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.ip_plc_address.setIcon(icon27)
+        icon31 = QIcon()
+        icon31.addFile(u":/Icons/ip-address.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.ip_plc_address.setIcon(icon31)
         self.ip_plc_address.setIconSize(QSize(24, 24))
         self.ip_plc_address.setCheckable(True)
 
@@ -9519,14 +10003,14 @@ class Ui_MainWindow(object):
         self.port_label.setObjectName(u"port_label")
         sizePolicy.setHeightForWidth(self.port_label.sizePolicy().hasHeightForWidth())
         self.port_label.setSizePolicy(sizePolicy)
-        self.port_label.setFont(font23)
+        self.port_label.setFont(font24)
         self.port_label.setStyleSheet(u"QPushButton {\n"
 "    color: black;\n"
 "    background-color: transparent;\n"
 "    border: none;\n"
 "    text-align: left;\n"
 "}")
-        self.port_label.setIcon(icon26)
+        self.port_label.setIcon(icon30)
         self.port_label.setIconSize(QSize(24, 24))
         self.port_label.setCheckable(True)
 
@@ -9536,7 +10020,7 @@ class Ui_MainWindow(object):
         self.port_display.setObjectName(u"port_display")
         sizePolicy.setHeightForWidth(self.port_display.sizePolicy().hasHeightForWidth())
         self.port_display.setSizePolicy(sizePolicy)
-        self.port_display.setFont(font23)
+        self.port_display.setFont(font24)
         self.port_display.setStyleSheet(u"QPushButton {\n"
 "    color: black;\n"
 "    background-color: transparent;\n"
@@ -9564,7 +10048,7 @@ class Ui_MainWindow(object):
         self.horizontalLayout_24.setContentsMargins(10, 0, 10, 10)
         self.i_o_group_1 = QGroupBox(self.i_o_group_widget)
         self.i_o_group_1.setObjectName(u"i_o_group_1")
-        self.i_o_group_1.setFont(font20)
+        self.i_o_group_1.setFont(font21)
         self.i_o_group_1.setStyleSheet(u"")
         self.gridLayout_7 = QGridLayout(self.i_o_group_1)
         self.gridLayout_7.setObjectName(u"gridLayout_7")
@@ -9587,10 +10071,10 @@ class Ui_MainWindow(object):
         self.pushButton_59.setObjectName(u"pushButton_59")
         sizePolicy.setHeightForWidth(self.pushButton_59.sizePolicy().hasHeightForWidth())
         self.pushButton_59.setSizePolicy(sizePolicy)
-        self.pushButton_59.setFont(font19)
-        icon28 = QIcon()
-        icon28.addFile(u":/Icons/gray_button.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.pushButton_59.setIcon(icon28)
+        self.pushButton_59.setFont(font20)
+        icon32 = QIcon()
+        icon32.addFile(u":/Icons/gray_button.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.pushButton_59.setIcon(icon32)
         self.pushButton_59.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_487.addWidget(self.pushButton_59)
@@ -9605,10 +10089,10 @@ class Ui_MainWindow(object):
         self.pushButton_58.setObjectName(u"pushButton_58")
         sizePolicy.setHeightForWidth(self.pushButton_58.sizePolicy().hasHeightForWidth())
         self.pushButton_58.setSizePolicy(sizePolicy)
-        font24 = QFont()
-        font24.setPointSize(15)
-        font24.setBold(True)
-        self.pushButton_58.setFont(font24)
+        font25 = QFont()
+        font25.setPointSize(15)
+        font25.setBold(True)
+        self.pushButton_58.setFont(font25)
         self.pushButton_58.setIcon(icon10)
         self.pushButton_58.setIconSize(QSize(24, 24))
 
@@ -9624,8 +10108,8 @@ class Ui_MainWindow(object):
         self.pushButton_80.setObjectName(u"pushButton_80")
         sizePolicy.setHeightForWidth(self.pushButton_80.sizePolicy().hasHeightForWidth())
         self.pushButton_80.setSizePolicy(sizePolicy)
-        self.pushButton_80.setFont(font19)
-        self.pushButton_80.setIcon(icon23)
+        self.pushButton_80.setFont(font20)
+        self.pushButton_80.setIcon(icon27)
         self.pushButton_80.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_50.addWidget(self.pushButton_80)
@@ -9650,8 +10134,8 @@ class Ui_MainWindow(object):
         self.pushButton_63.setObjectName(u"pushButton_63")
         sizePolicy.setHeightForWidth(self.pushButton_63.sizePolicy().hasHeightForWidth())
         self.pushButton_63.setSizePolicy(sizePolicy)
-        self.pushButton_63.setFont(font19)
-        self.pushButton_63.setIcon(icon28)
+        self.pushButton_63.setFont(font20)
+        self.pushButton_63.setIcon(icon32)
         self.pushButton_63.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_491.addWidget(self.pushButton_63)
@@ -9666,7 +10150,7 @@ class Ui_MainWindow(object):
         self.pushButton_62.setObjectName(u"pushButton_62")
         sizePolicy.setHeightForWidth(self.pushButton_62.sizePolicy().hasHeightForWidth())
         self.pushButton_62.setSizePolicy(sizePolicy)
-        self.pushButton_62.setFont(font24)
+        self.pushButton_62.setFont(font25)
         self.pushButton_62.setIcon(icon10)
         self.pushButton_62.setIconSize(QSize(24, 24))
 
@@ -9692,8 +10176,8 @@ class Ui_MainWindow(object):
         self.pushButton_65.setObjectName(u"pushButton_65")
         sizePolicy.setHeightForWidth(self.pushButton_65.sizePolicy().hasHeightForWidth())
         self.pushButton_65.setSizePolicy(sizePolicy)
-        self.pushButton_65.setFont(font19)
-        self.pushButton_65.setIcon(icon28)
+        self.pushButton_65.setFont(font20)
+        self.pushButton_65.setIcon(icon32)
         self.pushButton_65.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_493.addWidget(self.pushButton_65)
@@ -9708,7 +10192,7 @@ class Ui_MainWindow(object):
         self.pushButton_64.setObjectName(u"pushButton_64")
         sizePolicy.setHeightForWidth(self.pushButton_64.sizePolicy().hasHeightForWidth())
         self.pushButton_64.setSizePolicy(sizePolicy)
-        self.pushButton_64.setFont(font24)
+        self.pushButton_64.setFont(font25)
         self.pushButton_64.setIcon(icon10)
         self.pushButton_64.setIconSize(QSize(24, 24))
 
@@ -9734,8 +10218,8 @@ class Ui_MainWindow(object):
         self.pushButton_67.setObjectName(u"pushButton_67")
         sizePolicy.setHeightForWidth(self.pushButton_67.sizePolicy().hasHeightForWidth())
         self.pushButton_67.setSizePolicy(sizePolicy)
-        self.pushButton_67.setFont(font19)
-        self.pushButton_67.setIcon(icon28)
+        self.pushButton_67.setFont(font20)
+        self.pushButton_67.setIcon(icon32)
         self.pushButton_67.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_495.addWidget(self.pushButton_67)
@@ -9750,7 +10234,7 @@ class Ui_MainWindow(object):
         self.pushButton_66.setObjectName(u"pushButton_66")
         sizePolicy.setHeightForWidth(self.pushButton_66.sizePolicy().hasHeightForWidth())
         self.pushButton_66.setSizePolicy(sizePolicy)
-        self.pushButton_66.setFont(font24)
+        self.pushButton_66.setFont(font25)
         self.pushButton_66.setIcon(icon10)
         self.pushButton_66.setIconSize(QSize(24, 24))
 
@@ -9766,8 +10250,8 @@ class Ui_MainWindow(object):
         self.pushButton_83.setObjectName(u"pushButton_83")
         sizePolicy.setHeightForWidth(self.pushButton_83.sizePolicy().hasHeightForWidth())
         self.pushButton_83.setSizePolicy(sizePolicy)
-        self.pushButton_83.setFont(font19)
-        self.pushButton_83.setIcon(icon23)
+        self.pushButton_83.setFont(font20)
+        self.pushButton_83.setIcon(icon27)
         self.pushButton_83.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_59.addWidget(self.pushButton_83)
@@ -9792,8 +10276,8 @@ class Ui_MainWindow(object):
         self.pushButton_57.setObjectName(u"pushButton_57")
         sizePolicy.setHeightForWidth(self.pushButton_57.sizePolicy().hasHeightForWidth())
         self.pushButton_57.setSizePolicy(sizePolicy)
-        self.pushButton_57.setFont(font19)
-        self.pushButton_57.setIcon(icon28)
+        self.pushButton_57.setFont(font20)
+        self.pushButton_57.setIcon(icon32)
         self.pushButton_57.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_485.addWidget(self.pushButton_57)
@@ -9808,7 +10292,7 @@ class Ui_MainWindow(object):
         self.pushButton_56.setObjectName(u"pushButton_56")
         sizePolicy.setHeightForWidth(self.pushButton_56.sizePolicy().hasHeightForWidth())
         self.pushButton_56.setSizePolicy(sizePolicy)
-        self.pushButton_56.setFont(font24)
+        self.pushButton_56.setFont(font25)
         self.pushButton_56.setIcon(icon10)
         self.pushButton_56.setIconSize(QSize(24, 24))
 
@@ -9820,7 +10304,7 @@ class Ui_MainWindow(object):
 
         self.di_name_1 = QLabel(self.i_o_group_1)
         self.di_name_1.setObjectName(u"di_name_1")
-        self.di_name_1.setFont(font21)
+        self.di_name_1.setFont(font22)
 
         self.gridLayout_7.addWidget(self.di_name_1, 0, 0, 1, 1)
 
@@ -9840,8 +10324,8 @@ class Ui_MainWindow(object):
         self.pushButton_43.setObjectName(u"pushButton_43")
         sizePolicy.setHeightForWidth(self.pushButton_43.sizePolicy().hasHeightForWidth())
         self.pushButton_43.setSizePolicy(sizePolicy)
-        self.pushButton_43.setFont(font19)
-        self.pushButton_43.setIcon(icon28)
+        self.pushButton_43.setFont(font20)
+        self.pushButton_43.setIcon(icon32)
         self.pushButton_43.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_471.addWidget(self.pushButton_43)
@@ -9856,7 +10340,7 @@ class Ui_MainWindow(object):
         self.pushButton_42.setObjectName(u"pushButton_42")
         sizePolicy.setHeightForWidth(self.pushButton_42.sizePolicy().hasHeightForWidth())
         self.pushButton_42.setSizePolicy(sizePolicy)
-        self.pushButton_42.setFont(font24)
+        self.pushButton_42.setFont(font25)
         self.pushButton_42.setIcon(icon10)
         self.pushButton_42.setIconSize(QSize(24, 24))
 
@@ -9872,8 +10356,8 @@ class Ui_MainWindow(object):
         self.pushButton_44.setObjectName(u"pushButton_44")
         sizePolicy.setHeightForWidth(self.pushButton_44.sizePolicy().hasHeightForWidth())
         self.pushButton_44.setSizePolicy(sizePolicy)
-        self.pushButton_44.setFont(font24)
-        self.pushButton_44.setIcon(icon23)
+        self.pushButton_44.setFont(font25)
+        self.pushButton_44.setIcon(icon27)
         self.pushButton_44.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_47.addWidget(self.pushButton_44)
@@ -9898,8 +10382,8 @@ class Ui_MainWindow(object):
         self.pushButton_61.setObjectName(u"pushButton_61")
         sizePolicy.setHeightForWidth(self.pushButton_61.sizePolicy().hasHeightForWidth())
         self.pushButton_61.setSizePolicy(sizePolicy)
-        self.pushButton_61.setFont(font19)
-        self.pushButton_61.setIcon(icon28)
+        self.pushButton_61.setFont(font20)
+        self.pushButton_61.setIcon(icon32)
         self.pushButton_61.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_489.addWidget(self.pushButton_61)
@@ -9914,7 +10398,7 @@ class Ui_MainWindow(object):
         self.pushButton_60.setObjectName(u"pushButton_60")
         sizePolicy.setHeightForWidth(self.pushButton_60.sizePolicy().hasHeightForWidth())
         self.pushButton_60.setSizePolicy(sizePolicy)
-        self.pushButton_60.setFont(font24)
+        self.pushButton_60.setFont(font25)
         self.pushButton_60.setIcon(icon10)
         self.pushButton_60.setIconSize(QSize(24, 24))
 
@@ -9930,8 +10414,8 @@ class Ui_MainWindow(object):
         self.pushButton_84.setObjectName(u"pushButton_84")
         sizePolicy.setHeightForWidth(self.pushButton_84.sizePolicy().hasHeightForWidth())
         self.pushButton_84.setSizePolicy(sizePolicy)
-        self.pushButton_84.setFont(font19)
-        self.pushButton_84.setIcon(icon23)
+        self.pushButton_84.setFont(font20)
+        self.pushButton_84.setIcon(icon27)
         self.pushButton_84.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_55.addWidget(self.pushButton_84)
@@ -9942,13 +10426,13 @@ class Ui_MainWindow(object):
 
         self.di_name_2 = QLabel(self.i_o_group_1)
         self.di_name_2.setObjectName(u"di_name_2")
-        self.di_name_2.setFont(font21)
+        self.di_name_2.setFont(font22)
 
         self.gridLayout_7.addWidget(self.di_name_2, 1, 0, 1, 1)
 
         self.di_name_3 = QLabel(self.i_o_group_1)
         self.di_name_3.setObjectName(u"di_name_3")
-        self.di_name_3.setFont(font21)
+        self.di_name_3.setFont(font22)
 
         self.gridLayout_7.addWidget(self.di_name_3, 2, 0, 1, 1)
 
@@ -9968,8 +10452,8 @@ class Ui_MainWindow(object):
         self.pushButton_69.setObjectName(u"pushButton_69")
         sizePolicy.setHeightForWidth(self.pushButton_69.sizePolicy().hasHeightForWidth())
         self.pushButton_69.setSizePolicy(sizePolicy)
-        self.pushButton_69.setFont(font19)
-        self.pushButton_69.setIcon(icon28)
+        self.pushButton_69.setFont(font20)
+        self.pushButton_69.setIcon(icon32)
         self.pushButton_69.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_497.addWidget(self.pushButton_69)
@@ -9984,7 +10468,7 @@ class Ui_MainWindow(object):
         self.pushButton_68.setObjectName(u"pushButton_68")
         sizePolicy.setHeightForWidth(self.pushButton_68.sizePolicy().hasHeightForWidth())
         self.pushButton_68.setSizePolicy(sizePolicy)
-        self.pushButton_68.setFont(font24)
+        self.pushButton_68.setFont(font25)
         self.pushButton_68.setIcon(icon10)
         self.pushButton_68.setIconSize(QSize(24, 24))
 
@@ -10000,8 +10484,8 @@ class Ui_MainWindow(object):
         self.pushButton_81.setObjectName(u"pushButton_81")
         sizePolicy.setHeightForWidth(self.pushButton_81.sizePolicy().hasHeightForWidth())
         self.pushButton_81.setSizePolicy(sizePolicy)
-        self.pushButton_81.setFont(font19)
-        self.pushButton_81.setIcon(icon23)
+        self.pushButton_81.setFont(font20)
+        self.pushButton_81.setIcon(icon27)
         self.pushButton_81.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_60.addWidget(self.pushButton_81)
@@ -10012,37 +10496,37 @@ class Ui_MainWindow(object):
 
         self.di_name_4 = QLabel(self.i_o_group_1)
         self.di_name_4.setObjectName(u"di_name_4")
-        self.di_name_4.setFont(font21)
+        self.di_name_4.setFont(font22)
 
         self.gridLayout_7.addWidget(self.di_name_4, 3, 0, 1, 1)
 
         self.di_name_5 = QLabel(self.i_o_group_1)
         self.di_name_5.setObjectName(u"di_name_5")
-        self.di_name_5.setFont(font21)
+        self.di_name_5.setFont(font22)
 
         self.gridLayout_7.addWidget(self.di_name_5, 4, 0, 1, 1)
 
         self.di_name_6 = QLabel(self.i_o_group_1)
         self.di_name_6.setObjectName(u"di_name_6")
-        self.di_name_6.setFont(font21)
+        self.di_name_6.setFont(font22)
 
         self.gridLayout_7.addWidget(self.di_name_6, 5, 0, 1, 1)
 
         self.di_name_7 = QLabel(self.i_o_group_1)
         self.di_name_7.setObjectName(u"di_name_7")
-        self.di_name_7.setFont(font21)
+        self.di_name_7.setFont(font22)
 
         self.gridLayout_7.addWidget(self.di_name_7, 6, 0, 1, 1)
 
         self.di_name_8 = QLabel(self.i_o_group_1)
         self.di_name_8.setObjectName(u"di_name_8")
-        self.di_name_8.setFont(font21)
+        self.di_name_8.setFont(font22)
 
         self.gridLayout_7.addWidget(self.di_name_8, 7, 0, 1, 1)
 
         self.di_name_11 = QLabel(self.i_o_group_1)
         self.di_name_11.setObjectName(u"di_name_11")
-        self.di_name_11.setFont(font21)
+        self.di_name_11.setFont(font22)
 
         self.gridLayout_7.addWidget(self.di_name_11, 10, 0, 1, 1)
 
@@ -10062,8 +10546,8 @@ class Ui_MainWindow(object):
         self.pushButton_74.setObjectName(u"pushButton_74")
         sizePolicy.setHeightForWidth(self.pushButton_74.sizePolicy().hasHeightForWidth())
         self.pushButton_74.setSizePolicy(sizePolicy)
-        self.pushButton_74.setFont(font19)
-        self.pushButton_74.setIcon(icon28)
+        self.pushButton_74.setFont(font20)
+        self.pushButton_74.setIcon(icon32)
         self.pushButton_74.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_590.addWidget(self.pushButton_74)
@@ -10078,7 +10562,7 @@ class Ui_MainWindow(object):
         self.pushButton_75.setObjectName(u"pushButton_75")
         sizePolicy.setHeightForWidth(self.pushButton_75.sizePolicy().hasHeightForWidth())
         self.pushButton_75.setSizePolicy(sizePolicy)
-        self.pushButton_75.setFont(font24)
+        self.pushButton_75.setFont(font25)
         self.pushButton_75.setIcon(icon10)
         self.pushButton_75.setIconSize(QSize(24, 24))
 
@@ -10094,8 +10578,8 @@ class Ui_MainWindow(object):
         self.pushButton_85.setObjectName(u"pushButton_85")
         sizePolicy.setHeightForWidth(self.pushButton_85.sizePolicy().hasHeightForWidth())
         self.pushButton_85.setSizePolicy(sizePolicy)
-        self.pushButton_85.setFont(font19)
-        self.pushButton_85.setIcon(icon23)
+        self.pushButton_85.setFont(font20)
+        self.pushButton_85.setIcon(icon27)
         self.pushButton_85.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_62.addWidget(self.pushButton_85)
@@ -10106,19 +10590,19 @@ class Ui_MainWindow(object):
 
         self.di_name_12 = QLabel(self.i_o_group_1)
         self.di_name_12.setObjectName(u"di_name_12")
-        self.di_name_12.setFont(font21)
+        self.di_name_12.setFont(font22)
 
         self.gridLayout_7.addWidget(self.di_name_12, 11, 0, 1, 1)
 
         self.di_name_9 = QLabel(self.i_o_group_1)
         self.di_name_9.setObjectName(u"di_name_9")
-        self.di_name_9.setFont(font21)
+        self.di_name_9.setFont(font22)
 
         self.gridLayout_7.addWidget(self.di_name_9, 8, 0, 1, 1)
 
         self.di_name_10 = QLabel(self.i_o_group_1)
         self.di_name_10.setObjectName(u"di_name_10")
-        self.di_name_10.setFont(font21)
+        self.di_name_10.setFont(font22)
 
         self.gridLayout_7.addWidget(self.di_name_10, 9, 0, 1, 1)
 
@@ -10138,8 +10622,8 @@ class Ui_MainWindow(object):
         self.pushButton_70.setObjectName(u"pushButton_70")
         sizePolicy.setHeightForWidth(self.pushButton_70.sizePolicy().hasHeightForWidth())
         self.pushButton_70.setSizePolicy(sizePolicy)
-        self.pushButton_70.setFont(font19)
-        self.pushButton_70.setIcon(icon28)
+        self.pushButton_70.setFont(font20)
+        self.pushButton_70.setIcon(icon32)
         self.pushButton_70.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_586.addWidget(self.pushButton_70)
@@ -10154,7 +10638,7 @@ class Ui_MainWindow(object):
         self.pushButton_71.setObjectName(u"pushButton_71")
         sizePolicy.setHeightForWidth(self.pushButton_71.sizePolicy().hasHeightForWidth())
         self.pushButton_71.setSizePolicy(sizePolicy)
-        self.pushButton_71.setFont(font24)
+        self.pushButton_71.setFont(font25)
         self.pushButton_71.setIcon(icon10)
         self.pushButton_71.setIconSize(QSize(24, 24))
 
@@ -10180,8 +10664,8 @@ class Ui_MainWindow(object):
         self.pushButton_72.setObjectName(u"pushButton_72")
         sizePolicy.setHeightForWidth(self.pushButton_72.sizePolicy().hasHeightForWidth())
         self.pushButton_72.setSizePolicy(sizePolicy)
-        self.pushButton_72.setFont(font19)
-        self.pushButton_72.setIcon(icon28)
+        self.pushButton_72.setFont(font20)
+        self.pushButton_72.setIcon(icon32)
         self.pushButton_72.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_588.addWidget(self.pushButton_72)
@@ -10196,7 +10680,7 @@ class Ui_MainWindow(object):
         self.pushButton_73.setObjectName(u"pushButton_73")
         sizePolicy.setHeightForWidth(self.pushButton_73.sizePolicy().hasHeightForWidth())
         self.pushButton_73.setSizePolicy(sizePolicy)
-        self.pushButton_73.setFont(font24)
+        self.pushButton_73.setFont(font25)
         self.pushButton_73.setIcon(icon10)
         self.pushButton_73.setIconSize(QSize(24, 24))
 
@@ -10212,8 +10696,8 @@ class Ui_MainWindow(object):
         self.pushButton_82.setObjectName(u"pushButton_82")
         sizePolicy.setHeightForWidth(self.pushButton_82.sizePolicy().hasHeightForWidth())
         self.pushButton_82.setSizePolicy(sizePolicy)
-        self.pushButton_82.setFont(font19)
-        self.pushButton_82.setIcon(icon23)
+        self.pushButton_82.setFont(font20)
+        self.pushButton_82.setIcon(icon27)
         self.pushButton_82.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_61.addWidget(self.pushButton_82)
@@ -10224,7 +10708,7 @@ class Ui_MainWindow(object):
 
         self.di_name_13 = QLabel(self.i_o_group_1)
         self.di_name_13.setObjectName(u"di_name_13")
-        self.di_name_13.setFont(font21)
+        self.di_name_13.setFont(font22)
 
         self.gridLayout_7.addWidget(self.di_name_13, 12, 0, 1, 1)
 
@@ -10244,8 +10728,8 @@ class Ui_MainWindow(object):
         self.pushButton_76.setObjectName(u"pushButton_76")
         sizePolicy.setHeightForWidth(self.pushButton_76.sizePolicy().hasHeightForWidth())
         self.pushButton_76.setSizePolicy(sizePolicy)
-        self.pushButton_76.setFont(font19)
-        self.pushButton_76.setIcon(icon28)
+        self.pushButton_76.setFont(font20)
+        self.pushButton_76.setIcon(icon32)
         self.pushButton_76.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_592.addWidget(self.pushButton_76)
@@ -10260,7 +10744,7 @@ class Ui_MainWindow(object):
         self.pushButton_77.setObjectName(u"pushButton_77")
         sizePolicy.setHeightForWidth(self.pushButton_77.sizePolicy().hasHeightForWidth())
         self.pushButton_77.setSizePolicy(sizePolicy)
-        self.pushButton_77.setFont(font24)
+        self.pushButton_77.setFont(font25)
         self.pushButton_77.setIcon(icon10)
         self.pushButton_77.setIconSize(QSize(24, 24))
 
@@ -10286,8 +10770,8 @@ class Ui_MainWindow(object):
         self.pushButton_78.setObjectName(u"pushButton_78")
         sizePolicy.setHeightForWidth(self.pushButton_78.sizePolicy().hasHeightForWidth())
         self.pushButton_78.setSizePolicy(sizePolicy)
-        self.pushButton_78.setFont(font19)
-        self.pushButton_78.setIcon(icon28)
+        self.pushButton_78.setFont(font20)
+        self.pushButton_78.setIcon(icon32)
         self.pushButton_78.setIconSize(QSize(24, 24))
 
         self.horizontalLayout_594.addWidget(self.pushButton_78)
@@ -10302,7 +10786,7 @@ class Ui_MainWindow(object):
         self.pushButton_79.setObjectName(u"pushButton_79")
         sizePolicy.setHeightForWidth(self.pushButton_79.sizePolicy().hasHeightForWidth())
         self.pushButton_79.setSizePolicy(sizePolicy)
-        self.pushButton_79.setFont(font24)
+        self.pushButton_79.setFont(font25)
         self.pushButton_79.setIcon(icon10)
         self.pushButton_79.setIconSize(QSize(24, 24))
 
@@ -10318,7 +10802,7 @@ class Ui_MainWindow(object):
 
         self.i_o_group_3 = QGroupBox(self.i_o_group_widget)
         self.i_o_group_3.setObjectName(u"i_o_group_3")
-        self.i_o_group_3.setFont(font20)
+        self.i_o_group_3.setFont(font21)
         self.i_o_group_3.setStyleSheet(u"")
         self.gridLayout_5 = QGridLayout(self.i_o_group_3)
         self.gridLayout_5.setSpacing(10)
@@ -10340,7 +10824,7 @@ class Ui_MainWindow(object):
 
         self.ai_name_1 = QLabel(self.i_o_group_3)
         self.ai_name_1.setObjectName(u"ai_name_1")
-        self.ai_name_1.setFont(font21)
+        self.ai_name_1.setFont(font22)
 
         self.gridLayout_5.addWidget(self.ai_name_1, 0, 0, 1, 1)
 
@@ -10360,91 +10844,91 @@ class Ui_MainWindow(object):
 
         self.ai_name_15 = QLabel(self.i_o_group_3)
         self.ai_name_15.setObjectName(u"ai_name_15")
-        self.ai_name_15.setFont(font21)
+        self.ai_name_15.setFont(font22)
 
         self.gridLayout_5.addWidget(self.ai_name_15, 7, 2, 1, 1)
 
         self.ai_name_14 = QLabel(self.i_o_group_3)
         self.ai_name_14.setObjectName(u"ai_name_14")
-        self.ai_name_14.setFont(font21)
+        self.ai_name_14.setFont(font22)
 
         self.gridLayout_5.addWidget(self.ai_name_14, 6, 2, 1, 1)
 
         self.ai_name_12 = QLabel(self.i_o_group_3)
         self.ai_name_12.setObjectName(u"ai_name_12")
-        self.ai_name_12.setFont(font21)
+        self.ai_name_12.setFont(font22)
 
         self.gridLayout_5.addWidget(self.ai_name_12, 7, 0, 1, 1)
 
         self.ai_name_13 = QLabel(self.i_o_group_3)
         self.ai_name_13.setObjectName(u"ai_name_13")
-        self.ai_name_13.setFont(font21)
+        self.ai_name_13.setFont(font22)
 
         self.gridLayout_5.addWidget(self.ai_name_13, 9, 0, 1, 1)
 
         self.ai_name_16 = QLabel(self.i_o_group_3)
         self.ai_name_16.setObjectName(u"ai_name_16")
-        self.ai_name_16.setFont(font21)
+        self.ai_name_16.setFont(font22)
 
         self.gridLayout_5.addWidget(self.ai_name_16, 9, 2, 1, 1)
 
         self.ai_name_4 = QLabel(self.i_o_group_3)
         self.ai_name_4.setObjectName(u"ai_name_4")
-        self.ai_name_4.setFont(font21)
+        self.ai_name_4.setFont(font22)
 
         self.gridLayout_5.addWidget(self.ai_name_4, 1, 2, 1, 1)
 
         self.ai_name_3 = QLabel(self.i_o_group_3)
         self.ai_name_3.setObjectName(u"ai_name_3")
-        self.ai_name_3.setFont(font21)
+        self.ai_name_3.setFont(font22)
 
         self.gridLayout_5.addWidget(self.ai_name_3, 1, 0, 1, 1)
 
         self.ai_name_5 = QLabel(self.i_o_group_3)
         self.ai_name_5.setObjectName(u"ai_name_5")
-        self.ai_name_5.setFont(font21)
+        self.ai_name_5.setFont(font22)
 
         self.gridLayout_5.addWidget(self.ai_name_5, 2, 0, 1, 1)
 
         self.ai_name_2 = QLabel(self.i_o_group_3)
         self.ai_name_2.setObjectName(u"ai_name_2")
-        self.ai_name_2.setFont(font21)
+        self.ai_name_2.setFont(font22)
 
         self.gridLayout_5.addWidget(self.ai_name_2, 0, 2, 1, 1)
 
         self.ai_name_6 = QLabel(self.i_o_group_3)
         self.ai_name_6.setObjectName(u"ai_name_6")
-        self.ai_name_6.setFont(font21)
+        self.ai_name_6.setFont(font22)
 
         self.gridLayout_5.addWidget(self.ai_name_6, 2, 2, 1, 1)
 
         self.ai_name_7 = QLabel(self.i_o_group_3)
         self.ai_name_7.setObjectName(u"ai_name_7")
-        self.ai_name_7.setFont(font21)
+        self.ai_name_7.setFont(font22)
 
         self.gridLayout_5.addWidget(self.ai_name_7, 3, 0, 1, 1)
 
         self.ai_name_8 = QLabel(self.i_o_group_3)
         self.ai_name_8.setObjectName(u"ai_name_8")
-        self.ai_name_8.setFont(font21)
+        self.ai_name_8.setFont(font22)
 
         self.gridLayout_5.addWidget(self.ai_name_8, 3, 2, 1, 1)
 
         self.ai_name_9 = QLabel(self.i_o_group_3)
         self.ai_name_9.setObjectName(u"ai_name_9")
-        self.ai_name_9.setFont(font21)
+        self.ai_name_9.setFont(font22)
 
         self.gridLayout_5.addWidget(self.ai_name_9, 4, 0, 1, 1)
 
         self.ai_name_10 = QLabel(self.i_o_group_3)
         self.ai_name_10.setObjectName(u"ai_name_10")
-        self.ai_name_10.setFont(font21)
+        self.ai_name_10.setFont(font22)
 
         self.gridLayout_5.addWidget(self.ai_name_10, 4, 2, 1, 1)
 
         self.ai_name_11 = QLabel(self.i_o_group_3)
         self.ai_name_11.setObjectName(u"ai_name_11")
-        self.ai_name_11.setFont(font21)
+        self.ai_name_11.setFont(font22)
 
         self.gridLayout_5.addWidget(self.ai_name_11, 6, 0, 1, 1)
 
@@ -10647,7 +11131,7 @@ class Ui_MainWindow(object):
         self.i_o_group_4.setObjectName(u"i_o_group_4")
         sizePolicy.setHeightForWidth(self.i_o_group_4.sizePolicy().hasHeightForWidth())
         self.i_o_group_4.setSizePolicy(sizePolicy)
-        self.i_o_group_4.setFont(font20)
+        self.i_o_group_4.setFont(font21)
         self.i_o_group_4.setStyleSheet(u"")
         self.gridLayout_8 = QGridLayout(self.i_o_group_4)
         self.gridLayout_8.setSpacing(10)
@@ -10669,7 +11153,7 @@ class Ui_MainWindow(object):
 
         self.serial_label_7 = QLabel(self.i_o_group_4)
         self.serial_label_7.setObjectName(u"serial_label_7")
-        self.serial_label_7.setFont(font21)
+        self.serial_label_7.setFont(font22)
 
         self.gridLayout_8.addWidget(self.serial_label_7, 7, 0, 1, 1)
 
@@ -10703,7 +11187,7 @@ class Ui_MainWindow(object):
 
         self.serial_label_6 = QLabel(self.i_o_group_4)
         self.serial_label_6.setObjectName(u"serial_label_6")
-        self.serial_label_6.setFont(font21)
+        self.serial_label_6.setFont(font22)
 
         self.gridLayout_8.addWidget(self.serial_label_6, 6, 0, 1, 1)
 
@@ -10737,7 +11221,7 @@ class Ui_MainWindow(object):
 
         self.serial_label_2 = QLabel(self.i_o_group_4)
         self.serial_label_2.setObjectName(u"serial_label_2")
-        self.serial_label_2.setFont(font21)
+        self.serial_label_2.setFont(font22)
 
         self.gridLayout_8.addWidget(self.serial_label_2, 1, 0, 1, 1)
 
@@ -10756,13 +11240,13 @@ class Ui_MainWindow(object):
 
         self.serial_label_3 = QLabel(self.i_o_group_4)
         self.serial_label_3.setObjectName(u"serial_label_3")
-        self.serial_label_3.setFont(font21)
+        self.serial_label_3.setFont(font22)
 
         self.gridLayout_8.addWidget(self.serial_label_3, 2, 0, 1, 1)
 
         self.serial_label_4 = QLabel(self.i_o_group_4)
         self.serial_label_4.setObjectName(u"serial_label_4")
-        self.serial_label_4.setFont(font21)
+        self.serial_label_4.setFont(font22)
 
         self.gridLayout_8.addWidget(self.serial_label_4, 3, 0, 1, 1)
 
@@ -10782,19 +11266,19 @@ class Ui_MainWindow(object):
 
         self.serial_label_5 = QLabel(self.i_o_group_4)
         self.serial_label_5.setObjectName(u"serial_label_5")
-        self.serial_label_5.setFont(font21)
+        self.serial_label_5.setFont(font22)
 
         self.gridLayout_8.addWidget(self.serial_label_5, 4, 0, 1, 1)
 
         self.serial_label_1 = QLabel(self.i_o_group_4)
         self.serial_label_1.setObjectName(u"serial_label_1")
-        self.serial_label_1.setFont(font21)
+        self.serial_label_1.setFont(font22)
 
         self.gridLayout_8.addWidget(self.serial_label_1, 0, 0, 1, 1)
 
         self.serial_label_8 = QLabel(self.i_o_group_4)
         self.serial_label_8.setObjectName(u"serial_label_8")
-        self.serial_label_8.setFont(font21)
+        self.serial_label_8.setFont(font22)
 
         self.gridLayout_8.addWidget(self.serial_label_8, 8, 0, 1, 1)
 
@@ -10882,6 +11366,8 @@ class Ui_MainWindow(object):
         self.stackedWidget_2.addWidget(self.device_page)
         self.history_page = QWidget()
         self.history_page.setObjectName(u"history_page")
+        sizePolicy3.setHeightForWidth(self.history_page.sizePolicy().hasHeightForWidth())
+        self.history_page.setSizePolicy(sizePolicy3)
         self.verticalLayout_13 = QVBoxLayout(self.history_page)
         self.verticalLayout_13.setObjectName(u"verticalLayout_13")
         self.verticalLayout_13.setContentsMargins(0, 0, 0, 0)
@@ -10911,9 +11397,9 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.search_icon.sizePolicy().hasHeightForWidth())
         self.search_icon.setSizePolicy(sizePolicy)
         self.search_icon.setStyleSheet(u"padding: 5px;")
-        icon29 = QIcon()
-        icon29.addFile(u":/Icons/search_2.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.search_icon.setIcon(icon29)
+        icon33 = QIcon()
+        icon33.addFile(u":/Icons/search_2.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.search_icon.setIcon(icon33)
         self.search_icon.setIconSize(QSize(20, 20))
 
         self.horizontalLayout_3.addWidget(self.search_icon)
@@ -10922,10 +11408,10 @@ class Ui_MainWindow(object):
         self.search_data.setObjectName(u"search_data")
         sizePolicy.setHeightForWidth(self.search_data.sizePolicy().hasHeightForWidth())
         self.search_data.setSizePolicy(sizePolicy)
-        font25 = QFont()
-        font25.setPointSize(10)
-        font25.setBold(True)
-        self.search_data.setFont(font25)
+        font26 = QFont()
+        font26.setPointSize(10)
+        font26.setBold(True)
+        self.search_data.setFont(font26)
         self.search_data.setStyleSheet(u"QLineEdit {\n"
 "    background-color: transparent; \n"
 "	border: none; \n"
@@ -10947,11 +11433,11 @@ class Ui_MainWindow(object):
         self.horizontalLayout_4.setContentsMargins(0, 0, 0, 0)
         self.line_31 = QFrame(self.multi_search_data)
         self.line_31.setObjectName(u"line_31")
-        sizePolicy3 = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
-        sizePolicy3.setHorizontalStretch(0)
-        sizePolicy3.setVerticalStretch(0)
-        sizePolicy3.setHeightForWidth(self.line_31.sizePolicy().hasHeightForWidth())
-        self.line_31.setSizePolicy(sizePolicy3)
+        sizePolicy4 = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
+        sizePolicy4.setHorizontalStretch(0)
+        sizePolicy4.setVerticalStretch(0)
+        sizePolicy4.setHeightForWidth(self.line_31.sizePolicy().hasHeightForWidth())
+        self.line_31.setSizePolicy(sizePolicy4)
         self.line_31.setMinimumSize(QSize(15, 0))
         self.line_31.setStyleSheet(u"border:3px solid black;")
         self.line_31.setFrameShape(QFrame.Shape.HLine)
@@ -10961,7 +11447,7 @@ class Ui_MainWindow(object):
 
         self.search_data_start_label_2 = QLabel(self.multi_search_data)
         self.search_data_start_label_2.setObjectName(u"search_data_start_label_2")
-        self.search_data_start_label_2.setFont(font25)
+        self.search_data_start_label_2.setFont(font26)
         self.search_data_start_label_2.setStyleSheet(u"QLabel {\n"
 "    background-color: transparent; \n"
 "	border: none; \n"
@@ -10982,18 +11468,14 @@ class Ui_MainWindow(object):
         self.select_group_name.setObjectName(u"select_group_name")
         sizePolicy.setHeightForWidth(self.select_group_name.sizePolicy().hasHeightForWidth())
         self.select_group_name.setSizePolicy(sizePolicy)
-        font26 = QFont()
-        font26.setFamilies([u"Segoe UI"])
-        font26.setPointSize(10)
-        font26.setBold(True)
-        self.select_group_name.setFont(font26)
+        self.select_group_name.setFont(font18)
 
         self.horizontalLayout_4.addWidget(self.select_group_name)
 
         self.line_32 = QFrame(self.multi_search_data)
         self.line_32.setObjectName(u"line_32")
-        sizePolicy3.setHeightForWidth(self.line_32.sizePolicy().hasHeightForWidth())
-        self.line_32.setSizePolicy(sizePolicy3)
+        sizePolicy4.setHeightForWidth(self.line_32.sizePolicy().hasHeightForWidth())
+        self.line_32.setSizePolicy(sizePolicy4)
         self.line_32.setMinimumSize(QSize(15, 0))
         self.line_32.setStyleSheet(u"border:3px solid black;")
         self.line_32.setFrameShape(QFrame.Shape.HLine)
@@ -11003,7 +11485,7 @@ class Ui_MainWindow(object):
 
         self.search_data_start_label = QLabel(self.multi_search_data)
         self.search_data_start_label.setObjectName(u"search_data_start_label")
-        self.search_data_start_label.setFont(font25)
+        self.search_data_start_label.setFont(font26)
         self.search_data_start_label.setStyleSheet(u"QLabel {\n"
 "    background-color: transparent; \n"
 "	border: none; \n"
@@ -11020,7 +11502,7 @@ class Ui_MainWindow(object):
         self.search_data_start_edit.setObjectName(u"search_data_start_edit")
         sizePolicy.setHeightForWidth(self.search_data_start_edit.sizePolicy().hasHeightForWidth())
         self.search_data_start_edit.setSizePolicy(sizePolicy)
-        self.search_data_start_edit.setFont(font25)
+        self.search_data_start_edit.setFont(font26)
         self.search_data_start_edit.setStyleSheet(u"QDateTimeEdit{\n"
 "	border: 2px solid rgb(191, 191, 191);\n"
 "	border-radius: 5px;\n"
@@ -11123,8 +11605,8 @@ class Ui_MainWindow(object):
 
         self.line_30 = QFrame(self.multi_search_data)
         self.line_30.setObjectName(u"line_30")
-        sizePolicy3.setHeightForWidth(self.line_30.sizePolicy().hasHeightForWidth())
-        self.line_30.setSizePolicy(sizePolicy3)
+        sizePolicy4.setHeightForWidth(self.line_30.sizePolicy().hasHeightForWidth())
+        self.line_30.setSizePolicy(sizePolicy4)
         self.line_30.setMinimumSize(QSize(15, 0))
         self.line_30.setStyleSheet(u"border:3px solid black;")
         self.line_30.setFrameShape(QFrame.Shape.HLine)
@@ -11134,7 +11616,7 @@ class Ui_MainWindow(object):
 
         self.search_data_end_label = QLabel(self.multi_search_data)
         self.search_data_end_label.setObjectName(u"search_data_end_label")
-        self.search_data_end_label.setFont(font25)
+        self.search_data_end_label.setFont(font26)
         self.search_data_end_label.setAlignment(Qt.AlignRight|Qt.AlignTrailing|Qt.AlignVCenter)
 
         self.horizontalLayout_4.addWidget(self.search_data_end_label)
@@ -11143,7 +11625,7 @@ class Ui_MainWindow(object):
         self.search_data_end_edit.setObjectName(u"search_data_end_edit")
         sizePolicy.setHeightForWidth(self.search_data_end_edit.sizePolicy().hasHeightForWidth())
         self.search_data_end_edit.setSizePolicy(sizePolicy)
-        self.search_data_end_edit.setFont(font25)
+        self.search_data_end_edit.setFont(font26)
         self.search_data_end_edit.setStyleSheet(u"QDateTimeEdit{\n"
 "	border: 2px solid rgb(191, 191, 191);\n"
 "	border-radius: 5px;\n"
@@ -11261,9 +11743,9 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.clear_history_search.sizePolicy().hasHeightForWidth())
         self.clear_history_search.setSizePolicy(sizePolicy)
         self.clear_history_search.setMinimumSize(QSize(45, 0))
-        icon30 = QIcon()
-        icon30.addFile(u":/Icons/circle-xmark.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.clear_history_search.setIcon(icon30)
+        icon34 = QIcon()
+        icon34.addFile(u":/Icons/circle-xmark.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.clear_history_search.setIcon(icon34)
         self.clear_history_search.setIconSize(QSize(30, 30))
 
         self.horizontalLayout_3.addWidget(self.clear_history_search)
@@ -11275,7 +11757,7 @@ class Ui_MainWindow(object):
         self.export_all_tables_to_excel_btn.setObjectName(u"export_all_tables_to_excel_btn")
         sizePolicy.setHeightForWidth(self.export_all_tables_to_excel_btn.sizePolicy().hasHeightForWidth())
         self.export_all_tables_to_excel_btn.setSizePolicy(sizePolicy)
-        self.export_all_tables_to_excel_btn.setFont(font25)
+        self.export_all_tables_to_excel_btn.setFont(font26)
         self.export_all_tables_to_excel_btn.setStyleSheet(u"QPushButton {\n"
 "    background-color: #0B7EC8;\n"
 "    color: white;\n"
@@ -11293,9 +11775,9 @@ class Ui_MainWindow(object):
 "    background-color: #94A3B8;\n"
 "    color: #CBD5E1;\n"
 "}")
-        icon31 = QIcon()
-        icon31.addFile(u":/Icons/xlsx-file-format.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.export_all_tables_to_excel_btn.setIcon(icon31)
+        icon35 = QIcon()
+        icon35.addFile(u":/Icons/xlsx-file-format.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.export_all_tables_to_excel_btn.setIcon(icon35)
         self.export_all_tables_to_excel_btn.setIconSize(QSize(24, 24))
 
         self.list_query_btn.addWidget(self.export_all_tables_to_excel_btn)
@@ -11316,31 +11798,31 @@ class Ui_MainWindow(object):
         self.list_history = QTableWidget(self.page_5)
         if (self.list_history.columnCount() < 9):
             self.list_history.setColumnCount(9)
-        __qtablewidgetitem = QTableWidgetItem()
-        self.list_history.setHorizontalHeaderItem(0, __qtablewidgetitem)
-        __qtablewidgetitem1 = QTableWidgetItem()
-        self.list_history.setHorizontalHeaderItem(1, __qtablewidgetitem1)
-        __qtablewidgetitem2 = QTableWidgetItem()
-        self.list_history.setHorizontalHeaderItem(2, __qtablewidgetitem2)
-        __qtablewidgetitem3 = QTableWidgetItem()
-        __qtablewidgetitem3.setTextAlignment(Qt.AlignCenter)
-        self.list_history.setHorizontalHeaderItem(3, __qtablewidgetitem3)
-        __qtablewidgetitem4 = QTableWidgetItem()
-        __qtablewidgetitem4.setTextAlignment(Qt.AlignCenter)
-        self.list_history.setHorizontalHeaderItem(4, __qtablewidgetitem4)
-        __qtablewidgetitem5 = QTableWidgetItem()
-        __qtablewidgetitem5.setTextAlignment(Qt.AlignCenter)
-        self.list_history.setHorizontalHeaderItem(5, __qtablewidgetitem5)
-        __qtablewidgetitem6 = QTableWidgetItem()
-        __qtablewidgetitem6.setTextAlignment(Qt.AlignCenter)
-        self.list_history.setHorizontalHeaderItem(6, __qtablewidgetitem6)
-        __qtablewidgetitem7 = QTableWidgetItem()
-        __qtablewidgetitem7.setTextAlignment(Qt.AlignCenter)
-        self.list_history.setHorizontalHeaderItem(7, __qtablewidgetitem7)
         __qtablewidgetitem8 = QTableWidgetItem()
-        self.list_history.setHorizontalHeaderItem(8, __qtablewidgetitem8)
+        self.list_history.setHorizontalHeaderItem(0, __qtablewidgetitem8)
+        __qtablewidgetitem9 = QTableWidgetItem()
+        self.list_history.setHorizontalHeaderItem(1, __qtablewidgetitem9)
+        __qtablewidgetitem10 = QTableWidgetItem()
+        self.list_history.setHorizontalHeaderItem(2, __qtablewidgetitem10)
+        __qtablewidgetitem11 = QTableWidgetItem()
+        __qtablewidgetitem11.setTextAlignment(Qt.AlignCenter)
+        self.list_history.setHorizontalHeaderItem(3, __qtablewidgetitem11)
+        __qtablewidgetitem12 = QTableWidgetItem()
+        __qtablewidgetitem12.setTextAlignment(Qt.AlignCenter)
+        self.list_history.setHorizontalHeaderItem(4, __qtablewidgetitem12)
+        __qtablewidgetitem13 = QTableWidgetItem()
+        __qtablewidgetitem13.setTextAlignment(Qt.AlignCenter)
+        self.list_history.setHorizontalHeaderItem(5, __qtablewidgetitem13)
+        __qtablewidgetitem14 = QTableWidgetItem()
+        __qtablewidgetitem14.setTextAlignment(Qt.AlignCenter)
+        self.list_history.setHorizontalHeaderItem(6, __qtablewidgetitem14)
+        __qtablewidgetitem15 = QTableWidgetItem()
+        __qtablewidgetitem15.setTextAlignment(Qt.AlignCenter)
+        self.list_history.setHorizontalHeaderItem(7, __qtablewidgetitem15)
+        __qtablewidgetitem16 = QTableWidgetItem()
+        self.list_history.setHorizontalHeaderItem(8, __qtablewidgetitem16)
         self.list_history.setObjectName(u"list_history")
-        self.list_history.setFont(font19)
+        self.list_history.setFont(font20)
         self.list_history.setStyleSheet(u"QTableWidget {\n"
 "    border: 1px solid #BFC8D3; \n"
 "    border-radius: 8px;\n"
@@ -11399,26 +11881,26 @@ class Ui_MainWindow(object):
         self.list_history_2 = QTableWidget(self.page_6)
         if (self.list_history_2.columnCount() < 9):
             self.list_history_2.setColumnCount(9)
-        __qtablewidgetitem9 = QTableWidgetItem()
-        self.list_history_2.setHorizontalHeaderItem(0, __qtablewidgetitem9)
-        __qtablewidgetitem10 = QTableWidgetItem()
-        self.list_history_2.setHorizontalHeaderItem(1, __qtablewidgetitem10)
-        __qtablewidgetitem11 = QTableWidgetItem()
-        self.list_history_2.setHorizontalHeaderItem(2, __qtablewidgetitem11)
-        __qtablewidgetitem12 = QTableWidgetItem()
-        self.list_history_2.setHorizontalHeaderItem(3, __qtablewidgetitem12)
-        __qtablewidgetitem13 = QTableWidgetItem()
-        self.list_history_2.setHorizontalHeaderItem(4, __qtablewidgetitem13)
-        __qtablewidgetitem14 = QTableWidgetItem()
-        self.list_history_2.setHorizontalHeaderItem(5, __qtablewidgetitem14)
-        __qtablewidgetitem15 = QTableWidgetItem()
-        self.list_history_2.setHorizontalHeaderItem(6, __qtablewidgetitem15)
-        __qtablewidgetitem16 = QTableWidgetItem()
-        self.list_history_2.setHorizontalHeaderItem(7, __qtablewidgetitem16)
         __qtablewidgetitem17 = QTableWidgetItem()
-        self.list_history_2.setHorizontalHeaderItem(8, __qtablewidgetitem17)
+        self.list_history_2.setHorizontalHeaderItem(0, __qtablewidgetitem17)
+        __qtablewidgetitem18 = QTableWidgetItem()
+        self.list_history_2.setHorizontalHeaderItem(1, __qtablewidgetitem18)
+        __qtablewidgetitem19 = QTableWidgetItem()
+        self.list_history_2.setHorizontalHeaderItem(2, __qtablewidgetitem19)
+        __qtablewidgetitem20 = QTableWidgetItem()
+        self.list_history_2.setHorizontalHeaderItem(3, __qtablewidgetitem20)
+        __qtablewidgetitem21 = QTableWidgetItem()
+        self.list_history_2.setHorizontalHeaderItem(4, __qtablewidgetitem21)
+        __qtablewidgetitem22 = QTableWidgetItem()
+        self.list_history_2.setHorizontalHeaderItem(5, __qtablewidgetitem22)
+        __qtablewidgetitem23 = QTableWidgetItem()
+        self.list_history_2.setHorizontalHeaderItem(6, __qtablewidgetitem23)
+        __qtablewidgetitem24 = QTableWidgetItem()
+        self.list_history_2.setHorizontalHeaderItem(7, __qtablewidgetitem24)
+        __qtablewidgetitem25 = QTableWidgetItem()
+        self.list_history_2.setHorizontalHeaderItem(8, __qtablewidgetitem25)
         self.list_history_2.setObjectName(u"list_history_2")
-        self.list_history_2.setFont(font19)
+        self.list_history_2.setFont(font20)
         self.list_history_2.setStyleSheet(u"QTableWidget {\n"
 "    background-color: #ffffff; border: 1px solid #BFC8D3; border-radius: 8px;\n"
 "    gridline-color: #BFC8D3; color: #334155;\n"
@@ -11467,24 +11949,26 @@ class Ui_MainWindow(object):
         self.stackedWidget_2.addWidget(self.history_page)
         self.alarm_page = QWidget()
         self.alarm_page.setObjectName(u"alarm_page")
+        sizePolicy3.setHeightForWidth(self.alarm_page.sizePolicy().hasHeightForWidth())
+        self.alarm_page.setSizePolicy(sizePolicy3)
         self.verticalLayout_16 = QVBoxLayout(self.alarm_page)
         self.verticalLayout_16.setObjectName(u"verticalLayout_16")
         self.verticalLayout_16.setContentsMargins(0, 0, 0, 0)
         self.list_alarm = QTableWidget(self.alarm_page)
         if (self.list_alarm.columnCount() < 5):
             self.list_alarm.setColumnCount(5)
-        __qtablewidgetitem18 = QTableWidgetItem()
-        self.list_alarm.setHorizontalHeaderItem(0, __qtablewidgetitem18)
-        __qtablewidgetitem19 = QTableWidgetItem()
-        self.list_alarm.setHorizontalHeaderItem(1, __qtablewidgetitem19)
-        __qtablewidgetitem20 = QTableWidgetItem()
-        self.list_alarm.setHorizontalHeaderItem(2, __qtablewidgetitem20)
-        __qtablewidgetitem21 = QTableWidgetItem()
-        self.list_alarm.setHorizontalHeaderItem(3, __qtablewidgetitem21)
-        __qtablewidgetitem22 = QTableWidgetItem()
-        self.list_alarm.setHorizontalHeaderItem(4, __qtablewidgetitem22)
+        __qtablewidgetitem26 = QTableWidgetItem()
+        self.list_alarm.setHorizontalHeaderItem(0, __qtablewidgetitem26)
+        __qtablewidgetitem27 = QTableWidgetItem()
+        self.list_alarm.setHorizontalHeaderItem(1, __qtablewidgetitem27)
+        __qtablewidgetitem28 = QTableWidgetItem()
+        self.list_alarm.setHorizontalHeaderItem(2, __qtablewidgetitem28)
+        __qtablewidgetitem29 = QTableWidgetItem()
+        self.list_alarm.setHorizontalHeaderItem(3, __qtablewidgetitem29)
+        __qtablewidgetitem30 = QTableWidgetItem()
+        self.list_alarm.setHorizontalHeaderItem(4, __qtablewidgetitem30)
         self.list_alarm.setObjectName(u"list_alarm")
-        self.list_alarm.setFont(font19)
+        self.list_alarm.setFont(font20)
         self.list_alarm.setStyleSheet(u"QTableWidget {\n"
 "    background-color: #ffffff; border: 1px solid #BFC8D3; border-radius: 8px;\n"
 "    gridline-color: #BFC8D3; color: #334155;\n"
@@ -11537,7 +12021,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.stackedWidget_2.setCurrentIndex(0)
+        self.stackedWidget_2.setCurrentIndex(1)
         self.sys_state_stacked_wid_39.setCurrentIndex(0)
         self.stackedWidget.setCurrentIndex(0)
         self.stacked_pressure_sv_a_11.setCurrentIndex(0)
@@ -11634,7 +12118,7 @@ class Ui_MainWindow(object):
         self.temp_unit_selection_combox.setItemText(1, QCoreApplication.translate("MainWindow", u"\u00b0F", None))
 
         self.clear_data_btn.setText(QCoreApplication.translate("MainWindow", u" Clear Data", None))
-        self.new_data_btn.setText(QCoreApplication.translate("MainWindow", u" Import Data", None))
+        self.setup_step_btn.setText(QCoreApplication.translate("MainWindow", u" Setup Step", None))
         self.pushButton.setText("")
 #if QT_CONFIG(tooltip)
         self.set_cycle_a_btn.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>Enable/Disable Running by Cycle</p></body></html>", None))
@@ -11980,6 +12464,25 @@ class Ui_MainWindow(object):
         self.t0_offset_value.setSuffix("")
         self.label_364.setText(QCoreApplication.translate("MainWindow", u"\u00b0C", None))
         self.label_365.setText(QCoreApplication.translate("MainWindow", u"\u00b0F", None))
+        self.step_cycle_lbl.setText(QCoreApplication.translate("MainWindow", u"Step Cycle:", None))
+        self.step_cycle_val.setSuffix("")
+        self.group_select_lbl.setText(QCoreApplication.translate("MainWindow", u"Group:", None))
+        self.a_select_btn.setText(QCoreApplication.translate("MainWindow", u"A", None))
+        self.b_select_btn.setText(QCoreApplication.translate("MainWindow", u"B", None))
+        self.c_select_btn.setText(QCoreApplication.translate("MainWindow", u"C", None))
+        self.reset_data_btn.setText(QCoreApplication.translate("MainWindow", u"Clear", None))
+        self.add_step_btn.setText(QCoreApplication.translate("MainWindow", u" Add", None))
+        self.remove_step_btn.setText(QCoreApplication.translate("MainWindow", u" Remove", None))
+        ___qtablewidgetitem = self.list_step.horizontalHeaderItem(2)
+        ___qtablewidgetitem.setText(QCoreApplication.translate("MainWindow", u"Start Cycle.", None))
+        ___qtablewidgetitem1 = self.list_step.horizontalHeaderItem(5)
+        ___qtablewidgetitem1.setText(QCoreApplication.translate("MainWindow", u"A.Fill Time.", None))
+        ___qtablewidgetitem2 = self.list_step.horizontalHeaderItem(6)
+        ___qtablewidgetitem2.setText(QCoreApplication.translate("MainWindow", u"A.Hold Time.", None))
+        ___qtablewidgetitem3 = self.list_step.horizontalHeaderItem(7)
+        ___qtablewidgetitem3.setText(QCoreApplication.translate("MainWindow", u"A.Bleed Time.", None))
+        self.return_page_btn.setText(QCoreApplication.translate("MainWindow", u" Monitor Page", None))
+        self.save_step_btn.setText(QCoreApplication.translate("MainWindow", u" Save", None))
 #if QT_CONFIG(tooltip)
         self.plc_io_btn.setToolTip(QCoreApplication.translate("MainWindow", u"H\u00ea s\u1edd l\u00f4", None))
 #endif // QT_CONFIG(tooltip)
@@ -12127,51 +12630,51 @@ class Ui_MainWindow(object):
         self.label_info.setText("")
         self.clear_history_search.setText("")
         self.export_all_tables_to_excel_btn.setText(QCoreApplication.translate("MainWindow", u" Export to Excel", None))
-        ___qtablewidgetitem = self.list_history.horizontalHeaderItem(0)
-        ___qtablewidgetitem.setText(QCoreApplication.translate("MainWindow", u"No.", None))
-        ___qtablewidgetitem1 = self.list_history.horizontalHeaderItem(1)
-        ___qtablewidgetitem1.setText(QCoreApplication.translate("MainWindow", u"Name.", None))
-        ___qtablewidgetitem2 = self.list_history.horizontalHeaderItem(2)
-        ___qtablewidgetitem2.setText(QCoreApplication.translate("MainWindow", u"Group.", None))
-        ___qtablewidgetitem3 = self.list_history.horizontalHeaderItem(3)
-        ___qtablewidgetitem3.setText(QCoreApplication.translate("MainWindow", u"Pressure.", None))
-        ___qtablewidgetitem4 = self.list_history.horizontalHeaderItem(4)
-        ___qtablewidgetitem4.setText(QCoreApplication.translate("MainWindow", u"T-Furnace.", None))
-        ___qtablewidgetitem5 = self.list_history.horizontalHeaderItem(5)
-        ___qtablewidgetitem5.setText(QCoreApplication.translate("MainWindow", u"Front.", None))
-        ___qtablewidgetitem6 = self.list_history.horizontalHeaderItem(6)
-        ___qtablewidgetitem6.setText(QCoreApplication.translate("MainWindow", u"Middle.", None))
-        ___qtablewidgetitem7 = self.list_history.horizontalHeaderItem(7)
-        ___qtablewidgetitem7.setText(QCoreApplication.translate("MainWindow", u"End.", None))
-        ___qtablewidgetitem8 = self.list_history.horizontalHeaderItem(8)
-        ___qtablewidgetitem8.setText(QCoreApplication.translate("MainWindow", u"Date.", None))
-        ___qtablewidgetitem9 = self.list_history_2.horizontalHeaderItem(0)
-        ___qtablewidgetitem9.setText(QCoreApplication.translate("MainWindow", u"No.", None))
-        ___qtablewidgetitem10 = self.list_history_2.horizontalHeaderItem(1)
-        ___qtablewidgetitem10.setText(QCoreApplication.translate("MainWindow", u"Name.", None))
-        ___qtablewidgetitem11 = self.list_history_2.horizontalHeaderItem(2)
-        ___qtablewidgetitem11.setText(QCoreApplication.translate("MainWindow", u"Group.", None))
-        ___qtablewidgetitem12 = self.list_history_2.horizontalHeaderItem(3)
-        ___qtablewidgetitem12.setText(QCoreApplication.translate("MainWindow", u"Pressure.", None))
-        ___qtablewidgetitem13 = self.list_history_2.horizontalHeaderItem(4)
-        ___qtablewidgetitem13.setText(QCoreApplication.translate("MainWindow", u"T-Furnace.", None))
-        ___qtablewidgetitem14 = self.list_history_2.horizontalHeaderItem(5)
-        ___qtablewidgetitem14.setText(QCoreApplication.translate("MainWindow", u"Front.", None))
-        ___qtablewidgetitem15 = self.list_history_2.horizontalHeaderItem(6)
-        ___qtablewidgetitem15.setText(QCoreApplication.translate("MainWindow", u"Middle.", None))
-        ___qtablewidgetitem16 = self.list_history_2.horizontalHeaderItem(7)
-        ___qtablewidgetitem16.setText(QCoreApplication.translate("MainWindow", u"End.", None))
-        ___qtablewidgetitem17 = self.list_history_2.horizontalHeaderItem(8)
-        ___qtablewidgetitem17.setText(QCoreApplication.translate("MainWindow", u"Date.", None))
-        ___qtablewidgetitem18 = self.list_alarm.horizontalHeaderItem(0)
-        ___qtablewidgetitem18.setText(QCoreApplication.translate("MainWindow", u"No.", None))
-        ___qtablewidgetitem19 = self.list_alarm.horizontalHeaderItem(1)
-        ___qtablewidgetitem19.setText(QCoreApplication.translate("MainWindow", u"Name.", None))
-        ___qtablewidgetitem20 = self.list_alarm.horizontalHeaderItem(2)
-        ___qtablewidgetitem20.setText(QCoreApplication.translate("MainWindow", u"Type.", None))
-        ___qtablewidgetitem21 = self.list_alarm.horizontalHeaderItem(3)
-        ___qtablewidgetitem21.setText(QCoreApplication.translate("MainWindow", u"Time.", None))
-        ___qtablewidgetitem22 = self.list_alarm.horizontalHeaderItem(4)
-        ___qtablewidgetitem22.setText(QCoreApplication.translate("MainWindow", u"Content", None))
+        ___qtablewidgetitem4 = self.list_history.horizontalHeaderItem(0)
+        ___qtablewidgetitem4.setText(QCoreApplication.translate("MainWindow", u"No.", None))
+        ___qtablewidgetitem5 = self.list_history.horizontalHeaderItem(1)
+        ___qtablewidgetitem5.setText(QCoreApplication.translate("MainWindow", u"Name.", None))
+        ___qtablewidgetitem6 = self.list_history.horizontalHeaderItem(2)
+        ___qtablewidgetitem6.setText(QCoreApplication.translate("MainWindow", u"Group.", None))
+        ___qtablewidgetitem7 = self.list_history.horizontalHeaderItem(3)
+        ___qtablewidgetitem7.setText(QCoreApplication.translate("MainWindow", u"Pressure.", None))
+        ___qtablewidgetitem8 = self.list_history.horizontalHeaderItem(4)
+        ___qtablewidgetitem8.setText(QCoreApplication.translate("MainWindow", u"T-Furnace.", None))
+        ___qtablewidgetitem9 = self.list_history.horizontalHeaderItem(5)
+        ___qtablewidgetitem9.setText(QCoreApplication.translate("MainWindow", u"Front.", None))
+        ___qtablewidgetitem10 = self.list_history.horizontalHeaderItem(6)
+        ___qtablewidgetitem10.setText(QCoreApplication.translate("MainWindow", u"Middle.", None))
+        ___qtablewidgetitem11 = self.list_history.horizontalHeaderItem(7)
+        ___qtablewidgetitem11.setText(QCoreApplication.translate("MainWindow", u"End.", None))
+        ___qtablewidgetitem12 = self.list_history.horizontalHeaderItem(8)
+        ___qtablewidgetitem12.setText(QCoreApplication.translate("MainWindow", u"Date.", None))
+        ___qtablewidgetitem13 = self.list_history_2.horizontalHeaderItem(0)
+        ___qtablewidgetitem13.setText(QCoreApplication.translate("MainWindow", u"No.", None))
+        ___qtablewidgetitem14 = self.list_history_2.horizontalHeaderItem(1)
+        ___qtablewidgetitem14.setText(QCoreApplication.translate("MainWindow", u"Name.", None))
+        ___qtablewidgetitem15 = self.list_history_2.horizontalHeaderItem(2)
+        ___qtablewidgetitem15.setText(QCoreApplication.translate("MainWindow", u"Group.", None))
+        ___qtablewidgetitem16 = self.list_history_2.horizontalHeaderItem(3)
+        ___qtablewidgetitem16.setText(QCoreApplication.translate("MainWindow", u"Pressure.", None))
+        ___qtablewidgetitem17 = self.list_history_2.horizontalHeaderItem(4)
+        ___qtablewidgetitem17.setText(QCoreApplication.translate("MainWindow", u"T-Furnace.", None))
+        ___qtablewidgetitem18 = self.list_history_2.horizontalHeaderItem(5)
+        ___qtablewidgetitem18.setText(QCoreApplication.translate("MainWindow", u"Front.", None))
+        ___qtablewidgetitem19 = self.list_history_2.horizontalHeaderItem(6)
+        ___qtablewidgetitem19.setText(QCoreApplication.translate("MainWindow", u"Middle.", None))
+        ___qtablewidgetitem20 = self.list_history_2.horizontalHeaderItem(7)
+        ___qtablewidgetitem20.setText(QCoreApplication.translate("MainWindow", u"End.", None))
+        ___qtablewidgetitem21 = self.list_history_2.horizontalHeaderItem(8)
+        ___qtablewidgetitem21.setText(QCoreApplication.translate("MainWindow", u"Date.", None))
+        ___qtablewidgetitem22 = self.list_alarm.horizontalHeaderItem(0)
+        ___qtablewidgetitem22.setText(QCoreApplication.translate("MainWindow", u"No.", None))
+        ___qtablewidgetitem23 = self.list_alarm.horizontalHeaderItem(1)
+        ___qtablewidgetitem23.setText(QCoreApplication.translate("MainWindow", u"Name.", None))
+        ___qtablewidgetitem24 = self.list_alarm.horizontalHeaderItem(2)
+        ___qtablewidgetitem24.setText(QCoreApplication.translate("MainWindow", u"Type.", None))
+        ___qtablewidgetitem25 = self.list_alarm.horizontalHeaderItem(3)
+        ___qtablewidgetitem25.setText(QCoreApplication.translate("MainWindow", u"Time.", None))
+        ___qtablewidgetitem26 = self.list_alarm.horizontalHeaderItem(4)
+        ___qtablewidgetitem26.setText(QCoreApplication.translate("MainWindow", u"Content", None))
     # retranslateUi
 

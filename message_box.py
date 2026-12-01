@@ -124,6 +124,34 @@ class LightThemeMessageBox(QDialog):
         self.setup_ui(title, message, buttons)
         self.fade_in_animation()
 
+    # ── Kéo để di chuyển (dialog không viền nên không có thanh tiêu đề) ──────
+    # Nhấn giữ chuột trái vào bất kỳ chỗ nào không phải nút (header, nội dung…)
+    # rồi kéo. Ưu tiên startSystemMove() (Windows tự kéo, mượt, hỗ trợ snap);
+    # nếu không được thì tự dời cửa sổ theo chuột.
+    def mousePressEvent(self, event):
+        if event.button() == Qt.MouseButton.LeftButton:
+            handle = self.windowHandle()
+            if handle is not None and handle.startSystemMove():
+                self._drag_offset = None
+            else:
+                self._drag_offset = (event.globalPosition().toPoint()
+                                     - self.frameGeometry().topLeft())
+            event.accept()
+            return
+        super().mousePressEvent(event)
+
+    def mouseMoveEvent(self, event):
+        offset = getattr(self, "_drag_offset", None)
+        if offset is not None and event.buttons() & Qt.MouseButton.LeftButton:
+            self.move(event.globalPosition().toPoint() - offset)
+            event.accept()
+            return
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        self._drag_offset = None
+        super().mouseReleaseEvent(event)
+
     def _get_text(self, key: str) -> str:
         """Return the translated label for *key* in the current language."""
         return TRANSLATIONS.get(self._lang, TRANSLATIONS["en"]).get(key, key)
