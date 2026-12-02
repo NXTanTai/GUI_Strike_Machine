@@ -1781,8 +1781,11 @@ QPushButton:checked {
                               <property name="alignment">
                                <set>Qt::AlignCenter</set>
                               </property>
+                              <property name="readOnly">
+                               <bool>true</bool>
+                              </property>
                               <property name="placeholderText">
-                               <string>Name</string>
+                               <string/>
                               </property>
                              </widget>
                             </item>
@@ -17731,10 +17734,13 @@ QSpinBox
                   <item>
                    <layout class="QVBoxLayout" name="verticalLayout_31" stretch="0,1,0">
                     <property name="leftMargin">
+                     <number>10</number>
+                    </property>
+                    <property name="rightMargin">
                      <number>5</number>
                     </property>
                     <item>
-                     <layout class="QHBoxLayout" name="horizontalLayout_64">
+                     <layout class="QHBoxLayout" name="horizontalLayout_64" stretch="0,0,0,0,0,1">
                       <property name="spacing">
                        <number>10</number>
                       </property>
@@ -17751,6 +17757,56 @@ QSpinBox
                        <number>5</number>
                       </property>
                       <item>
+                       <widget class="QPushButton" name="return_page_btn">
+                        <property name="sizePolicy">
+                         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                         </sizepolicy>
+                        </property>
+                        <property name="font">
+                         <font>
+                          <family>Segoe UI</family>
+                          <pointsize>11</pointsize>
+                          <weight>75</weight>
+                          <bold>true</bold>
+                         </font>
+                        </property>
+                        <property name="styleSheet">
+                         <string notr="true">QPushButton {
+    background-color: #0B7EC8;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+QPushButton:hover {
+    background-color: #0968A3;
+}
+QPushButton:pressed {
+    background-color: #085A91;
+}
+QPushButton:disabled {
+    background-color: #94A3B8;
+    color: #CBD5E1;
+}</string>
+                        </property>
+                        <property name="text">
+                         <string> Monitor Page</string>
+                        </property>
+                        <property name="icon">
+                         <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                          <normaloff>:/Icons/arrow.png</normaloff>:/Icons/arrow.png</iconset>
+                        </property>
+                        <property name="iconSize">
+                         <size>
+                          <width>24</width>
+                          <height>24</height>
+                         </size>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
                        <layout class="QHBoxLayout" name="horizontalLayout_67" stretch="0,0">
                         <item>
                          <widget class="QLabel" name="step_cycle_lbl">
@@ -17762,15 +17818,14 @@ QSpinBox
                           </property>
                           <property name="font">
                            <font>
-                            <pointsize>-1</pointsize>
+                            <family>Segoe UI</family>
+                            <pointsize>11</pointsize>
                             <weight>75</weight>
                             <bold>true</bold>
                            </font>
                           </property>
                           <property name="styleSheet">
-                           <string notr="true">font-size: 18px;
-font-weight: 600;
-color: #1E293B;
+                           <string notr="true">color: #1E293B;
 margin-top: 5px;
 margin-bottom: 5px;
 border: none;</string>
@@ -17841,31 +17896,7 @@ QSpinBox:hover{
                        </widget>
                       </item>
                       <item>
-                       <layout class="QHBoxLayout" name="horizontalLayout_66" stretch="0,0">
-                        <item>
-                         <widget class="QLabel" name="group_select_lbl">
-                          <property name="sizePolicy">
-                           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                            <horstretch>0</horstretch>
-                            <verstretch>0</verstretch>
-                           </sizepolicy>
-                          </property>
-                          <property name="styleSheet">
-                           <string notr="true">font-size: 18px;
-font-weight: 600;
-color: #1E293B;
-margin-top: 5px;
-margin-bottom: 5px;
-border: none;</string>
-                          </property>
-                          <property name="text">
-                           <string>Group:</string>
-                          </property>
-                          <property name="alignment">
-                           <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                          </property>
-                         </widget>
-                        </item>
+                       <layout class="QHBoxLayout" name="horizontalLayout_66" stretch="0">
                         <item>
                          <layout class="QHBoxLayout" name="horizontalLayout_69">
                           <property name="spacing">
@@ -17892,7 +17923,7 @@ border: none;</string>
     background-color: white;
     color: #0B7EC8;
     border: 1px solid #0B7EC8;
-    padding: 12px 24px;
+    padding: 6px 24px;
     border-radius: 8px;
 }
 QPushButton:hover {
@@ -17938,7 +17969,7 @@ QPushButton:checked {
     background-color: white;
     color: #0B7EC8;
     border: 1px solid #0B7EC8;
-    padding: 12px 24px;
+    padding: 6px 24px;
     border-radius: 8px;
 }
 QPushButton:hover {
@@ -17981,7 +18012,7 @@ QPushButton:checked {
     background-color: white;
     color: #0B7EC8;
     border: 1px solid #0B7EC8;
-    padding: 12px 24px;
+    padding: 6px 24px;
     border-radius: 8px;
 }
 QPushButton:hover {
@@ -18033,12 +18064,61 @@ QPushButton:checked {
                           <number>0</number>
                          </property>
                          <item>
-                          <layout class="QHBoxLayout" name="horizontalLayout_70" stretch="1,1,1">
+                          <layout class="QHBoxLayout" name="horizontalLayout_70" stretch="1,1,1,1">
                            <property name="spacing">
                             <number>8</number>
                            </property>
                            <item>
-                            <widget class="QPushButton" name="reset_data_btn">
+                            <widget class="QPushButton" name="import_step_btn">
+                             <property name="sizePolicy">
+                              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                               <horstretch>0</horstretch>
+                               <verstretch>0</verstretch>
+                              </sizepolicy>
+                             </property>
+                             <property name="font">
+                              <font>
+                               <family>Segoe UI</family>
+                               <pointsize>10</pointsize>
+                               <weight>75</weight>
+                               <bold>true</bold>
+                              </font>
+                             </property>
+                             <property name="styleSheet">
+                              <string notr="true">QPushButton {
+    background-color: #0B7EC8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+QPushButton:hover {
+    background-color: #0968A3;
+}
+QPushButton:pressed {
+    background-color: #085A91;
+}
+QPushButton:disabled {
+    background-color: #94A3B8;
+    color: #CBD5E1;
+}</string>
+                             </property>
+                             <property name="text">
+                              <string> Import File</string>
+                             </property>
+                             <property name="icon">
+                              <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                               <normaloff>:/Icons/import_file.png</normaloff>:/Icons/import_file.png</iconset>
+                             </property>
+                             <property name="iconSize">
+                              <size>
+                               <width>24</width>
+                               <height>24</height>
+                              </size>
+                             </property>
+                            </widget>
+                           </item>
+                           <item>
+                            <widget class="QPushButton" name="reset_step_btn">
                              <property name="sizePolicy">
                               <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
                                <horstretch>0</horstretch>
@@ -18079,7 +18159,7 @@ QPushButton:disabled {
                              </property>
                              <property name="icon">
                               <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                               <normaloff>:/Icons/eraser_normal.png</normaloff>:/Icons/eraser_normal.png</iconset>
+                               <normaloff>:/Icons/trash_can.png</normaloff>:/Icons/trash_can.png</iconset>
                              </property>
                              <property name="iconSize">
                               <size>
@@ -18439,8 +18519,8 @@ QTableWidget::item:selected { background-color: #dbeafe; color: #1e40af; }
 QTableWidget::item:hover { background-color: rgb(222, 225, 226); }
 QHeaderView::section {
     background-color: #f8fafc; color: #1e40af; font-family: &quot;Segoe UI&quot;;
-    font-size: 16px; font-weight: 700; letter-spacing: 1.5px;
-    padding: 4px 6px; border: none; border-bottom: 2px solid #3b82f6;
+    font-size: 14px; font-weight: 700; letter-spacing: 1.5px;
+    padding: 4px 4px; border: none; border-bottom: 2px solid #3b82f6;
     border-right: 1px solid #e2e8f0;
 }
 QHeaderView::section:last { border-right: none; }
@@ -18493,7 +18573,7 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
                        <bool>false</bool>
                       </attribute>
                       <attribute name="horizontalHeaderDefaultSectionSize">
-                       <number>150</number>
+                       <number>125</number>
                       </attribute>
                       <attribute name="horizontalHeaderStretchLastSection">
                        <bool>true</bool>
@@ -18518,7 +18598,7 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
                       </attribute>
                       <column>
                        <property name="text">
-                        <string notr="true">Step Num.</string>
+                        <string notr="true">Step No.</string>
                        </property>
                        <property name="toolTip">
                         <string notr="true"/>
@@ -18529,7 +18609,12 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
                       </column>
                       <column>
                        <property name="text">
-                        <string notr="true">Group Name.</string>
+                        <string notr="true">Group.</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string>F.Temp Value</string>
                        </property>
                       </column>
                       <column>
@@ -18539,7 +18624,7 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
                       </column>
                       <column>
                        <property name="text">
-                        <string notr="true">Temp Value.</string>
+                        <string notr="true">P.Temp Value.</string>
                        </property>
                       </column>
                       <column>
@@ -18570,16 +18655,19 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
                        <number>8</number>
                       </property>
                       <property name="leftMargin">
+                       <number>0</number>
+                      </property>
+                      <property name="topMargin">
                        <number>5</number>
                       </property>
                       <property name="rightMargin">
-                       <number>5</number>
+                       <number>0</number>
                       </property>
                       <property name="bottomMargin">
                        <number>5</number>
                       </property>
                       <item>
-                       <widget class="QPushButton" name="return_page_btn">
+                       <widget class="QPushButton" name="save_as_step_btn">
                         <property name="sizePolicy">
                          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
                           <horstretch>0</horstretch>
@@ -18589,7 +18677,7 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
                         <property name="font">
                          <font>
                           <family>Segoe UI</family>
-                          <pointsize>13</pointsize>
+                          <pointsize>12</pointsize>
                           <weight>75</weight>
                           <bold>true</bold>
                          </font>
@@ -18614,16 +18702,16 @@ QPushButton:disabled {
 }</string>
                         </property>
                         <property name="text">
-                         <string> Monitor Page</string>
+                         <string> Save File</string>
                         </property>
                         <property name="icon">
                          <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                          <normaloff>:/Icons/arrow.png</normaloff>:/Icons/arrow.png</iconset>
+                          <normaloff>:/Icons/save_to_file.png</normaloff>:/Icons/save_to_file.png</iconset>
                         </property>
                         <property name="iconSize">
                          <size>
-                          <width>25</width>
-                          <height>25</height>
+                          <width>24</width>
+                          <height>24</height>
                          </size>
                         </property>
                        </widget>
@@ -18639,7 +18727,7 @@ QPushButton:disabled {
                         <property name="font">
                          <font>
                           <family>Segoe UI</family>
-                          <pointsize>13</pointsize>
+                          <pointsize>12</pointsize>
                           <weight>75</weight>
                           <bold>true</bold>
                          </font>
@@ -18664,7 +18752,7 @@ QPushButton:disabled {
 }</string>
                         </property>
                         <property name="text">
-                         <string> Save</string>
+                         <string> Save Data</string>
                         </property>
                         <property name="icon">
                          <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
@@ -18672,8 +18760,8 @@ QPushButton:disabled {
                         </property>
                         <property name="iconSize">
                          <size>
-                          <width>25</width>
-                          <height>25</height>
+                          <width>24</width>
+                          <height>24</height>
                          </size>
                         </property>
                        </widget>
@@ -25672,7 +25760,7 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
  </resources>
  <connections/>
  <buttongroups>
-  <buttongroup name="left_side_btn_group"/>
   <buttongroup name="language_group_btn"/>
+  <buttongroup name="left_side_btn_group"/>
  </buttongroups>
 </ui>

@@ -9335,3 +9335,1199 @@ Current thread 0x00004318 (most recent call first):
 
 Current thread's C stack trace (most recent call first):
   <cannot get C stack on this system>
+2026-11-27 17:10:57,846 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-11-27 17:10:57,846 - [main] - INFO - app.exec() returned exit_code=0
+2026-11-27 17:10:57,910 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=252 at 2026-11-28 08:08:55.658228 =====
+2026-11-28 08:08:55,659 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-11-28 08:08:55,659 - [main] - INFO - Watchdog initialized. PID=252 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=7864 at 2026-11-28 08:08:56.472693 =====
+2026-11-28 08:08:56,472 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-11-28 08:08:56,473 - [loading] - INFO - Watchdog initialized. PID=7864 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00000698 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 194 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-11-28 08:09:16,593 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-11-28 08:09:16,601 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00002a0c (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-11-28 08:09:44,555 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-11-28 08:09:44,556 - [main] - INFO - app.exec() returned exit_code=0
+2026-11-28 08:09:44,685 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=8020 at 2026-11-28 13:30:30.913776 =====
+2026-11-28 13:30:30,915 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-11-28 13:30:30,915 - [main] - INFO - Watchdog initialized. PID=8020 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=14096 at 2026-11-28 13:30:32.716182 =====
+2026-11-28 13:30:32,716 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-11-28 13:30:32,717 - [loading] - INFO - Watchdog initialized. PID=14096 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00004620 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 302 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-11-28 13:31:04,165 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-11-28 13:31:04,177 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+2026-11-28 13:31:31,489 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-11-28 13:31:31,489 - [main] - INFO - app.exec() returned exit_code=0
+2026-11-28 13:31:31,607 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=7616 at 2026-11-28 13:33:34.143949 =====
+2026-11-28 13:33:34,144 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-11-28 13:33:34,144 - [main] - INFO - Watchdog initialized. PID=7616 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=3508 at 2026-11-28 13:33:34.598004 =====
+2026-11-28 13:33:34,598 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-11-28 13:33:34,599 - [loading] - INFO - Watchdog initialized. PID=3508 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x0000095c (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 194 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-11-28 13:33:42,612 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-11-28 13:33:42,635 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00003a38 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-11-28 14:25:39,903 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-11-28 14:25:39,906 - [main] - INFO - app.exec() returned exit_code=0
+2026-11-28 14:25:40,111 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=12664 at 2026-11-28 14:28:03.367669 =====
+2026-11-28 14:28:03,367 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-11-28 14:28:03,368 - [main] - INFO - Watchdog initialized. PID=12664 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=13416 at 2026-11-28 14:28:03.705744 =====
+2026-11-28 14:28:03,706 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-11-28 14:28:03,707 - [loading] - INFO - Watchdog initialized. PID=13416 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00001dcc (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 194 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-11-28 14:28:09,669 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-11-28 14:28:09,680 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x00004fd4 [QThread] (most recent call first):
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\connection.py", line 403 in _recv_exact
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\connection.py", line 173 in receive_data
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 138 in _send_receive
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 365 in read_area
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 247 in db_read
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\PLC_READ_MODULE.py", line 456 in _read_group
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\PLC_READ_MODULE.py", line 437 in _poll
+
+Current thread 0x000050c4 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-11-28 14:40:35,761 - [main] - WARNING - OS_SIGNAL nhận được: SIGINT (2) -> app bị yêu cầu tắt từ bên ngoài (Task Manager, kill, logoff, tắt máy...).
+2026-11-28 14:40:35,761 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: terminated_by_signal=SIGINT
+
+===== [main] Process start: PID=17944 at 2026-11-28 14:49:30.574782 =====
+2026-11-28 14:49:30,575 - [main] - WARNING - PREVIOUS_SESSION_DID_NOT_EXIT_CLEANLY -> lần chạy trước có thể đã bị kill cứng (Task Manager 'End task', kill -9, mất điện, treo máy...). Thông tin phiên trước: pid=12664
+started_at=2026-11-28T14:28:03.368016
+
+2026-11-28 14:49:30,576 - [main] - INFO - Watchdog initialized. PID=17944 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=21372 at 2026-11-28 14:49:34.808109 =====
+2026-11-28 14:49:34,808 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-11-28 14:49:34,809 - [loading] - INFO - Watchdog initialized. PID=21372 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-11-28 14:49:42,724 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-11-28 14:49:42,746 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x00003938 [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x0000264c (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+
+===== [main] Process start: PID=15260 at 2026-12-01 08:24:08.939023 =====
+2026-12-01 08:24:08,948 - [main] - WARNING - PREVIOUS_SESSION_DID_NOT_EXIT_CLEANLY -> lần chạy trước có thể đã bị kill cứng (Task Manager 'End task', kill -9, mất điện, treo máy...). Thông tin phiên trước: pid=17944
+started_at=2026-11-28T14:49:30.575830
+
+2026-12-01 08:24:08,948 - [main] - INFO - Watchdog initialized. PID=15260 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=2776 at 2026-12-01 08:24:15.064298 =====
+2026-12-01 08:24:15,064 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 08:24:15,065 - [loading] - INFO - Watchdog initialized. PID=2776 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-01 08:24:33,928 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 08:24:33,934 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x0000445c (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 10:43:08,435 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 10:43:08,447 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 10:43:08,728 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=20216 at 2026-12-01 13:21:35.487583 =====
+2026-12-01 13:21:35,488 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 13:21:35,488 - [main] - INFO - Watchdog initialized. PID=20216 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=24912 at 2026-12-01 13:21:38.062676 =====
+2026-12-01 13:21:38,062 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 13:21:38,063 - [loading] - INFO - Watchdog initialized. PID=24912 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-01 13:21:45,258 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 13:21:45,271 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00000660 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 13:35:45,674 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 13:35:45,676 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 13:35:45,774 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=10504 at 2026-12-01 13:38:45.930020 =====
+2026-12-01 13:38:45,930 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 13:38:45,931 - [main] - INFO - Watchdog initialized. PID=10504 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=20952 at 2026-12-01 13:38:47.521510 =====
+2026-12-01 13:38:47,521 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 13:38:47,522 - [loading] - INFO - Watchdog initialized. PID=20952 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-01 13:38:53,427 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 13:38:53,448 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x000056b8 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 13:43:31,711 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 13:43:31,711 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 13:43:31,786 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=23800 at 2026-12-01 13:43:34.847720 =====
+2026-12-01 13:43:34,847 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 13:43:34,848 - [main] - INFO - Watchdog initialized. PID=23800 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=26128 at 2026-12-01 13:43:35.717404 =====
+2026-12-01 13:43:35,717 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 13:43:35,718 - [loading] - INFO - Watchdog initialized. PID=26128 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-01 13:43:39,117 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 13:43:39,125 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00005de4 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 13:43:57,084 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 13:43:57,085 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 13:43:57,201 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=23020 at 2026-12-01 13:49:48.724670 =====
+2026-12-01 13:49:48,724 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 13:49:48,725 - [main] - INFO - Watchdog initialized. PID=23020 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=29352 at 2026-12-01 13:49:49.799676 =====
+2026-12-01 13:49:49,799 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 13:49:49,800 - [loading] - INFO - Watchdog initialized. PID=29352 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-01 13:49:53,260 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 13:49:53,271 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00005ca8 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 13:50:12,511 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 13:50:12,512 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 13:50:12,680 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=23264 at 2026-12-01 14:06:48.416908 =====
+2026-12-01 14:06:48,417 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 14:06:48,417 - [main] - INFO - Watchdog initialized. PID=23264 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=25468 at 2026-12-01 14:06:49.426830 =====
+2026-12-01 14:06:49,427 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 14:06:49,427 - [loading] - INFO - Watchdog initialized. PID=25468 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00003a60 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 194 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 14:06:52,787 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 14:06:52,800 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00003c0c (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 14:07:14,911 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 14:07:14,911 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 14:07:15,024 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=13928 at 2026-12-01 14:33:15.233641 =====
+2026-12-01 14:33:15,233 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 14:33:15,234 - [main] - INFO - Watchdog initialized. PID=13928 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=28584 at 2026-12-01 14:33:16.228149 =====
+2026-12-01 14:33:16,228 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 14:33:16,230 - [loading] - INFO - Watchdog initialized. PID=28584 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00005cb0 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 194 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 14:33:19,674 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 14:33:19,683 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00002388 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 14:36:09,869 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 14:36:09,870 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 14:36:09,971 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=12704 at 2026-12-01 14:36:13.419621 =====
+2026-12-01 14:36:13,419 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 14:36:13,420 - [main] - INFO - Watchdog initialized. PID=12704 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=29628 at 2026-12-01 14:36:14.461470 =====
+2026-12-01 14:36:14,461 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 14:36:14,462 - [loading] - INFO - Watchdog initialized. PID=29628 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x000052a8 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 194 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 14:36:17,932 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 14:36:17,943 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00005cc4 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 14:36:23,835 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 14:36:23,836 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 14:36:23,972 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=17592 at 2026-12-01 14:37:02.698680 =====
+2026-12-01 14:37:02,698 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 14:37:02,699 - [main] - INFO - Watchdog initialized. PID=17592 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=22964 at 2026-12-01 14:37:03.793545 =====
+2026-12-01 14:37:03,793 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 14:37:03,795 - [loading] - INFO - Watchdog initialized. PID=22964 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00000214 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 194 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 14:37:07,358 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 14:37:07,367 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x000049b0 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 14:37:22,102 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 14:37:22,103 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 14:37:22,234 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=27552 at 2026-12-01 14:37:55.366452 =====
+2026-12-01 14:37:55,366 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 14:37:55,366 - [main] - INFO - Watchdog initialized. PID=27552 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=24344 at 2026-12-01 14:37:56.666834 =====
+2026-12-01 14:37:56,667 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 14:37:56,667 - [loading] - INFO - Watchdog initialized. PID=24344 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-01 14:38:01,473 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 14:38:01,492 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00001864 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 14:39:28,043 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 14:39:28,043 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 14:39:28,170 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=24652 at 2026-12-01 14:48:20.505797 =====
+2026-12-01 14:48:20,505 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 14:48:20,506 - [main] - INFO - Watchdog initialized. PID=24652 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=22656 at 2026-12-01 14:48:21.524069 =====
+2026-12-01 14:48:21,524 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 14:48:21,524 - [loading] - INFO - Watchdog initialized. PID=22656 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-01 14:48:25,474 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 14:48:25,490 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00001504 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 14:54:58,652 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 14:54:58,652 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 14:54:58,771 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=11944 at 2026-12-01 14:55:01.335780 =====
+2026-12-01 14:55:01,336 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 14:55:01,336 - [main] - INFO - Watchdog initialized. PID=11944 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=24104 at 2026-12-01 14:55:02.725185 =====
+2026-12-01 14:55:02,725 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 14:55:02,726 - [loading] - INFO - Watchdog initialized. PID=24104 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+Windows fatal exception: code 0x8001010d
+
+Thread 0x00006590 [Thread-2 (_fetch)] (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\source_edited.py", line 2451 in _fetch
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x00000a58 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 302 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 14:55:07,978 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 14:55:07,985 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+2026-12-01 14:59:54,616 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 14:59:54,618 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 14:59:54,784 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=26960 at 2026-12-01 15:00:02.642537 =====
+2026-12-01 15:00:02,642 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 15:00:02,643 - [main] - INFO - Watchdog initialized. PID=26960 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=28868 at 2026-12-01 15:00:04.423271 =====
+2026-12-01 15:00:04,423 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 15:00:04,424 - [loading] - INFO - Watchdog initialized. PID=28868 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-01 15:00:09,934 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 15:00:09,949 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00001f38 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 15:10:01,966 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 15:10:01,967 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 15:10:02,073 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=24372 at 2026-12-01 15:10:06.056612 =====
+2026-12-01 15:10:06,056 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 15:10:06,057 - [main] - INFO - Watchdog initialized. PID=24372 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=28996 at 2026-12-01 15:10:07.168568 =====
+2026-12-01 15:10:07,169 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 15:10:07,169 - [loading] - INFO - Watchdog initialized. PID=28996 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00005824 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 194 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 15:10:12,392 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 15:10:12,410 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x000019bc (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 15:17:37,911 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 15:17:37,911 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 15:17:37,991 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=14716 at 2026-12-01 15:19:03.619818 =====
+2026-12-01 15:19:03,620 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 15:19:03,620 - [main] - INFO - Watchdog initialized. PID=14716 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=28896 at 2026-12-01 15:19:05.502784 =====
+2026-12-01 15:19:05,503 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 15:19:05,503 - [loading] - INFO - Watchdog initialized. PID=28896 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-01 15:19:10,735 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 15:19:10,755 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00003940 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 15:55:31,122 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 15:55:31,124 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 15:55:31,210 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=16876 at 2026-12-01 16:48:23.523043 =====
+2026-12-01 16:48:23,523 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 16:48:23,523 - [main] - INFO - Watchdog initialized. PID=16876 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=22708 at 2026-12-01 16:48:24.553775 =====
+2026-12-01 16:48:24,553 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 16:48:24,554 - [loading] - INFO - Watchdog initialized. PID=22708 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x000053a8 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 194 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 16:48:28,106 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 16:48:28,116 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00006930 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 16:48:41,578 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 16:48:41,579 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 16:48:41,707 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=26916 at 2026-12-01 17:01:49.353687 =====
+2026-12-01 17:01:49,353 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 17:01:49,354 - [main] - INFO - Watchdog initialized. PID=26916 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=18984 at 2026-12-01 17:01:50.259131 =====
+2026-12-01 17:01:50,259 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 17:01:50,260 - [loading] - INFO - Watchdog initialized. PID=18984 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-01 17:01:53,714 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 17:01:53,730 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00000984 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 17:02:27,282 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 17:02:27,283 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 17:02:27,389 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=20656 at 2026-12-01 17:05:09.001187 =====
+2026-12-01 17:05:09,001 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 17:05:09,002 - [main] - INFO - Watchdog initialized. PID=20656 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=23072 at 2026-12-01 17:05:09.940004 =====
+2026-12-01 17:05:09,940 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 17:05:09,940 - [loading] - INFO - Watchdog initialized. PID=23072 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-01 17:05:13,622 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 17:05:13,633 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00006120 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 17:05:58,723 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 17:05:58,724 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 17:05:58,883 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=20780 at 2026-12-01 17:08:09.381456 =====
+2026-12-01 17:08:09,381 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 17:08:09,382 - [main] - INFO - Watchdog initialized. PID=20780 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=16524 at 2026-12-01 17:08:10.203991 =====
+2026-12-01 17:08:10,204 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 17:08:10,204 - [loading] - INFO - Watchdog initialized. PID=16524 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00000ab8 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 194 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 17:08:13,464 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 17:08:13,473 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00003904 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 17:08:43,447 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 17:08:43,448 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 17:08:43,550 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=25576 at 2026-12-01 17:12:40.603269 =====
+2026-12-01 17:12:40,603 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 17:12:40,604 - [main] - INFO - Watchdog initialized. PID=25576 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=24676 at 2026-12-01 17:12:41.740962 =====
+2026-12-01 17:12:41,741 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-01 17:12:41,742 - [loading] - INFO - Watchdog initialized. PID=24676 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+Windows fatal exception: code 0x8001010d
+
+Thread 0x000018bc [Thread-1 (_fetch)] (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\source_edited.py", line 2460 in _fetch
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x00004a88 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 302 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-01 17:12:45,942 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-01 17:12:45,948 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+2026-12-01 17:13:19,195 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-01 17:13:19,196 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-01 17:13:19,277 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=5292 at 2026-12-02 08:18:34.571688 =====
+2026-12-02 08:18:34,572 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 08:18:34,573 - [main] - INFO - Watchdog initialized. PID=5292 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=13892 at 2026-12-02 08:18:38.552135 =====
+2026-12-02 08:18:38,552 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 08:18:38,553 - [loading] - INFO - Watchdog initialized. PID=13892 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 08:18:56,504 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 08:18:56,516 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x000024cc (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 08:19:53,781 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 08:19:53,781 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 08:19:53,893 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=17640 at 2026-12-02 08:54:00.218785 =====
+2026-12-02 08:54:00,220 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 08:54:00,220 - [main] - INFO - Watchdog initialized. PID=17640 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=18460 at 2026-12-02 08:54:01.987302 =====
+2026-12-02 08:54:01,987 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 08:54:01,988 - [loading] - INFO - Watchdog initialized. PID=18460 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 08:54:09,469 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 08:54:09,493 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x000048dc [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x00003fa4 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 11:20:50,393 - [main] - WARNING - OS_SIGNAL nhận được: SIGINT (2) -> app bị yêu cầu tắt từ bên ngoài (Task Manager, kill, logoff, tắt máy...).
+2026-12-02 11:20:50,394 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: terminated_by_signal=SIGINT
+
+===== [main] Process start: PID=21464 at 2026-12-02 11:21:00.029124 =====
+2026-12-02 11:21:00,044 - [main] - WARNING - PREVIOUS_SESSION_DID_NOT_EXIT_CLEANLY -> lần chạy trước có thể đã bị kill cứng (Task Manager 'End task', kill -9, mất điện, treo máy...). Thông tin phiên trước: pid=17640
+started_at=2026-12-02T08:54:00.220159
+
+2026-12-02 11:21:00,045 - [main] - INFO - Watchdog initialized. PID=21464 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=13596 at 2026-12-02 11:21:02.676950 =====
+2026-12-02 11:21:02,677 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 11:21:02,678 - [loading] - INFO - Watchdog initialized. PID=13596 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 11:21:14,846 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 11:21:14,860 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x00002114 [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x00005054 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 11:22:12,347 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 11:22:12,349 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 11:22:12,562 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=21244 at 2026-12-02 11:29:01.885753 =====
+2026-12-02 11:29:01,885 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 11:29:01,886 - [main] - INFO - Watchdog initialized. PID=21244 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=8896 at 2026-12-02 11:29:03.809086 =====
+2026-12-02 11:29:03,809 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 11:29:03,810 - [loading] - INFO - Watchdog initialized. PID=8896 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 11:29:09,043 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 11:29:09,053 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x00000470 [QThread] (most recent call first):
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\connection.py", line 403 in _recv_exact
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\connection.py", line 173 in receive_data
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 138 in _send_receive
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 365 in read_area
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 247 in db_read
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\PLC_READ_MODULE.py", line 456 in _read_group
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\PLC_READ_MODULE.py", line 437 in _poll
+
+Thread 0x000037a0 [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x00003eec (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 13:05:36,457 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 13:05:36,459 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 13:05:36,714 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=16388 at 2026-12-02 13:40:15.747377 =====
+2026-12-02 13:40:15,747 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 13:40:15,748 - [main] - INFO - Watchdog initialized. PID=16388 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=21752 at 2026-12-02 13:40:21.003119 =====
+2026-12-02 13:40:21,003 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 13:40:21,004 - [loading] - INFO - Watchdog initialized. PID=21752 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 13:40:34,406 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 13:40:34,413 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+2026-12-02 13:40:34,455 - [main] - CRITICAL - STARTUP_EXCEPTION:
+Traceback (most recent call last):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 294, in <module>
+    window = StrikeMachine(**kwargs)  # type: ignore
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\source_edited.py", line 367, in __init__
+    self._setup_btn_signals()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\source_edited.py", line 1726, in _setup_btn_signals
+    self.ui.reset_data_btn.clicked.connect(self.reset_data_btn)
+    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Ui_MainWindow' object has no attribute 'reset_data_btn'
+
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x000043b0 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 313 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 13:40:45,196 - [main] - WARNING - Process kết thúc qua atexit nhưng KHÔNG có mark_clean_exit() nào được gọi trước đó -> có thể là crash không rõ nguyên nhân.
+
+===== [main] Process start: PID=20696 at 2026-12-02 13:41:15.199236 =====
+2026-12-02 13:41:15,199 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 13:41:15,200 - [main] - INFO - Watchdog initialized. PID=20696 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=7408 at 2026-12-02 13:41:17.345455 =====
+2026-12-02 13:41:17,345 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 13:41:17,346 - [loading] - INFO - Watchdog initialized. PID=7408 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 13:41:25,413 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 13:41:25,444 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x00005604 [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x00005308 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 14:00:10,324 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 14:00:10,326 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 14:00:10,581 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=19028 at 2026-12-02 14:07:28.476129 =====
+2026-12-02 14:07:28,476 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:07:28,476 - [main] - INFO - Watchdog initialized. PID=19028 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=18476 at 2026-12-02 14:07:30.678074 =====
+2026-12-02 14:07:30,678 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:07:30,679 - [loading] - INFO - Watchdog initialized. PID=18476 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x0000545c (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 302 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 14:07:38,221 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 14:07:38,231 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+2026-12-02 14:10:43,753 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 14:10:43,753 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 14:10:43,858 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=22192 at 2026-12-02 14:13:31.752467 =====
+2026-12-02 14:13:31,752 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:13:31,753 - [main] - INFO - Watchdog initialized. PID=22192 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=22052 at 2026-12-02 14:13:33.353628 =====
+2026-12-02 14:13:33,353 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:13:33,354 - [loading] - INFO - Watchdog initialized. PID=22052 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x0000541c (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 194 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x00003298 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 302 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 14:13:44,007 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 14:13:44,013 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+2026-12-02 14:19:08,771 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 14:19:08,772 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 14:19:08,954 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=13196 at 2026-12-02 14:22:04.971264 =====
+2026-12-02 14:22:04,972 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:22:04,973 - [main] - INFO - Watchdog initialized. PID=13196 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=5920 at 2026-12-02 14:22:07.688744 =====
+2026-12-02 14:22:07,689 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:22:07,691 - [loading] - INFO - Watchdog initialized. PID=5920 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 14:22:19,469 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 14:22:19,513 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x00000ffc [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x00000680 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 14:26:56,283 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 14:26:56,286 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 14:26:56,407 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=21024 at 2026-12-02 14:27:02.962350 =====
+2026-12-02 14:27:02,962 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:27:02,963 - [main] - INFO - Watchdog initialized. PID=21024 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=21440 at 2026-12-02 14:27:05.578473 =====
+2026-12-02 14:27:05,578 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:27:05,580 - [loading] - INFO - Watchdog initialized. PID=21440 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 14:27:14,738 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 14:27:14,765 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x000039c8 [QThread] (most recent call first):
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\connection.py", line 403 in _recv_exact
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\connection.py", line 173 in receive_data
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 138 in _send_receive
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 365 in read_area
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 247 in db_read
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\PLC_READ_MODULE.py", line 456 in _read_group
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\PLC_READ_MODULE.py", line 437 in _poll
+
+Thread 0x000057ec [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x00004ec8 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 14:27:29,521 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 14:27:29,522 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 14:27:29,696 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=13760 at 2026-12-02 14:29:55.195640 =====
+2026-12-02 14:29:55,196 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:29:55,197 - [main] - INFO - Watchdog initialized. PID=13760 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=18428 at 2026-12-02 14:29:57.569760 =====
+2026-12-02 14:29:57,570 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:29:57,571 - [loading] - INFO - Watchdog initialized. PID=18428 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 14:30:07,200 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 14:30:07,232 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x00003ac4 [QThread] (most recent call first):
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\connection.py", line 403 in _recv_exact
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\connection.py", line 173 in receive_data
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 138 in _send_receive
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 365 in read_area
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 247 in db_read
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\PLC_READ_MODULE.py", line 456 in _read_group
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\PLC_READ_MODULE.py", line 437 in _poll
+
+Thread 0x00005220 [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x00001a6c (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 14:32:06,654 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 14:32:06,655 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 14:32:06,830 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=13268 at 2026-12-02 14:36:11.990895 =====
+2026-12-02 14:36:11,991 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:36:11,992 - [main] - INFO - Watchdog initialized. PID=13268 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=19604 at 2026-12-02 14:36:14.267361 =====
+2026-12-02 14:36:14,267 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:36:14,268 - [loading] - INFO - Watchdog initialized. PID=19604 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 14:36:22,278 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 14:36:22,305 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x00004404 [QThread] (most recent call first):
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\connection.py", line 403 in _recv_exact
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\connection.py", line 173 in receive_data
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 138 in _send_receive
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 365 in read_area
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 247 in db_read
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\PLC_READ_MODULE.py", line 456 in _read_group
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\PLC_READ_MODULE.py", line 437 in _poll
+
+Thread 0x0000270c [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x00005030 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 14:37:06,491 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 14:37:06,492 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 14:37:06,678 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=17544 at 2026-12-02 14:39:31.899396 =====
+2026-12-02 14:39:31,899 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:39:31,901 - [main] - INFO - Watchdog initialized. PID=17544 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=19860 at 2026-12-02 14:39:34.345443 =====
+2026-12-02 14:39:34,346 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:39:34,347 - [loading] - INFO - Watchdog initialized. PID=19860 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 14:39:43,815 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 14:39:43,847 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x00005340 [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x00005344 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 14:41:09,224 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 14:41:09,225 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 14:41:09,368 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=14660 at 2026-12-02 14:41:13.913726 =====
+2026-12-02 14:41:13,914 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:41:13,915 - [main] - INFO - Watchdog initialized. PID=14660 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=4796 at 2026-12-02 14:41:17.383200 =====
+2026-12-02 14:41:17,383 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:41:17,384 - [loading] - INFO - Watchdog initialized. PID=4796 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 14:41:29,131 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 14:41:29,152 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Current thread 0x000017ac (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 14:41:42,566 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 14:41:42,567 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 14:41:42,783 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=2180 at 2026-12-02 14:44:13.679007 =====
+2026-12-02 14:44:13,679 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:44:13,681 - [main] - INFO - Watchdog initialized. PID=2180 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=18928 at 2026-12-02 14:44:16.371479 =====
+2026-12-02 14:44:16,371 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:44:16,373 - [loading] - INFO - Watchdog initialized. PID=18928 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 14:44:27,916 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 14:44:27,959 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x00003d7c [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x0000533c (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 14:48:03,904 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 14:48:03,905 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 14:48:04,148 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=19704 at 2026-12-02 14:48:19.449647 =====
+2026-12-02 14:48:19,449 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:48:19,450 - [main] - INFO - Watchdog initialized. PID=19704 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=21376 at 2026-12-02 14:48:22.712617 =====
+2026-12-02 14:48:22,713 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 14:48:22,716 - [loading] - INFO - Watchdog initialized. PID=21376 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 14:48:33,752 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 14:48:33,779 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x00004de8 [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x00000f3c (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 15:26:11,779 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 15:26:11,784 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 15:26:12,046 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=20920 at 2026-12-02 15:26:23.935902 =====
+2026-12-02 15:26:23,936 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 15:26:23,937 - [main] - INFO - Watchdog initialized. PID=20920 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=3436 at 2026-12-02 15:26:27.425562 =====
+2026-12-02 15:26:27,426 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 15:26:27,428 - [loading] - INFO - Watchdog initialized. PID=3436 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 15:26:39,050 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 15:26:39,076 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x000052a8 [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x0000015c (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 15:27:57,477 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 15:27:57,477 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 15:27:57,732 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=15684 at 2026-12-02 15:33:34.720827 =====
+2026-12-02 15:33:34,721 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 15:33:34,721 - [main] - INFO - Watchdog initialized. PID=15684 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=19656 at 2026-12-02 15:33:37.049028 =====
+2026-12-02 15:33:37,049 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 15:33:37,051 - [loading] - INFO - Watchdog initialized. PID=19656 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 15:33:46,814 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 15:33:46,843 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x00004c10 [QThread] (most recent call first):
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\connection.py", line 403 in _recv_exact
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\connection.py", line 173 in receive_data
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 138 in _send_receive
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 365 in read_area
+  File "D:\GUI\Strike_Machine\GUI_Strike_Machine\.venv\Lib\site-packages\snap7\client.py", line 247 in db_read
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\PLC_READ_MODULE.py", line 456 in _read_group
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\PLC_READ_MODULE.py", line 437 in _poll
+
+Thread 0x00005278 [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x00004a6c (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 15:38:39,814 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 15:38:39,817 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 15:38:40,005 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=9048 at 2026-12-02 15:40:07.775492 =====
+2026-12-02 15:40:07,776 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 15:40:07,778 - [main] - INFO - Watchdog initialized. PID=9048 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=172 at 2026-12-02 15:40:10.733795 =====
+2026-12-02 15:40:10,734 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 15:40:10,737 - [loading] - INFO - Watchdog initialized. PID=172 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 15:40:23,453 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 15:40:23,472 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x00003b40 [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x000021ac (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 15:41:25,419 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 15:41:25,420 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 15:41:25,601 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=10200 at 2026-12-02 15:46:18.752934 =====
+2026-12-02 15:46:18,754 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 15:46:18,755 - [main] - INFO - Watchdog initialized. PID=10200 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=17980 at 2026-12-02 15:46:22.480594 =====
+2026-12-02 15:46:22,481 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 15:46:22,482 - [loading] - INFO - Watchdog initialized. PID=17980 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 15:46:34,042 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 15:46:34,058 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x00002110 [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x00003bc8 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 16:09:20,096 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 16:09:20,097 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 16:09:20,213 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.
+
+===== [main] Process start: PID=20356 at 2026-12-02 16:26:07.894911 =====
+2026-12-02 16:26:07,895 - [main] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 16:26:07,895 - [main] - INFO - Watchdog initialized. PID=20356 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+
+===== [loading] Process start: PID=6424 at 2026-12-02 16:26:10.564256 =====
+2026-12-02 16:26:10,564 - [loading] - INFO - Không tìm thấy lock file cũ -> phiên chạy trước (nếu có) đã thoát sạch.
+2026-12-02 16:26:10,565 - [loading] - INFO - Watchdog initialized. PID=6424 log_file=d:\GUI\Strike_Machine\GUI_Strike_Machine\sm_crash.log
+2026-12-02 16:26:20,058 - [loading] - INFO - CLEAN_EXIT được đánh dấu. Detail: loading window event loop returned exit_code=0
+2026-12-02 16:26:20,075 - [loading] - INFO - CLEAN_EXIT xác nhận qua atexit.
+Windows fatal exception: code 0x8001010d
+
+Thread 0x00004f1c [QueueFeederThread] (most recent call first):
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369 in wait
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\queues.py", line 249 in _feed
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024 in run
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Users\automation02\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1044 in _bootstrap
+
+Current thread 0x00002a08 (most recent call first):
+  File "d:\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 322 in <module>
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+2026-12-02 16:50:03,333 - [main] - INFO - CLEAN_EXIT được đánh dấu. Detail: QApplication.aboutToQuit fired
+2026-12-02 16:50:03,333 - [main] - INFO - app.exec() returned exit_code=0
+2026-12-02 16:50:03,464 - [main] - INFO - CLEAN_EXIT xác nhận qua atexit.

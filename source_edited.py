@@ -1140,6 +1140,7 @@ class StrikeMachine(QMainWindow):
         self._recipe_active: dict = {}        # group -> step_no đang chạy
         self._recipe_retry: dict = {}         # group -> số lần ghi lại do đọc về chưa khớp
         self._recipe_verify_token: dict = {}  # group -> token, huỷ lần kiểm tra cũ
+        self._recipe_code_backup: str | None = None  # nội dung code_display trước khi chạy recipe
         # Bảng step lúc lưu/nạp gần nhất → so sánh để biết còn thay đổi chưa lưu
         self._step_saved_snapshot: tuple = ()
         self._step_page_nav_btn = None       # nút sidebar đang chọn khi vào trang step
@@ -1722,12 +1723,22 @@ class StrikeMachine(QMainWindow):
         self.ui.next_group_page_btn.clicked.connect(self.next_previous_pressure_page)
 
         self.ui.return_page_btn.clicked.connect(lambda: self.ui.home_page_btn.click())
-        self.ui.reset_data_btn.clicked.connect(self.reset_data_btn)
+        self.ui.reset_step_btn.clicked.connect(self.reset_step_btn)
         self.ui.add_step_btn.clicked.connect(self.add_step_btn)
         self.ui.remove_step_btn.clicked.connect(self.remove_step_btn)
-        # TODO: chưa có hàm step_cycle_val_changed / save_step_btn → bật lại khi viết xong
-        # self.ui.step_cycle_val.valueChanged.connect(self.step_cycle_val_changed)
+        # Kiểm tra Start Cycle ngay khi nhập / đổi group / đổi số lần lặp / bảng thay đổi
+        self.ui.step_cycle_val.valueChanged.connect(self.step_cycle_val_changed)
+        for w in (self.ui.a_select_btn, self.ui.b_select_btn):
+            w.toggled.connect(self.step_cycle_val_changed)
+        self.ui.list_step.itemChanged.connect(self._step_cycle_recheck_later)
+        _m = self.ui.list_step.model()
+        _m.rowsInserted.connect(self._step_cycle_recheck_later)
+        _m.rowsRemoved.connect(self._step_cycle_recheck_later)
+        _m.modelReset.connect(self._step_cycle_recheck_later)
+        QTimer.singleShot(0, self.step_cycle_val_changed)
         self.ui.save_step_btn.clicked.connect(self.save_step_btn)
+        self.ui.save_as_step_btn.clicked.connect(self.save_as_step_btn)
+        self.ui.import_step_btn.clicked.connect(self.import_step_btn)
         self.ui.back_connection_page_btn.clicked.connect(lambda: self.ui.stackedWidget_3.setCurrentWidget(self.ui.connection_page))
         self.ui.back_home_page_btn.clicked.connect(lambda: self.ui.home_page_btn.click())
 
@@ -2701,7 +2712,7 @@ class StrikeMachine(QMainWindow):
     # Tiêu đề nằm ở horizontalHeader → không có dòng tiêu đề trong bảng
     _STEP_HEADER_ROWS = 0
 
-    def reset_data_btn(self):
+    def reset_step_btn(self):
         """Xoá toàn bộ step, kể cả bảng đã lưu (step_recipe.json) — có hỏi xác nhận."""
         if self.ui.list_step.rowCount() <= self._STEP_HEADER_ROWS and not self._recipe_file().is_file():
             return                                       # đã trống, không có gì để xoá
@@ -2753,10 +2764,6 @@ class StrikeMachine(QMainWindow):
         return {"cn": cn, "vn": vn}.get(self._current_lang, en)
 
     def _append_step(self, step_no: int, rows: list) -> None:
-        """
-        Thêm 1 step vào bảng. rows = [(group, start_cycle, (temp, pres, fill, hold, bleed)), ...]
-        Nhiều group → nhiều dòng, ô Step Num được gộp dọc.
-        """
         table = self.ui.list_step
         first_row = table.rowCount()
         for k, (g, start_cycle, vals) in enumerate(rows):
@@ -2766,7 +2773,7 @@ class StrikeMachine(QMainWindow):
             row_data = (
                 str(step_no) if k == 0 else "",          # Step Num. (chỉ dòng đầu)
                 f"Group {g}",                            # Group Name.
-                str(int(start_cycle)),                   # Start Cycle.
+                str(start_cycle), # Start Cycle.
                 f"{temp:.1f}",                           # Temp Value.
                 f"{pres:.2f}",                           # Pressure Value.
                 f"{fill:.1f}",                           # A.Filling Time.
@@ -2774,11 +2781,11 @@ class StrikeMachine(QMainWindow):
                 f"{bleed:.1f}",                          # A.Bleeding Time.
             )
             for col, text in enumerate(row_data):
-                # Màu nền chẵn/lẻ theo Step Num. (giống list_history tô theo No.)
                 item = self._make_colored_item(text, step_no)
                 if col == 0:
                     item.setData(Qt.ItemDataRole.UserRole, step_no)
-                elif col == 2 and step_no == 1:
+                if col in (0, 1) or (col == 2 and step_no == 1):
+                    # Step No. & Group Name cố định; Start Cycle của Step 1 luôn = 0
                     item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEditable)
                 table.setItem(row, col, item)
         if len(rows) > 1:
@@ -2799,9 +2806,18 @@ class StrikeMachine(QMainWindow):
                               self._current_lang)
             return
 
+        problems = self.step_cycle_val_changed()
+        if problems:
+            ltmessage.warning(self, self._tr("Warning", "警告", "Cảnh báo"),  # type: ignore
+                              self._tr("Invalid Start Cycle:", "起始循環無效：",
+                                       "Start Cycle không hợp lệ:") + "\n\n" + "\n".join(problems),
+                              self._current_lang)
+            return
+
         step_no = self._last_step_no() + 1
         # Step 1 luôn bắt đầu từ cycle 0 (cố định, không sửa được)
-        start_cycle = 0 if step_no == 1 else self.ui.step_cycle_val.value()
+        # Ô step_cycle_val = KHOẢNG CÁCH: Start Cycle = Start Cycle lớn nhất trong bảng + giá trị ô
+        start_cycle = 0 if step_no == 1 else self._step_last_start() + self.ui.step_cycle_val.value()
         try:
             rows = []
             for g in groups:
@@ -2814,6 +2830,50 @@ class StrikeMachine(QMainWindow):
         except Exception as e:
             self.logger.exception("[add_step_btn]: Error adding step")
             ltmessage.error(self, "Error", f"Add step failed: {e}", self._current_lang)  # type: ignore
+
+    # ── Kiểm tra ô Start Cycle (step_cycle_val) ───────────────────────────────
+    def _step_last_start(self) -> int:
+        """Start Cycle lớn nhất đang có trong bảng (0 nếu trống / lỗi)."""
+        plan, _ = self._recipe_parse_table()
+        return max((st[1] for steps in plan.values() for st in steps), default=0)
+
+    def _step_cycle_problems(self) -> list:
+        """Lỗi của khoảng cách Start Cycle đang nhập (rỗng = hợp lệ)."""
+        if self._last_step_no() == 0:
+            return []                                  # Step 1 luôn = 0, không dùng ô này
+        if self.ui.step_cycle_val.value() <= 0:
+            return [self._tr("Cycle gap must be greater than 0",
+                             "循環間隔必須大於 0",
+                             "Khoảng cách cycle phải lớn hơn 0")]
+        # Start Cycle > số lần lặp: vẫn cho thêm, chỉ chặn khi Save (save_step_btn)
+        return []
+
+    def step_cycle_val_changed(self, *_):
+        """Viền đỏ + tooltip + khoá nút Add khi Start Cycle không hợp lệ."""
+        box = self.ui.step_cycle_val
+        if getattr(self, "_step_cycle_base_qss", None) is None:
+            self._step_cycle_base_qss = box.styleSheet()
+        problems = self._step_cycle_problems()
+        if problems:
+            box.setStyleSheet(self._step_cycle_base_qss
+                              + "\nQSpinBox{border: 2px solid #DC2626;}")
+            box.setToolTip("\n".join(problems))
+        else:
+            box.setStyleSheet(self._step_cycle_base_qss)
+            box.setToolTip("")
+        if not self._recipe_plan:                      # đang chạy recipe thì nút đã bị khoá
+            self.ui.add_step_btn.setEnabled(not problems)
+        return problems
+
+    def _step_cycle_recheck_later(self, *_):
+        """Bảng đổi (thêm/xoá/sửa dòng) → kiểm tra lại sau khi bảng cập nhật xong."""
+        if not getattr(self, "_step_cycle_pending", False):
+            self._step_cycle_pending = True
+            QTimer.singleShot(0, self._step_cycle_recheck_now)
+
+    def _step_cycle_recheck_now(self):
+        self._step_cycle_pending = False
+        self.step_cycle_val_changed()
 
     def remove_step_btn(self):
         """Xoá step cuối cùng (xoá hết các dòng A/B của step đó)."""
@@ -2931,6 +2991,35 @@ class StrikeMachine(QMainWindow):
             snapshot = dict(self.actual_data)
         self._recipe_tick(snapshot)
 
+    def _group_count_mode(self, g: str) -> bool:
+        """True = group đang chạy theo số lần lặp, False = chạy vô hạn.
+        Ưu tiên bit Px_BitCountTimes đọc từ PLC (trạng thái thật của máy), mất kết nối thì theo nút."""
+        btn = getattr(self.ui, f"set_cycle_{g.lower()}_btn").isChecked()
+        with self._data_lock:
+            raw = self.input_data.get(f"{self._RECIPE_GROUP_PLC[g]}_BitCountTimes")
+        return bool(raw) if (self.plc_writer_connection and raw is not None) else btn
+
+    def _recipe_check_count_times(self) -> list:
+        """Group đang chạy theo số lần lặp (set_cycle_x_btn bật): Start Cycle của step
+        phải nhỏ hơn số lần lặp (pressure_sv_x_11), nếu không step đó sẽ không bao giờ chạy."""
+        if self.ui.list_step.rowCount() <= self._STEP_HEADER_ROWS:
+            return []
+        plan, errors = self._recipe_parse_table()
+        if errors:
+            return []                     # lỗi bảng đã được báo trong _recipe_start
+        bad = []
+        for g, steps in plan.items():
+            if not self._group_count_mode(g):
+                continue                  # chạy vô hạn → không giới hạn
+            count = int(getattr(self.ui, f"pressure_sv_{g.lower()}_11").value())
+            for step_no, start_cycle, _, _ in steps:
+                if start_cycle > count:
+                    bad.append(self._tr(
+                        f"Group {g}: Step {step_no} start cycle ({start_cycle}) > repeat count ({count})",
+                        f"Group {g}：步驟 {step_no} 起始循環 ({start_cycle}) > 重複次數 ({count})",
+                        f"Group {g}: Step {step_no} có Start Cycle ({start_cycle}) > số lần lặp ({count})"))
+        return bad
+
     def _recipe_stop(self):
         if not self._recipe_plan:
             return
@@ -2940,7 +3029,36 @@ class StrikeMachine(QMainWindow):
         self._recipe_plan = None
         self._recipe_active = {}
         self._recipe_highlight()
+        self._recipe_show_step()
         self.logger.info("[Recipe] Stopped")
+
+    def _product_code(self) -> str:
+        """Mã sản phẩm ghi vào lịch sử: khi recipe chạy, code_display đang hiện 'Step x'
+        nên lấy mã đã lưu trước khi Start."""
+        if self._recipe_code_backup is not None:
+            return self._recipe_code_backup
+        return self.ui.code_display.text()
+
+    def _recipe_show_step(self):
+        """Hiện step đang chạy lên code_display; dừng recipe thì trả lại nội dung cũ."""
+        box = self.ui.code_display
+        if not self._recipe_plan:
+            if self._recipe_code_backup is not None:
+                box.setText(self._recipe_code_backup)
+                self._recipe_code_backup = None
+            box.setReadOnly(False)
+            return
+        if self._recipe_code_backup is None:
+            self._recipe_code_backup = box.text()
+        box.setReadOnly(True)
+        active = {g: n for g, n in self._recipe_active.items() if n is not None}
+        if not active:
+            text = ""
+        elif len(set(active.values())) == 1:
+            text = f"Step {next(iter(active.values()))}"
+        else:
+            text = " | ".join(f"{g}: Step {n}" for g, n in sorted(active.items()))
+        box.setText(text)
 
     def _recipe_tick(self, snapshot: dict):
         """Gọi mỗi lần đọc ACTUAL: tính step cần chạy theo cycle, đổi step nếu khác."""
@@ -2968,6 +3086,7 @@ class StrikeMachine(QMainWindow):
         self._recipe_set_sv_widgets(g, vals)
         self._recipe_write(g, vals)
         self._recipe_highlight()
+        self._recipe_show_step()
         self.logger.info(
             "[Recipe] Group %s -> Step %d (cycle %d): T=%.1f P=%.2f Fill=%.1f Hold=%.1f Bleed=%.1f",
             g, step_no, cycle, *vals)
@@ -3015,7 +3134,7 @@ class StrikeMachine(QMainWindow):
         for (_, _, suffix, kind), v in zip(self._RECIPE_FIELDS, vals):
             raw = src.get(f"{plc}_{suffix}")
             if raw is None:
-                continue                              # tag không đọc về → không kiểm tra được
+                continue                              
             if kind == "temp":
                 got, tol = self.for_display_temp(float(raw)), 0.15
             elif kind == "ms":
@@ -3068,10 +3187,12 @@ class StrikeMachine(QMainWindow):
         table = self.ui.list_step
         table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers if locked
                               else QAbstractItemView.EditTrigger.DoubleClicked)
-        for w in (self.ui.add_step_btn, self.ui.remove_step_btn, self.ui.reset_data_btn,
-                  self.ui.save_step_btn, self.ui.a_select_btn, self.ui.b_select_btn,
+        for w in (self.ui.add_step_btn, self.ui.remove_step_btn, self.ui.reset_step_btn,
+                  self.ui.save_step_btn, self.ui.import_step_btn, self.ui.a_select_btn, self.ui.b_select_btn,
                   self.ui.step_cycle_val):
             w.setEnabled(not locked)
+        if not locked:
+            QTimer.singleShot(0, self.step_cycle_val_changed)   # bật lại Add theo kiểm tra Start Cycle
         for g in (self._recipe_plan or {}):
             for _, idx, _, _ in self._RECIPE_FIELDS:
                 getattr(self.ui, f"pressure_sv_{g.lower()}_{idx}").setReadOnly(locked)
@@ -3085,6 +3206,17 @@ class StrikeMachine(QMainWindow):
 
     def save_step_btn(self):
         plan, errors = self._recipe_parse_table()
+        bad = self._recipe_check_count_times()   # Start Cycle vượt số lần lặp → không lưu
+        if bad:
+            self.logger.warning("[Recipe] Not saved, start cycle > repeat count: %s", "; ".join(bad))
+            ltmessage.warning(  # type: ignore
+                self, self._tr("Warning", "警告", "Cảnh báo"),
+                self._tr("NOT saved. Repeat count does not match the step table:",
+                         "未保存。重複次數與步驟表不符：",
+                         "KHÔNG lưu. Số lần lặp không phù hợp với bảng step:")
+                + "\n\n" + "\n".join(bad[:10]),
+                self._current_lang)
+            return
         try:
             self._recipe_save_file(plan)
         except Exception as e:
@@ -3103,8 +3235,8 @@ class StrikeMachine(QMainWindow):
                 self._tr("Step table saved.", "步驟表已保存。", "Đã lưu bảng step."),
                 self._current_lang)
 
-    def _recipe_save_file(self, plan: dict) -> None:
-        """Ghi plan ra step_recipe.json (ghi file tạm rồi thay thế → không hỏng file nếu tắt giữa chừng)."""
+    def _recipe_plan_rows(self, plan: dict) -> list:
+        """plan → list dict (nhiệt độ đổi về °C), sắp theo step, group."""
         rows = []
         for g, steps in plan.items():
             for step_no, start, vals, _ in steps:
@@ -3113,6 +3245,11 @@ class StrikeMachine(QMainWindow):
                              "temp_c": round(self.cal_fah_to_cel(temp), 3),  # lưu theo °C
                              "pressure": pres, "fill_s": fill, "hold_s": hold, "bleed_s": bleed})
         rows.sort(key=lambda d: (d["step"], d["group"]))
+        return rows
+
+    def _recipe_save_file(self, plan: dict) -> None:
+        """Ghi plan ra step_recipe.json (ghi file tạm rồi thay thế → không hỏng file nếu tắt giữa chừng)."""
+        rows = self._recipe_plan_rows(plan)
         path = self._recipe_file()
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".json.tmp")
@@ -3127,21 +3264,159 @@ class StrikeMachine(QMainWindow):
             return
         try:
             rows = json.loads(path.read_text(encoding="utf-8")).get("steps", [])
-            by_step: dict = {}
-            for d in rows:
-                if d.get("group") not in self._RECIPE_GROUP_PLC:
-                    continue
-                by_step.setdefault(int(d["step"]), []).append((
-                    d["group"], int(d["start_cycle"]),
-                    (self.for_display_temp(float(d["temp_c"])), float(d["pressure"]),
-                     float(d["fill_s"]), float(d["hold_s"]), float(d["bleed_s"]))))
-            self.ui.list_step.setRowCount(self._STEP_HEADER_ROWS)
-            for step_no in sorted(by_step):
-                self._append_step(step_no, sorted(by_step[step_no], key=lambda x: x[0]))
-            self.logger.info("[Recipe] Loaded %d steps from %s", len(by_step), path)
+            n = self._step_fill_table(rows)
+            self.logger.info("[Recipe] Loaded %d steps from %s", n, path)
         except Exception:
             self.logger.exception("[Recipe] Load failed: %s", path)
         self._step_saved_snapshot = self._step_snapshot()
+
+    def _step_fill_table(self, rows: list) -> int:
+        """Đổ danh sách dict {step, group, start_cycle, temp_c, pressure, fill_s, hold_s, bleed_s}
+        vào list_step (thay toàn bộ bảng). Trả về số step."""
+        by_step: dict = {}
+        for d in rows:
+            if d.get("group") not in self._RECIPE_GROUP_PLC:
+                continue
+            by_step.setdefault(int(d["step"]), []).append((
+                d["group"], int(d["start_cycle"]),
+                (self.for_display_temp(float(d["temp_c"])), float(d["pressure"]),
+                 float(d["fill_s"]), float(d["hold_s"]), float(d["bleed_s"]))))
+        self.ui.list_step.setRowCount(self._STEP_HEADER_ROWS)
+        for step_no in sorted(by_step):
+            self._append_step(step_no, sorted(by_step[step_no], key=lambda x: x[0]))
+        return len(by_step)
+
+    # ── Xuất / nhập bảng step ra file Excel ───────────────────────────────────
+    # Cột file Excel (nhiệt độ luôn lưu °C để đổi đơn vị hiển thị không bị sai)
+    _STEP_XLSX_COLS = (
+        ("Step", "step"), ("Group", "group"), ("Start Cycle", "start_cycle"),
+        ("Temperature (°C)", "temp_c"), ("Pressure", "pressure"),
+        ("Filling Time (s)", "fill_s"), ("Holding Time (s)", "hold_s"),
+        ("Bleeding Time (s)", "bleed_s"),
+    )
+
+    def _step_folder(self) -> Path:
+        folder = Path(self.stk_mch_folder) / "Step File"
+        folder.mkdir(parents=True, exist_ok=True)
+        return folder
+
+    def save_as_step_btn(self):
+        """Xuất bảng step đang hiển thị ra file Excel."""
+        if self.ui.list_step.rowCount() <= self._STEP_HEADER_ROWS:
+            ltmessage.warning(self, self._tr("Warning", "警告", "Cảnh báo"),  # type: ignore
+                              self._tr("Step table is empty.", "步驟表為空。", "Bảng step đang trống."),
+                              self._current_lang)
+            return
+        plan, errors = self._recipe_parse_table()
+        if errors:
+            ltmessage.warning(  # type: ignore
+                self, self._tr("Warning", "警告", "Cảnh báo"),
+                self._tr("NOT exported. The table has errors:", "未匯出。表格有錯誤：",
+                         "KHÔNG xuất file. Bảng còn lỗi:") + "\n\n" + "\n".join(errors[:10]),
+                self._current_lang)
+            return
+        default = self._step_folder() / f"Step_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx"
+        file_str, _ = QFileDialog.getSaveFileName(
+            self, "Save Step File", str(default), "Excel Files (*.xlsx)")
+        if not file_str:
+            return
+        path = Path(file_str)
+        if path.suffix.lower() != ".xlsx":
+            path = path.with_suffix(".xlsx")
+        rows = self._recipe_plan_rows(plan)
+        df = pd.DataFrame([[d[k] for _, k in self._STEP_XLSX_COLS] for d in rows],
+                          columns=[h for h, _ in self._STEP_XLSX_COLS])
+        try:
+            with pd.ExcelWriter(path, engine="openpyxl") as xw:
+                df.to_excel(xw, sheet_name="Steps", index=False)
+                ws = xw.sheets["Steps"]
+                for i, (h, _) in enumerate(self._STEP_XLSX_COLS):
+                    ws.column_dimensions[chr(ord("A") + i)].width = max(10, len(h) + 2)
+        except Exception as e:
+            self.logger.exception("[save_as_step_btn] Export failed: %s", path)
+            ltmessage.error(self, "Error", f"Export failed!\n\n{e}", self._current_lang)  # type: ignore
+            return
+        self.logger.info("[save_as_step_btn] Exported %d rows -> %s", len(rows), path)
+        ltmessage.information(  # type: ignore
+            self, self._tr("Info", "訊息", "Thông báo"),
+            self._tr("Exported:", "已匯出：", "Đã xuất file:") + f"\n{path}",
+            self._current_lang)
+
+    def import_step_btn(self):
+        """Đọc file Excel step → đưa vào bảng (chưa lưu) để người dùng chỉnh rồi bấm Save."""
+        file_str, _ = QFileDialog.getOpenFileName(
+            self, "Select Step File", str(self._step_folder()), "Excel Files (*.xlsx *.xls)")
+        if not file_str:
+            return
+        path = Path(file_str)
+        try:
+            df = pd.read_excel(path, sheet_name=0)
+        except Exception as e:
+            ltmessage.error(self, "Import Error", f"Cannot read file!\n\n{e}", self._current_lang)  # type: ignore
+            return
+
+        df.columns = [str(c).strip() for c in df.columns]
+        missing = [h for h, _ in self._STEP_XLSX_COLS if h not in df.columns]
+        if missing:
+            ltmessage.error(  # type: ignore
+                self, "Invalid File Format",
+                self._tr("Missing columns:", "缺少欄位：", "Thiếu cột:") + "\n" + "\n".join(missing),
+                self._current_lang)
+            return
+
+        rows, errors = [], []
+        for i, rec in df.iterrows():
+            if all(pd.isna(rec[h]) for h, _ in self._STEP_XLSX_COLS):
+                continue                                         # bỏ dòng trống
+            line = int(i) + 2                                   # số dòng trong Excel (có header)
+            try:
+                d = {k: rec[h] for h, k in self._STEP_XLSX_COLS}
+                d["group"] = str(d["group"]).replace("Group", "").strip().upper()
+                if d["group"] not in self._RECIPE_GROUP_PLC:
+                    raise ValueError(f"group '{rec['Group']}'")
+                d["step"] = int(float(d["step"]))
+                d["start_cycle"] = int(float(d["start_cycle"]))
+                for k in ("temp_c", "pressure", "fill_s", "hold_s", "bleed_s"):
+                    d[k] = float(d[k])
+                    if pd.isna(d[k]):
+                        raise ValueError(f"{k} empty")
+                rows.append(d)
+            except Exception as e:
+                errors.append(f"Row {line}: {e}")
+        if errors or not rows:
+            ltmessage.error(  # type: ignore
+                self, "Invalid File Format",
+                "\n".join(errors[:10]) if errors else self._tr("No step data.", "沒有步驟資料。",
+                                                                "File không có dữ liệu step."),
+                self._current_lang)
+            return
+
+        if self.ui.list_step.rowCount() > self._STEP_HEADER_ROWS:
+            reply = ltmessage.question(  # type: ignore
+                self, self._tr("Confirm", "確認", "Xác nhận"),
+                self._tr("Replace the current step table with this file?",
+                         "以此檔案取代目前的步驟表？",
+                         "Thay bảng step hiện tại bằng file này?"),
+                self._current_lang)
+            if reply != ltmessage.Yes:
+                return
+
+        n = self._step_fill_table(rows)
+        self.logger.info("[import_step_btn] Imported %d steps from %s", n, path)
+        _, table_errors = self._recipe_parse_table()
+        table_errors += self._recipe_check_count_times()
+        msg = self._tr(f"Imported {n} steps. Edit if needed, then press Save.",
+                       f"已匯入 {n} 個步驟。可調整後按 Save 保存。",
+                       f"Đã nhập {n} step. Chỉnh sửa nếu cần rồi bấm Save để lưu.")
+        if table_errors:
+            ltmessage.warning(  # type: ignore
+                self, self._tr("Warning", "警告", "Cảnh báo"),
+                msg + "\n\n" + self._tr("Please check:", "請檢查：", "Cần kiểm tra:")
+                + "\n" + "\n".join(table_errors[:10]),
+                self._current_lang)
+        else:
+            ltmessage.information(self, self._tr("Info", "訊息", "Thông báo"),  # type: ignore
+                                  msg, self._current_lang)
 
     # ── Cảnh báo rời trang step khi bảng chưa lưu ─────────────────────────────
     def _step_snapshot(self) -> tuple:
@@ -3907,7 +4182,7 @@ class StrikeMachine(QMainWindow):
             })
 
         if groups:
-            self.add_row_to_list_history(self.ui.code_display.text(), groups)
+            self.add_row_to_list_history(self._product_code(), groups)
 
     def _data_alarm(self, timeout_token=None):
         """Bit_Alarm + Alarm_Info. Thường Bit_Alarm ở vùng ACTUAL, Alarm_Info ở vùng ERROR,
@@ -3950,7 +4225,7 @@ class StrikeMachine(QMainWindow):
                     return
 
             self._alarm_pending = None
-            self._raise_alarm("PLC", ALARM_ERROR, alarm_text or "PLC Alarm")
+            self._raise_alarm("PLC", ALARM_ERROR, alarm_text or "Unknown PLC Alarm")
         except Exception as e:
             self.logger.error("[Main]-[_data_alarm]:PLC Data Processing Error: %s", e)
 
@@ -4186,7 +4461,7 @@ class StrikeMachine(QMainWindow):
             for label, data in active_groups
         ]
 
-        self.add_row_to_list_history(self.ui.code_display.text(), history_groups)
+        self.add_row_to_list_history(self._product_code(), history_groups)
 
     def _t0_input_heat_filter(self, list_t0_input_recv):
         if not list_t0_input_recv[1]:
@@ -4723,9 +4998,9 @@ class StrikeMachine(QMainWindow):
         return any(b.isChecked() for b in toggle_btns) or self.ui.heat_t0_stacked.currentIndex() == 1
 
     def _update_data_btns(self):
-        """Tạm ngắt setup_step_btn & clear_data_btn khi có nút bật/tắt PLC đang ON"""
+        """Tạm ngắt clear_data_btn khi có nút bật/tắt PLC đang ON (nút trang step luôn bật)"""
         enabled = not self._any_plc_toggle_on()
-        self.ui.setup_step_btn.setEnabled(enabled)
+        self.ui.setup_step_btn.setEnabled(True)
         self.ui.clear_data_btn.setEnabled(enabled)
 
     def fill_oil_btn(self, channel: str, checked: bool, btn=None):
