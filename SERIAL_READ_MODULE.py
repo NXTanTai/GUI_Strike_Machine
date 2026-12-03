@@ -408,7 +408,7 @@ class HYFWSerialRead(QObject):
             # t0 = time.perf_counter()
             result = self._read_all()
             # elapsed_ms = (time.perf_counter() - t0) * 1000
-
+            # print(result)
             # if self.logger and elapsed_ms > (self._poll_ms * 1.3):
             #     self.logger.warning(
             #         f"[SERIAL READ {self._name_module}]: Slow response %.1fms",
@@ -483,11 +483,6 @@ class HYFWSerialRead(QObject):
                     name: self._decode(cfg, regs[cfg["address"] - self._block_start])
                     for name, cfg in REALTIME_REGISTERS.items()
                 }
-                if self._block_ok is None and self.logger:
-                    self.logger.info(
-                        f"[SERIAL READ {self._name_module}]: Đọc gộp %d thanh ghi @%d OK",
-                        self._block_count, self._block_start,
-                    )
                 self._block_ok = True
                 return data
             except Exception as exc:
@@ -501,11 +496,6 @@ class HYFWSerialRead(QObject):
                 # để lần kết nối sau thử đọc gộp lại.
                 data = self._read_each()
                 self._block_ok = False
-                if self.logger:
-                    self.logger.warning(
-                        f"[SERIAL READ {self._name_module}]: Không đọc gộp được (%s) "
-                        f"-> chuyển sang đọc từng thanh ghi", exc,
-                    )
                 return data
 
         return self._read_each()

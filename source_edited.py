@@ -102,7 +102,7 @@ SIMULATE = (get_exe_dir() / "simulate.txt").is_file()
 PLC_SIM = (get_exe_dir() / "plcsim.txt").is_file()
 
 EXCEL_PASSWORD = 'tl@12345'
-PLC_STRING_MAX_CHARS = 254  # độ dài tối đa của tag STRING trong DB (Alarm_Info = String[254])
+PLC_STRING_MAX_CHARS = 254 
 
 EXPECTED_ROW_NAMES = [
     "Cycle Setting",
@@ -927,7 +927,7 @@ class StrikeMachine(QMainWindow):
             self.logger.addHandler(stream_handler)
 
         self.logger.setLevel(logging.INFO)
-        self.logger.propagate = False  # tránh in trùng qua root logger
+        self.logger.propagate = False
 
     def eventFilter(self, obj, event):
         if event.type() == QEvent.Type.MouseButtonDblClick:
@@ -1141,6 +1141,8 @@ class StrikeMachine(QMainWindow):
         self._recipe_retry: dict = {}         # group -> số lần ghi lại do đọc về chưa khớp
         self._recipe_verify_token: dict = {}  # group -> token, huỷ lần kiểm tra cũ
         self._recipe_code_backup: str | None = None  # nội dung code_display trước khi chạy recipe
+        self._recipe_forced: dict = {}        # group -> step_no tối thiểu do Skip Step (không đợi cycle)
+        self._recipe_resume = False           # Start do đồng bộ PLC (máy đang chạy sẵn) → khôi phục Skip
         # Bảng step lúc lưu/nạp gần nhất → so sánh để biết còn thay đổi chưa lưu
         self._step_saved_snapshot: tuple = ()
         self._step_page_nav_btn = None       # nút sidebar đang chọn khi vào trang step
@@ -1739,6 +1741,8 @@ class StrikeMachine(QMainWindow):
         self.ui.save_step_btn.clicked.connect(self.save_step_btn)
         self.ui.save_as_step_btn.clicked.connect(self.save_as_step_btn)
         self.ui.import_step_btn.clicked.connect(self.import_step_btn)
+        self.ui.skip_step_btn.clicked.connect(self.skip_step_btn)
+        self._step_btn_page(running=False)   # mở app: trang nút chỉnh sửa (Designer đang để idx 1)
         self.ui.back_connection_page_btn.clicked.connect(lambda: self.ui.stackedWidget_3.setCurrentWidget(self.ui.connection_page))
         self.ui.back_home_page_btn.clicked.connect(lambda: self.ui.home_page_btn.click())
 
@@ -2715,12 +2719,12 @@ class StrikeMachine(QMainWindow):
     def reset_step_btn(self):
         """Xoá toàn bộ step, kể cả bảng đã lưu (step_recipe.json) — có hỏi xác nhận."""
         if self.ui.list_step.rowCount() <= self._STEP_HEADER_ROWS and not self._recipe_file().is_file():
-            return                                       # đã trống, không có gì để xoá
+            return
         if not ltmessage.question(  # type: ignore
                 self, self._tr("Clear steps", "清除步驟", "Xoá step"),
-                self._tr("Delete all steps (including the saved table)?",
-                         "刪除所有步驟（包括已保存的表）？",
-                         "Xoá toàn bộ step (kể cả bảng đã lưu)?"),
+                self._tr("Delete all steps?",
+                         "刪除所有步驟？",
+                         "Xoá toàn bộ step?"),
                 self._current_lang):
             return
         self.ui.list_step.setRowCount(self._STEP_HEADER_ROWS)
@@ -2733,7 +2737,6 @@ class StrikeMachine(QMainWindow):
         self._step_saved_snapshot = self._step_snapshot()   # bảng trống = trạng thái đã lưu
 
     def _selected_step_groups(self) -> list[str]:
-        # Chỉ dùng Group A/B (không dùng C)
         return [g for g, btn in (("A", self.ui.a_select_btn),
                                  ("B", self.ui.b_select_btn)) if btn.isChecked()]
 
@@ -2769,27 +2772,27 @@ class StrikeMachine(QMainWindow):
         for k, (g, start_cycle, vals) in enumerate(rows):
             row = table.rowCount()
             table.insertRow(row)
-            temp, pres, fill, hold, bleed = vals
-            row_data = (
-                str(step_no) if k == 0 else "",          # Step Num. (chỉ dòng đầu)
-                f"Group {g}",                            # Group Name.
-                str(start_cycle), # Start Cycle.
-                f"{temp:.1f}",                           # Temp Value.
-                f"{pres:.2f}",                           # Pressure Value.
-                f"{fill:.1f}",                           # A.Filling Time.
-                f"{hold:.1f}",                           # A.Holding Time.
-                f"{bleed:.1f}",                          # A.Bleeding Time.
-            )
-            for col, text in enumerate(row_data):
-                item = self._make_colored_item(text, step_no)
+            cells = {0: str(step_no) if k == 0 else "",   # Step No. (chỉ dòng đầu)
+                     1: f"Group {g}",                      # Group
+                     self._STEP_COL_CYCLE: str(start_cycle)}
+            for f, v in zip(self._RECIPE_FIELDS, vals):
+                # Ô dùng chung (F.Temp) chỉ ghi ở dòng đầu, gộp ô giống Step No.
+                cells[f[0]] = "" if (k > 0 and self._rf_global(f)) else f"{v:.{f[7]}f}"
+            for col in range(table.columnCount()):
+                item = self._make_colored_item(cells.get(col, ""), step_no)
                 if col == 0:
                     item.setData(Qt.ItemDataRole.UserRole, step_no)
-                if col in (0, 1) or (col == 2 and step_no == 1):
+                if col in (0, 1) or (col == self._STEP_COL_CYCLE and step_no == 1):
                     # Step No. & Group Name cố định; Start Cycle của Step 1 luôn = 0
                     item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEditable)
                 table.setItem(row, col, item)
         if len(rows) > 1:
-            table.setSpan(first_row, 0, len(rows), 1)       # gộp ô Step Num.
+            for col in self._step_span_cols():
+                table.setSpan(first_row, col, len(rows), 1)  # gộp ô Step No. / F.Temp
+
+    def _step_span_cols(self) -> tuple:
+        """Các cột gộp chung cho cả step: Step No. + ô dùng chung (F.Temp)."""
+        return (0,) + tuple(f[0] for f in self._RECIPE_FIELDS if self._rf_global(f))
 
     def add_step_btn(self):
         """
@@ -2821,8 +2824,8 @@ class StrikeMachine(QMainWindow):
         try:
             rows = []
             for g in groups:
-                sv = lambda i, g=g: getattr(self.ui, f"pressure_sv_{g.lower()}_{i}").value()  # noqa: E731
-                rows.append((g, start_cycle, (sv(1), sv(5), sv(6), sv(7), sv(8))))
+                vals = tuple(self._rf_widget(f, g).value() for f in self._RECIPE_FIELDS)
+                rows.append((g, start_cycle, vals))
             self._append_step(step_no, rows)
             self.logger.info("[add_step_btn]: Step %d - Group %s, cycle %d",
                              step_no, "+".join(groups), start_cycle)
@@ -2884,7 +2887,8 @@ class StrikeMachine(QMainWindow):
                 table.removeRow(table.rowCount() - 1)
             return
         if len(rows) > 1:
-            table.setSpan(rows[0], 0, 1, 1)                  # bỏ gộp trước khi xoá
+            for col in self._step_span_cols():
+                table.setSpan(rows[0], col, 1, 1)            # bỏ gộp trước khi xoá
         for r in reversed(rows):
             table.removeRow(r)
 
@@ -2898,20 +2902,35 @@ class StrikeMachine(QMainWindow):
     # - Ghi xong đọc lại để kiểm tra; chưa khớp thì ghi lại, quá số lần → alarm.
     # - Recipe chạy khi bấm Start, dừng khi Stop. Trong lúc chạy khoá bảng + ô SV.
     # ══════════════════════════════════════════════════════════════════════════
-    # (cột bảng, index ô SV pressure_sv_x_<idx>, hậu tố tag PLC, kiểu đổi đơn vị)
+    # (cột bảng, tên ô SV, tag PLC, kiểu đổi đơn vị, key JSON, cột Excel, tên log, số lẻ)
+    #   {g} = a/b, {p} = P1/P2. Ô/tag không có {g} → dùng chung (F.Temp = T0, cả máy 1 giá trị)
     _RECIPE_FIELDS = (
-        (3, 1, "TemperatureSetting", "temp"),
-        (4, 5, "PressureSetting",    None),
-        (5, 6, "Air_FillingTime",    "ms"),
-        (6, 7, "Air_HoldingTime",    "ms"),
-        (7, 8, "Air_ReleaseTime",    "ms"),
+        (3, "t0_sv",             "T0_TemperatureSetting", "temp", "f_temp_c", "F.Temp (°C)",       "F",     1),
+        (4, "{g}t_tube_sv",      "{p}_TempLimitHeater",   "temp", "p_temp_c", "P.Temp (°C)",       "P",     1),
+        (5, "pressure_sv_{g}_1", "{p}_TemperatureSetting","temp", "h_temp_c", "H.Temp (°C)",       "H",     1),
+        (6, "pressure_sv_{g}_5", "{p}_PressureSetting",   None,   "pressure", "Pressure",          "Pres",  2),
+        (7, "pressure_sv_{g}_6", "{p}_Air_FillingTime",   "ms",   "fill_s",   "Filling Time (s)",  "Fill",  1),
+        (8, "pressure_sv_{g}_7", "{p}_Air_HoldingTime",   "ms",   "hold_s",   "Holding Time (s)",  "Hold",  1),
+        (9, "pressure_sv_{g}_8", "{p}_Air_ReleaseTime",   "ms",   "bleed_s",  "Bleeding Time (s)", "Bleed", 1),
     )
+    _STEP_COL_CYCLE = 2            # cột Start Cycle (ngay sau Group)
+
+    @staticmethod
+    def _rf_global(f) -> bool:
+        return "{g}" not in f[1]
+
+    def _rf_widget(self, f, g: str):
+        return getattr(self.ui, f[1].format(g=g.lower()))
+
+    def _rf_tag(self, f, g: str) -> str:
+        return f[2].format(p=self._RECIPE_GROUP_PLC[g])
     _RECIPE_GROUP_PLC   = {"A": "P1", "B": "P2"}
     _RECIPE_VERIFY_MS   = 1500     # chờ bao lâu rồi đọc lại để kiểm tra
     _RECIPE_MAX_RETRY   = 3        # ghi lại quá số lần này mà vẫn sai → alarm (vẫn tiếp tục thử)
     _RECIPE_RETRY_SLOW_MS = 10000  # sau khi alarm: 10 s thử lại 1 lần
     _RECIPE_HL_COLOR    = "#16A34A"   # màu chữ dòng step đang chạy
     _RECIPE_TEXT_COLOR  = "#334155"
+    _RECIPE_HL_BG       = "#DCFCE7"   # nền xanh nhẹ dòng step đang chạy
 
     def _recipe_parse_table(self):
         """Đọc + kiểm tra bảng. Trả về (plan, errors)."""
@@ -2920,10 +2939,13 @@ class StrikeMachine(QMainWindow):
         errors: list = []
         seen = set()
         cur_step = None
+        first_row = None                      # dòng đầu của step (chứa ô gộp F.Temp)
         for r in range(self._STEP_HEADER_ROWS, table.rowCount()):
             it0 = table.item(r, 0)
             if it0 is not None and it0.data(Qt.ItemDataRole.UserRole) is not None:
                 cur_step = it0.data(Qt.ItemDataRole.UserRole)
+                if it0.text().strip() or first_row is None:
+                    first_row = r             # dòng đầu step: ô Step No. có số
             step_no = cur_step
             it1 = table.item(r, 1)
             g = (it1.text() if it1 else "").replace("Group", "").strip().upper()
@@ -2935,13 +2957,15 @@ class StrikeMachine(QMainWindow):
                 continue
             seen.add((step_no, g))
             try:
-                start = int(float(table.item(r, 2).text()))
-                vals = tuple(float(table.item(r, col).text()) for col, *_ in self._RECIPE_FIELDS)
+                start = int(float(table.item(r, self._STEP_COL_CYCLE).text()))
+                vals = tuple(float(table.item(first_row if self._rf_global(f) else r, f[0]).text())
+                             for f in self._RECIPE_FIELDS)
             except Exception:
                 errors.append(f"Step {step_no} - Group {g}: invalid number")
                 continue
-            for (col, idx, _, _), v in zip(self._RECIPE_FIELDS, vals):
-                w = getattr(self.ui, f"pressure_sv_{g.lower()}_{idx}")
+            for f, v in zip(self._RECIPE_FIELDS, vals):
+                col = f[0]
+                w = self._rf_widget(f, g)
                 if not (w.minimum() <= v <= w.maximum()):
                     hdr = table.horizontalHeaderItem(col)
                     name = hdr.text().rstrip(".") if hdr else f"col {col}"
@@ -2979,12 +3003,20 @@ class StrikeMachine(QMainWindow):
         self._recipe_active = {g: None for g in plan}
         self._recipe_retry = {g: 0 for g in plan}
         self._recipe_verify_token = {g: 0 for g in plan}
+        self._recipe_forced = {}
+        self._recipe_global = {}
+        resume, self._recipe_resume = self._recipe_resume, False
+        if resume:
+            self._recipe_skip_restore(plan)   # app mở lại khi máy đang chạy → giữ step đã Skip
+        else:
+            self._recipe_skip_clear()         # Start mới → bỏ Skip cũ
         # Tự lưu bảng đang chạy → app tắt đột ngột thì mở lại vẫn nạp đúng bảng này
         try:
             self._recipe_save_file(plan)
         except Exception:
             self.logger.exception("[Recipe] Auto-save failed")
         self._recipe_lock_ui(True)
+        self._step_btn_page(running=True)
         self.logger.info("[Recipe] Started: %s",
                          ", ".join(f"{g}={len(st)} step" for g, st in plan.items()))
         with self._data_lock:
@@ -2999,9 +3031,9 @@ class StrikeMachine(QMainWindow):
             raw = self.input_data.get(f"{self._RECIPE_GROUP_PLC[g]}_BitCountTimes")
         return bool(raw) if (self.plc_writer_connection and raw is not None) else btn
 
-    def _recipe_check_count_times(self) -> list:
-        """Group đang chạy theo số lần lặp (set_cycle_x_btn bật): Start Cycle của step
-        phải nhỏ hơn số lần lặp (pressure_sv_x_11), nếu không step đó sẽ không bao giờ chạy."""
+    def _recipe_check_count_times(self, only_group: str | None = None) -> list:
+        """Group đang chạy theo số lần lặp: Start Cycle lớn nhất của step phải <= số lần lặp
+        (pressure_sv_x_11), nếu không step đó sẽ không bao giờ chạy. Chạy vô hạn → bỏ qua."""
         if self.ui.list_step.rowCount() <= self._STEP_HEADER_ROWS:
             return []
         plan, errors = self._recipe_parse_table()
@@ -3009,16 +3041,40 @@ class StrikeMachine(QMainWindow):
             return []                     # lỗi bảng đã được báo trong _recipe_start
         bad = []
         for g, steps in plan.items():
-            if not self._group_count_mode(g):
+            if only_group is not None and g != only_group:
+                continue
+            if not steps or not self._group_count_mode(g):
                 continue                  # chạy vô hạn → không giới hạn
             count = int(getattr(self.ui, f"pressure_sv_{g.lower()}_11").value())
-            for step_no, start_cycle, _, _ in steps:
-                if start_cycle > count:
-                    bad.append(self._tr(
-                        f"Group {g}: Step {step_no} start cycle ({start_cycle}) > repeat count ({count})",
-                        f"Group {g}：步驟 {step_no} 起始循環 ({start_cycle}) > 重複次數 ({count})",
-                        f"Group {g}: Step {step_no} có Start Cycle ({start_cycle}) > số lần lặp ({count})"))
+            step_no, start_cycle = max(((s[0], s[1]) for s in steps), key=lambda x: x[1])
+            if start_cycle > count:
+                bad.append(self._tr(
+                    f"Group {g}: Step {step_no} start cycle ({start_cycle}) > repeat count ({count})",
+                    f"Group {g}：步驟 {step_no} 起始循環 ({start_cycle}) > 重複次數 ({count})",
+                    f"Group {g}: Step {step_no} có Start Cycle ({start_cycle}) > số lần lặp ({count})"))
         return bad
+
+    def _recipe_cycle_guard(self, g: str, checked: bool, btn, flag_attr: str) -> bool:
+        """Khi người dùng BẬT Heat/Pressure của group: nếu cycle của bảng step không phù hợp
+        với số lần lặp → cảnh báo, trả nút về OFF, return False. Tắt hoặc lệnh từ PLC → cho qua."""
+        if not checked or self.init_signal or getattr(self, flag_attr, False):
+            return True
+        bad = self._recipe_check_count_times(only_group=g)
+        if not bad:
+            return True
+        if btn is not None:
+            btn.blockSignals(True)
+            btn.setChecked(False)
+            btn.blockSignals(False)
+        self.logger.warning("[Recipe] Group %s blocked, step cycle mismatch: %s", g, "; ".join(bad))
+        ltmessage.warning(  # type: ignore
+            self, self._tr("Warning", "警告", "Cảnh báo"),
+            self._tr("Step cycle does not match the repeat count:",
+                     "步驟循環與重複次數不符：",
+                     "Cycle của step không phù hợp với số lần lặp:")
+            + "\n\n" + "\n".join(bad),
+            self._current_lang)
+        return False
 
     def _recipe_stop(self):
         if not self._recipe_plan:
@@ -3028,9 +3084,120 @@ class StrikeMachine(QMainWindow):
             self._clear_alarm(f"Recipe {g}")
         self._recipe_plan = None
         self._recipe_active = {}
+        self._recipe_forced = {}
         self._recipe_highlight()
         self._recipe_show_step()
+        self._step_btn_page(running=False)
         self.logger.info("[Recipe] Stopped")
+
+    def _step_btn_stack(self):
+        """Stacked widget chứa các nút trang step."""
+        return getattr(self.ui, "step_btn_stackedWidget", None)
+
+    def _step_btn_page(self, running: bool):
+        """Đang chạy recipe → trang có nút Skip Step; dừng → trang nút chỉnh sửa (idx 0)."""
+        stack = self._step_btn_stack()
+        if stack is None:
+            return
+        if not running:
+            stack.setCurrentIndex(0)
+            return
+        w = self.ui.skip_step_btn                  # tìm trang chứa skip_step_btn (không phụ thuộc idx)
+        while w is not None and w.parentWidget() is not None and stack.indexOf(w) < 0:
+            w = w.parentWidget()
+        idx = stack.indexOf(w) if w is not None else -1
+        stack.setCurrentIndex(idx if idx >= 0 else min(2, stack.count() - 1))
+
+    def skip_step_btn(self):
+        """Chuyển ngay sang step kế tiếp, không đợi tới Start Cycle."""
+        if not self._recipe_plan:
+            return
+        active = [n for n in self._recipe_active.values() if n is not None]
+        cur = max(active, default=0)
+        nxt = min((st[0] for steps in self._recipe_plan.values() for st in steps if st[0] > cur),
+                  default=None)
+        if nxt is None:
+            ltmessage.information(self, self._tr("Info", "訊息", "Thông báo"),  # type: ignore
+                                  self._tr("Already at the last step.", "已是最後一個步驟。",
+                                           "Đang ở step cuối cùng."),
+                                  self._current_lang)
+            return
+        with self._data_lock:
+            snapshot = dict(self.actual_data)
+        # Mỗi group nhảy tới step cuối cùng của nó có số <= nxt (group không có step nxt giữ step trước)
+        for g, steps in self._recipe_plan.items():
+            target = max((st[0] for st in steps if st[0] <= nxt), default=None)
+            if target is not None:
+                self._recipe_forced[g] = max(target, self._recipe_forced.get(g, 0))
+        self.logger.info("[Recipe] Skip -> Step %d", nxt)
+        self._recipe_skip_save(snapshot)
+        self._recipe_tick(snapshot)
+
+    # ── Lưu trạng thái Skip (tắt/mở app khi máy vẫn chạy không bị lùi step) ──
+    def _recipe_skip_file(self) -> Path:
+        return Path(self.stk_mch_folder) / "DB_address" / "step_recipe_skip.json"
+
+    @staticmethod
+    def _recipe_plan_sig(plan: dict) -> str:
+        import hashlib
+        return hashlib.md5(repr(sorted(plan.items())).encode("utf-8")).hexdigest()
+
+    def _recipe_cycle_now(self, g: str, snapshot: dict):
+        raw = snapshot.get(f"{self._RECIPE_GROUP_PLC[g]}_Number_Test_Times")
+        try:
+            return int(raw) if raw is not None else None
+        except (TypeError, ValueError):
+            return None
+
+    def _recipe_skip_save(self, snapshot: dict):
+        try:
+            data = {
+                "plan_sig": self._recipe_plan_sig(self._recipe_plan),
+                "forced": self._recipe_forced,
+                "cycles": {g: self._recipe_cycle_now(g, snapshot) for g in self._recipe_forced},
+            }
+            f = self._recipe_skip_file()
+            f.parent.mkdir(parents=True, exist_ok=True)
+            tmp = f.with_suffix(".tmp")
+            tmp.write_text(json.dumps(data), encoding="utf-8")
+            os.replace(tmp, f)
+        except Exception:
+            self.logger.exception("[Recipe] Save skip state failed")
+
+    def _recipe_skip_clear(self):
+        try:
+            self._recipe_skip_file().unlink(missing_ok=True)
+        except Exception:
+            self.logger.exception("[Recipe] Clear skip state failed")
+
+    def _recipe_skip_restore(self, plan: dict):
+        """Chỉ khôi phục khi: bảng step không đổi và cycle PLC không bị reset (không nhỏ hơn lúc Skip)."""
+        f = self._recipe_skip_file()
+        if not f.exists():
+            return
+        try:
+            data = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            self.logger.exception("[Recipe] Read skip state failed")
+            self._recipe_skip_clear()
+            return
+        if data.get("plan_sig") != self._recipe_plan_sig(plan):
+            self.logger.info("[Recipe] Skip state ignored: step table changed")
+            self._recipe_skip_clear()
+            return
+        with self._data_lock:
+            snapshot = dict(self.actual_data)
+        for g, step_no in (data.get("forced") or {}).items():
+            if g not in plan:
+                continue
+            saved = (data.get("cycles") or {}).get(g)
+            now = self._recipe_cycle_now(g, snapshot)
+            if saved is not None and now is not None and now < saved:
+                self.logger.info("[Recipe] Skip state ignored for %s: cycle reset (%s < %s)", g, now, saved)
+                continue
+            self._recipe_forced[g] = int(step_no)
+        if self._recipe_forced:
+            self.logger.info("[Recipe] Skip state restored: %s", self._recipe_forced)
 
     def _product_code(self) -> str:
         """Mã sản phẩm ghi vào lịch sử: khi recipe chạy, code_display đang hiện 'Step x'
@@ -3066,14 +3233,15 @@ class StrikeMachine(QMainWindow):
             return
         for g, steps in self._recipe_plan.items():
             raw = snapshot.get(f"{self._RECIPE_GROUP_PLC[g]}_Number_Test_Times")
-            if raw is None:
+            forced = self._recipe_forced.get(g)
+            if raw is None and forced is None:
                 continue
-            cycle = int(raw)
+            cycle = int(raw) if raw is not None else 0
             done = max(cycle - 1, 0)     # cycle đang chạy = cycle → đã xong cycle-1
             target = steps[0]
             for st in steps:
-                if st[1] <= done:
-                    target = st
+                if st[1] <= done or (forced is not None and st[0] <= forced):
+                    target = st          # theo cycle, hoặc đã Skip tới (không lùi lại)
                 else:
                     break
             if target[0] != self._recipe_active.get(g):
@@ -3083,19 +3251,52 @@ class StrikeMachine(QMainWindow):
         step_no, _, vals, _ = step
         self._recipe_active[g] = step_no
         self._recipe_retry[g] = 0
+        self._recipe_update_global()
         self._recipe_set_sv_widgets(g, vals)
         self._recipe_write(g, vals)
         self._recipe_highlight()
         self._recipe_show_step()
-        self.logger.info(
-            "[Recipe] Group %s -> Step %d (cycle %d): T=%.1f P=%.2f Fill=%.1f Hold=%.1f Bleed=%.1f",
-            g, step_no, cycle, *vals)
+        self.logger.info("[Recipe] Group %s -> Step %d (cycle %d): %s", g, step_no, cycle,
+                         " ".join(f"{f[6]}={v:g}" for f, v in zip(self._RECIPE_FIELDS, vals)))
         self._recipe_schedule_verify(g, step_no)
 
+    def _recipe_resync(self):
+        if not self._recipe_plan:
+            return
+        for g, n in self._recipe_active.items():
+            if n is None:
+                continue
+            vals = next(st[2] for st in self._recipe_plan[g] if st[0] == n)
+            self._recipe_retry[g] = 0
+            self._recipe_write(g, vals)
+            self._recipe_schedule_verify(g, n)
+            self.logger.info("[Recipe] PLC reconnected -> rewrite Group %s Step %d", g, n)
+
+    def _recipe_update_global(self):
+        """Ô dùng chung (F.Temp/T0) lấy theo group đang ở step cao nhất (bằng nhau → A)."""
+        best = None
+        for g in sorted(self._recipe_active):
+            n = self._recipe_active[g]
+            if n is not None and (best is None or n > best[1]):
+                best = (g, n)
+        if best is None:
+            self._recipe_global = {}
+            return
+        g, n = best
+        vals = next(st[2] for st in self._recipe_plan[g] if st[0] == n)
+        self._recipe_global = {i: vals[i] for i, f in enumerate(self._RECIPE_FIELDS)
+                               if self._rf_global(f)}
+
+    def _recipe_expected(self, g: str, vals) -> list:
+        """[(field, giá trị cần có)] — ô dùng chung lấy theo _recipe_global."""
+        glob = getattr(self, "_recipe_global", {}) or {}
+        return [(f, glob.get(i, v) if self._rf_global(f) else v)
+                for i, (f, v) in enumerate(zip(self._RECIPE_FIELDS, vals))]
+
     def _recipe_set_sv_widgets(self, g: str, vals):
-        """Hiển thị thông số step lên các ô SV của group (không phát signal ghi PLC)."""
-        for (_, idx, _, _), v in zip(self._RECIPE_FIELDS, vals):
-            w = getattr(self.ui, f"pressure_sv_{g.lower()}_{idx}")
+        """Hiển thị thông số step lên các ô SV (không phát signal ghi PLC)."""
+        for f, v in self._recipe_expected(g, vals):
+            w = self._rf_widget(f, g)
             w.blockSignals(True)
             w.setValue(v)
             w.blockSignals(False)
@@ -3105,13 +3306,13 @@ class StrikeMachine(QMainWindow):
         worker = getattr(self, "plc_writer_worker", None)
         if not self.plc_writer_connection or worker is None:
             return False
-        plc = self._RECIPE_GROUP_PLC[g]
-        for (_, _, suffix, kind), v in zip(self._RECIPE_FIELDS, vals):
+        for f, v in self._recipe_expected(g, vals):
+            kind = f[3]
             if kind == "temp":
                 v = self.cal_fah_to_cel(v)
             elif kind == "ms":
                 v = self.cal_sec_to_msec(v)
-            worker.write_value.emit(f"{plc}_{suffix}", v)
+            worker.write_value.emit(self._rf_tag(f, g), v)
         return True
 
     def _recipe_schedule_verify(self, g: str, step_no: int, delay_ms: int | None = None):
@@ -3127,12 +3328,12 @@ class StrikeMachine(QMainWindow):
             return                                    # đã dừng / đã sang step khác
         step = next(st for st in self._recipe_plan[g] if st[0] == step_no)
         vals = step[2]
-        plc = self._RECIPE_GROUP_PLC[g]
         with self._data_lock:
             src = {**self.input_data, **self.actual_data}
         wrong = []
-        for (_, _, suffix, kind), v in zip(self._RECIPE_FIELDS, vals):
-            raw = src.get(f"{plc}_{suffix}")
+        for f, v in self._recipe_expected(g, vals):
+            kind, suffix = f[3], self._rf_tag(f, g)
+            raw = src.get(suffix)
             if raw is None:
                 continue                              
             if kind == "temp":
@@ -3163,9 +3364,10 @@ class StrikeMachine(QMainWindow):
         self._recipe_schedule_verify(g, step_no, delay)
 
     def _recipe_highlight(self):
-        """Tô màu chữ các dòng step đang chạy."""
+        """Tô màu chữ + nền xanh nhẹ cho các dòng step đang chạy; dòng khác trả về màu chẵn/lẻ."""
         table = self.ui.list_step
         hl, normal = QColor(self._RECIPE_HL_COLOR), QColor(self._RECIPE_TEXT_COLOR)
+        hl_bg = QColor(self._RECIPE_HL_BG)
         active = {(n, g) for g, n in self._recipe_active.items() if n is not None}
         active_steps = {n for n, _ in active}
         cur_step = None
@@ -3174,13 +3376,16 @@ class StrikeMachine(QMainWindow):
             if it0 is not None and it0.data(Qt.ItemDataRole.UserRole) is not None:
                 cur_step = it0.data(Qt.ItemDataRole.UserRole)
             g = (it1.text() if it1 else "").replace("Group", "").strip().upper()
-            color = hl if (cur_step, g) in active else normal
-            for c in range(1, table.columnCount()):
+            base_bg = self._COLOR_EVEN if (cur_step or 0) % 2 == 0 else self._COLOR_ODD
+            on = (cur_step, g) in active
+            step_on = cur_step in active_steps
+            span_cols = self._step_span_cols()
+            for c in range(table.columnCount()):
                 it = table.item(r, c)
                 if it is not None:
-                    it.setForeground(color)
-            if it0 is not None:
-                it0.setForeground(hl if cur_step in active_steps else normal)
+                    c_on = step_on if c in span_cols else on   # ô gộp theo trạng thái cả step
+                    it.setForeground(hl if c_on else normal)
+                    it.setData(Qt.ItemDataRole.BackgroundRole, hl_bg if c_on else base_bg)
 
     def _recipe_lock_ui(self, locked: bool):
         """Khoá bảng step + ô SV của các group chạy theo recipe."""
@@ -3194,8 +3399,8 @@ class StrikeMachine(QMainWindow):
         if not locked:
             QTimer.singleShot(0, self.step_cycle_val_changed)   # bật lại Add theo kiểm tra Start Cycle
         for g in (self._recipe_plan or {}):
-            for _, idx, _, _ in self._RECIPE_FIELDS:
-                getattr(self.ui, f"pressure_sv_{g.lower()}_{idx}").setReadOnly(locked)
+            for f in self._RECIPE_FIELDS:
+                self._rf_widget(f, g).setReadOnly(locked)
             mirror = TEMP_SV_MIRROR.get(f"pressure_sv_{g.lower()}_1")
             if mirror:
                 getattr(self.ui, mirror[1]).setReadOnly(locked)
@@ -3206,17 +3411,7 @@ class StrikeMachine(QMainWindow):
 
     def save_step_btn(self):
         plan, errors = self._recipe_parse_table()
-        bad = self._recipe_check_count_times()   # Start Cycle vượt số lần lặp → không lưu
-        if bad:
-            self.logger.warning("[Recipe] Not saved, start cycle > repeat count: %s", "; ".join(bad))
-            ltmessage.warning(  # type: ignore
-                self, self._tr("Warning", "警告", "Cảnh báo"),
-                self._tr("NOT saved. Repeat count does not match the step table:",
-                         "未保存。重複次數與步驟表不符：",
-                         "KHÔNG lưu. Số lần lặp không phù hợp với bảng step:")
-                + "\n\n" + "\n".join(bad[:10]),
-                self._current_lang)
-            return
+        # Cycle step vs số lần lặp: không chặn ở đây, kiểm tra khi bật Heat/Pressure
         try:
             self._recipe_save_file(plan)
         except Exception as e:
@@ -3240,10 +3435,10 @@ class StrikeMachine(QMainWindow):
         rows = []
         for g, steps in plan.items():
             for step_no, start, vals, _ in steps:
-                temp, pres, fill, hold, bleed = vals
-                rows.append({"step": step_no, "group": g, "start_cycle": start,
-                             "temp_c": round(self.cal_fah_to_cel(temp), 3),  # lưu theo °C
-                             "pressure": pres, "fill_s": fill, "hold_s": hold, "bleed_s": bleed})
+                d = {"step": step_no, "group": g, "start_cycle": start}
+                for f, v in zip(self._RECIPE_FIELDS, vals):
+                    d[f[4]] = round(self.cal_fah_to_cel(v), 3) if f[3] == "temp" else v  # nhiệt độ lưu °C
+                rows.append(d)
         rows.sort(key=lambda d: (d["step"], d["group"]))
         return rows
 
@@ -3271,16 +3466,24 @@ class StrikeMachine(QMainWindow):
         self._step_saved_snapshot = self._step_snapshot()
 
     def _step_fill_table(self, rows: list) -> int:
-        """Đổ danh sách dict {step, group, start_cycle, temp_c, pressure, fill_s, hold_s, bleed_s}
-        vào list_step (thay toàn bộ bảng). Trả về số step."""
+        """Đổ danh sách dict {step, group, start_cycle, <key JSON của _RECIPE_FIELDS>}
+        vào list_step (thay toàn bộ bảng). Nhiệt độ trong dict là °C. Trả về số step.
+        File cũ (chỉ có temp_c = H.Temp) → F/P.Temp lấy theo ô SV hiện tại."""
         by_step: dict = {}
         for d in rows:
-            if d.get("group") not in self._RECIPE_GROUP_PLC:
+            g = d.get("group")
+            if g not in self._RECIPE_GROUP_PLC:
                 continue
-            by_step.setdefault(int(d["step"]), []).append((
-                d["group"], int(d["start_cycle"]),
-                (self.for_display_temp(float(d["temp_c"])), float(d["pressure"]),
-                 float(d["fill_s"]), float(d["hold_s"]), float(d["bleed_s"]))))
+            vals = []
+            for f in self._RECIPE_FIELDS:
+                raw = d.get(f[4])
+                if raw is None and f[4] == "h_temp_c":
+                    raw = d.get("temp_c")
+                if raw is None:
+                    vals.append(self._rf_widget(f, g).value())
+                else:
+                    vals.append(self.for_display_temp(float(raw)) if f[3] == "temp" else float(raw))
+            by_step.setdefault(int(d["step"]), []).append((g, int(d["start_cycle"]), tuple(vals)))
         self.ui.list_step.setRowCount(self._STEP_HEADER_ROWS)
         for step_no in sorted(by_step):
             self._append_step(step_no, sorted(by_step[step_no], key=lambda x: x[0]))
@@ -3289,10 +3492,8 @@ class StrikeMachine(QMainWindow):
     # ── Xuất / nhập bảng step ra file Excel ───────────────────────────────────
     # Cột file Excel (nhiệt độ luôn lưu °C để đổi đơn vị hiển thị không bị sai)
     _STEP_XLSX_COLS = (
-        ("Step", "step"), ("Group", "group"), ("Start Cycle", "start_cycle"),
-        ("Temperature (°C)", "temp_c"), ("Pressure", "pressure"),
-        ("Filling Time (s)", "fill_s"), ("Holding Time (s)", "hold_s"),
-        ("Bleeding Time (s)", "bleed_s"),
+        (("Step", "step"), ("Group", "group"), ("Start Cycle", "start_cycle"))
+        + tuple((f[5], f[4]) for f in _RECIPE_FIELDS)
     )
 
     def _step_folder(self) -> Path:
@@ -3376,7 +3577,7 @@ class StrikeMachine(QMainWindow):
                     raise ValueError(f"group '{rec['Group']}'")
                 d["step"] = int(float(d["step"]))
                 d["start_cycle"] = int(float(d["start_cycle"]))
-                for k in ("temp_c", "pressure", "fill_s", "hold_s", "bleed_s"):
+                for k in (f[4] for f in self._RECIPE_FIELDS):
                     d[k] = float(d[k])
                     if pd.isna(d[k]):
                         raise ValueError(f"{k} empty")
@@ -3630,6 +3831,8 @@ class StrikeMachine(QMainWindow):
         return True
 
     def _on_region_ready(self, region: str, data: dict, read_ts: float):
+        if region in ("INPUT", "ACTUAL", "ACTUAL_2"):
+            self._update_i_o_group_3(data)   # mỗi tag theo tốc độ đọc của vùng chứa nó
         if region == "INPUT":
             self._data_input(data, read_ts)
         elif region == "ACTUAL":
@@ -3654,7 +3857,7 @@ class StrikeMachine(QMainWindow):
             # print("Get: ", len(data))
             self.all_data.update(data)
 
-    _GROUP_UPDATE_S = 0.5
+    _GROUP_UPDATE_S = 0.1
     def _data_actual(self, data: dict):
         with self._data_lock:
             self.actual_data.update(data)
@@ -3796,11 +3999,44 @@ class StrikeMachine(QMainWindow):
         self.serial_data_thread.start()
 
     def _data_port_com(self, data: dict):
+        self._serial_rate_tick()
         with self._data_lock:
             self.serial_data.update(data)
             snapshot = dict(self.serial_data)
         # Cập nhật màn hình ngay khi có dữ liệu serial (không chờ timer)
         self._data_serial(snapshot)
+
+    # ── Đo tốc độ cập nhật serial ─────────────────────────────────────────────
+    _SERIAL_RATE_WINDOW = 50       # số lần nhận gần nhất dùng để tính
+
+    def _serial_rate_tick(self):
+        """Gọi mỗi lần nhận 1 gói dữ liệu serial: lưu khoảng cách giữa 2 lần nhận."""
+        now = time.perf_counter()
+        if not hasattr(self, "_serial_rate_dt"):
+            from collections import deque
+            self._serial_rate_dt = deque(maxlen=self._SERIAL_RATE_WINDOW)
+            self._serial_rate_last = None
+        if self._serial_rate_last is not None:
+            dt = now - self._serial_rate_last
+            if dt < 5.0:                          # bỏ khoảng mất kết nối / reconnect
+                self._serial_rate_dt.append(dt)
+        self._serial_rate_last = now
+
+    def serial_update_rate(self) -> dict | None:
+        """Tốc độ cập nhật serial thực tế (theo lúc dữ liệu tới app).
+        Trả về {avg_ms, hz, min_ms, max_ms, last_ms, samples} hoặc None nếu chưa đủ dữ liệu."""
+        dts = list(getattr(self, "_serial_rate_dt", ()))
+        if not dts:
+            return None
+        avg = sum(dts) / len(dts)
+        return {
+            "avg_ms":  avg * 1000,
+            "hz":      1.0 / avg if avg > 0 else 0.0,
+            "min_ms":  min(dts) * 1000,
+            "max_ms":  max(dts) * 1000,
+            "last_ms": dts[-1] * 1000,
+            "samples": len(dts),
+        }
 
     def _on_serial_error(self, message: str):
         self.logger.warning("Serial error: %s", message)
@@ -4108,28 +4344,34 @@ class StrikeMachine(QMainWindow):
                 float(data.get('P3_Current_Temp2', 0.0)),
                 float(data.get('P3_Current_Temp3', 0.0))
             ])
-            # _t("i_o_group_3", lambda: 
-            self._i_o_group_3_filter([
-                float(data.get('T0_Current_Temp', 0.0)),
-                float(data.get('P1_Current_Temp1', 0.0)),
-                float(data.get('P1_Current_Temp2', 0.0)),
-                float(data.get('P1_Current_Temp3', 0.0)),
-                float(data.get('P2_Current_Temp1', 0.0)),
-                float(data.get('P2_Current_Temp2', 0.0)),
-                float(data.get('P2_Current_Temp3', 0.0)),
-                float(data.get('P3_Current_Temp1', 0.0)),
-                float(data.get('P3_Current_Temp2', 0.0)),
-                float(data.get('P3_Current_Temp3', 0.0)),
-                float(data.get('P1_Current_PressureHose', 0.00)),
-                float(data.get('P2_Current_PressureHose', 0.00)),
-                float(data.get('P3_Current_PressureHose', 0.00)),
-                float(data.get('P1_Current_PressureITV', 0.0)),
-                float(data.get('P2_Current_PressureITV', 0.0)),
-                float(data.get('P3_Current_PressureITV', 0.0))
-            ])
-            # )
+            # i_o_group_3: cập nhật theo tốc độ đọc của từng vùng (xem _on_region_ready)
         except Exception as e:
             self.logger.error("[Main]-[_data_ready]:PLC Data Processing Error: %s", e)
+
+    # Tag tương ứng từng ô trong i_o_group_3_obj (cùng thứ tự)
+    _I_O_GROUP_3_TAGS = (
+        'T0_Current_Temp',
+        'P1_Current_Temp1', 'P1_Current_Temp2', 'P1_Current_Temp3',
+        'P2_Current_Temp1', 'P2_Current_Temp2', 'P2_Current_Temp3',
+        'P3_Current_Temp1', 'P3_Current_Temp2', 'P3_Current_Temp3',
+        'P1_Current_PressureHose', 'P2_Current_PressureHose', 'P3_Current_PressureHose',
+        'P1_Current_PressureITV', 'P2_Current_PressureITV', 'P3_Current_PressureITV',
+    )
+
+    def _update_i_o_group_3(self, data: dict):
+        """Gọi mỗi khi 1 vùng (INPUT / ACTUAL / ACTUAL_2) đọc xong, data = chỉ tag của vùng đó.
+        Ô nào có tag trong vùng nào thì cập nhật theo tốc độ đọc của vùng đó."""
+        try:
+            for i, (tag, obj) in enumerate(zip(self._I_O_GROUP_3_TAGS, self.i_o_group_3_obj)):
+                if tag not in data:
+                    continue
+                value = float(data[tag])
+                v = round(value, 2)
+                if v != self._last_i_o_group_3[i]:
+                    obj.setValue(value)
+                    self._last_i_o_group_3[i] = v
+        except Exception as e:
+            self.logger.error("[Main]-[_update_i_o_group_3]: %s", e)
 
     def _data_table(self, data: dict):
         # def _t(label, fn):
@@ -4293,7 +4535,9 @@ class StrikeMachine(QMainWindow):
         if self.ui.start_stop_stacked.currentIndex() == 1 and not data.get("START", False):
             self.ui.stop_start_btn.click()
         elif self.ui.start_stop_stacked.currentIndex() == 0 and data.get("START", False):
+            self._recipe_resume = True          # máy đang chạy sẵn (vd. mở lại app) → giữ Skip
             self.ui.start_stop_btn.click()
+            self._recipe_resume = False
 
     def _is_heat_t0_checked(self, data: dict, read_ts: float):
         if self._should_ignore_status("T0_Start_Heat", read_ts):
@@ -4407,6 +4651,7 @@ class StrikeMachine(QMainWindow):
         self.plc_writer_connection = connected
         if connected:
             self._clear_alarm("PLC Write")
+            self._recipe_resync()
 
     def _data_group_filter(self, list_group_a_recv, list_group_b_recv, list_group_c_recv):
         groups_recv = [list_group_a_recv, list_group_b_recv, list_group_c_recv]
@@ -4498,13 +4743,6 @@ class StrikeMachine(QMainWindow):
         """Trạng thái nút cycle A/B/C -> switch 5, 9, 13"""
         for btn, obj in self.io_cycle_obj:  
             obj.setCurrentIndex(int(btn.isChecked()))
-
-    def _i_o_group_3_filter(self, values):
-        for i, (obj, value) in enumerate(zip(self.i_o_group_3_obj, values)):
-            v = round(value, 2)
-            if v != self._last_i_o_group_3[i]:
-                obj.setValue(value)
-                self._last_i_o_group_3[i] = v
 
     def _serial_data_filter(self, values):
         for i, (obj, value) in enumerate(zip(self.i_o_group_4_obj, values)):
@@ -4893,6 +5131,8 @@ class StrikeMachine(QMainWindow):
         tag = tag_map.get(channel)
         if not tag:
             return
+        if not self._recipe_cycle_guard(channel, checked, btn, f"_heating_{channel.lower()}_flag"):
+            return
 
         self._mark_cmd(tag, checked)
 
@@ -4961,6 +5201,8 @@ class StrikeMachine(QMainWindow):
         }
         tag = tag_map.get(channel)
         if not tag:
+            return
+        if not self._recipe_cycle_guard(channel, checked, btn, f"_vacuum_{channel.lower()}_flag"):
             return
 
         self._mark_cmd(tag, checked)
@@ -5140,6 +5382,18 @@ class StrikeMachine(QMainWindow):
                 return
             
             if channel == "Start":
+                # Người dùng nhấn Start và có bảng step → hỏi trước; không đồng ý thì không làm gì.
+                # Start do đồng bộ PLC (máy đang chạy sẵn) thì không hỏi.
+                if not self._recipe_resume and self.ui.list_step.rowCount() > self._STEP_HEADER_ROWS:
+                    reply = ltmessage.question(  # type: ignore
+                        self, self._tr("Confirm", "確認", "Xác nhận"),
+                        self._tr("A step table is set. Run by step?",
+                                 "已設定步驟表。是否依步驟執行？",
+                                 "Đang có bảng step. Bạn có muốn chạy theo step không?"),
+                        self._current_lang)
+                    if reply != ltmessage.Yes:
+                        self.logger.info("[Main]-[start_stop_btn]: Start cancelled (run by step declined)")
+                        return
                 self.ui.sys_state_stacked_wid_39.setCurrentIndex(1)
                 self._mark_cmd("START", True)
                 self.plc_writer_worker.write_bool.emit("START", True)   # type: ignore
@@ -5158,6 +5412,7 @@ class StrikeMachine(QMainWindow):
                 self.data_table.stop()
                 self.ui.start_stop_stacked.setCurrentIndex(0)
                 self._recipe_stop()
+                self._recipe_skip_clear()       # máy dừng → lần Start sau chạy lại theo cycle
                 self._update_data_btns()
                 self.logger.info("[Main]-[start_stop_btn]: System Off")
         except Exception as e:

@@ -1,4 +1,5 @@
 # python -m PyInstaller --noconfirm --onedir --noconsole --name="Strike Machine App" --icon=icons\Industrial_Furnace.png --add-binary "lib\snap7.dll;." --add-data "gifs;gifs" --add-data "tech_link_theme_vn.qm;." --add-data "tech_link_theme_cn.qm;." --distpath "Apps" main_edited.py
+# .venv\Scripts\pyinstaller.exe "Strike Machine App.spec" --noconfirm
 
 import multiprocessing
 import subprocess
@@ -16,13 +17,11 @@ SINGLE_INSTANCE_KEY = "StrikeMachine_SingleInstance"
 LOCAL_SERVER_NAME   = "StrikeMachine_LocalServer"
 
 def get_exe_dir() -> Path:
-    """Thư mục chứa file .exe (hoặc .py khi dev)."""
     if getattr(sys, "frozen", False):
         return Path(sys.executable).parent
     return Path(__file__).parent
 
 def _spawn_loading():
-    """Spawn process loading GIF riêng."""
     sig = tempfile.NamedTemporaryFile(delete=False, suffix=".lock")
     pause = tempfile.NamedTemporaryFile(delete=False, suffix=".pause")
     sig.close()

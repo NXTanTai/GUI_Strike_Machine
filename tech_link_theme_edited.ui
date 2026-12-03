@@ -910,7 +910,7 @@ QPushButton:pressed{
            <item>
             <widget class="QStackedWidget" name="stackedWidget_2">
              <property name="currentIndex">
-              <number>1</number>
+              <number>0</number>
              </property>
              <widget class="QWidget" name="temp_press_page">
               <property name="sizePolicy">
@@ -1122,7 +1122,7 @@ padding-right: 3px;</string>
                            </property>
                            <property name="icon">
                             <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                             <normaloff>:/Icons/record-button (1).png</normaloff>:/Icons/record-button (1).png</iconset>
+                             <normaloff>:/Icons/red_button.png</normaloff>:/Icons/red_button.png</iconset>
                            </property>
                            <property name="iconSize">
                             <size>
@@ -1174,7 +1174,7 @@ padding-right: 3px;</string>
                            </property>
                            <property name="icon">
                             <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                             <normaloff>:/Icons/record-button.png</normaloff>:/Icons/record-button.png</iconset>
+                             <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                            </property>
                            <property name="iconSize">
                             <size>
@@ -17739,6 +17739,9 @@ QSpinBox
                     <property name="rightMargin">
                      <number>5</number>
                     </property>
+                    <property name="bottomMargin">
+                     <number>5</number>
+                    </property>
                     <item>
                      <layout class="QHBoxLayout" name="horizontalLayout_64" stretch="0,0,0,0,0,1">
                       <property name="spacing">
@@ -17879,7 +17882,7 @@ QSpinBox:hover{
                            <number>9999999</number>
                           </property>
                           <property name="value">
-                           <number>100000</number>
+                           <number>10000</number>
                           </property>
                          </widget>
                         </item>
@@ -18567,7 +18570,7 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
                        <number>0</number>
                       </property>
                       <attribute name="horizontalHeaderVisible">
-                       <bool>true</bool>
+                       <bool>false</bool>
                       </attribute>
                       <attribute name="horizontalHeaderCascadingSectionResizes">
                        <bool>false</bool>
@@ -18614,22 +18617,27 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
                       </column>
                       <column>
                        <property name="text">
-                        <string>F.Temp Value</string>
-                       </property>
-                      </column>
-                      <column>
-                       <property name="text">
                         <string>Start Cycle.</string>
                        </property>
                       </column>
                       <column>
                        <property name="text">
-                        <string notr="true">P.Temp Value.</string>
+                        <string>F.Temp Val.</string>
                        </property>
                       </column>
                       <column>
                        <property name="text">
-                        <string notr="true">Pressure Value.</string>
+                        <string notr="true">P.Temp Val.</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string>H.Temp Val.</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string notr="true">Pressure Val.</string>
                        </property>
                       </column>
                       <column>
@@ -18650,40 +18658,62 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
                      </widget>
                     </item>
                     <item>
-                     <layout class="QHBoxLayout" name="horizontalLayout_68">
-                      <property name="spacing">
-                       <number>8</number>
+                     <widget class="QStackedWidget" name="step_btn_stackedWidget">
+                      <property name="currentIndex">
+                       <number>1</number>
                       </property>
-                      <property name="leftMargin">
-                       <number>0</number>
-                      </property>
-                      <property name="topMargin">
-                       <number>5</number>
-                      </property>
-                      <property name="rightMargin">
-                       <number>0</number>
-                      </property>
-                      <property name="bottomMargin">
-                       <number>5</number>
-                      </property>
-                      <item>
-                       <widget class="QPushButton" name="save_as_step_btn">
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
+                      <widget class="QWidget" name="step_btn_page_1">
+                       <layout class="QVBoxLayout" name="verticalLayout_33">
+                        <property name="spacing">
+                         <number>8</number>
                         </property>
-                        <property name="font">
-                         <font>
-                          <family>Segoe UI</family>
-                          <pointsize>12</pointsize>
-                          <weight>75</weight>
-                          <bold>true</bold>
-                         </font>
+                        <property name="leftMargin">
+                         <number>0</number>
                         </property>
-                        <property name="styleSheet">
-                         <string notr="true">QPushButton {
+                        <property name="topMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                         <number>0</number>
+                        </property>
+                        <item>
+                         <layout class="QHBoxLayout" name="horizontalLayout_68">
+                          <property name="spacing">
+                           <number>8</number>
+                          </property>
+                          <property name="leftMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>5</number>
+                          </property>
+                          <property name="rightMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>5</number>
+                          </property>
+                          <item>
+                           <widget class="QPushButton" name="save_as_step_btn">
+                            <property name="sizePolicy">
+                             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                              <horstretch>0</horstretch>
+                              <verstretch>0</verstretch>
+                             </sizepolicy>
+                            </property>
+                            <property name="font">
+                             <font>
+                              <family>Segoe UI</family>
+                              <pointsize>12</pointsize>
+                              <weight>75</weight>
+                              <bold>true</bold>
+                             </font>
+                            </property>
+                            <property name="styleSheet">
+                             <string notr="true">QPushButton {
     background-color: #0B7EC8;
     color: white;
     border: none;
@@ -18700,40 +18730,40 @@ QPushButton:disabled {
     background-color: #94A3B8;
     color: #CBD5E1;
 }</string>
-                        </property>
-                        <property name="text">
-                         <string> Save File</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                          <normaloff>:/Icons/save_to_file.png</normaloff>:/Icons/save_to_file.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>24</width>
-                          <height>24</height>
-                         </size>
-                        </property>
-                       </widget>
-                      </item>
-                      <item>
-                       <widget class="QPushButton" name="save_step_btn">
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="font">
-                         <font>
-                          <family>Segoe UI</family>
-                          <pointsize>12</pointsize>
-                          <weight>75</weight>
-                          <bold>true</bold>
-                         </font>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">QPushButton {
+                            </property>
+                            <property name="text">
+                             <string> Save File</string>
+                            </property>
+                            <property name="icon">
+                             <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                              <normaloff>:/Icons/save_to_file.png</normaloff>:/Icons/save_to_file.png</iconset>
+                            </property>
+                            <property name="iconSize">
+                             <size>
+                              <width>24</width>
+                              <height>24</height>
+                             </size>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QPushButton" name="save_step_btn">
+                            <property name="sizePolicy">
+                             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                              <horstretch>0</horstretch>
+                              <verstretch>0</verstretch>
+                             </sizepolicy>
+                            </property>
+                            <property name="font">
+                             <font>
+                              <family>Segoe UI</family>
+                              <pointsize>12</pointsize>
+                              <weight>75</weight>
+                              <bold>true</bold>
+                             </font>
+                            </property>
+                            <property name="styleSheet">
+                             <string notr="true">QPushButton {
     background-color: #0B7EC8;
     color: white;
     border: none;
@@ -18750,23 +18780,122 @@ QPushButton:disabled {
     background-color: #94A3B8;
     color: #CBD5E1;
 }</string>
+                            </property>
+                            <property name="text">
+                             <string> Save Data</string>
+                            </property>
+                            <property name="icon">
+                             <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                              <normaloff>:/Icons/folder-upload.png</normaloff>:/Icons/folder-upload.png</iconset>
+                            </property>
+                            <property name="iconSize">
+                             <size>
+                              <width>24</width>
+                              <height>24</height>
+                             </size>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </item>
+                       </layout>
+                      </widget>
+                      <widget class="QWidget" name="step_btn_page_2">
+                       <layout class="QVBoxLayout" name="verticalLayout_34">
+                        <property name="spacing">
+                         <number>8</number>
                         </property>
-                        <property name="text">
-                         <string> Save Data</string>
+                        <property name="leftMargin">
+                         <number>0</number>
                         </property>
-                        <property name="icon">
-                         <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                          <normaloff>:/Icons/folder-upload.png</normaloff>:/Icons/folder-upload.png</iconset>
+                        <property name="topMargin">
+                         <number>0</number>
                         </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>24</width>
-                          <height>24</height>
-                         </size>
+                        <property name="rightMargin">
+                         <number>0</number>
                         </property>
-                       </widget>
-                      </item>
-                     </layout>
+                        <property name="bottomMargin">
+                         <number>0</number>
+                        </property>
+                        <item>
+                         <layout class="QHBoxLayout" name="horizontalLayout_71" stretch="3,2">
+                          <property name="spacing">
+                           <number>8</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>5</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>5</number>
+                          </property>
+                          <item>
+                           <spacer name="horizontalSpacer">
+                            <property name="orientation">
+                             <enum>Qt::Horizontal</enum>
+                            </property>
+                            <property name="sizeHint" stdset="0">
+                             <size>
+                              <width>40</width>
+                              <height>20</height>
+                             </size>
+                            </property>
+                           </spacer>
+                          </item>
+                          <item>
+                           <widget class="QPushButton" name="skip_step_btn">
+                            <property name="sizePolicy">
+                             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                              <horstretch>0</horstretch>
+                              <verstretch>0</verstretch>
+                             </sizepolicy>
+                            </property>
+                            <property name="font">
+                             <font>
+                              <family>Segoe UI</family>
+                              <pointsize>12</pointsize>
+                              <weight>75</weight>
+                              <bold>true</bold>
+                             </font>
+                            </property>
+                            <property name="styleSheet">
+                             <string notr="true">QPushButton {
+    background-color: #0B7EC8;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+QPushButton:hover {
+    background-color: #0968A3;
+}
+QPushButton:pressed {
+    background-color: #085A91;
+}
+QPushButton:disabled {
+    background-color: #94A3B8;
+    color: #CBD5E1;
+}</string>
+                            </property>
+                            <property name="text">
+                             <string> Skip Step</string>
+                            </property>
+                            <property name="icon">
+                             <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                              <normaloff>:/Icons/next.png</normaloff>:/Icons/next.png</iconset>
+                            </property>
+                            <property name="iconSize">
+                             <size>
+                              <width>24</width>
+                              <height>24</height>
+                             </size>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </item>
+                       </layout>
+                      </widget>
+                     </widget>
                     </item>
                    </layout>
                   </item>
@@ -19734,7 +19863,7 @@ QPushButton:hover {
                                           <string>Online</string>
                                          </property>
                                          <property name="icon">
-                                          <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                          <iconset>
                                            <normaloff>:/Icons/record-button.png</normaloff>:/Icons/record-button.png</iconset>
                                          </property>
                                          <property name="iconSize">
@@ -19786,7 +19915,7 @@ padding-right: 3px;</string>
                                           <string>Offline</string>
                                          </property>
                                          <property name="icon">
-                                          <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                          <iconset>
                                            <normaloff>:/Icons/record-button (1).png</normaloff>:/Icons/record-button (1).png</iconset>
                                          </property>
                                          <property name="iconSize">
@@ -19838,7 +19967,7 @@ padding-right: 3px;</string>
                                           <string>Reconnecting</string>
                                          </property>
                                          <property name="icon">
-                                          <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                          <iconset>
                                            <normaloff>:/Icons/record-button (2).png</normaloff>:/Icons/record-button (2).png</iconset>
                                          </property>
                                          <property name="iconSize">
@@ -20103,7 +20232,7 @@ padding-right: 3px;</string>
                                           <string>Online</string>
                                          </property>
                                          <property name="icon">
-                                          <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                          <iconset>
                                            <normaloff>:/Icons/record-button.png</normaloff>:/Icons/record-button.png</iconset>
                                          </property>
                                          <property name="iconSize">
@@ -20161,7 +20290,7 @@ QPushButton:hover {
                                           <string>Offline</string>
                                          </property>
                                          <property name="icon">
-                                          <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                          <iconset>
                                            <normaloff>:/Icons/record-button (1).png</normaloff>:/Icons/record-button (1).png</iconset>
                                          </property>
                                          <property name="iconSize">
@@ -20213,7 +20342,7 @@ padding-right: 3px;</string>
                                           <string>Reconnecting</string>
                                          </property>
                                          <property name="icon">
-                                          <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                          <iconset>
                                            <normaloff>:/Icons/record-button (2).png</normaloff>:/Icons/record-button (2).png</iconset>
                                          </property>
                                          <property name="iconSize">
@@ -21416,7 +21545,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button.png</normaloff>:/Icons/record-button.png</iconset>
+                                      <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -21462,7 +21591,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (2).png</normaloff>:/Icons/record-button (2).png</iconset>
+                                      <normaloff>:/Icons/orange_button.png</normaloff>:/Icons/orange_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -21572,7 +21701,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button.png</normaloff>:/Icons/record-button.png</iconset>
+                                      <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -21682,7 +21811,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button.png</normaloff>:/Icons/record-button.png</iconset>
+                                      <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -21792,7 +21921,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button.png</normaloff>:/Icons/record-button.png</iconset>
+                                      <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -21838,7 +21967,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (2).png</normaloff>:/Icons/record-button (2).png</iconset>
+                                      <normaloff>:/Icons/orange_button.png</normaloff>:/Icons/orange_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -21948,7 +22077,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button.png</normaloff>:/Icons/record-button.png</iconset>
+                                      <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -22016,7 +22145,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="font">
                                      <font>
-                                      <pointsize>11</pointsize>
+                                      <pointsize>15</pointsize>
                                       <weight>75</weight>
                                       <bold>true</bold>
                                      </font>
@@ -22072,53 +22201,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button.png</normaloff>:/Icons/record-button.png</iconset>
-                                    </property>
-                                    <property name="iconSize">
-                                     <size>
-                                      <width>24</width>
-                                      <height>24</height>
-                                     </size>
-                                    </property>
-                                   </widget>
-                                  </item>
-                                 </layout>
-                                </widget>
-                                <widget class="QWidget" name="warning_light_1">
-                                 <layout class="QHBoxLayout" name="horizontalLayout_47">
-                                  <property name="leftMargin">
-                                   <number>0</number>
-                                  </property>
-                                  <property name="topMargin">
-                                   <number>0</number>
-                                  </property>
-                                  <property name="rightMargin">
-                                   <number>0</number>
-                                  </property>
-                                  <property name="bottomMargin">
-                                   <number>0</number>
-                                  </property>
-                                  <item>
-                                   <widget class="QPushButton" name="pushButton_44">
-                                    <property name="sizePolicy">
-                                     <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                                      <horstretch>0</horstretch>
-                                      <verstretch>0</verstretch>
-                                     </sizepolicy>
-                                    </property>
-                                    <property name="font">
-                                     <font>
-                                      <pointsize>15</pointsize>
-                                      <weight>75</weight>
-                                      <bold>true</bold>
-                                     </font>
-                                    </property>
-                                    <property name="text">
-                                     <string/>
-                                    </property>
-                                    <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (2).png</normaloff>:/Icons/record-button (2).png</iconset>
+                                      <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -22228,7 +22311,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button.png</normaloff>:/Icons/record-button.png</iconset>
+                                      <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -22274,7 +22357,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (2).png</normaloff>:/Icons/record-button (2).png</iconset>
+                                      <normaloff>:/Icons/orange_button.png</normaloff>:/Icons/orange_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -22412,7 +22495,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button.png</normaloff>:/Icons/record-button.png</iconset>
+                                      <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -22458,7 +22541,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (2).png</normaloff>:/Icons/record-button (2).png</iconset>
+                                      <normaloff>:/Icons/orange_button.png</normaloff>:/Icons/orange_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -22652,7 +22735,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button.png</normaloff>:/Icons/record-button.png</iconset>
+                                      <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -22698,7 +22781,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (2).png</normaloff>:/Icons/record-button (2).png</iconset>
+                                      <normaloff>:/Icons/orange_button.png</normaloff>:/Icons/orange_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -22850,7 +22933,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button.png</normaloff>:/Icons/record-button.png</iconset>
+                                      <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -22960,53 +23043,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button.png</normaloff>:/Icons/record-button.png</iconset>
-                                    </property>
-                                    <property name="iconSize">
-                                     <size>
-                                      <width>24</width>
-                                      <height>24</height>
-                                     </size>
-                                    </property>
-                                   </widget>
-                                  </item>
-                                 </layout>
-                                </widget>
-                                <widget class="QWidget" name="wait_light_11">
-                                 <layout class="QHBoxLayout" name="horizontalLayout_61">
-                                  <property name="leftMargin">
-                                   <number>0</number>
-                                  </property>
-                                  <property name="topMargin">
-                                   <number>0</number>
-                                  </property>
-                                  <property name="rightMargin">
-                                   <number>0</number>
-                                  </property>
-                                  <property name="bottomMargin">
-                                   <number>0</number>
-                                  </property>
-                                  <item>
-                                   <widget class="QPushButton" name="pushButton_82">
-                                    <property name="sizePolicy">
-                                     <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                                      <horstretch>0</horstretch>
-                                      <verstretch>0</verstretch>
-                                     </sizepolicy>
-                                    </property>
-                                    <property name="font">
-                                     <font>
-                                      <pointsize>11</pointsize>
-                                      <weight>75</weight>
-                                      <bold>true</bold>
-                                     </font>
-                                    </property>
-                                    <property name="text">
-                                     <string/>
-                                    </property>
-                                    <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button (2).png</normaloff>:/Icons/record-button (2).png</iconset>
+                                      <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -23130,7 +23167,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button.png</normaloff>:/Icons/record-button.png</iconset>
+                                      <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -23240,7 +23277,7 @@ QPushButton:checked {
                                     </property>
                                     <property name="icon">
                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
-                                      <normaloff>:/Icons/record-button.png</normaloff>:/Icons/record-button.png</iconset>
+                                      <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
                                      <size>
@@ -25760,7 +25797,7 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
  </resources>
  <connections/>
  <buttongroups>
-  <buttongroup name="language_group_btn"/>
   <buttongroup name="left_side_btn_group"/>
+  <buttongroup name="language_group_btn"/>
  </buttongroups>
 </ui>
