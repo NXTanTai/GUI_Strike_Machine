@@ -12086,6 +12086,44 @@ class Ui_MainWindow(object):
 
         self.verticalLayout_16.addWidget(self.list_alarm)
 
+        self.horizontalLayout_47 = QHBoxLayout()
+        self.horizontalLayout_47.setObjectName(u"horizontalLayout_47")
+        self.horizontalSpacer_2 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+
+        self.horizontalLayout_47.addItem(self.horizontalSpacer_2)
+
+        self.clear_alarm_btn = QPushButton(self.alarm_page)
+        self.clear_alarm_btn.setObjectName(u"clear_alarm_btn")
+        sizePolicy.setHeightForWidth(self.clear_alarm_btn.sizePolicy().hasHeightForWidth())
+        self.clear_alarm_btn.setSizePolicy(sizePolicy)
+        self.clear_alarm_btn.setFont(font19)
+        self.clear_alarm_btn.setStyleSheet(u"QPushButton {\n"
+"    background-color: #0B7EC8;\n"
+"    color: white;\n"
+"    border: none;\n"
+"    padding: 12px 24px;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"QPushButton:hover {\n"
+"    background-color: #0968A3;\n"
+"}\n"
+"QPushButton:pressed {\n"
+"    background-color: #085A91;\n"
+"}\n"
+"QPushButton:disabled {\n"
+"    background-color: #94A3B8;\n"
+"    color: #CBD5E1;\n"
+"}")
+        self.clear_alarm_btn.setIcon(icon24)
+        self.clear_alarm_btn.setIconSize(QSize(24, 24))
+
+        self.horizontalLayout_47.addWidget(self.clear_alarm_btn)
+
+        self.horizontalLayout_47.setStretch(0, 3)
+        self.horizontalLayout_47.setStretch(1, 2)
+
+        self.verticalLayout_16.addLayout(self.horizontalLayout_47)
+
         self.stackedWidget_2.addWidget(self.alarm_page)
 
         self.verticalLayout_11.addWidget(self.stackedWidget_2)
@@ -12686,7 +12724,8 @@ class Ui_MainWindow(object):
         self.ai_name_10.setText(QCoreApplication.translate("MainWindow", u"T3-3:", None))
         self.ai_name_11.setText(QCoreApplication.translate("MainWindow", u"P1:", None))
         self.i_o_group_4.setTitle(QCoreApplication.translate("MainWindow", u"Heater T0 Status", None))
-        self.serial_label_7.setText(QCoreApplication.translate("MainWindow", u"PF:", None))
+        self.serial_data_7.setSuffix(QCoreApplication.translate("MainWindow", u" kW", None))
+        self.serial_label_7.setText(QCoreApplication.translate("MainWindow", u"A.Power:", None))
         self.serial_data_3.setSuffix(QCoreApplication.translate("MainWindow", u" V", None))
         self.serial_data_2.setSuffix(QCoreApplication.translate("MainWindow", u" V", None))
         self.serial_label_6.setText(QCoreApplication.translate("MainWindow", u"Ic:", None))
@@ -12764,5 +12803,6 @@ class Ui_MainWindow(object):
         ___qtablewidgetitem27.setText(QCoreApplication.translate("MainWindow", u"Time.", None))
         ___qtablewidgetitem28 = self.list_alarm.horizontalHeaderItem(4)
         ___qtablewidgetitem28.setText(QCoreApplication.translate("MainWindow", u"Content", None))
+        self.clear_alarm_btn.setText(QCoreApplication.translate("MainWindow", u"Clear Alarm", None))
     # retranslateUi
 

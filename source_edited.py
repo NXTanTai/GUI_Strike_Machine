@@ -1030,22 +1030,16 @@ class StrikeMachine(QMainWindow):
         self._last_cur_cycle_b:         list = [None] * 4
         self._last_cur_cycle_c:         list = [None] * 4
 
-        # Lệnh bấm nút đang chờ PLC xác nhận
-        # key = tag name, value = {"value": bool, "t_sent": time.perf_counter(), "t_done": time ghi xong | None}
         self._pending_cmd = {}
         self._ai_expected_keys = [
-            "datetime", "No.", "PLC Connection", "Serial Connection", "Bit_Alarm", 
+            "Time.", "No.", "PLC Connection", "Serial Connection",
 
             "V_A_HEATER_0", "V_B_HEATER_0", "V_C_HEATER_0",
             "I_A_HEATER_0", "I_B_HEATER_0", "I_C_HEATER_0",
             "total_active_power_kW_HEATER_0", "total_reactive_power_kvar_HEATER_0",
-            "total_apparent_power_kVA_HEATER_0", "power_factor_HEATER_0", "frequency_Hz_HEATER_0",
+            "total_apparent_power_kVA_HEATER_0","frequency_Hz_HEATER_0",
+            
             "T0_Current_Temp",
-
-            "Out_Heat0", "Out_Fan1", "Out_Fan2",
-            "Out_Heat1", "Out_Valve1_IN", "Out_Valve1_OUT", "Out_Valve1_OIL",
-            "Out_Heat2", "Out_Valve2_IN", "Out_Valve2_OUT", "Out_Valve2_OIL",
-            "Out_Heat3", "Out_Valve3_IN", "Out_Valve3_OUT", "Out_Valve3_OIL",
 
             "P1_Current_TempHeater", "P2_Current_TempHeater", "P3_Current_TempHeater",
             "P1_TempLimitHeater", "P2_TempLimitHeater", "P3_TempLimitHeater",
@@ -1065,23 +1059,34 @@ class StrikeMachine(QMainWindow):
             
             "P1_Air_FillingTime", "P1_Air_HoldingTime", "P1_Air_ReleaseTime", "P1_BitCountTimes",
             "P1_CountTimes", "P1_Oil_End_Time", "P1_Oil_Start_Time", "P1_PressureHoseOffset",
-            "P1_PressureITVOffset", "P1_PressureSetting", "P1_Start_Heat", "P1_Start_Oil",
-            "P1_Start_Pressure", "P1_Temp1Offset", "P1_Temp2Offset", "P1_Temp3Offset",
+            "P1_PressureITVOffset", "P1_PressureSetting",  "P1_Temp1Offset", "P1_Temp2Offset", "P1_Temp3Offset",
             "P1_TempLimitHIGH", "P1_TempLimitLOW", "P1_TemperatureSetting",
             "P2_Air_FillingTime", "P2_Air_HoldingTime", "P2_Air_ReleaseTime", "P2_BitCountTimes",
             "P2_CountTimes", "P2_Oil_End_Time", "P2_Oil_Start_Time", "P2_PressureHoseOffset",
-            "P2_PressureITVOffset", "P2_PressureSetting", "P2_Start_Heat", "P2_Start_Oil",
-            "P2_Start_Pressure", "P2_Temp1Offset", "P2_Temp2Offset", "P2_Temp3Offset",
+            "P2_PressureITVOffset", "P2_PressureSetting",  "P2_Temp1Offset", "P2_Temp2Offset", "P2_Temp3Offset",
             "P2_TempLimitHIGH", "P2_TempLimitLOW", "P2_TemperatureSetting",
             "P3_Air_FillingTime", "P3_Air_HoldingTime", "P3_Air_ReleaseTime", "P3_BitCountTimes",
             "P3_CountTimes", "P3_Oil_End_Time", "P3_Oil_Start_Time", "P3_PressureHoseOffset",
-            "P3_PressureITVOffset", "P3_PressureSetting", "P3_Start_Heat", "P3_Start_Oil",
-            "P3_Start_Pressure", "P3_Temp1Offset", "P3_Temp2Offset", "P3_Temp3Offset",
+            "P3_PressureITVOffset", "P3_PressureSetting","P3_Temp1Offset", "P3_Temp2Offset", "P3_Temp3Offset",
             "P3_TempLimitHIGH", "P3_TempLimitLOW", "P3_TemperatureSetting",
-            "START", "STOP",
-            "T0_Start_Heat", "T0_Stop_Heat", "T0_TempLimitHIGH", "T0_TempLimitLOW",
-            "T0_TempOffset", "T0_TemperatureSetting",
+            "T0_TemperatureSetting", "T0_TempLimitHIGH", "T0_TempLimitLOW",
+            "T0_TempOffset",
 
+            "START", "STOP",
+            "T0_Start_Heat", "T0_Stop_Heat", 
+            "P1_Start_Heat", "P1_Start_Oil",
+            "P1_Start_Pressure",
+            "P2_Start_Heat", "P2_Start_Oil",
+            "P2_Start_Pressure",
+            "P3_Start_Heat", "P3_Start_Oil",
+            "P3_Start_Pressure", 
+
+            "Out_Heat0", "Out_Fan1", "Out_Fan2",
+            "Out_Heat1", "Out_Valve1_IN", "Out_Valve1_OUT", "Out_Valve1_OIL",
+            "Out_Heat2", "Out_Valve2_IN", "Out_Valve2_OUT", "Out_Valve2_OIL",
+            "Out_Heat3", "Out_Valve3_IN", "Out_Valve3_OUT", "Out_Valve3_OIL",
+
+            "Bit_Alarm", 
             "Alarm_Info",
         ]
 
@@ -1733,6 +1738,7 @@ class StrikeMachine(QMainWindow):
         for w in (self.ui.a_select_btn, self.ui.b_select_btn):
             w.toggled.connect(self.step_cycle_val_changed)
         self.ui.list_step.itemChanged.connect(self._step_cycle_recheck_later)
+        self.ui.list_step.itemChanged.connect(self._recipe_table_edited)
         _m = self.ui.list_step.model()
         _m.rowsInserted.connect(self._step_cycle_recheck_later)
         _m.rowsRemoved.connect(self._step_cycle_recheck_later)
@@ -2900,7 +2906,8 @@ class StrikeMachine(QMainWindow):
     #   (đầu cycle, còn ở giai đoạn dầu) thì ghi ngay thông số xuống PLC.
     # - Mỗi group (A/B) độc lập; group không có trong step → giữ thông số step trước.
     # - Ghi xong đọc lại để kiểm tra; chưa khớp thì ghi lại, quá số lần → alarm.
-    # - Recipe chạy khi bấm Start, dừng khi Stop. Trong lúc chạy khoá bảng + ô SV.
+    # - Recipe chạy khi bấm Start, dừng khi Stop. Trong lúc chạy khoá ô SV + nút thêm/xoá step;
+    #   muốn đổi thông số thì sửa trong bảng → áp dụng ngay (_recipe_table_edited).
     # ══════════════════════════════════════════════════════════════════════════
     # (cột bảng, tên ô SV, tag PLC, kiểu đổi đơn vị, key JSON, cột Excel, tên log, số lẻ)
     #   {g} = a/b, {p} = P1/P2. Ô/tag không có {g} → dùng chung (F.Temp = T0, cả máy 1 giá trị)
@@ -2914,7 +2921,6 @@ class StrikeMachine(QMainWindow):
         (9, "pressure_sv_{g}_8", "{p}_Air_ReleaseTime",   "ms",   "bleed_s",  "Bleeding Time (s)", "Bleed", 1),
     )
     _STEP_COL_CYCLE = 2            # cột Start Cycle (ngay sau Group)
-
     @staticmethod
     def _rf_global(f) -> bool:
         return "{g}" not in f[1]
@@ -3388,22 +3394,87 @@ class StrikeMachine(QMainWindow):
                     it.setData(Qt.ItemDataRole.BackgroundRole, hl_bg if c_on else base_bg)
 
     def _recipe_lock_ui(self, locked: bool):
-        """Khoá bảng step + ô SV của các group chạy theo recipe."""
-        table = self.ui.list_step
-        table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers if locked
-                              else QAbstractItemView.EditTrigger.DoubleClicked)
+        self.ui.list_step.setEditTriggers(QAbstractItemView.EditTrigger.DoubleClicked)
         for w in (self.ui.add_step_btn, self.ui.remove_step_btn, self.ui.reset_step_btn,
                   self.ui.save_step_btn, self.ui.import_step_btn, self.ui.a_select_btn, self.ui.b_select_btn,
                   self.ui.step_cycle_val):
             w.setEnabled(not locked)
         if not locked:
-            QTimer.singleShot(0, self.step_cycle_val_changed)   # bật lại Add theo kiểm tra Start Cycle
+            QTimer.singleShot(0, self.step_cycle_val_changed)
         for g in (self._recipe_plan or {}):
             for f in self._RECIPE_FIELDS:
                 self._rf_widget(f, g).setReadOnly(locked)
             mirror = TEMP_SV_MIRROR.get(f"pressure_sv_{g.lower()}_1")
             if mirror:
                 getattr(self.ui, mirror[1]).setReadOnly(locked)
+
+    def _recipe_table_edited(self, *_):
+        """Ô trong bảng đổi khi recipe đang chạy → gom lại, áp dụng 1 lần sau khi bảng cập nhật xong.
+        (itemChanged cũng phát khi tô màu dòng; _recipe_apply_table_edit tự bỏ qua nếu số liệu không đổi.)"""
+        if not getattr(self, "_recipe_plan", None) or getattr(self, "_recipe_edit_busy", False):
+            return
+        if not getattr(self, "_recipe_edit_pending", False):
+            self._recipe_edit_pending = True
+            QTimer.singleShot(0, self._recipe_apply_table_edit)
+
+    def _recipe_apply_table_edit(self):
+        self._recipe_edit_pending = False
+        old_plan = self._recipe_plan
+        if not old_plan:
+            return
+        plan, errors = self._recipe_parse_table()
+        if not errors and set(plan) != set(old_plan):
+            errors = ["Group list changed"]
+        if errors:
+            self.logger.warning("[Recipe] Table edit rejected: %s", "; ".join(errors))
+            self._recipe_edit_busy = True
+            try:
+                self._step_fill_table(self._recipe_plan_rows(old_plan))   # trả bảng về plan đang chạy
+                self._recipe_highlight()
+            finally:
+                self._recipe_edit_busy = False
+            ltmessage.warning(  # type: ignore
+                self, self._tr("Warning", "警告", "Cảnh báo"),
+                self._tr("Invalid value, change reverted:",
+                         "數值無效，已還原：",
+                         "Giá trị không hợp lệ, đã trả lại như cũ:")
+                + "\n\n" + "\n".join(errors[:10]),
+                self._current_lang)
+            return
+
+        def _key(p):   # bỏ số dòng (st[3]) khi so sánh
+            return {g: [st[:3] for st in steps] for g, steps in p.items()}
+        if _key(plan) == _key(old_plan):
+            return                                     # chỉ đổi màu / không đổi số liệu
+
+        def _vals(p, g, n):
+            return next((st[2] for st in p[g] if st[0] == n), None)
+        old_global = dict(getattr(self, "_recipe_global", {}) or {})
+        self._recipe_plan = plan
+        self._recipe_update_global()
+        global_changed = self._recipe_global != old_global
+        for g, n in self._recipe_active.items():
+            if n is None:
+                continue
+            new_vals = _vals(plan, g, n)
+            if new_vals is None:
+                continue
+            if global_changed or new_vals != _vals(old_plan, g, n):
+                self._recipe_retry[g] = 0
+                self._recipe_set_sv_widgets(g, new_vals)
+                self._recipe_write(g, new_vals)
+                self._recipe_schedule_verify(g, n)
+                self.logger.info("[Recipe] Group %s Step %d edited while running: %s", g, n,
+                                 " ".join(f"{f[6]}={v:g}" for f, v in zip(self._RECIPE_FIELDS, new_vals)))
+        try:
+            self._recipe_save_file(plan)               # giữ file khớp bảng đang chạy
+        except Exception:
+            self.logger.exception("[Recipe] Auto-save after edit failed")
+        with self._data_lock:
+            snapshot = dict(self.actual_data)
+        if self._recipe_forced:
+            self._recipe_skip_save(snapshot)           # cập nhật chữ ký bảng cho trạng thái Skip
+        self._recipe_tick(snapshot)                    # Start Cycle đổi → có thể sang step khác
 
     # ── Lưu / nạp bảng step (DB_address/step_recipe.json) ─────────────────────
     def _recipe_file(self) -> Path:
@@ -4108,7 +4179,7 @@ class StrikeMachine(QMainWindow):
                     unknown_keys = d.keys() - record.keys() - self._ai_warned_keys
                     self._ai_warned_keys |= unknown_keys
                     if unknown_keys and self.logger:
-                        self.logger.warning(f"[AI Training] Key chưa khai báo trong schema: {unknown_keys}")
+                        self.logger.warning(f"[AI Training] Key bit not found in schema: {unknown_keys}")
 
                     # Bit BOOL ghi dạng 1/0 thay vì True/False
                     record.update({k: int(v) if isinstance(v, bool) else v
@@ -4130,7 +4201,6 @@ class StrikeMachine(QMainWindow):
 
         date_str = time.strftime("%Y%m%d")
         if getattr(self, "_ai_csv_date", None) != date_str:
-            # File trong ngày có header khác schema hiện tại -> ghi sang ai_YYYYMMDD_v2.csv, _v3...
             file_path = self.ai_data_folder / f"ai_{date_str}.csv"
             n = 1
             while file_path.exists():
@@ -4482,7 +4552,7 @@ class StrikeMachine(QMainWindow):
                 _to_float(data.get('I_A_HEATER_0'), 0.0),
                 _to_float(data.get('I_B_HEATER_0'), 0.0),
                 _to_float(data.get('I_C_HEATER_0'), 0.0),
-                _to_float(data.get('power_factor_HEATER_0'), 0.0),
+                _to_float(data.get('total_active_power_kW_HEATER_0'), 0.0),
                 _to_float(data.get('frequency_Hz_HEATER_0'), 0.0),
             ])
         except Exception as e:
@@ -6361,91 +6431,23 @@ class StrikeMachine(QMainWindow):
         except Exception as e:
             self.logger.error(f"[Main]-[_update_run_time]: Error occurred - {str(e)}")
 
+    # Ô SV (pressure/temp/offset/alarm) KHÔNG bị khoá ở bất kỳ chế độ nào → các hàm dưới
+    # không còn setEnabled ô SV; giữ hàm (và tham số) để các chỗ gọi cũ không phải sửa.
     def disable_oil_group(self, channel, status):
-        """
-        Enable or disable UI controls during system operation.
-        \nBật hoặc tắt các điều khiển UI trong quá trình hoạt động của máy.
-        """
-        if channel == "A":
-            for i in range(5, 7):
-                self.pressure_a_sv_obj[i].setEnabled(status)
-            return
-
-        elif channel == "B":
-            for i in range(5, 7):
-                self.pressure_b_sv_obj[i].setEnabled(status)
-            return
-
-        elif channel == "C":
-            for i in range(5, 7):
-                self.pressure_c_sv_obj[i].setEnabled(status)
-            return
+        """Trước đây khoá ô SV dầu khi chạy — nay luôn cho chỉnh."""
+        return
 
     def disable_pressure_group(self, channel, status):
-        """
-        Enable or disable UI controls during system operation.
-        \nBật hoặc tắt các điều khiển UI trong quá trình hoạt động của máy.
-        """
-        if channel == "A":
-            self.ui.set_cycle_a_btn.setEnabled(status)
-            for i in range(1, 5):
-                self.pressure_a_sv_obj[i].setEnabled(status)
-            return
-
-        elif channel == "B":
-            self.ui.set_cycle_b_btn.setEnabled(status)
-            for i in range(1, 5):
-                self.pressure_b_sv_obj[i].setEnabled(status)
-            return
-
-        elif channel == "C":
-            self.ui.set_cycle_c_btn.setEnabled(status)
-            for i in range(1, 5):
-                self.pressure_c_sv_obj[i].setEnabled(status)
-            return
+        """Chỉ khoá nút chọn chế độ lặp (set_cycle_x_btn) khi chạy; ô SV luôn cho chỉnh."""
+        btn = {"A": self.ui.set_cycle_a_btn,
+               "B": self.ui.set_cycle_b_btn,
+               "C": self.ui.set_cycle_c_btn}.get(channel)
+        if btn is not None:
+            btn.setEnabled(status)
 
     def disable_heat_group(self, channel, status):
-        """
-        Enable or disable UI controls during system operation.
-        \nBật hoặc tắt các điều khiển UI trong quá trình hoạt động của máy.
-        """
-        if channel == "A":  
-            self.pressure_a_sv_obj[0].setEnabled(status)
-            for i in [1]:
-                self.temp_sv_obj[i].setEnabled(status)
-                self.temp_h_alm_obj[i].setEnabled(status)
-                self.temp_l_alm_obj[i].setEnabled(status)
-            for i in range(1,4):
-                self.temp_offset_obj[i].setEnabled(status)
-            return
-
-        elif channel == "B":
-            self.pressure_b_sv_obj[0].setEnabled(status)
-            for i in [2]:
-                self.temp_sv_obj[i].setEnabled(status)
-                self.temp_h_alm_obj[i].setEnabled(status)
-                self.temp_l_alm_obj[i].setEnabled(status)
-            for i in range(4,7):
-                self.temp_offset_obj[i].setEnabled(status)
-            return
-
-        elif channel == "C":
-            self.pressure_c_sv_obj[0].setEnabled(status)
-            for i in [3]:
-                self.temp_sv_obj[i].setEnabled(status)
-                self.temp_h_alm_obj[i].setEnabled(status)
-                self.temp_l_alm_obj[i].setEnabled(status)
-            for i in range(7,10):
-                self.temp_offset_obj[i].setEnabled(status)
-            return
-
-        elif channel in ("T0", "T0_On", "T0_Off"):
-            for i in [0]:
-                self.temp_sv_obj[i].setEnabled(status)
-                self.temp_h_alm_obj[i].setEnabled(status)
-                self.temp_l_alm_obj[i].setEnabled(status)
-                self.temp_offset_obj[i].setEnabled(status)
-            return
+        """Trước đây khoá ô SV nhiệt khi gia nhiệt — nay luôn cho chỉnh."""
+        return
 
     def disable_btn(self, channel, status):
         # print(channel, status)
