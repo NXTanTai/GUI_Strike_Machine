@@ -55,18 +55,11 @@ from strike_machine.data.excel_export import ExportWorker
 from strike_machine.plc.db_layout import parse_db_layout, DTYPE_SIZE
 from strike_machine.utils.log_handlers import MonthlyRotatingFileHandler
 from strike_machine.config import BASE_DIR, settings_path, resource_path, get_exe_dir, SIMULATE, PLC_SIM
+from strike_machine.utils.timefmt import fmt_hms, fmt_hm
 
 os.environ["QT_AUTO_SCREEN_SCALE_FACTOR"] = "0"
 os.environ["QT_SCALE_FACTOR"] = "1"
 os.environ["QT_FONT_DPI"] = "96" # 1024x768
-
-def fmt_hms(sec: int) -> str:
-    h, r = divmod(int(sec), 3600)
-    return f"{h:02d}:{r // 60:02d}:{r % 60:02d}"
-
-def fmt_hm(sec: int) -> str:
-    h, r = divmod(int(sec), 3600)
-    return f"{h} h {r // 60:02d} m"
 
 def install_clear_on_focus(widget):
     class FocusSelectFilter(QObject):
