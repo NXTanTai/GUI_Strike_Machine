@@ -8,63 +8,29 @@
 
 import sys
 import os
-import time 
-import pandas as pd
-import io
-import msoffcrypto
 import logging
-import sqlite3
-import queue
 import threading
-import subprocess
-import tempfile
-import psutil
-import webbrowser
-import json
-import csv
 from PySide6.QtCore import (
-    Qt, QTimer, QObject, Slot,
-    QTime, QSettings, QDateTime,
-    QEvent, QThread, QEasingCurve, 
-    QTranslator, Signal
+    QTimer, Slot,
+    QSettings, QEvent, QTranslator, Signal
 )
 from PySide6.QtGui import (
-    QFont,
-    QPalette, QColor
+    QColor
 )
 from PySide6.QtWidgets import (
-    QHeaderView, QAbstractSpinBox, QStyledItemDelegate,
-    QApplication, QLineEdit,
-    QFileDialog, QTableWidget, QTableWidgetItem,
-    QAbstractButton, QLabel, QAbstractItemView
+    QApplication
 )
-from typing import List, Optional, Tuple, Any
-from pathlib import Path
-from datetime import datetime
+from typing import Optional
 from strike_machine.ui.generated.main_window_ui import Ui_MainWindow
-# QMainWindow của Custom_Widgets (không phải của PySide6): trước đây được
-# đưa vào qua `from Custom_Widgets import *`, đè lên bản PySide6 import ở trên.
+# QMainWindow của Custom_Widgets (lớp con của PySide6 QMainWindow, có frameless,
+# themes...). Trước đây được đưa vào qua `from Custom_Widgets import *`.
+# KHÔNG đổi sang PySide6.QtWidgets.QMainWindow.
 from Custom_Widgets import QMainWindow  # type: ignore
-from strike_machine.ui.widgets.charts import CustomChartWidget
 from strike_machine.ui.widgets.message_box import LightThemeMessageBox as ltmessage
-from strike_machine.ui.widgets.console_window import ConsoleWindow
-from strike_machine.plc.simulator import DataSimulator
-from strike_machine.plc.reader import PLCRead, PLCReadBlock
-from strike_machine.plc.writer import PLCWrite
-from strike_machine.rs485.hyfw_reader import HYFWSerialRead
-from strike_machine.data.excel_export import ExportWorker
-from strike_machine.plc.db_layout import parse_db_layout, DTYPE_SIZE
-from strike_machine.utils.log_handlers import MonthlyRotatingFileHandler, SafePipeLogHandler
-from strike_machine.config import BASE_DIR, settings_path, resource_path, get_exe_dir, SIMULATE, PLC_SIM
-from strike_machine.utils.timefmt import fmt_hms, fmt_hm
+from strike_machine.utils.log_handlers import MonthlyRotatingFileHandler
+from strike_machine.config import settings_path, SIMULATE
 from strike_machine.ui.widgets.badge import NotificationBadge
 from strike_machine.ui.widgets.delegates import BackgroundDelegate
-from strike_machine.ui.widgets.focus import install_clear_on_focus
-from strike_machine.ui.constants import (
-    EXCEL_PASSWORD, PLC_STRING_MAX_CHARS, EXPECTED_ROW_NAMES, SPINBOX_PLC_MAP,
-    TEMP_SV_MIRROR, TEMP_SV_REVERSE_MIRROR, CLEAR_GROUP_CONFIG, CLEAR_GROUP_PLC_TAGS,
-    ALARM_ERROR, ALARM_WARNING, ALARM_TYPE_COLORS,
-)
 from strike_machine.ui.mixins.navigation import NavigationMixin
 from strike_machine.ui.mixins.runtime import RuntimeMixin
 from strike_machine.ui.mixins.export import ExportMixin
