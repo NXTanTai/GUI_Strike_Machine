@@ -2,7 +2,7 @@
 
 
 a = Analysis(
-    ['console_window.py'],
+    ['strike_machine/ui/widgets/console_window.py'],
     pathex=[],
     binaries=[],
     datas=[('icons', 'icons')],

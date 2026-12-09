@@ -8,7 +8,7 @@ import logging
 import os
 import sys
 from pathlib import Path
-from crash_watchdog import setup_crash_watchdog
+from strike_machine.utils.crash_watchdog import setup_crash_watchdog
 
 LOADING_ENV         = "STRIKE_MACHINE_LOADING"
 LOADING_PAUSE       = "STRIKE_MACHINE_LOADING_PAUSE"
@@ -226,7 +226,7 @@ if __name__ == "__main__":
 
     try:
         if WEB_INIT:
-            from web_server import run_web_server
+            from strike_machine.web.server import run_web_server
 
             web_queue = multiprocessing.Queue(maxsize=10)
             web_process = multiprocessing.Process(

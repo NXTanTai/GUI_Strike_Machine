@@ -6,7 +6,7 @@ from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
                              QSpinBox, QCheckBox, QSlider, QFormLayout, QSplitter, QDialog)
 from PySide6.QtCore import Qt, QTimer, QPropertyAnimation, QEasingCurve, QRect, QPropertyAnimation
 from PySide6.QtGui import QFont, QPixmap, QPainter, QColor, QLinearGradient, QPalette
-import resources_rc
+from strike_machine.ui.generated import resources_rc
 
 FONT_FAMILY  = "Segoe UI"
 FONT_SIZE_LG = 16

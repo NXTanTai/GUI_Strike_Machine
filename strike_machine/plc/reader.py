@@ -14,7 +14,7 @@ from snap7.type import * # type: ignore
 from snap7.type import Parameter
 from snap7.util import get_bool, get_real, get_dint, get_int, get_string
 from PySide6.QtCore import QObject, QTimer, Signal, Slot, QThread, Qt
-from LogFileHandler import MonthlyRotatingFileHandler
+from strike_machine.utils.log_handlers import MonthlyRotatingFileHandler
 
 class PLCRead(QObject):
     """

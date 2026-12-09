@@ -11,7 +11,7 @@ from typing import Any, Optional
 import serial.tools.list_ports as list_ports
 from pymodbus.client import ModbusSerialClient
 from pymodbus.exceptions import ModbusException
-from LogFileHandler import MonthlyRotatingFileHandler
+from strike_machine.utils.log_handlers import MonthlyRotatingFileHandler
 
 from PySide6.QtCore import QObject, QTimer, Signal, Slot, QThread, Qt
 

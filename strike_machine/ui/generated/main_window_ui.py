@@ -24,10 +24,10 @@ from PySide6.QtWidgets import (QAbstractItemView, QAbstractScrollArea, QAbstract
     QVBoxLayout, QWidget)
 
 from Custom_Widgets.QCustomSlideMenu import QCustomSlideMenu
-from qtime_only_edit import TimeOnlyEdit
-import Icon_rc
-import resources_rc
-import files_rc
+from strike_machine.ui.widgets.time_edit import TimeOnlyEdit
+from . import icon_rc
+from . import resources_rc
+from . import files_rc
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):

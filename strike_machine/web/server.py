@@ -23,7 +23,7 @@ def resource_path(relative_path: str) -> str:
     if hasattr(sys, '_MEIPASS'):
         exe_dir = os.path.dirname(sys.executable)
         return os.path.join(exe_dir, relative_path)
-    return os.path.join(os.path.dirname(os.path.abspath(__file__)), relative_path)
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), relative_path)
 
 def _setup_logger() -> logging.Logger:
     log_dir = Path("WebLog")

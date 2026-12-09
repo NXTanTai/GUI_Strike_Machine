@@ -25857,11 +25857,11 @@ QPushButton:disabled {
   <customwidget>
    <class>TimeOnlyEdit</class>
    <extends>QDateTimeEdit</extends>
-   <header location="global">qtime_only_edit.h</header>
+   <header location="global">strike_machine/ui/widgets/time_edit.h</header>
   </customwidget>
  </customwidgets>
  <resources>
-  <include location="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc"/>
+  <include location="C:/Users/automation02/Pictures/QT_Icon/icon.qrc"/>
   <include location="C:/Users/automation02/Pictures/QT_Icon/resources.qrc"/>
   <include location="../../Simple_PySide_Base-master/Simple_PySide_Base-master/files.qrc"/>
  </resources>

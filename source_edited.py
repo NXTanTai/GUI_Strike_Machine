@@ -41,19 +41,19 @@ from PySide6.QtWidgets import (
 from typing import List, Optional, Tuple, Any
 from pathlib import Path
 from datetime import datetime
-from tech_link_theme_edited_ui import Ui_MainWindow
+from strike_machine.ui.generated.main_window_ui import Ui_MainWindow
 from Custom_Widgets import * #type: ignore
-from Custom_Chart_Widgets import CustomChartWidget
-from message_box import LightThemeMessageBox as ltmessage
-from console_window import ConsoleWindow
-from password_dialog import *
-from Data_Simulator import DataSimulator
-from PLC_READ_MODULE import PLCRead, PLCReadBlock
-from PLC_WRITE_MODULE import PLCWrite
-from SERIAL_READ_MODULE import HYFWSerialRead
-from export_excel_worker import ExportWorker
-from db_layout_parser import parse_db_layout, DTYPE_SIZE
-from LogFileHandler import MonthlyRotatingFileHandler
+from strike_machine.ui.widgets.charts import CustomChartWidget
+from strike_machine.ui.widgets.message_box import LightThemeMessageBox as ltmessage
+from strike_machine.ui.widgets.console_window import ConsoleWindow
+from strike_machine.ui.widgets.password_dialog import *
+from strike_machine.plc.simulator import DataSimulator
+from strike_machine.plc.reader import PLCRead, PLCReadBlock
+from strike_machine.plc.writer import PLCWrite
+from strike_machine.rs485.hyfw_reader import HYFWSerialRead
+from strike_machine.data.excel_export import ExportWorker
+from strike_machine.plc.db_layout import parse_db_layout, DTYPE_SIZE
+from strike_machine.utils.log_handlers import MonthlyRotatingFileHandler
 
 os.environ["QT_AUTO_SCREEN_SCALE_FACTOR"] = "0"
 os.environ["QT_SCALE_FACTOR"] = "1"
@@ -5757,7 +5757,7 @@ class StrikeMachine(QMainWindow):
                 cmd = [os.path.join(os.path.dirname(sys.executable), "cmd.exe")]
             else:
                 pythonw = sys.executable.replace("python.exe", "pythonw.exe")
-                cmd = [pythonw, "-u", os.path.join(os.path.dirname(__file__), "console_window.py")]
+                cmd = [pythonw, "-u", os.path.join(os.path.dirname(__file__), "strike_machine", "ui", "widgets", "console_window.py")]
 
             creationflags = subprocess.CREATE_BREAKAWAY_FROM_JOB if os.name == 'nt' else 0
 

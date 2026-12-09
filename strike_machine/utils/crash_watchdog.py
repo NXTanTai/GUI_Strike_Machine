@@ -25,7 +25,7 @@ AN TOÀN KHI ĐÓNG GÓI .EXE:
 
 Cách dùng trong main.py (gọi CÀNG SỚM CÀNG TỐT, trước khi tạo QApplication):
 
-    from crash_watchdog import setup_crash_watchdog
+    from strike_machine.utils.crash_watchdog import setup_crash_watchdog
 
     watchdog = setup_crash_watchdog(get_exe_dir(), role="main")
 

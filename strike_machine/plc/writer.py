@@ -9,7 +9,7 @@ import logging
 import logging.handlers
 from datetime import datetime
 from typing import Any, Optional
-from LogFileHandler import MonthlyRotatingFileHandler
+from strike_machine.utils.log_handlers import MonthlyRotatingFileHandler
 import snap7
 from snap7.error import * # type: ignore
 from snap7.type import * # type: ignore
