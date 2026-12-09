@@ -5,8 +5,7 @@ Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_wi
 from typing import TYPE_CHECKING
 
 import time
-import sqlite3
-import csv
+from strike_machine.data import alarm_repo
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QTableWidgetItem
 from pathlib import Path
@@ -31,25 +30,7 @@ class AlarmsMixin:
         self.alarm_db_path = db_folder / "alarm.db"
         self.alarm_conn = None
         try:
-            conn = sqlite3.connect(str(self.alarm_db_path), check_same_thread=False)
-            conn.execute("PRAGMA journal_mode=WAL")
-            conn.execute("PRAGMA synchronous=NORMAL")
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS alarm (
-                    id         INTEGER PRIMARY KEY AUTOINCREMENT,
-                    raised_at  TEXT NOT NULL,
-                    source     TEXT NOT NULL,
-                    type       TEXT NOT NULL,
-                    content    TEXT NOT NULL,
-                    cleared_at TEXT
-                )
-            """)
-            # Alarm còn mở từ phiên chạy trước → đóng lại tại thời điểm khởi động
-            # (nếu lỗi vẫn còn, PLC/worker sẽ báo lại thành alarm mới)
-            conn.execute("UPDATE alarm SET cleared_at = ? WHERE cleared_at IS NULL",
-                         (time.strftime("%Y-%m-%d %H:%M:%S"),))
-            conn.commit()
-            self.alarm_conn = conn
+            self.alarm_conn = alarm_repo.open_db(self.alarm_db_path)
         except Exception as e:
             self.logger.error("[Alarm DB] Init error: %s", e)
         self._load_alarm_history()
@@ -62,10 +43,7 @@ class AlarmsMixin:
             table.setRowCount(0)
             if self.alarm_conn is None:
                 return
-            rows = self.alarm_conn.execute(
-                "SELECT id, raised_at, source, type, content, cleared_at "
-                "FROM alarm ORDER BY id DESC LIMIT ?", (self._alarm_row_limit,)
-            ).fetchall()
+            rows = alarm_repo.fetch_latest(self.alarm_conn, self._alarm_row_limit)
             for r in rows:
                 self._insert_alarm_row(table.rowCount(), *r)
         except Exception as e:
@@ -119,28 +97,19 @@ class AlarmsMixin:
             self._clear_alarm(source)
             return
 
-        active = self._alarm_active_rows.get(source)
-        if active is not None:
-            same_content = active["content"] == content
-            if active["type"] == alarm_type and (same_content or source != "PLC"):
-                # Cùng nguồn + cùng loại, lỗi chưa được xoá → chỉ giữ 1 dòng,
-                # bỏ qua dù nội dung khác (vd khi reconnect PLC báo luân phiên
-                # "Connection closed by peer" / "Connection failed: ...").
-                # Riêng "PLC": Alarm_Info khác = lỗi PLC khác → vẫn ghi dòng mới.
-                return
-            # Đổi loại (Warning ↔ Error) hoặc lỗi PLC mới → đóng alarm cũ, ghi alarm mới
+        # Quy tắc bỏ qua / thay thế: xem alarm_repo.decide_raise
+        action = alarm_repo.decide_raise(self._alarm_active_rows.get(source),
+                                         source, alarm_type, content)
+        if action == "skip":
+            return
+        if action == "replace":
             self._clear_alarm(source)
 
         raised_at = time.strftime("%Y-%m-%d %H:%M:%S")
         alarm_id = None
         if self.alarm_conn is not None:
             try:
-                cur = self.alarm_conn.execute(
-                    "INSERT INTO alarm (raised_at, source, type, content) VALUES (?, ?, ?, ?)",
-                    (raised_at, source, alarm_type, content),
-                )
-                self.alarm_conn.commit()
-                alarm_id = cur.lastrowid
+                alarm_id = alarm_repo.insert(self.alarm_conn, raised_at, source, alarm_type, content)
             except Exception as e:
                 self.logger.error("[Alarm DB] Insert error: %s", e)
 
@@ -161,9 +130,7 @@ class AlarmsMixin:
         if active["id"] is not None:
             if self.alarm_conn is not None:
                 try:
-                    self.alarm_conn.execute("UPDATE alarm SET cleared_at = ? WHERE id = ?",
-                                            (cleared_at, active["id"]))
-                    self.alarm_conn.commit()
+                    alarm_repo.mark_cleared(self.alarm_conn, active["id"], cleared_at)
                 except Exception as e:
                     self.logger.error("[Alarm DB] Update error: %s", e)
             row = self._find_alarm_row(active["id"])
@@ -194,12 +161,7 @@ class AlarmsMixin:
         if self.alarm_conn is not None:
             try:
                 active_ids = [a["id"] for a in self._alarm_active_rows.values() if a["id"] is not None]
-                if active_ids:
-                    marks = ",".join("?" * len(active_ids))
-                    self.alarm_conn.execute(f"DELETE FROM alarm WHERE id NOT IN ({marks})", active_ids)
-                else:
-                    self.alarm_conn.execute("DELETE FROM alarm")
-                self.alarm_conn.commit()
+                alarm_repo.delete_resolved(self.alarm_conn, active_ids)
                 self.logger.info("[Alarm DB] Alarm history deleted (kept %d active)", len(active_ids))
             except Exception as e:
                 self.logger.error("[Alarm DB] Delete error: %s", e)
@@ -212,15 +174,7 @@ class AlarmsMixin:
 
     def _flush_alarm_to_file(self: "StrikeMachine", source: str, alarm_type: str, content: str, event: str = "RAISE"):
         try:
-            date_str = time.strftime("%Y%m%d")
-            file_path = self.alarm_data_folder / f"alarm_{date_str}.csv"
-            file_exists = file_path.exists()
-
-            with open(file_path, mode='a', newline='', encoding='utf-8') as f:
-                writer = csv.writer(f)
-                if not file_exists:
-                    writer.writerow(["datetime", "Source", "Type", "Event", "Content"])
-                writer.writerow([time.strftime("%Y-%m-%d %H:%M:%S"), source, alarm_type, event, content])
+            alarm_repo.append_csv(self.alarm_data_folder, source, alarm_type, event, content)
 
         except Exception as e:
             if self.logger:
