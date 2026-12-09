@@ -4,7 +4,7 @@ Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_wi
 """
 from typing import TYPE_CHECKING
 
-import sqlite3
+from strike_machine.data import history_repo
 import threading
 from PySide6.QtCore import QDateTime, QTime, QTimer, Qt
 from PySide6.QtWidgets import QApplication, QHeaderView, QTableWidget, QTableWidgetItem
@@ -24,63 +24,19 @@ class HistoryMixin:
         self.history_db_path = db_folder / "history.db"
         
         try:
-            self.conn = sqlite3.connect(str(self.history_db_path), check_same_thread=False)
-            self.conn.row_factory = sqlite3.Row
-            self.conn.execute("PRAGMA journal_mode=WAL")
-            self.conn.execute("PRAGMA synchronous=NORMAL")
-
-            cursor = self.conn.cursor()
-            cursor.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='history'")
-            table_exists = cursor.fetchone() is not None
-
-            if not table_exists:
-                self.conn.execute('''
-                    CREATE TABLE history (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        "No." TEXT,
-                        "Name." TEXT,
-                        "Group." TEXT,
-                        "Pressure SV." TEXT,
-                        "Pressure." TEXT,
-                        "Furnace SV." TEXT,
-                        "T-Furnace." TEXT,
-                        "Temperature SV." TEXT,
-                        "Front." TEXT,
-                        "Middle." TEXT,
-                        "End." TEXT,
-                        "Date." TEXT
-                    )
-                ''')
-            for col_name in ["Pressure SV.", "Furnace SV.", "Temperature SV."]:
-                try:
-                    self.conn.execute(f'ALTER TABLE history ADD COLUMN "{col_name}" TEXT DEFAULT ""')
-                    self.logger.info(f"Migrated: added column '{col_name}'")
-                except Exception:
-                    pass
-            self.conn.commit()
+            self.conn, migrated = history_repo.open_db(self.history_db_path)
+            for col_name in migrated:
+                self.logger.info(f"Migrated: added column '{col_name}'")
             self.logger.info(f"SQLite DB ready: {self.history_db_path}")
 
-            result = self.conn.execute(
-                'SELECT MAX(CAST("No." AS INTEGER)) FROM history'
-            ).fetchone()[0]
-            self._history_batch_counter = result if result else 0
+            self._history_batch_counter = history_repo.max_batch_no(self.conn)
 
         except Exception as e:
             self.logger.error(f"SQLite init error: {e}")
             self.conn = None
 
     def _db_row_to_ui(self: "StrikeMachine", row, stt: str) -> list:
-        return [
-            stt,
-            str(row["Name."]         or ""),
-            str(row["Group."]        or ""),
-            str(row["Pressure."]     or ""),
-            str(row["T-Furnace."]    or ""),
-            str(row["Front."]        or ""),
-            str(row["Middle."]       or ""),
-            str(row["End."]          or ""),
-            str(row["Date."]         or ""),
-        ]
+        return history_repo.row_to_ui(row, stt)
 
     def _init_table_list_history(self: "StrikeMachine"):
         """
@@ -90,16 +46,8 @@ class HistoryMixin:
         if not self.conn:
             return
         try:
-            cursor = self.conn.cursor()
-
-            total_db = self.conn.execute('SELECT COUNT(*) FROM history').fetchone()[0]
-
-            cursor.execute(
-                'SELECT * FROM history ORDER BY id DESC LIMIT ?',
-                (self._table_display,)
-            )
-            rows = cursor.fetchall()
-            rows.reverse()  # ASC lại
+            total_db = history_repo.count(self.conn)
+            rows = history_repo.fetch_latest(self.conn, self._table_display)
 
             self._all_rows_cache = []
             for idx, row in enumerate(rows):
@@ -214,24 +162,7 @@ class HistoryMixin:
             ui_rows.append(ui_row)
 
         try:
-            self.conn.executemany('''
-                INSERT INTO history (
-                    "No.", 
-                    "Name.", 
-                    "Group.",
-                    "Pressure SV.", 
-                    "Pressure.",
-                    "Furnace SV.", 
-                    "T-Furnace.", 
-                    "Temperature SV.",
-                    "Front.", 
-                    "Middle.", 
-                    "End.", 
-                    "Date."
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ''', db_rows)
-            self.conn.commit()
+            history_repo.insert_rows(self.conn, db_rows)
         except Exception as e:
             self.logger.error(f"[_flush_history][DB] {e}")
 
@@ -325,13 +256,8 @@ class HistoryMixin:
         """Lấy count dòng (đã format cho UI) từ vị trí offset theo thứ tự id ASC"""
         if count <= 0 or not self.conn:
             return []
-        cursor = self.conn.cursor()
-        cursor.execute(
-            'SELECT * FROM history ORDER BY id ASC LIMIT ? OFFSET ?',
-            (count, offset)
-        )
         result = []
-        for idx, row in enumerate(cursor.fetchall()):
+        for idx, row in enumerate(history_repo.fetch_range(self.conn, offset, count)):
             stt = row[1] if row[1] else str(offset + idx + 1)
             result.append(self._db_row_to_ui(row, stt))
         return result
@@ -480,15 +406,8 @@ class HistoryMixin:
         except:
             pass
 
-        total_db = self.conn.execute('SELECT COUNT(*) FROM history').fetchone()[0]  # type: ignore
-
-        cursor = self.conn.cursor() # type: ignore
-        cursor.execute(
-            'SELECT * FROM history ORDER BY id DESC LIMIT ?',
-            (self._table_display,)
-        )
-        rows = cursor.fetchall()
-        rows.reverse()
+        total_db = history_repo.count(self.conn)
+        rows = history_repo.fetch_latest(self.conn, self._table_display)
 
         self._all_rows_cache = []
         for idx, row in enumerate(rows):
@@ -532,28 +451,10 @@ class HistoryMixin:
         self.ui.stacked_list_history_page.setCurrentIndex(1)
 
         try:
-            where_clauses = []
-            params = []
-
-            if keyword:
-                where_clauses.append('LOWER("Name.") LIKE ?')
-                params.append(f"%{keyword}%")
-
-            if group_parts not in ["All", "全部"]:
-                where_clauses.append('"Group." LIKE ?')
-                params.append(f"%{group_parts}%")
-
-            if start_date != end_date:
-                where_clauses.append(""" 
-                    (SUBSTR("Date.", 15, 4) || '/' || SUBSTR("Date.", 12, 2) || '/' || SUBSTR("Date.", 9, 2) || ' ' || SUBSTR("Date.", 1, 5)) 
-                    BETWEEN ? AND ? 
-                """)
-                params.extend([start_date, end_date])
-
-            where_clauses = [c for c in where_clauses if c.strip()]
-            where_clause = " AND ".join(f"({c})" for c in where_clauses)
+            where_clause, params = history_repo.build_search_filter(
+                keyword, group_parts, start_date, end_date)
             self._search_where_clause = where_clause
-            self._search_params = tuple(params)
+            self._search_params = params
 
             self._search_fetch_chunk(reset=True)
 
@@ -577,34 +478,14 @@ class HistoryMixin:
         is_reset = reset
 
         def _fetch():
-            conn = None
             try:
-                conn = sqlite3.connect(str(self.history_db_path), check_same_thread=False)
-                conn.row_factory = sqlite3.Row
-
-                total = conn.execute(
-                    f'SELECT COUNT(*) FROM history WHERE {where_clause}', params
-                ).fetchone()[0]
-
-                if is_reset:
-                    real_offset = max(0, total - limit)
-                else:
-                    real_offset = max(0, current_offset - limit)
-
-                cursor = conn.cursor()
-                cursor.execute(
-                    f'SELECT * FROM history WHERE {where_clause} ORDER BY id ASC LIMIT ? OFFSET ?',
-                    params + (limit, real_offset)
-                )
-                rows = cursor.fetchall()
-                conn.close()
+                total, real_offset, rows = history_repo.search_page(
+                    self.history_db_path, where_clause, params, limit,
+                    current_offset, is_reset)
                 self._search_result_ready.emit((total, real_offset, rows))
             except Exception as e:
                 self.logger.error(f"_search_fetch_chunk fetch error: {e}")
                 self._search_result_ready.emit((0, 0, []))
-            finally:
-                if conn:
-                    conn.close()
 
         threading.Thread(target=_fetch, daemon=True).start()
 

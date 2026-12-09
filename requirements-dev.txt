@@ -1,0 +1,3 @@
+# Công cụ phát triển (không đóng gói vào app). Cài: pip install -r requirements-dev.txt
+pytest
+ruff
