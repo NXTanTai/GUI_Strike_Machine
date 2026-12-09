@@ -1,11 +1,16 @@
 # -*- mode: python ; coding: utf-8 -*-
+# Build (từ thư mục gốc repo): pyinstaller "packaging/cmd.spec"
+# Đường dẫn nguồn tính từ gốc repo (ROOT), không phụ thuộc thư mục chạy lệnh.
+import os
+
+ROOT = os.path.abspath(os.path.join(SPECPATH, ".."))  # noqa: F821 (SPECPATH do PyInstaller cấp)
 
 
 a = Analysis(
-    ['strike_machine/ui/widgets/console_window.py'],
-    pathex=[],
+    [os.path.join(ROOT, 'strike_machine', 'ui', 'widgets', 'console_window.py')],
+    pathex=[ROOT],
     binaries=[],
-    datas=[('icons', 'icons')],
+    datas=[(os.path.join(ROOT, 'icons'), 'icons')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
@@ -35,5 +40,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['icons\\cmd.png'],
+    icon=[os.path.join(ROOT, 'icons', 'cmd.png')],
 )

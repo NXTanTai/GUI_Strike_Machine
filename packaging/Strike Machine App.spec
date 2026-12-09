@@ -1,11 +1,18 @@
 # -*- mode: python ; coding: utf-8 -*-
+# Build (từ thư mục gốc repo): pyinstaller "packaging/Strike Machine App.spec"
+# Đường dẫn nguồn tính từ gốc repo (ROOT), không phụ thuộc thư mục chạy lệnh.
+import os
+
+ROOT = os.path.abspath(os.path.join(SPECPATH, ".."))  # noqa: F821 (SPECPATH do PyInstaller cấp)
 
 
 a = Analysis(
-    ['main.py'],
-    pathex=[],
-    binaries=[('lib/snap7.dll', '.')],
-    datas=[('gifs', 'gifs'), ('tech_link_theme_vn.qm', '.'), ('tech_link_theme_cn.qm', '.')],
+    [os.path.join(ROOT, 'main.py')],
+    pathex=[ROOT],
+    binaries=[(os.path.join(ROOT, 'lib', 'snap7.dll'), '.')],
+    datas=[(os.path.join(ROOT, 'gifs'), 'gifs'),
+           (os.path.join(ROOT, 'tech_link_theme_vn.qm'), '.'),
+           (os.path.join(ROOT, 'tech_link_theme_cn.qm'), '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
@@ -64,7 +71,7 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['icons/Industrial_Furnace.png'],
+    icon=[os.path.join(ROOT, 'icons', 'Industrial_Furnace.png')],
 )
 coll = COLLECT(
     exe,
