@@ -1,9 +1,0 @@
-Startup errors:
-Traceback (most recent call last):
-  File "c:\Users\automation02\Desktop\GUI\Strike_Machine\GUI_Strike_Machine\main_edited.py", line 190, in <module>
-    from source_edited            import StrikeMachine
-  File "c:\Users\automation02\Desktop\GUI\Strike_Machine\GUI_Strike_Machine\source_edited.py", line 2963
-    continue
-    ^^^^^^^^
-SyntaxError: 'continue' not properly in loop
-
