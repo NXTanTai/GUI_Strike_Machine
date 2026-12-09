@@ -12,7 +12,8 @@ a = Analysis(
     binaries=[(os.path.join(ROOT, 'lib', 'snap7.dll'), '.')],
     datas=[(os.path.join(ROOT, 'gifs'), 'gifs'),
            (os.path.join(ROOT, 'tech_link_theme_vn.qm'), '.'),
-           (os.path.join(ROOT, 'tech_link_theme_cn.qm'), '.')],
+           (os.path.join(ROOT, 'tech_link_theme_cn.qm'), '.'),
+           (os.path.join(ROOT, 'tech_link_theme_en.qm'), '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
@@ -82,3 +83,16 @@ coll = COLLECT(
     upx_exclude=[],
     name='Strike Machine App',
 )
+
+# File của web server: strike_machine/web/server.py khi chạy exe tìm file CẠNH exe
+# (thư mục của sys.executable), không phải trong _internal → chép ra sau COLLECT.
+# (Để cạnh exe thì sửa html/css/js không cần build lại.)
+import shutil
+
+_WEB_FILES = ("Index_SM.html", "Style_SM.css", "Script_SM.js",
+              os.path.join("icons", "strike_machine.png"))
+_APP_DIR = os.path.join(DISTPATH, 'Strike Machine App')  # noqa: F821 (DISTPATH do PyInstaller cấp)
+for _rel in _WEB_FILES:
+    _dst = os.path.join(_APP_DIR, _rel)
+    os.makedirs(os.path.dirname(_dst), exist_ok=True)
+    shutil.copy2(os.path.join(ROOT, _rel), _dst)
