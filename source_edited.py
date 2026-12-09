@@ -57,6 +57,7 @@ from strike_machine.utils.log_handlers import MonthlyRotatingFileHandler, SafePi
 from strike_machine.config import BASE_DIR, settings_path, resource_path, get_exe_dir, SIMULATE, PLC_SIM
 from strike_machine.utils.timefmt import fmt_hms, fmt_hm
 from strike_machine.ui.widgets.badge import NotificationBadge
+from strike_machine.ui.widgets.delegates import BackgroundDelegate
 
 os.environ["QT_AUTO_SCREEN_SCALE_FACTOR"] = "0"
 os.environ["QT_SCALE_FACTOR"] = "1"
@@ -183,14 +184,6 @@ CLEAR_GROUP_PLC_TAGS = (
     "CountTimes", "Oil_Start_Time", "Oil_End_Time", "Air_FillingTime",
     "Air_HoldingTime", "Air_ReleaseTime", "PressureSetting", "TemperatureSetting",
 )
-
-class BackgroundDelegate(QStyledItemDelegate):
-    def paint(self, painter: QPainter, option, index):
-        bg = index.data(Qt.BackgroundRole)  # type: ignore
-        if bg:
-            painter.fillRect(option.rect, bg)
-            option.palette.setColor(QPalette.ColorRole.Base, bg)
-        super().paint(painter, option, index)
 
 ALARM_ERROR   = "Error"
 ALARM_WARNING = "Warning"
