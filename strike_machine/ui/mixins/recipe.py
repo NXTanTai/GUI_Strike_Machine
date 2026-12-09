@@ -12,6 +12,7 @@ from PySide6.QtWidgets import QAbstractItemView, QFileDialog
 from pathlib import Path
 from datetime import datetime
 from strike_machine.ui.widgets.message_box import LightThemeMessageBox as ltmessage
+from strike_machine.data import recipe as recipe_data
 from strike_machine.ui.constants import ALARM_WARNING, EXPECTED_ROW_NAMES, TEMP_SV_MIRROR
 from PySide6.QtGui import QColor
 
@@ -211,23 +212,14 @@ class RecipeMixin:
     # - Recipe chạy khi bấm Start, dừng khi Stop. Trong lúc chạy khoá ô SV + nút thêm/xoá step;
     #   muốn đổi thông số thì sửa trong bảng → áp dụng ngay (_recipe_table_edited).
     # ══════════════════════════════════════════════════════════════════════════
-    # (cột bảng, tên ô SV, tag PLC, kiểu đổi đơn vị, key JSON, cột Excel, tên log, số lẻ)
-    #   {g} = a/b, {p} = P1/P2. Ô/tag không có {g} → dùng chung (F.Temp = T0, cả máy 1 giá trị)
-    _RECIPE_FIELDS = (
-        (3, "t0_sv",             "T0_TemperatureSetting", "temp", "f_temp_c", "F.Temp (°C)",       "F",     1),
-        (4, "{g}t_tube_sv",      "{p}_TempLimitHeater",   "temp", "p_temp_c", "P.Temp (°C)",       "P",     1),
-        (5, "pressure_sv_{g}_1", "{p}_TemperatureSetting","temp", "h_temp_c", "H.Temp (°C)",       "H",     1),
-        (6, "pressure_sv_{g}_5", "{p}_PressureSetting",   None,   "pressure", "Pressure",          "Pres",  2),
-        (7, "pressure_sv_{g}_6", "{p}_Air_FillingTime",   "ms",   "fill_s",   "Filling Time (s)",  "Fill",  1),
-        (8, "pressure_sv_{g}_7", "{p}_Air_HoldingTime",   "ms",   "hold_s",   "Holding Time (s)",  "Hold",  1),
-        (9, "pressure_sv_{g}_8", "{p}_Air_ReleaseTime",   "ms",   "bleed_s",  "Bleeding Time (s)", "Bleed", 1),
-    )
+    # Định nghĩa các field (cột bảng, ô SV, tag PLC, ...): xem strike_machine/data/recipe.py
+    _RECIPE_FIELDS = recipe_data.RECIPE_FIELDS
 
-    _STEP_COL_CYCLE = 2            # cột Start Cycle (ngay sau Group)
+    _STEP_COL_CYCLE = recipe_data.STEP_COL_CYCLE   # cột Start Cycle (ngay sau Group)
 
     @staticmethod
     def _rf_global(f) -> bool:
-        return "{g}" not in f[1]
+        return recipe_data.is_global(f)
 
     def _rf_widget(self: "StrikeMachine", f, g: str):
         return getattr(self.ui, f[1].format(g=g.lower()))
@@ -235,7 +227,7 @@ class RecipeMixin:
     def _rf_tag(self: "StrikeMachine", f, g: str) -> str:
         return f[2].format(p=self._RECIPE_GROUP_PLC[g])
 
-    _RECIPE_GROUP_PLC   = {"A": "P1", "B": "P2"}
+    _RECIPE_GROUP_PLC   = recipe_data.RECIPE_GROUP_PLC
 
     _RECIPE_VERIFY_MS   = 1500     # chờ bao lâu rồi đọc lại để kiểm tra
 
@@ -250,55 +242,40 @@ class RecipeMixin:
     _RECIPE_HL_BG       = "#DCFCE7"   # nền xanh nhẹ dòng step đang chạy
 
     def _recipe_parse_table(self: "StrikeMachine"):
-        """Đọc + kiểm tra bảng. Trả về (plan, errors)."""
+        """Đọc + kiểm tra bảng. Trả về (plan, errors). Kiểm tra: recipe_data.parse_step_rows."""
         table = self.ui.list_step
-        plan: dict = {}
-        errors: list = []
-        seen = set()
-        cur_step = None
-        first_row = None                      # dòng đầu của step (chứa ô gộp F.Temp)
-        for r in range(self._STEP_HEADER_ROWS, table.rowCount()):
-            it0 = table.item(r, 0)
-            if it0 is not None and it0.data(Qt.ItemDataRole.UserRole) is not None:
-                cur_step = it0.data(Qt.ItemDataRole.UserRole)
-                if it0.text().strip() or first_row is None:
-                    first_row = r             # dòng đầu step: ô Step No. có số
-            step_no = cur_step
-            it1 = table.item(r, 1)
-            g = (it1.text() if it1 else "").replace("Group", "").strip().upper()
-            if step_no is None or g not in self._RECIPE_GROUP_PLC:
-                errors.append(f"Row {r + 1}: invalid step / group")
-                continue
-            if (step_no, g) in seen:
-                errors.append(f"Step {step_no}: Group {g} appears twice")
-                continue
-            seen.add((step_no, g))
-            try:
-                start = int(float(table.item(r, self._STEP_COL_CYCLE).text()))
-                vals = tuple(float(table.item(first_row if self._rf_global(f) else r, f[0]).text())
-                             for f in self._RECIPE_FIELDS)
-            except Exception:
-                errors.append(f"Step {step_no} - Group {g}: invalid number")
-                continue
-            for f, v in zip(self._RECIPE_FIELDS, vals):
-                col = f[0]
-                w = self._rf_widget(f, g)
-                if not (w.minimum() <= v <= w.maximum()):
-                    hdr = table.horizontalHeaderItem(col)
-                    name = hdr.text().rstrip(".") if hdr else f"col {col}"
-                    errors.append(f"Step {step_no} - Group {g}: {name} = {v:g} "
-                                  f"out of range [{w.minimum():g} .. {w.maximum():g}]")
-            plan.setdefault(g, []).append((step_no, start, vals, r))
 
-        for g, steps in plan.items():
-            steps.sort(key=lambda st: st[0])
-            if steps[0][1] != 0:
-                errors.append(f"Group {g}: first step (Step {steps[0][0]}) must start at cycle 0")
-            for prev, cur in zip(steps, steps[1:]):
-                if cur[1] <= prev[1]:
-                    errors.append(f"Group {g}: Step {cur[0]} start cycle ({cur[1]}) "
-                                  f"must be greater than Step {prev[0]} ({prev[1]})")
-        return plan, errors
+        def cell_text(row, col):
+            if row is None:
+                return None
+            it = table.item(row, col)
+            return it.text() if it is not None else None
+
+        def rows():
+            cur_step = None
+            first_row = None                      # dòng đầu của step (chứa ô gộp F.Temp)
+            for r in range(self._STEP_HEADER_ROWS, table.rowCount()):
+                it0 = table.item(r, 0)
+                if it0 is not None and it0.data(Qt.ItemDataRole.UserRole) is not None:
+                    cur_step = it0.data(Qt.ItemDataRole.UserRole)
+                    if it0.text().strip() or first_row is None:
+                        first_row = r             # dòng đầu step: ô Step No. có số
+                it1 = table.item(r, 1)
+                yield (r, cur_step, it1.text() if it1 else "",
+                       cell_text(r, self._STEP_COL_CYCLE),
+                       [cell_text(first_row if self._rf_global(f) else r, f[0])
+                        for f in self._RECIPE_FIELDS])
+
+        def limit_of(f, g):
+            w = self._rf_widget(f, g)
+            return w.minimum(), w.maximum()
+
+        def header_of(col):
+            hdr = table.horizontalHeaderItem(col)
+            return hdr.text() if hdr else None
+
+        return recipe_data.parse_step_rows(rows(), limit_of, header_of,
+                                           self._RECIPE_FIELDS, self._RECIPE_GROUP_PLC)
 
     def _recipe_start(self: "StrikeMachine"):
         """Gọi khi Start: kiểm tra bảng, khoá UI, áp dụng step theo cycle hiện tại."""
@@ -357,18 +334,14 @@ class RecipeMixin:
         if errors:
             return []                     # lỗi bảng đã được báo trong _recipe_start
         bad = []
-        for g, steps in plan.items():
-            if only_group is not None and g != only_group:
-                continue
-            if not steps or not self._group_count_mode(g):
-                continue                  # chạy vô hạn → không giới hạn
-            count = int(getattr(self.ui, f"pressure_sv_{g.lower()}_11").value())
-            step_no, start_cycle = max(((s[0], s[1]) for s in steps), key=lambda x: x[1])
-            if start_cycle > count:
-                bad.append(self._tr(
-                    f"Group {g}: Step {step_no} start cycle ({start_cycle}) > repeat count ({count})",
-                    f"Group {g}：步驟 {step_no} 起始循環 ({start_cycle}) > 重複次數 ({count})",
-                    f"Group {g}: Step {step_no} có Start Cycle ({start_cycle}) > số lần lặp ({count})"))
+        for g, step_no, start_cycle, count in recipe_data.check_count_times(
+                plan, self._group_count_mode,
+                lambda g: int(getattr(self.ui, f"pressure_sv_{g.lower()}_11").value()),
+                only_group):
+            bad.append(self._tr(
+                f"Group {g}: Step {step_no} start cycle ({start_cycle}) > repeat count ({count})",
+                f"Group {g}：步驟 {step_no} 起始循環 ({start_cycle}) > 重複次數 ({count})",
+                f"Group {g}: Step {step_no} có Start Cycle ({start_cycle}) > số lần lặp ({count})"))
         return bad
 
     def _recipe_cycle_guard(self: "StrikeMachine", g: str, checked: bool, btn, flag_attr: str) -> bool:
@@ -456,8 +429,7 @@ class RecipeMixin:
 
     @staticmethod
     def _recipe_plan_sig(plan: dict) -> str:
-        import hashlib
-        return hashlib.md5(repr(sorted(plan.items())).encode("utf-8")).hexdigest()
+        return recipe_data.plan_sig(plan)
 
     def _recipe_cycle_now(self: "StrikeMachine", g: str, snapshot: dict):
         raw = snapshot.get(f"{self._RECIPE_GROUP_PLC[g]}_Number_Test_Times")
@@ -553,14 +525,7 @@ class RecipeMixin:
             forced = self._recipe_forced.get(g)
             if raw is None and forced is None:
                 continue
-            cycle = int(raw) if raw is not None else 0
-            done = max(cycle - 1, 0)     # cycle đang chạy = cycle → đã xong cycle-1
-            target = steps[0]
-            for st in steps:
-                if st[1] <= done or (forced is not None and st[0] <= forced):
-                    target = st          # theo cycle, hoặc đã Skip tới (không lùi lại)
-                else:
-                    break
+            target, cycle = recipe_data.target_step(steps, raw, forced)
             if target[0] != self._recipe_active.get(g):
                 self._recipe_apply(g, target, cycle)
 
@@ -814,24 +779,13 @@ class RecipeMixin:
 
     def _recipe_plan_rows(self: "StrikeMachine", plan: dict) -> list:
         """plan → list dict (nhiệt độ đổi về °C), sắp theo step, group."""
-        rows = []
-        for g, steps in plan.items():
-            for step_no, start, vals, _ in steps:
-                d = {"step": step_no, "group": g, "start_cycle": start}
-                for f, v in zip(self._RECIPE_FIELDS, vals):
-                    d[f[4]] = round(self.cal_fah_to_cel(v), 3) if f[3] == "temp" else v  # nhiệt độ lưu °C
-                rows.append(d)
-        rows.sort(key=lambda d: (d["step"], d["group"]))
-        return rows
+        return recipe_data.plan_rows(plan, self.cal_fah_to_cel, self._RECIPE_FIELDS)
 
     def _recipe_save_file(self: "StrikeMachine", plan: dict) -> None:
         """Ghi plan ra step_recipe.json (ghi file tạm rồi thay thế → không hỏng file nếu tắt giữa chừng)."""
         rows = self._recipe_plan_rows(plan)
         path = self._recipe_file()
-        path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps({"version": 1, "steps": rows}, indent=2), encoding="utf-8")
-        os.replace(tmp, path)
+        recipe_data.save_plan_file(path, rows)
         self.logger.info("[Recipe] Saved %d rows -> %s", len(rows), path)
         self._step_saved_snapshot = self._step_snapshot()
 
@@ -840,7 +794,7 @@ class RecipeMixin:
         if not path.is_file():
             return
         try:
-            rows = json.loads(path.read_text(encoding="utf-8")).get("steps", [])
+            rows = recipe_data.load_plan_rows(path)
             n = self._step_fill_table(rows)
             self.logger.info("[Recipe] Loaded %d steps from %s", n, path)
         except Exception:
@@ -1076,56 +1030,7 @@ class RecipeMixin:
         Validate DataFrame from imported Excel file.
         Returns: (is_valid: bool, error_message: str)
         """
-        errors = []
-
-        if df.shape[1] < 5:
-            return False, (
-                f"File is missing columns!\n"
-            )
-
-        if df.shape[0] < 15:
-            return False, (
-                f"File is missing data rows!\n"
-                f"Required at least 15 rows, current file only has {df.shape[0]} row(s)."
-            )
-
-        for i, expected_name in enumerate(EXPECTED_ROW_NAMES):
-            row_idx = i + 2
-            if row_idx >= df.shape[0]:
-                errors.append(f"• Row {row_idx + 1}: Missing parameter '{expected_name}'.")
-                continue
-            cell_val = str(df.iloc[row_idx][0]).strip() if pd.notna(df.iloc[row_idx][0]) else ""
-            if expected_name.lower() not in cell_val.lower():
-                errors.append(
-                    f"• Row {row_idx + 1}: Parameter name mismatch."
-                )
-
-        group_cols = {"Group A": 1, "Group B": 2, "Group C": 3}
-        for row_idx in range(2, min(15, df.shape[0])):
-            for group_name, col_idx in group_cols.items():
-                cell = df.iloc[row_idx][col_idx]
-                if pd.isna(cell):
-                    continue
-                try:
-                    float(str(cell).strip())
-                except ValueError:
-                    pass
-
-        for row_idx in range(9, 13):
-            if row_idx >= df.shape[0]:
-                break
-            cell = df.iloc[row_idx][4]
-            if pd.isna(cell):
-                continue
-            try:
-                float(str(cell).strip())
-            except ValueError:
-                pass
-
-        if errors:
-            return False, "File format is invalid:\n\n" + "\n".join(errors)
-
-        return True, ""
+        return recipe_data.validate_import_df(df, EXPECTED_ROW_NAMES)
 
     def setup_step_btn(self: "StrikeMachine"):
         if self._any_plc_toggle_on():
