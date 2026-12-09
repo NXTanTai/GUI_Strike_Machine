@@ -1,10 +1,4 @@
-# pyside6-uic tech_link_theme_edited.ui -o tech_link_theme_edited_ui.py
-# pyside6-rcc Icon.qrc -o Icon_rc.py
-# pyside6-rcc icons.qrc -o icons_rc.py
-
-# pyside6-lupdate tech_link_theme_edited.ui -ts tech_link_theme_en.ts
-# pyside6-lupdate tech_link_theme_edited.ui -ts tech_link_theme_vn.ts
-# pyside6-lupdate tech_link_theme_edited.ui -ts tech_link_theme_cn.ts
+# Sinh lại ui/generated/*.py và *.qm: python scripts/build_ui.py  (--rcc, --ts, --all)
 
 import sys
 import os
