@@ -64,12 +64,13 @@ from strike_machine.ui.constants import (
     TEMP_SV_MIRROR, TEMP_SV_REVERSE_MIRROR, CLEAR_GROUP_CONFIG, CLEAR_GROUP_PLC_TAGS,
     ALARM_ERROR, ALARM_WARNING, ALARM_TYPE_COLORS,
 )
+from strike_machine.ui.mixins.navigation import NavigationMixin
 
 os.environ["QT_AUTO_SCREEN_SCALE_FACTOR"] = "0"
 os.environ["QT_SCALE_FACTOR"] = "1"
 os.environ["QT_FONT_DPI"] = "96" # 1024x768
 
-class StrikeMachine(QMainWindow):
+class StrikeMachine(NavigationMixin, QMainWindow):
     _search_result_ready    = Signal(object)
     hide_loading            = Signal()
     show_loading            = Signal()
@@ -2416,57 +2417,6 @@ class StrikeMachine(QMainWindow):
             return QTime(next_hour, 0, 0), 0
         
 
-    def _on_logo_clicked(self):
-        webbrowser.open("https://www.techlinksilicones.com/")
-
-    def _on_menu_toggle(self):
-        self.ui.left_side_menu_widget.slideMenu()
-
-    def home_page_btn(self):
-        if self.user == True:
-            self.user = False
-        self.ui.stackedWidget_2.setCurrentWidget(self.ui.menu_page)
-
-    def step_setting_page_btn(self):
-        if self.user == True:
-            self.user = False
-        self.ui.stackedWidget_2.setCurrentWidget(self.ui.step_setting_page)
-
-    def pressure_page_btn(self):
-        if self.user == True:
-            self.user = False
-        self.ui.stackedWidget_2.setCurrentWidget(self.ui.temp_press_page)
-        self.ui.stackedWidget.setCurrentWidget(self.ui.pressure_page)
-
-    def temperature_page_btn(self):
-        if self.user == True:
-            self.user = False
-        self.ui.home_page_btn.click()
-        self.ui.stackedWidget.setCurrentWidget(self.ui.temperature_page)
-        
-    def device_page_btn(self):
-        # self.user = False
-        self.ui.stackedWidget_2.setCurrentWidget(self.ui.device_page)
-        self.connection_page_btn()
-
-    def connection_page_btn(self):
-        self.ui.stackedWidget_3.setCurrentWidget(self.ui.connection_page)
-    
-    def i_o_page_btn(self):
-        self.ui.stackedWidget_3.setCurrentWidget(self.ui.i_o_page)
-    
-    def history_page_btn(self):
-        if self.user == True:
-            self.user = False
-        self.ui.stackedWidget_2.setCurrentWidget(self.ui.history_page)
-        self._set_time_search_data_start_edit()
-        self._set_time_search_data_end_edit()
-
-    def alarm_page_btn(self):
-        if self.user == True:
-            self.user = False
-        self.ui.stackedWidget_2.setCurrentWidget(self.ui.alarm_page)
-
     # ── Bảng Step (list_step) ─────────────────────────────────────────────────
     # Tiêu đề nằm ở horizontalHeader → không có dòng tiêu đề trong bảng
     _STEP_HEADER_ROWS = 0
@@ -3508,13 +3458,6 @@ class StrikeMachine(QMainWindow):
             return False
         self._step_discard_changes()
         return True
-
-    def next_previous_pressure_page(self):
-        index = self.ui.stackedWidget.currentIndex()
-        if index == 0:
-            self.ui.stackedWidget.setCurrentIndex(1)
-        elif index == 1:
-            self.ui.stackedWidget.setCurrentIndex(0)
 
     def _setup_plc_threads(self, state: bool):
         if state:
