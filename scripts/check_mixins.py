@@ -7,7 +7,10 @@ import, no Qt needed) and reports:
 
   1. names defined more than once inside the same class body
      (the later ``def`` silently replaces the earlier one);
-  2. names defined in more than one place among StrikeMachine + its mixins.
+  2. names defined in more than one place among StrikeMachine + its mixins;
+  3. mixin methods named like a QMainWindow attribute (changeEvent, ...)
+     while the mixin is listed after the Qt base -> Qt wins, mixin never
+     runs.  Mixins must therefore come BEFORE QMainWindow in the bases.
 
 Usage:
     python scripts/check_mixins.py              # auto-detect main window file
@@ -42,6 +45,14 @@ def _methods(cls: ast.ClassDef) -> list[tuple[str, int]]:
 def _classes(path: Path) -> dict[str, ast.ClassDef]:
     tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
     return {n.name: n for n in tree.body if isinstance(n, ast.ClassDef)}
+
+
+def _qt_names() -> set[str] | None:
+    try:
+        from PySide6.QtWidgets import QMainWindow
+    except Exception:
+        return None
+    return set(dir(QMainWindow))
 
 
 def _base_name(expr: ast.expr) -> str:
@@ -115,6 +126,27 @@ def main(argv: list[str]) -> int:
     for name in unused:
         print(f"[WARN] mixin {name} ({rel(mixin_defs[name][0])}) "
               f"is not a base of {MAIN_CLASS}")
+
+    # 3. Qt names.  A mixin listed AFTER a Qt base is shadowed by Qt for
+    #    every name Qt also defines (e.g. changeEvent never runs).
+    qt_names = _qt_names()
+    if qt_names is None:
+        print("[INFO] PySide6 not importable - Qt name check skipped")
+    else:
+        qt_pos = next((i for i, b in enumerate(bases) if b not in mixin_defs), len(bases))
+        for i, b in enumerate(bases):
+            if b not in mixin_defs:
+                continue
+            path, cls = mixin_defs[b]
+            for name, line in _methods(cls):
+                if name not in qt_names:
+                    continue
+                if i > qt_pos:
+                    problems += 1
+                    print(f"[SHADOWED-BY-QT] {b}.{name} ({rel(path)}:{line}) "
+                          f"is listed after {bases[qt_pos]} -> never called")
+                else:
+                    print(f"[INFO] {b}.{name} overrides Qt (mixin before Qt: OK)")
 
     print(f"Methods in {MAIN_CLASS} body: {len(_methods(main_cls))}")
     print("OK - no collision" if problems == 0 else f"FOUND {problems} problem(s)")
