@@ -56,6 +56,7 @@ from strike_machine.plc.db_layout import parse_db_layout, DTYPE_SIZE
 from strike_machine.utils.log_handlers import MonthlyRotatingFileHandler, SafePipeLogHandler
 from strike_machine.config import BASE_DIR, settings_path, resource_path, get_exe_dir, SIMULATE, PLC_SIM
 from strike_machine.utils.timefmt import fmt_hms, fmt_hm
+from strike_machine.ui.widgets.badge import NotificationBadge
 
 os.environ["QT_AUTO_SCREEN_SCALE_FACTOR"] = "0"
 os.environ["QT_SCALE_FACTOR"] = "1"
@@ -197,52 +198,6 @@ ALARM_TYPE_COLORS = {
     ALARM_ERROR:   "#DC2626",
     ALARM_WARNING: "#D9C706",
 }
-
-class NotificationBadge(QLabel):
-    """
-    Badge đỏ hiển thị số lượng (kiểu chuông thông báo) ở góc trên bên phải icon của button.
-    """
-    def __init__(self, button: QAbstractButton, icon_left: int = 20):
-        super().__init__(button)
-        self._button    = button
-        self._icon_left = icon_left  # padding-left của button (vị trí x của icon)
-        self.setAlignment(Qt.AlignCenter)  # type: ignore
-        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-        self.setStyleSheet(
-            "QLabel {"
-            "  background-color: rgb(239, 68, 68);"
-            "  color: white;"
-            "  border-radius: 9px;"
-            "  font-size: 10pt;"
-            "  font-weight: bold;"
-            "  padding: 0px 5px;"
-            "}"
-        )
-        self.setFixedHeight(18)
-        self.hide()
-        button.installEventFilter(self)
-
-    def set_count(self, count: int):
-        if count <= 0:
-            self.hide()
-            return
-        self.setText("99+" if count > 99 else str(count))
-        self.setFixedWidth(max(18, self.sizeHint().width()))
-        self._reposition()
-        self.show()
-        self.raise_()
-
-    def _reposition(self):
-        icon = self._button.iconSize()
-        icon_top = (self._button.height() - icon.height()) // 2
-        x = self._icon_left + icon.width() - self.width() // 2
-        y = max(0, icon_top - self.height() // 2)
-        self.move(x, y)
-
-    def eventFilter(self, obj, event):
-        if obj is self._button and event.type() == QEvent.Type.Resize:
-            self._reposition()
-        return super().eventFilter(obj, event)
 
 class StrikeMachine(QMainWindow):
     _search_result_ready    = Signal(object)
