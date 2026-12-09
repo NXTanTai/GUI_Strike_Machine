@@ -26,15 +26,15 @@ from PySide6.QtCore import (
     Qt, QTimer, QObject, Slot,
     QTime, QSettings, QDateTime,
     QEvent, QThread, QEasingCurve, 
-    QTranslator
+    QTranslator, Signal
 )
 from PySide6.QtGui import (
-    QFont, 
-    QPalette
+    QFont,
+    QPalette, QColor
 )
 from PySide6.QtWidgets import (
     QHeaderView, QAbstractSpinBox, QStyledItemDelegate,
-    QMainWindow, QApplication, QLineEdit,
+    QApplication, QLineEdit,
     QFileDialog, QTableWidget, QTableWidgetItem,
     QAbstractButton, QLabel, QAbstractItemView
 )
@@ -42,11 +42,12 @@ from typing import List, Optional, Tuple, Any
 from pathlib import Path
 from datetime import datetime
 from strike_machine.ui.generated.main_window_ui import Ui_MainWindow
-from Custom_Widgets import * #type: ignore
+# QMainWindow của Custom_Widgets (không phải của PySide6): trước đây được
+# đưa vào qua `from Custom_Widgets import *`, đè lên bản PySide6 import ở trên.
+from Custom_Widgets import QMainWindow  # type: ignore
 from strike_machine.ui.widgets.charts import CustomChartWidget
 from strike_machine.ui.widgets.message_box import LightThemeMessageBox as ltmessage
 from strike_machine.ui.widgets.console_window import ConsoleWindow
-from strike_machine.ui.widgets.password_dialog import *
 from strike_machine.plc.simulator import DataSimulator
 from strike_machine.plc.reader import PLCRead, PLCReadBlock
 from strike_machine.plc.writer import PLCWrite
