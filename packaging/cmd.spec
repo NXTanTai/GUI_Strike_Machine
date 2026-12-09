@@ -10,7 +10,7 @@ a = Analysis(
     [os.path.join(ROOT, 'strike_machine', 'ui', 'widgets', 'console_window.py')],
     pathex=[ROOT],
     binaries=[],
-    datas=[(os.path.join(ROOT, 'icons'), 'icons')],
+    datas=[(os.path.join(ROOT, 'assets', 'icons'), os.path.join('assets', 'icons'))],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
@@ -40,5 +40,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=[os.path.join(ROOT, 'icons', 'cmd.png')],
+    icon=[os.path.join(ROOT, 'assets', 'icons', 'cmd.png')],
 )

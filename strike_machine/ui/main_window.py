@@ -1,5 +1,3 @@
-# Sinh lại ui/generated/*.py và *.qm: python scripts/build_ui.py  (--rcc, --ts, --all)
-
 import sys
 import os
 import logging
@@ -16,9 +14,7 @@ from PySide6.QtWidgets import (
 )
 from typing import Optional
 from strike_machine.ui.generated.main_window_ui import Ui_MainWindow
-# QMainWindow của Custom_Widgets (lớp con của PySide6 QMainWindow, có frameless,
-# themes...). Trước đây được đưa vào qua `from Custom_Widgets import *`.
-# KHÔNG đổi sang PySide6.QtWidgets.QMainWindow.
+
 from Custom_Widgets import QMainWindow  # type: ignore
 from strike_machine.ui.widgets.message_box import LightThemeMessageBox as ltmessage
 from strike_machine.utils.log_handlers import MonthlyRotatingFileHandler

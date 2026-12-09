@@ -23,7 +23,6 @@ def resource_path(relative_path):
 
 
 def get_exe_dir():
-    """Lấy thư mục chứa file .exe (hoặc .py khi dev)"""
     if getattr(sys, 'frozen', False):
         return Path(sys.executable).parent
     else:
@@ -31,6 +30,5 @@ def get_exe_dir():
 
 
 SIMULATE = (get_exe_dir() / "simulate.txt").is_file()
-
 
 PLC_SIM = (get_exe_dir() / "plcsim.txt").is_file()

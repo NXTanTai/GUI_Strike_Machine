@@ -9,8 +9,8 @@ ROOT = os.path.abspath(os.path.join(SPECPATH, ".."))  # noqa: F821 (SPECPATH do 
 a = Analysis(
     [os.path.join(ROOT, 'main.py')],
     pathex=[ROOT],
-    binaries=[(os.path.join(ROOT, 'lib', 'snap7.dll'), '.')],
-    datas=[(os.path.join(ROOT, 'gifs'), 'gifs'),
+    binaries=[(os.path.join(ROOT, 'packaging', 'lib', 'snap7.dll'), '.')],
+    datas=[(os.path.join(ROOT, 'assets', 'gifs'), os.path.join('assets', 'gifs')),
            (os.path.join(ROOT, 'translations', 'tech_link_theme_vn.qm'), 'translations'),
            (os.path.join(ROOT, 'translations', 'tech_link_theme_cn.qm'), 'translations'),
            (os.path.join(ROOT, 'translations', 'tech_link_theme_en.qm'), 'translations')],
@@ -72,7 +72,7 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=[os.path.join(ROOT, 'icons', 'Industrial_Furnace.png')],
+    icon=[os.path.join(ROOT, 'assets', 'icons', 'Industrial_Furnace.PNG')],
 )
 coll = COLLECT(
     exe,
@@ -86,7 +86,7 @@ coll = COLLECT(
 
 # File của web server: strike_machine/web/server.py khi chạy exe tìm file CẠNH exe
 # (thư mục của sys.executable), không phải trong _internal → chép ra sau COLLECT.
-# (Để cạnh exe thì sửa html/css/js không cần build lại.)
+# Nguồn: assets/web/. (Để cạnh exe thì sửa html/css/js không cần build lại.)
 import shutil
 
 _WEB_FILES = ("Index_SM.html", "Style_SM.css", "Script_SM.js",
@@ -95,4 +95,4 @@ _APP_DIR = os.path.join(DISTPATH, 'Strike Machine App')  # noqa: F821 (DISTPATH 
 for _rel in _WEB_FILES:
     _dst = os.path.join(_APP_DIR, _rel)
     os.makedirs(os.path.dirname(_dst), exist_ok=True)
-    shutil.copy2(os.path.join(ROOT, _rel), _dst)
+    shutil.copy2(os.path.join(ROOT, 'assets', 'web', _rel), _dst)

@@ -1,11 +1,5 @@
-"""Khởi động ứng dụng: cửa sổ loading GIF, single instance, web server, cửa sổ chính.
-
-Chuyển nguyên văn từ main.py. main.py chỉ còn gọi run().
-
-Thứ tự trong run() giữ như main.py cũ:
-  1. Nếu là process loading (có biến môi trường STRIKE_MACHINE_LOADING) thì chỉ
-     hiện GIF rồi thoát - main.py tự chạy lại chính nó để tạo process này.
-  2. Ngược lại chạy app chính (freeze_support() là lệnh đầu tiên).
+"""
+Khởi động ứng dụng: cửa sổ loading GIF, single instance, web server, cửa sổ chính.
 """
 import multiprocessing
 import subprocess
@@ -171,7 +165,7 @@ def _run_loading_window():
     label.setFixedSize(win.size())
     layout.addWidget(label)
 
-    gif_path = os.path.join(resource_path("gifs"), "Loading.gif")
+    gif_path = os.path.join(resource_path(os.path.join("assets", "gifs")), "Loading.gif")
     movie = QMovie(gif_path)
     movie.setCacheMode(QMovie.CacheAll)  # type: ignore
     label.setMovie(movie)

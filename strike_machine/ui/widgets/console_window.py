@@ -31,7 +31,7 @@ class ConsoleWindow(QMainWindow):
         self._awaiting_confirm = False
         self._stdin_running = True
 
-        icon_path = resource_path(os.path.join("icons", "cmd.png"))
+        icon_path = resource_path(os.path.join("assets", "icons", "cmd.png"))
         if os.path.exists(icon_path):
             self.setWindowIcon(QIcon(icon_path))
 
