@@ -3,7 +3,7 @@
     "tasks": [
         {
             "label": "Build UI (uic + lrelease)",
-            "detail": "tech_link_theme_edited.ui -> strike_machine/ui/generated/main_window_ui.py, .ts -> .qm",
+            "detail": "forms/tech_link_theme_edited.ui -> strike_machine/ui/generated/main_window_ui.py, .ts -> .qm",
             "type": "process",
             "command": "${workspaceFolder}/.venv/Scripts/python.exe",
             "args": ["scripts/build_ui.py"],

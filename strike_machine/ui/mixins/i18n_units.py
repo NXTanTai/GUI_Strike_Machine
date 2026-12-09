@@ -18,13 +18,13 @@ class I18nUnitsMixin:
 
     def set_language_cn(self: "StrikeMachine"):
         self._app.removeTranslator(self._translator)    # type: ignore
-        self._translator.load(resource_path("tech_link_theme_cn.qm"))
+        self._translator.load(resource_path("translations/tech_link_theme_cn.qm"))
         self._app.installTranslator(self._translator)   # type: ignore
         self._current_lang = "cn"
 
     def set_language_vn(self: "StrikeMachine"):
         self._app.removeTranslator(self._translator)    # type: ignore
-        self._translator.load(resource_path("tech_link_theme_vn.qm"))
+        self._translator.load(resource_path("translations/tech_link_theme_vn.qm"))
         self._app.installTranslator(self._translator)   # type: ignore
         self._current_lang = "vn"
 

@@ -25863,7 +25863,7 @@ QPushButton:disabled {
  <resources>
   <include location="C:/Users/automation02/Pictures/QT_Icon/icon.qrc"/>
   <include location="C:/Users/automation02/Pictures/QT_Icon/resources.qrc"/>
-  <include location="../../Simple_PySide_Base-master/Simple_PySide_Base-master/files.qrc"/>
+  <include location="../../../Simple_PySide_Base-master/Simple_PySide_Base-master/files.qrc"/>
  </resources>
  <connections/>
  <buttongroups>

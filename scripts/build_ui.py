@@ -7,12 +7,12 @@
     python scripts/build_ui.py --dry-run  # chỉ in lệnh, không chạy
 
 Nguồn / đích:
-    tech_link_theme_edited.ui   -> strike_machine/ui/generated/main_window_ui.py
+    forms/tech_link_theme_edited.ui -> strike_machine/ui/generated/main_window_ui.py
                                    (uic -g python --from-imports → "from . import icon_rc")
     <include> trong .ui (*.qrc) -> strike_machine/ui/generated/<tên qrc viết thường>_rc.py
                                    (đường dẫn qrc tương đối tính từ thư mục chứa .ui;
                                     file qrc nằm ngoài repo → thiếu thì bỏ qua + cảnh báo)
-    tech_link_theme_{en,vn,cn}.ts -> tech_link_theme_{en,vn,cn}.qm
+    translations/tech_link_theme_{en,vn,cn}.ts -> translations/tech_link_theme_{en,vn,cn}.qm
 
 Dùng uic / rcc / lrelease / lupdate đi kèm PySide6 đang cài (.venv) để đúng phiên bản
 Qt mà app chạy (xem requirements.txt: PySide6 6.11).
@@ -25,10 +25,10 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-UI_FILE = ROOT / "tech_link_theme_edited.ui"
+UI_FILE = ROOT / "forms" / "tech_link_theme_edited.ui"
 GEN_DIR = ROOT / "strike_machine" / "ui" / "generated"
 UI_OUT = GEN_DIR / "main_window_ui.py"
-TS_FILES = [ROOT / f"tech_link_theme_{lang}.ts" for lang in ("en", "vn", "cn")]
+TS_FILES = [ROOT / "translations" / f"tech_link_theme_{lang}.ts" for lang in ("en", "vn", "cn")]
 
 
 def qt_tool(name: str) -> str:
