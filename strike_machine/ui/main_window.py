@@ -67,12 +67,13 @@ from strike_machine.ui.constants import (
 from strike_machine.ui.mixins.navigation import NavigationMixin
 from strike_machine.ui.mixins.runtime import RuntimeMixin
 from strike_machine.ui.mixins.export import ExportMixin
+from strike_machine.ui.mixins.ui_state import UiStateMixin
 
 os.environ["QT_AUTO_SCREEN_SCALE_FACTOR"] = "0"
 os.environ["QT_SCALE_FACTOR"] = "1"
 os.environ["QT_FONT_DPI"] = "96" # 1024x768
 
-class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, QMainWindow):
+class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, QMainWindow):
     _search_result_ready    = Signal(object)
     hide_loading            = Signal()
     show_loading            = Signal()
@@ -6034,48 +6035,6 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, QMainWindow):
                 [getattr(ui, f"pressure_sv_{grp}_5").value(),
                  getattr(ui, f"pressure_pv_{grp}_5").value()],
             )
-
-    # Ô SV (pressure/temp/offset/alarm) KHÔNG bị khoá ở bất kỳ chế độ nào → các hàm dưới
-    # không còn setEnabled ô SV; giữ hàm (và tham số) để các chỗ gọi cũ không phải sửa.
-    def disable_oil_group(self, channel, status):
-        """Trước đây khoá ô SV dầu khi chạy — nay luôn cho chỉnh."""
-        return
-
-    def disable_pressure_group(self, channel, status):
-        """Chỉ khoá nút chọn chế độ lặp (set_cycle_x_btn) khi chạy; ô SV luôn cho chỉnh."""
-        btn = {"A": self.ui.set_cycle_a_btn,
-               "B": self.ui.set_cycle_b_btn,
-               "C": self.ui.set_cycle_c_btn}.get(channel)
-        if btn is not None:
-            btn.setEnabled(status)
-
-    def disable_heat_group(self, channel, status):
-        """Trước đây khoá ô SV nhiệt khi gia nhiệt — nay luôn cho chỉnh."""
-        return
-
-    def disable_btn(self, channel, status):
-        # print(channel, status)
-        if channel == "A":  
-            self.ui.refuel_btn_a.setEnabled(status)
-            self.ui.vacuum_btn_a.setEnabled(status)
-            self.ui.heat_btn_a.setEnabled(status)
-            return
-
-        elif channel == "B":
-            self.ui.refuel_btn_b.setEnabled(status)
-            self.ui.vacuum_btn_b.setEnabled(status)
-            self.ui.heat_btn_b.setEnabled(status)
-            return
-
-        elif channel == "C":
-            self.ui.refuel_btn_c.setEnabled(status)
-            self.ui.vacuum_btn_c.setEnabled(status)
-            self.ui.heat_btn_c.setEnabled(status)
-            return
-        
-        elif channel in ("T0", "T0_On", "T0_Off"):
-            self.ui.heat_on_btn_t0.setEnabled(status)
-            self.ui.heat_off_btn_t0.setEnabled(status)
 
     def resizeEvent(self, event): # type: ignore
         super().resizeEvent(event)
