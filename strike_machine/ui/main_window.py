@@ -61,7 +61,6 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
             settings_path,
             QSettings.Format.IniFormat
         )
-        # self.logger.info("INIT SETTINGS:", self.app_settings.format())
         self._find_stk_mch_folder()
         self._init_logger()
         self.logger.info("----------------------------------------------------------------------------")
@@ -238,7 +237,6 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
 
             "V_A_HEATER_0", "V_B_HEATER_0", "V_C_HEATER_0",
             "I_A_HEATER_0", "I_B_HEATER_0", "I_C_HEATER_0",
-            "total_active_power_kW_HEATER_0", "total_reactive_power_kvar_HEATER_0",
             "total_apparent_power_kVA_HEATER_0","frequency_Hz_HEATER_0",
             
             "T0_Current_Temp",

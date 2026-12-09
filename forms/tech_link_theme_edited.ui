@@ -44,7 +44,7 @@
    <string>Tech-Link - Hot Air Pressure System</string>
   </property>
   <property name="windowIcon">
-   <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+   <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
     <normaloff>:/Icons/Logo_Cty_2.png</normaloff>:/Icons/Logo_Cty_2.png</iconset>
   </property>
   <property name="windowOpacity">
@@ -194,7 +194,7 @@ border-radius: 8px;</string>
           <string/>
          </property>
          <property name="icon">
-          <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+          <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
            <normaloff>:/Icons/Logo_Cty_2.png</normaloff>:/Icons/Logo_Cty_2.png</iconset>
          </property>
          <property name="iconSize">
@@ -330,7 +330,7 @@ QPushButton:checked{
             <string/>
            </property>
            <property name="icon">
-            <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+            <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
              <normaloff>:/Icons/us_flag.png</normaloff>:/Icons/us_flag.png</iconset>
            </property>
            <property name="iconSize">
@@ -395,7 +395,7 @@ QPushButton:checked{
             <string/>
            </property>
            <property name="icon">
-            <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+            <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
              <normaloff>:/Icons/Viet_Nam_flag.png</normaloff>:/Icons/Viet_Nam_flag.png</iconset>
            </property>
            <property name="iconSize">
@@ -460,7 +460,7 @@ QPushButton:checked{
             <string/>
            </property>
            <property name="icon">
-            <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+            <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
              <normaloff>:/Icons/cn_flag.png</normaloff>:/Icons/cn_flag.png</iconset>
            </property>
            <property name="iconSize">
@@ -672,7 +672,7 @@ QPushButton:checked {
                  <string> Monitor</string>
                 </property>
                 <property name="icon">
-                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                   <normaloff>:/Icons/home_off.png</normaloff>
                   <normalon>:/Icons/home.png</normalon>:/Icons/home_off.png</iconset>
                 </property>
@@ -713,7 +713,7 @@ QPushButton:checked {
                  <string> Chart</string>
                 </property>
                 <property name="icon">
-                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                   <normaloff>:/Icons/chart-line-up-down.png</normaloff>
                   <normalon>:/Icons/chart-line-up-down_blue.png</normalon>:/Icons/chart-line-up-down.png</iconset>
                 </property>
@@ -751,7 +751,7 @@ QPushButton:checked {
                  <string> Setting</string>
                 </property>
                 <property name="icon">
-                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                   <normaloff>:/Icons/settings.png</normaloff>
                   <normalon>:/Icons/settings (1).png</normalon>:/Icons/settings.png</iconset>
                 </property>
@@ -789,7 +789,7 @@ QPushButton:checked {
                  <string> History</string>
                 </property>
                 <property name="icon">
-                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                   <normaloff>:/Icons/stats.png</normaloff>
                   <normalon>:/Icons/stats (1).png</normalon>:/Icons/stats.png</iconset>
                 </property>
@@ -833,7 +833,7 @@ QPushButton:checked {
                  <string> Alarm</string>
                 </property>
                 <property name="icon">
-                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                   <normaloff>:/Icons/bell.png</normaloff>
                   <normalon>:/Icons/bell (1).png</normalon>:/Icons/bell.png</iconset>
                 </property>
@@ -1121,7 +1121,7 @@ padding-right: 3px;</string>
                             <string>Stop</string>
                            </property>
                            <property name="icon">
-                            <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                            <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                              <normaloff>:/Icons/red_button.png</normaloff>:/Icons/red_button.png</iconset>
                            </property>
                            <property name="iconSize">
@@ -1173,7 +1173,7 @@ padding-right: 3px;</string>
                             <string>Running</string>
                            </property>
                            <property name="icon">
-                            <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                            <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                              <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                            </property>
                            <property name="iconSize">
@@ -1282,7 +1282,7 @@ QPushButton:hover {
                            <string> Clear Data</string>
                           </property>
                           <property name="icon">
-                           <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                           <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                             <normaloff>:/Icons/data-cleaning.png</normaloff>:/Icons/data-cleaning.png</iconset>
                           </property>
                           <property name="iconSize">
@@ -1313,7 +1313,7 @@ QPushButton:hover {
                            <string> Setup Step</string>
                           </property>
                           <property name="icon">
-                           <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                           <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                             <normaloff>:/Icons/folder-upload.png</normaloff>:/Icons/folder-upload.png</iconset>
                           </property>
                           <property name="iconSize">
@@ -1565,7 +1565,7 @@ QSpinBox
                                          <string/>
                                         </property>
                                         <property name="icon">
-                                         <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                         <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                           <normaloff>:/Icons/loop.png</normaloff>:/Icons/loop.png</iconset>
                                         </property>
                                         <property name="iconSize">
@@ -1692,7 +1692,7 @@ QPushButton:checked {
                                   <string/>
                                  </property>
                                  <property name="icon">
-                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                    <normaloff>:/Icons/infinite-cycle.png</normaloff>
                                    <normalon>:/Icons/arrows-repeat-1.png</normalon>:/Icons/infinite-cycle.png</iconset>
                                  </property>
@@ -1958,7 +1958,7 @@ QPushButton:checked {
                                  <string/>
                                 </property>
                                 <property name="icon">
-                                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                   <normaloff>:/Icons/eraser_hover.png</normaloff>:/Icons/eraser_hover.png</iconset>
                                 </property>
                                 <property name="iconSize">
@@ -2130,7 +2130,7 @@ QPushButton:checked {
                                  <string/>
                                 </property>
                                 <property name="icon">
-                                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                   <normaloff>:/Icons/eraser_hover.png</normaloff>:/Icons/eraser_hover.png</iconset>
                                 </property>
                                 <property name="iconSize">
@@ -2312,7 +2312,7 @@ QPushButton:checked {
                                  <string/>
                                 </property>
                                 <property name="icon">
-                                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                   <normaloff>:/Icons/eraser_hover.png</normaloff>:/Icons/eraser_hover.png</iconset>
                                 </property>
                                 <property name="iconSize">
@@ -3070,7 +3070,7 @@ QSpinBox
                                          <string/>
                                         </property>
                                         <property name="icon">
-                                         <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                         <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                           <normaloff>:/Icons/loop.png</normaloff>:/Icons/loop.png</iconset>
                                         </property>
                                         <property name="iconSize">
@@ -3200,7 +3200,7 @@ QPushButton:checked {
                                   <string/>
                                  </property>
                                  <property name="icon">
-                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                    <normaloff>:/Icons/infinite-cycle.png</normaloff>
                                    <normalon>:/Icons/arrows-repeat-1.png</normalon>
                                    <selectedon>:/newPrefix/rotate-reverse-white.png</selectedon>:/Icons/infinite-cycle.png</iconset>
@@ -3352,7 +3352,7 @@ QSpinBox
                                          <string/>
                                         </property>
                                         <property name="icon">
-                                         <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                         <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                           <normaloff>:/Icons/loop.png</normaloff>:/Icons/loop.png</iconset>
                                         </property>
                                         <property name="iconSize">
@@ -3479,7 +3479,7 @@ QPushButton:checked {
                                   <string/>
                                  </property>
                                  <property name="icon">
-                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                    <normaloff>:/Icons/infinite-cycle.png</normaloff>
                                    <normalon>:/Icons/arrows-repeat-1.png</normalon>:/Icons/infinite-cycle.png</iconset>
                                  </property>
@@ -5567,7 +5567,7 @@ QPushButton:checked {
                                   <string> Oil Fill B</string>
                                  </property>
                                  <property name="icon">
-                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                    <normaloff>:/Icons/gas-pump-alt.png</normaloff>:/Icons/gas-pump-alt.png</iconset>
                                  </property>
                                  <property name="iconSize">
@@ -6030,7 +6030,7 @@ QPushButton:checked {
                                   <string> Oil Fill A</string>
                                  </property>
                                  <property name="icon">
-                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                    <normaloff>:/Icons/gas-pump-alt.png</normaloff>:/Icons/gas-pump-alt.png</iconset>
                                  </property>
                                  <property name="iconSize">
@@ -6115,7 +6115,7 @@ QPushButton:checked {
                                   <string> Pressure B</string>
                                  </property>
                                  <property name="icon">
-                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                    <normaloff>:/Icons/pump.png</normaloff>:/Icons/pump.png</iconset>
                                  </property>
                                  <property name="iconSize">
@@ -6200,7 +6200,7 @@ QPushButton:checked {
                                   <string> Oil Fill C</string>
                                  </property>
                                  <property name="icon">
-                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                    <normaloff>:/Icons/gas-pump-alt.png</normaloff>:/Icons/gas-pump-alt.png</iconset>
                                  </property>
                                  <property name="iconSize">
@@ -6285,7 +6285,7 @@ QPushButton:checked {
                                   <string> Pressure A</string>
                                  </property>
                                  <property name="icon">
-                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                    <normaloff>:/Icons/pump.png</normaloff>:/Icons/pump.png</iconset>
                                  </property>
                                  <property name="iconSize">
@@ -9169,7 +9169,7 @@ QPushButton:checked {
                                   <string> Pressure C</string>
                                  </property>
                                  <property name="icon">
-                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                    <normaloff>:/Icons/pump.png</normaloff>:/Icons/pump.png</iconset>
                                  </property>
                                  <property name="iconSize">
@@ -9254,7 +9254,7 @@ QPushButton:checked {
                                   <string> Heating C</string>
                                  </property>
                                  <property name="icon">
-                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                    <normaloff>:/Icons/heat.png</normaloff>:/Icons/heat.png</iconset>
                                  </property>
                                  <property name="iconSize">
@@ -9339,7 +9339,7 @@ QPushButton:checked {
                                   <string> Heating A</string>
                                  </property>
                                  <property name="icon">
-                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                    <normaloff>:/Icons/heat.png</normaloff>:/Icons/heat.png</iconset>
                                  </property>
                                  <property name="iconSize">
@@ -9471,7 +9471,7 @@ QPushButton:checked {
                                   <string> Heating B</string>
                                  </property>
                                  <property name="icon">
-                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                  <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                    <normaloff>:/Icons/heat.png</normaloff>:/Icons/heat.png</iconset>
                                  </property>
                                  <property name="iconSize">
@@ -10566,7 +10566,7 @@ QPushButton:checked:pressed {
                                    <string> Start</string>
                                   </property>
                                   <property name="icon">
-                                   <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                   <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                     <normaloff>:/Icons/play.png</normaloff>:/Icons/play.png</iconset>
                                   </property>
                                   <property name="iconSize">
@@ -10642,7 +10642,7 @@ QPushButton:pressed {
                                    <string> Stop</string>
                                   </property>
                                   <property name="icon">
-                                   <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                   <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                     <normaloff>:/Icons/stop.png</normaloff>:/Icons/stop.png</iconset>
                                   </property>
                                   <property name="iconSize">
@@ -17373,7 +17373,7 @@ QPushButton:checked {
                                    <string> Heating T0</string>
                                   </property>
                                   <property name="icon">
-                                   <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                   <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                     <normaloff>:/Icons/heat.png</normaloff>:/Icons/heat.png</iconset>
                                   </property>
                                   <property name="iconSize">
@@ -17449,7 +17449,7 @@ QPushButton:pressed {
                                    <string> Stopping T0</string>
                                   </property>
                                   <property name="icon">
-                                   <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                   <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                     <normaloff>:/Icons/heat.png</normaloff>:/Icons/heat.png</iconset>
                                   </property>
                                   <property name="iconSize">
@@ -17798,7 +17798,7 @@ QPushButton:disabled {
                          <string> Monitor Page</string>
                         </property>
                         <property name="icon">
-                         <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                         <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                           <normaloff>:/Icons/arrow.png</normaloff>:/Icons/arrow.png</iconset>
                         </property>
                         <property name="iconSize">
@@ -18109,7 +18109,7 @@ QPushButton:disabled {
                               <string> Import File</string>
                              </property>
                              <property name="icon">
-                              <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                              <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                <normaloff>:/Icons/import_file.png</normaloff>:/Icons/import_file.png</iconset>
                              </property>
                              <property name="iconSize">
@@ -18161,7 +18161,7 @@ QPushButton:disabled {
                               <string>Clear</string>
                              </property>
                              <property name="icon">
-                              <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                              <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                <normaloff>:/Icons/trash_can.png</normaloff>:/Icons/trash_can.png</iconset>
                              </property>
                              <property name="iconSize">
@@ -18210,7 +18210,7 @@ QPushButton:disabled {
                               <string> Add</string>
                              </property>
                              <property name="icon">
-                              <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                              <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                <normaloff>:/Icons/add.png</normaloff>:/Icons/add.png</iconset>
                              </property>
                              <property name="iconSize">
@@ -18259,7 +18259,7 @@ QPushButton:disabled {
                               <string> Remove</string>
                              </property>
                              <property name="icon">
-                              <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                              <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                <normaloff>:/Icons/minus.png</normaloff>:/Icons/minus.png</iconset>
                              </property>
                              <property name="iconSize">
@@ -18735,7 +18735,7 @@ QPushButton:disabled {
                              <string> Save File</string>
                             </property>
                             <property name="icon">
-                             <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                             <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                               <normaloff>:/Icons/save_to_file.png</normaloff>:/Icons/save_to_file.png</iconset>
                             </property>
                             <property name="iconSize">
@@ -18785,7 +18785,7 @@ QPushButton:disabled {
                              <string> Save Data</string>
                             </property>
                             <property name="icon">
-                             <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                             <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                               <normaloff>:/Icons/folder-upload.png</normaloff>:/Icons/folder-upload.png</iconset>
                             </property>
                             <property name="iconSize">
@@ -18880,7 +18880,7 @@ QPushButton:disabled {
                              <string> Skip Step</string>
                             </property>
                             <property name="icon">
-                             <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                             <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                               <normaloff>:/Icons/next.png</normaloff>:/Icons/next.png</iconset>
                             </property>
                             <property name="iconSize">
@@ -19633,7 +19633,7 @@ QPushButton:pressed {
                                       <string/>
                                      </property>
                                      <property name="icon">
-                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                        <normaloff>:/Icons/broom.png</normaloff>:/Icons/broom.png</iconset>
                                      </property>
                                      <property name="iconSize">
@@ -19770,7 +19770,7 @@ QPushButton:pressed {
                                       <string/>
                                      </property>
                                      <property name="icon">
-                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                        <normaloff>:/Icons/broom.png</normaloff>:/Icons/broom.png</iconset>
                                      </property>
                                      <property name="iconSize">
@@ -20147,7 +20147,7 @@ QPushButton:pressed {
                                       <string/>
                                      </property>
                                      <property name="icon">
-                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                      <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                        <normaloff>:/Icons/broom.png</normaloff>:/Icons/broom.png</iconset>
                                      </property>
                                      <property name="iconSize">
@@ -20472,7 +20472,7 @@ padding-right: 3px;</string>
                                    <string> History:</string>
                                   </property>
                                   <property name="icon">
-                                   <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                   <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                     <normaloff>:/Icons/to-do-list.png</normaloff>:/Icons/to-do-list.png</iconset>
                                   </property>
                                   <property name="iconSize">
@@ -21186,7 +21186,7 @@ QPushButton:checked {
                                  <string/>
                                 </property>
                                 <property name="icon">
-                                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                   <normaloff>:/Icons/square-terminal-pressed.png</normaloff>:/Icons/square-terminal-pressed.png</iconset>
                                 </property>
                                 <property name="iconSize">
@@ -21251,7 +21251,7 @@ QPushButton:checked {
                                  <string> DB Path:</string>
                                 </property>
                                 <property name="icon">
-                                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                   <normaloff>:/Icons/search (1).png</normaloff>:/Icons/search (1).png</iconset>
                                 </property>
                                 <property name="iconSize">
@@ -21293,7 +21293,7 @@ QPushButton:checked {
                                  <string> IP:</string>
                                 </property>
                                 <property name="icon">
-                                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                   <normaloff>:/Icons/ip-address.png</normaloff>:/Icons/ip-address.png</iconset>
                                 </property>
                                 <property name="iconSize">
@@ -21335,7 +21335,7 @@ QPushButton:checked {
                                  <string> Port:</string>
                                 </property>
                                 <property name="icon">
-                                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                 <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                   <normaloff>:/Icons/search (1).png</normaloff>:/Icons/search (1).png</iconset>
                                 </property>
                                 <property name="iconSize">
@@ -21498,7 +21498,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -21544,7 +21544,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -21590,7 +21590,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/orange_button.png</normaloff>:/Icons/orange_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -21654,7 +21654,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -21700,7 +21700,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -21764,7 +21764,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -21810,7 +21810,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -21874,7 +21874,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -21920,7 +21920,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -21966,7 +21966,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/orange_button.png</normaloff>:/Icons/orange_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -22030,7 +22030,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -22076,7 +22076,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -22154,7 +22154,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -22200,7 +22200,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -22264,7 +22264,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -22310,7 +22310,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -22356,7 +22356,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/orange_button.png</normaloff>:/Icons/orange_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -22448,7 +22448,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -22494,7 +22494,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -22540,7 +22540,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/orange_button.png</normaloff>:/Icons/orange_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -22688,7 +22688,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -22734,7 +22734,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -22780,7 +22780,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/orange_button.png</normaloff>:/Icons/orange_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -22886,7 +22886,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -22932,7 +22932,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -22996,7 +22996,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -23042,7 +23042,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -23120,7 +23120,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -23166,7 +23166,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -23230,7 +23230,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/gray_button.png</normaloff>:/Icons/gray_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -23276,7 +23276,7 @@ QPushButton:checked {
                                      <string/>
                                     </property>
                                     <property name="icon">
-                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                                     <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                                       <normaloff>:/Icons/green_button.png</normaloff>:/Icons/green_button.png</iconset>
                                     </property>
                                     <property name="iconSize">
@@ -24782,7 +24782,7 @@ QPushButton:checked {
                            <string/>
                           </property>
                           <property name="icon">
-                           <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                           <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                             <normaloff>:/Icons/search_2.png</normaloff>:/Icons/search_2.png</iconset>
                           </property>
                           <property name="iconSize">
@@ -25306,7 +25306,7 @@ QCalendarWidget QTableView QHeaderView::section {
                            <string/>
                           </property>
                           <property name="icon">
-                           <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                           <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                             <normaloff>:/Icons/circle-xmark.png</normaloff>:/Icons/circle-xmark.png</iconset>
                           </property>
                           <property name="iconSize">
@@ -25360,7 +25360,7 @@ QPushButton:disabled {
                              <string> Export to Excel</string>
                             </property>
                             <property name="icon">
-                             <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                             <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                               <normaloff>:/Icons/xlsx-file-format.png</normaloff>:/Icons/xlsx-file-format.png</iconset>
                             </property>
                             <property name="iconSize">
@@ -25820,7 +25820,7 @@ QPushButton:disabled {
                     <string>Clear Alarm</string>
                    </property>
                    <property name="icon">
-                    <iconset resource="C:/Users/automation02/Pictures/QT_Icon/Icon.qrc">
+                    <iconset resource="C:/Users/automation02/Pictures/QT_Icon/icon.qrc">
                      <normaloff>:/Icons/trash_can.png</normaloff>:/Icons/trash_can.png</iconset>
                    </property>
                    <property name="iconSize">

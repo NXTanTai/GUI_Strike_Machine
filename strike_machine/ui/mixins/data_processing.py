@@ -50,7 +50,7 @@ class DataProcessingMixin:
             self._ai_data_batch_counter += 1
 
             record = dict.fromkeys(self._ai_expected_keys)
-            record["datetime"] = time.strftime("%H:%M:%S")
+            record["Time."] = time.strftime("%H:%M:%S")
             record["No."] = str(self._ai_data_batch_counter)
             record["PLC Connection"] = int(bool(self.plc_read_connection))
             record["Serial Connection"] = int(bool(self.serial_read_connection))
@@ -436,7 +436,9 @@ class DataProcessingMixin:
                 _to_float(data.get('I_A_HEATER_0'), 0.0),
                 _to_float(data.get('I_B_HEATER_0'), 0.0),
                 _to_float(data.get('I_C_HEATER_0'), 0.0),
-                _to_float(data.get('total_active_power_kW_HEATER_0'), 0.0),
+                # A.Power: dùng S (kVA) vì kênh áp/dòng của đồng hồ đang lệch pha -> P đo sai;
+                # heater thuần trở nên S ≈ công suất thật
+                _to_float(data.get('total_apparent_power_kVA_HEATER_0'), 0.0),
                 _to_float(data.get('frequency_Hz_HEATER_0'), 0.0),
             ])
         except Exception as e:

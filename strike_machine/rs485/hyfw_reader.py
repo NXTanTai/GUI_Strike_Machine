@@ -33,11 +33,8 @@ REALTIME_REGISTERS = {
     # "LINE_C_A_HEATER_0":         dict(address=4098, count=1, scale=100, signed=False, apply_ct=False),
     
     # Công suất: tỉ lệ thuận với dòng nên cũng nhân CT_RATIO
-    "total_active_power_kW_HEATER_0":     dict(address=4113, count=1, scale=100, signed=True,  apply_ct=True),
-    "total_reactive_power_kvar_HEATER_0": dict(address=4117, count=1, scale=100, signed=True,  apply_ct=True),
     "total_apparent_power_kVA_HEATER_0":  dict(address=4121, count=1, scale=100, signed=False, apply_ct=True),
 
-    "power_factor_HEATER_0":              dict(address=4125, count=1, scale=100, signed=True,  apply_ct=False),
     "frequency_Hz_HEATER_0":              dict(address=4126, count=1, scale=100, signed=False, apply_ct=False),
 }
 

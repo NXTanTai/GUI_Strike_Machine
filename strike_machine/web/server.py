@@ -20,9 +20,9 @@ app = FastAPI()
 _plc_data: dict = {}
 
 def resource_path(relative_path: str) -> str:
+    """File web trong assets/web/: exe -> _internal/assets/web, dev -> <repo>/assets/web."""
     if hasattr(sys, '_MEIPASS'):
-        exe_dir = os.path.dirname(sys.executable)
-        return os.path.join(exe_dir, relative_path)
+        return os.path.join(sys._MEIPASS, "assets", "web", relative_path)  # type: ignore
     return os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "web", relative_path)
 
 def _setup_logger() -> logging.Logger:
