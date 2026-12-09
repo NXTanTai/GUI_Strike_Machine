@@ -5629,7 +5629,7 @@ class StrikeMachine(QMainWindow):
                 cmd = [os.path.join(os.path.dirname(sys.executable), "cmd.exe")]
             else:
                 pythonw = sys.executable.replace("python.exe", "pythonw.exe")
-                cmd = [pythonw, "-u", os.path.join(os.path.dirname(__file__), "strike_machine", "ui", "widgets", "console_window.py")]
+                cmd = [pythonw, "-u", os.path.join(os.path.dirname(__file__), "widgets", "console_window.py")]
 
             creationflags = subprocess.CREATE_BREAKAWAY_FROM_JOB if os.name == 'nt' else 0
 

@@ -254,7 +254,7 @@ if __name__ == "__main__":
             except Exception:
                 pass
 
-        from source_edited import StrikeMachine
+        from strike_machine.ui.main_window import StrikeMachine
 
         def check_full_language_info():
             locale = QLocale.system()
