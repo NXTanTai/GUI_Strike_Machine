@@ -14,5 +14,6 @@ settings.ini
 *.pyproject.user
 
 # Editors
-.vscode/
+.vscode/*
+!.vscode/tasks.json
 .idea/
