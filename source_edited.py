@@ -53,7 +53,7 @@ from strike_machine.plc.writer import PLCWrite
 from strike_machine.rs485.hyfw_reader import HYFWSerialRead
 from strike_machine.data.excel_export import ExportWorker
 from strike_machine.plc.db_layout import parse_db_layout, DTYPE_SIZE
-from strike_machine.utils.log_handlers import MonthlyRotatingFileHandler
+from strike_machine.utils.log_handlers import MonthlyRotatingFileHandler, SafePipeLogHandler
 from strike_machine.config import BASE_DIR, settings_path, resource_path, get_exe_dir, SIMULATE, PLC_SIM
 from strike_machine.utils.timefmt import fmt_hms, fmt_hm
 
@@ -182,55 +182,6 @@ CLEAR_GROUP_PLC_TAGS = (
     "CountTimes", "Oil_Start_Time", "Oil_End_Time", "Air_FillingTime",
     "Air_HoldingTime", "Air_ReleaseTime", "PressureSetting", "TemperatureSetting",
 )
-
-class SafePipeLogHandler(logging.Handler):
-    def __init__(self, process, stdin_lock=None):
-        super().__init__()
-        self._process = process
-        self._queue = queue.Queue(maxsize=500)
-        self._broken = False
-        self._stdin_lock = stdin_lock or threading.Lock()
-        self._worker = threading.Thread(target=self._worker_thread, daemon=True)
-        self._worker.start()
-
-    def _worker_thread(self):
-        while True:
-            try:
-                record = self._queue.get(timeout=0.5)
-                if record is None:  # Stop signal
-                    break
-                if self._broken or not self._process or self._process.poll() is not None:
-                    continue
-
-                msg = self.format(record) + "\n"
-                with self._stdin_lock:
-                    self._process.stdin.write(msg)
-                    self._process.stdin.flush()
-            except queue.Empty:
-                continue
-            except Exception:
-                self._broken = True
-
-    def emit(self, record):
-        try:
-            if not self._broken:
-                self._queue.put_nowait(record)
-        except queue.Full:
-            pass  # Bỏ qua nếu queue đầy
-
-    def close(self):
-        try:
-            self._queue.put(None, timeout=0.5)  # Stop worker
-            if self._worker.is_alive():
-                self._worker.join(timeout=1)
-        except:
-            pass
-        try:
-            if self._process and self._process.stdin:
-                self._process.stdin.close()
-        except:
-            pass
-        super().close()
 
 class BackgroundDelegate(QStyledItemDelegate):
     def paint(self, painter: QPainter, option, index):
