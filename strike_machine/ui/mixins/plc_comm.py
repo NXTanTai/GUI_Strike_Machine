@@ -236,8 +236,9 @@ class PlcCommMixin:
             return dict(self.error_data)
 
     def _mapping_serial_data(self: "StrikeMachine"):
+        # Dict phẳng gộp từ các đồng hồ (key đã có hậu tố, VD "I_A_HEATER_T0")
         with self._data_lock:
-            return dict(self.serial_data)
+            return self._flat_serial_data()
 
     def _setup_write_plc_thread(
             self: "StrikeMachine", 

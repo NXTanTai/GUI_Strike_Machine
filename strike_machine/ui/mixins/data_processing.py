@@ -53,7 +53,10 @@ class DataProcessingMixin:
             record["Time."] = time.strftime("%H:%M:%S")
             record["No."] = str(self._ai_data_batch_counter)
             record["PLC Connection"] = int(bool(self.plc_read_connection))
-            record["Serial Connection"] = int(bool(self.serial_read_connection))
+            for name, ok in self.serial_connection.items():
+                key = f"Serial Connection {name}"
+                if key in record:
+                    record[key] = int(bool(ok))
 
             with self._data_lock:  
                 for d in (data_actual, data_input, data_error, data_serial):
@@ -183,7 +186,7 @@ class DataProcessingMixin:
             if not (self.input_data or self.actual_data or self.error_data or self.serial_data):
                 return
             snapshot = {**self.input_data, **self.actual_data,
-                        **self.error_data, **self.serial_data}
+                        **self.error_data, **self._flat_serial_data()}
         try:
             self._plc_queue.put_nowait(snapshot)  # type: ignore
         except Exception:
@@ -425,21 +428,23 @@ class DataProcessingMixin:
         except Exception as e:
             self.logger.error("[Main]-[_data_alarm]:PLC Data Processing Error: %s", e)
 
-    def _data_serial(self: "StrikeMachine", data: dict):
+    def _data_serial(self: "StrikeMachine", name: str, data: dict):
+        # data: dữ liệu 1 đồng hồ (key có hậu tố _<name>)
+        #   HEATER_T0  -> group "Heater T0 Status"  (serial_data_1..8)
+        #   AIR_HEATER -> group "Air Heater Status" (serial_data_9..16)
+        # A.Power: P_total (kW, công suất tác dụng) cho cả 2 đồng hồ.
+        # (Trước đây T0 dùng S vì kênh áp/dòng lệch pha; đo lại 2026-12-14: PF_A/B/C ≈ 1.000, P ≈ S.)
+        if name == "HEATER_T0":
+            objs, last = self.i_o_group_4_obj, self._last_i_o_group_4
+        elif name == "AIR_HEATER":
+            objs, last = self.i_o_group_5_obj, self._last_i_o_group_5
+        else:
+            return
         try:
             def _to_float(value, default=0.0):
                 return default if value is None else float(value)
-            self._serial_data_filter([
-                _to_float(data.get('V_A_HEATER_0'), 0.0),
-                _to_float(data.get('V_B_HEATER_0'), 0.0),
-                _to_float(data.get('V_C_HEATER_0'), 0.0),
-                _to_float(data.get('I_A_HEATER_0'), 0.0),
-                _to_float(data.get('I_B_HEATER_0'), 0.0),
-                _to_float(data.get('I_C_HEATER_0'), 0.0),
-                # A.Power: dùng S (kVA) vì kênh áp/dòng của đồng hồ đang lệch pha -> P đo sai;
-                # heater thuần trở nên S ≈ công suất thật
-                _to_float(data.get('total_apparent_power_kVA_HEATER_0'), 0.0),
-                _to_float(data.get('frequency_Hz_HEATER_0'), 0.0),
-            ])
+            keys = ("V_A", "V_B", "V_C", "I_A", "I_B", "I_C", "P_total", "Hz")
+            self._serial_data_filter(
+                [_to_float(data.get(f"{k}_{name}"), 0.0) for k in keys], objs, last)
         except Exception as e:
             self.logger.error("[Main]-[_data_serial]:Serial Data Processing Error: %s", e)

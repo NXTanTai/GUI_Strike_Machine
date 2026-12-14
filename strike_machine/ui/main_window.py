@@ -1,3 +1,5 @@
+# .venv\Scripts\python.exe scripts\build_ui.py
+
 import sys
 import os
 import logging
@@ -206,6 +208,7 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         
         self._last_i_o_group_3: list = [None] * 16
         self._last_i_o_group_4: list = [None] * 8
+        self._last_i_o_group_5: list = [None] * 8
         self._last_group_a:     list = [None] * 9
         self._last_group_b:     list = [None] * 9
         self._last_group_c:     list = [None] * 9
@@ -233,11 +236,21 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
 
         self._pending_cmd = {}
         self._ai_expected_keys = [
-            "Time.", "No.", "PLC Connection", "Serial Connection",
+            "Time.", "No.", "PLC Connection",
+            "Serial Connection HEATER_T0", "Serial Connection AIR_HEATER",
 
-            "V_A_HEATER_0", "V_B_HEATER_0", "V_C_HEATER_0",
-            "I_A_HEATER_0", "I_B_HEATER_0", "I_C_HEATER_0",
-            "total_apparent_power_kVA_HEATER_0","frequency_Hz_HEATER_0",
+            # Đồng hồ HEATER_T0 (heater buồng 3 pha)
+            "V_A_HEATER_T0", "V_B_HEATER_T0", "V_C_HEATER_T0",
+            "I_A_HEATER_T0", "I_B_HEATER_T0", "I_C_HEATER_T0",
+            "P_total_HEATER_T0", "S_total_HEATER_T0", "PF_total_HEATER_T0",
+            "Hz_HEATER_T0", "I_imbalance_HEATER_T0", "kWh_total_HEATER_T0",
+
+            # Đồng hồ AIR_HEATER (3 heater ống khí 1 pha: pha A/B/C = heater ống A/B/C)
+            "V_A_AIR_HEATER", "V_B_AIR_HEATER", "V_C_AIR_HEATER",
+            "I_A_AIR_HEATER", "I_B_AIR_HEATER", "I_C_AIR_HEATER",
+            "P_A_AIR_HEATER", "P_B_AIR_HEATER", "P_C_AIR_HEATER", "P_total_AIR_HEATER",
+            "PF_A_AIR_HEATER", "PF_B_AIR_HEATER", "PF_C_AIR_HEATER",
+            "Hz_AIR_HEATER", "kWh_total_AIR_HEATER",
             
             "T0_Current_Temp",
 
@@ -302,9 +315,12 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         self.plc_writer_worker = None
         self.plc_writer_connection = False
         self.plc_writer_thread = None
-        self.serial_data_worker = None
-        self.serial_data_thread = None
-        self.serial_read_connection = False
+        self.serial_workers = {}          # tên đồng hồ -> HYFWSerialRead
+        self.serial_threads = {}          # tên đồng hồ -> QThread
+        self.serial_relays = {}           # tên đồng hồ -> _SerialRelay (main thread)
+        self.serial_connection = {}       # tên đồng hồ -> bool
+        self.serial_ports = {}            # tên đồng hồ -> tên cổng ("None" khi mất)
+        self.serial_read_connection = False   # True khi tất cả đồng hồ đều kết nối
 
         self.default_temp_room = 25.0
 
@@ -385,7 +401,7 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         self.data_training_ai_timer = QTimer(self)
         self.all_timer.append(self.data_training_ai_timer)
         self.data_training_ai_timer.setInterval(1000)
-        self.data_training_ai_timer.timeout.connect(lambda: self._data_AI(self.actual_data, self.serial_data, self.input_data, self.error_data))
+        self.data_training_ai_timer.timeout.connect(lambda: self._data_AI(self.actual_data, self._mapping_serial_data(), self.input_data, self.error_data))
         self.data_training_ai_timer.start()
 
         # elapsed_ms = (time.perf_counter() - t0) * 1000
@@ -652,6 +668,17 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
             self.ui.serial_data_7,
             self.ui.serial_data_8,
         )
+        # Đồng hồ AIR_HEATER: Va, Vb, Vc, Ia, Ib, Ic, A.Power, Freq
+        self.i_o_group_5_obj = (
+            self.ui.serial_data_9,
+            self.ui.serial_data_10,
+            self.ui.serial_data_11,
+            self.ui.serial_data_12,
+            self.ui.serial_data_13,
+            self.ui.serial_data_14,
+            self.ui.serial_data_15,
+            self.ui.serial_data_16,
+        )
 
     def _init_list_unit(self):
         self.cel_fah_change = [
@@ -774,7 +801,7 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
             getattr(self, 'plc_read_input_worker', None),
             getattr(self, 'plc_read_error_worker', None),
             getattr(self, 'plc_writer_worker', None),
-            getattr(self, 'serial_data_worker', None),
+            *getattr(self, 'serial_workers', {}).values(),
         ]
         for worker in workers:
             if worker:
@@ -789,7 +816,7 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
             getattr(self, 'plc_read_input_thread', None),
             getattr(self, 'plc_read_error_thread', None),
             getattr(self, 'plc_writer_thread', None),
-            getattr(self, 'serial_data_thread', None),
+            *getattr(self, 'serial_threads', {}).values(),
         ]
         for thread in threads:
             if thread and thread.isRunning():

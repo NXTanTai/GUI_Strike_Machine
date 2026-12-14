@@ -102,12 +102,13 @@ class DisplayMixin:
         for btn, obj in self.io_cycle_obj:  
             obj.setCurrentIndex(int(btn.isChecked()))
 
-    def _serial_data_filter(self: "StrikeMachine", values):
-        for i, (obj, value) in enumerate(zip(self.i_o_group_4_obj, values)):
+    def _serial_data_filter(self: "StrikeMachine", values, objs, last: list):
+        """objs: widget của 1 group đồng hồ, last: cache giá trị đã hiển thị của group đó."""
+        for i, (obj, value) in enumerate(zip(objs, values)):
             v = round(value, 2)
-            if v != self._last_i_o_group_4[i]:
+            if v != last[i]:
                 obj.setValue(value)
-                self._last_i_o_group_4[i] = v
+                last[i] = v
 
     def _group_a_data_filter(self: "StrikeMachine", list_group_a_recv):
         try:

@@ -142,6 +142,40 @@ def _read_header(df: pd.DataFrame, stop_row: int) -> dict:
     return header
 
 
+_SERIAL_KEY_RE = re.compile(r"^(CT|COM)_(\w+?)\s*:?$", re.IGNORECASE)
+_COM_RE = re.compile(r"^(?:COM)?\s*(\d+)$", re.IGNORECASE)
+
+
+def _read_serial_meters(df: pd.DataFrame, stop_row: int) -> dict[str, dict]:
+    """
+    Đọc cặp header 'CT_<TÊN>:' / 'COM_<TÊN>:' (ô bên phải là giá trị) nằm trên dòng tiêu đề bảng.
+    -> {"HEATER_T0": {"ct": 400, "port": "COM5"}, ...}. COM ghi số (5) hoặc "COM5" đều nhận.
+    Ô rác / giá trị không hợp lệ -> bỏ qua; không có dòng nào -> {}.
+    """
+    meters: dict[str, dict] = {}
+    for r in range(stop_row):
+        row = df.iloc[r]
+        for c in range(len(row) - 1):
+            m = _SERIAL_KEY_RE.match(_cell(row.iloc[c]))
+            if not m:
+                continue
+            kind, name = m.group(1).upper(), m.group(2).upper()
+            val = _cell(row.iloc[c + 1])
+            if kind == "CT":
+                ct = _int_or_none(val)
+                if ct is None or ct <= 0:
+                    continue
+                meters.setdefault(name, {"ct": None, "port": None})["ct"] = ct
+            else:
+                # 5 / 5.0 / "COM5" -> "COM5"
+                mc = _COM_RE.match(val)
+                num = int(mc.group(1)) if mc else _int_or_none(val)
+                if num is None or num <= 0:
+                    continue
+                meters.setdefault(name, {"ct": None, "port": None})["port"] = f"COM{num}"
+    return meters
+
+
 def _find_db_number(df: pd.DataFrame) -> Optional[int]:
     for r in range(len(df)):
         for v in df.iloc[r]:
@@ -185,7 +219,8 @@ def parse_db_layout(df: pd.DataFrame, string_max_chars: int = 50, logger=None) -
       offsets_data  / data_size  / data_read,
       offsets_error / error_size / error_read,
       DB_LAYOUT [(name, TYPE, byte, bit)], DB_TOTAL_BYTES
-    và thêm: DB_REGIONS {region: [tag names]}, DB_FORMAT ("header" | "auto"), DB_WARNINGS [str]
+    và thêm: DB_REGIONS {region: [tag names]}, DB_FORMAT ("header" | "auto"), DB_WARNINGS [str],
+    SERIAL_METERS {tên đồng hồ: {"ct": A, "port": "COMx"}}
     """
     warnings: list[str] = []
 
@@ -347,4 +382,5 @@ def parse_db_layout(df: pd.DataFrame, string_max_chars: int = 50, logger=None) -
     result["DB_REGIONS"]     = regions_tags
     result["DB_FORMAT"]      = "header" if header else "auto"
     result["DB_WARNINGS"]    = warnings
+    result["SERIAL_METERS"]  = _read_serial_meters(df, hdr_row)
     return result

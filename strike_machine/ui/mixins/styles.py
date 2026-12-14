@@ -238,7 +238,11 @@ class StylesMixin:
             """)
 
     def _i_o_group_4_style(self: "StrikeMachine"):
-        self.ui.i_o_group_4.setStyleSheet("""
+        # Dùng chung cho group đồng hồ HEATER_T0 (i_o_group_4) và AIR_HEATER (i_o_group_5)
+        for group in (self.ui.i_o_group_4, self.ui.i_o_group_5):
+            group.setStyleSheet(self._I_O_SERIAL_QSS)
+
+    _I_O_SERIAL_QSS = """
             QGroupBox {
                 border: 2px solid #E5E5E5;
                 border-radius: 6px;
@@ -273,7 +277,7 @@ class StylesMixin:
                 border: 2px solid #0B7EC8;
                 background-color: white;
             }
-            """)
+            """
 
     def _back_page_widget_styles(self: "StrikeMachine"):
         self.ui.back_page_widget.setStyleSheet("""
