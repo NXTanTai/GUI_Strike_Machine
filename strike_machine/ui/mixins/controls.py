@@ -746,19 +746,19 @@ class ControlsMixin:
     def reset_cycle_btn(self: "StrikeMachine", channel):
         try:
             if channel == "A":
-                self.plc_writer_worker.write_value.emit("P1_Number_Test_Times", 0) if self.plc_writer_connection else None #type: ignore
+                self._plc_write("P1_Number_Test_Times", 0) if self.plc_writer_connection else None
                 if self.plc_writer_connection:
                     self.logger.info(f"[Main]-[reset_cycle_a_btn]: Total A Cycle: {self.ui.cycle_a_displ_3.value()}")
                 else:
                     self.logger.info(f"[Main]-[reset_cycle_a_btn]: Cannot set Total A Cycle")
             if channel == "B":
-                self.plc_writer_worker.write_value.emit("P2_Number_Test_Times", 0) if self.plc_writer_connection else None #type: ignore
+                self._plc_write("P2_Number_Test_Times", 0) if self.plc_writer_connection else None
                 if self.plc_writer_connection:
                     self.logger.info(f"[Main]-[reset_cycle_b_btn]: Total B Cycle: {self.ui.cycle_b_displ_3.value()}")
                 else:
                     self.logger.info(f"[Main]-[reset_cycle_b_btn]: Cannot set Total B Cycle")
             if channel == "C":
-                self.plc_writer_worker.write_value.emit("P3_Number_Test_Times", 0) if self.plc_writer_connection else None #type: ignore
+                self._plc_write("P3_Number_Test_Times", 0) if self.plc_writer_connection else None
                 if self.plc_writer_connection:
                     self.logger.info(f"[Main]-[reset_cycle_c_btn]: Total C Cycle: {self.ui.cycle_c_displ_3.value()}")
                 else:

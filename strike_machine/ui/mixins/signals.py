@@ -157,16 +157,14 @@ class SignalsMixin:
                 return
             transform = self._get_transform(transform_key)
             v = transform(value) if transform else value
-            self.plc_writer_worker.write_value.emit(plc_key, v)  # type: ignore
+            self._plc_write(plc_key, v)
         return handler
 
     def _make_temp_sv_handler(self: "StrikeMachine", widget_name: str, plc_key: str, mirror_widget: str):
         def handler(value):
             # Ghi PLC
             if self.plc_writer_connection:
-                self.plc_writer_worker.write_value.emit(  # type: ignore
-                    plc_key, self.cal_fah_to_cel(value)
-                )
+                self._plc_write(plc_key, self.cal_fah_to_cel(value))
             # Đồng bộ sang widget kép (at_sv / bt_sv / ct_sv)
             mirror = getattr(self.ui, mirror_widget)
             mirror.blockSignals(True)

@@ -594,7 +594,7 @@ class RecipeMixin:
                 v = self.cal_fah_to_cel(v)
             elif kind == "ms":
                 v = self.cal_sec_to_msec(v)
-            worker.write_value.emit(self._rf_tag(f, g), v)
+            self._plc_write(self._rf_tag(f, g), v)
         return True
 
     def _recipe_schedule_verify(self: "StrikeMachine", g: str, step_no: int, delay_ms: int | None = None):

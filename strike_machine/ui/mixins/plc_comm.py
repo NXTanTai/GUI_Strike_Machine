@@ -154,6 +154,8 @@ class PlcCommMixin:
     def _on_region_ready(self: "StrikeMachine", region: str, data: dict, read_ts: float):
         if region in ("INPUT", "ACTUAL", "ACTUAL_2"):
             self._update_i_o_group_3(data)   # mỗi tag theo tốc độ đọc của vùng chứa nó
+        # Bộ ghi AI: lưu giá trị mới nhất của vùng cho dòng ml_ 1 s kế tiếp
+        self._ai_log("on_region", region, data, self._ai_wall_ts(read_ts), bool(self.plc_read_connection))
         if region == "INPUT":
             self._data_input(data, read_ts)
         elif region == "ACTUAL":
@@ -164,6 +166,10 @@ class PlcCommMixin:
             with self._data_lock:
                 self.actual_data.update(data)
             self._tube_data_filter(data)
+
+    def _plc_write(self: "StrikeMachine", tag: str, value):
+        """Gửi lệnh ghi PLC từ UI."""
+        self.plc_writer_worker.write_value.emit(tag, value)  # type: ignore
 
     def _on_plc_read_error(self: "StrikeMachine", message: str):
         self.logger.warning("PLC Read error: %s", message)

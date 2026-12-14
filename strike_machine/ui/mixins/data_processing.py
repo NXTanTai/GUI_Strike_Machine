@@ -5,7 +5,6 @@ Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_wi
 from typing import TYPE_CHECKING
 
 import time
-import csv
 from PySide6.QtCore import QTimer
 from strike_machine.ui.constants import ALARM_ERROR, ALARM_WARNING
 
@@ -42,73 +41,14 @@ class DataProcessingMixin:
             self._raise_alarm("Data Error", ALARM_WARNING, f"PLC Data Processing Error: {e}")
 
     def _data_AI(self: "StrikeMachine", data_actual: dict, data_input: dict, data_error: dict, data_serial: dict):
-        # print("AI Data:", data_actual, data_input, data_error, data_serial)
-        if not any(isinstance(d, dict) and d for d in (data_actual, data_input, data_error, data_serial)):
-            return
+        """1 dòng ai_ (timer 1 s). Giá trị PLC / đồng hồ lấy từ AiWriter (nhận theo vùng / theo gói serial),
+        cột của nguồn quá hạn / mất kết nối để RỖNG — xem strike_machine/data/ai_writer.py.
+        (Tham số giữ để tương thích lời gọi cũ.)"""
+        self._ai_log("tick", time.time(), bool(self.plc_read_connection), dict(self.serial_connection))
 
-        try:
-            self._ai_data_batch_counter += 1
-
-            record = dict.fromkeys(self._ai_expected_keys)
-            record["Time."] = time.strftime("%H:%M:%S")
-            record["No."] = str(self._ai_data_batch_counter)
-            record["PLC Connection"] = int(bool(self.plc_read_connection))
-            for name, ok in self.serial_connection.items():
-                key = f"Serial Connection {name}"
-                if key in record:
-                    record[key] = int(bool(ok))
-
-            with self._data_lock:  
-                for d in (data_actual, data_input, data_error, data_serial):
-                    if not isinstance(d, dict) or not d:
-                        continue
-
-                    unknown_keys = d.keys() - record.keys() - self._ai_warned_keys
-                    self._ai_warned_keys |= unknown_keys
-                    if unknown_keys and self.logger:
-                        self.logger.warning(f"[AI Training] Key bit not found in schema: {unknown_keys}")
-
-                    # Bit BOOL ghi dạng 1/0 thay vì True/False
-                    record.update({k: int(v) if isinstance(v, bool) else v
-                                   for k, v in d.items() if k in record})
-
-            self.data_buffer.append(record)
-
-            if len(self.data_buffer) >= self.buffer_size:
-                self._flush_buffer(self.data_buffer)
-                self.data_buffer = []
-
-        except Exception as e:
-            if self.logger:
-                self.logger.error(f"[AI Training] Error: {e}")
-
-    def _flush_buffer(self: "StrikeMachine", buffer: list):
-        if not buffer:
-            return
-
-        date_str = time.strftime("%Y%m%d")
-        if getattr(self, "_ai_csv_date", None) != date_str:
-            file_path = self.ai_data_folder / f"ai_{date_str}.csv"
-            n = 1
-            while file_path.exists():
-                with open(file_path, newline='', encoding='utf-8') as f:
-                    if next(csv.reader(f), None) == self._ai_expected_keys:
-                        break
-                n += 1
-                file_path = self.ai_data_folder / f"ai_{date_str}_v{n}.csv"
-            self._ai_csv_date, self._ai_csv_path = date_str, file_path
-        file_path = self._ai_csv_path
-        file_exists = file_path.exists()
-
-        try:
-            with open(file_path, mode='a', newline='', encoding='utf-8') as f:
-                writer = csv.DictWriter(f, fieldnames=self._ai_expected_keys, extrasaction='ignore')
-                if not file_exists:
-                    writer.writeheader()
-                writer.writerows(buffer)
-
-        except Exception as e:
-            self.logger.error(f"Flush error: {e}")
+    def _flush_buffer(self: "StrikeMachine", buffer: list = None):
+        """Ghi đệm của cả 3 file AI xuống đĩa (gọi mỗi 1 s + khi đóng app). Lỗi ghi chỉ log."""
+        self._ai_log("flush")
 
     def _data_pressure(self: "StrikeMachine", data: dict):
         # def _t(label, fn):

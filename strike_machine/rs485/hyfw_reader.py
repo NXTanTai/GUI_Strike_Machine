@@ -15,6 +15,21 @@ from strike_machine.utils.log_handlers import MonthlyRotatingFileHandler
 
 from PySide6.QtCore import QObject, QTimer, Signal, Slot, QThread, Qt
 
+# ── Chống báo lỗi do nhiễu (đóng cắt contactor heater) ──
+# Mỗi lần đọc = 1 lượt gửi + tự thử lại tối đa READ_RETRIES lượt (pymodbus retries = 0, timeout 0.5 s/lượt).
+# Chỉ báo mất kết nối khi FAIL_LIMIT lần đọc liên tiếp đều lỗi cả 3 lượt, HOẶC quá STALE_S giây không đọc được.
+READ_RETRIES  = 2
+FAIL_LIMIT    = 3
+STALE_S       = 5.0
+FAIL_STATS_S  = 3600          # chu kỳ ghi log thống kê lỗi lẻ (60 phút)
+
+# ── Tự kiểm tra hệ số công suất: k = P_đọc / (V × I × PF / 1000) ──
+K_OK_RANGE     = (0.8, 1.2)   # bình thường
+K_ERROR_RANGE  = (0.2, 5.0)   # ngoài khoảng này -> nghi sai hệ số chia P (ERROR); còn lại -> WARNING
+K_MIN_I        = 1.0          # chỉ tính khi I > 1 A
+K_MIN_PF       = 0.1          # |PF| quá nhỏ -> k vô nghĩa, bỏ qua
+K_CONFIRM_N    = 10           # chỉ log khi lệch liên tục 10 lần đọc liền (tránh lúc contactor đóng/cắt)
+
 # ── Vùng Primary (giá trị sơ cấp, đã tính CT) — FC04, theo manual HYFW Modbus Register V2.1 ──
 # Đọc 1 lệnh 5376..5454 (79 thanh ghi). Giá trị 32 bit: word cao ở địa chỉ thấp.
 # KHÔNG nhân thêm CT ratio.
@@ -76,11 +91,6 @@ METER_BLOCK = {
 }
 DEFAULT_METER_TYPE = "HEATER_T0"
 
-# Điện năng tổng (Real-time Energy, FC04) — đọc riêng, chu kỳ chậm
-ENERGY_KEY      = "kWh_total"
-ENERGY_REGISTER = (16384, "u32", 10)
-ENERGY_READ_S   = 5.0
-
 # ── Cấu hình đồng hồ (FC03, CHỈ ĐỌC) ──
 CONFIG_START = 8193           # 8193 địa chỉ Modbus .. 8200 (CT selection của firmware v1)
 CONFIG_COUNT = 8200 - CONFIG_START + 1
@@ -88,7 +98,7 @@ CONFIG_COUNT = 8200 - CONFIG_START + 1
 # AIR_HEATER (firmware v1) lệch 1 ô: 8199 = CT ratio, 8200 = CT selection
 # (đọc thực tế: 8198 = 0 và 8200 = 2 nằm ngoài miền hợp lệ của manual V2.1).
 CT_CONFIG_ADDR_DEFAULT = (8198, 8199)
-CT_CONFIG_ADDR = {"AIR_HEATER": (8199, 8200)}
+CT_CONFIG_ADDR = {"AIR_HEATER": (8199, 8200)}   # theo tên (cũ) — worker nay dùng FW_LAYOUT theo đời firmware
 CT_SELECTION_A = {0: 30, 1: 80, 2: 150, 3: 200, 4: 250, 5: 400, 6: 600,
                   7: 800, 8: 1000, 9: 1500, 10: 2000, 11: 3000, 12: 5}
 WIRING_NAME = {0: "3P4W", 1: "3P3W"}
@@ -99,6 +109,31 @@ ANGLE_START = 5445
 ANGLE_COUNT = 5454 - ANGLE_START + 1
 # Đồng hồ KHÔNG đọc góc pha: AIR_HEATER (firmware v1, không có vùng 5445+ -> Illegal data address)
 NO_ANGLE_METERS = {"AIR_HEATER"}
+
+# ── Hồ sơ đồng hồ: nhận diện bằng NỘI DUNG (địa chỉ Modbus = dấu hiệu chính, đời firmware = kiểm tra chéo),
+# số COM trong Excel chỉ là gợi ý. "id" bị ghi đè bởi dòng ID_<TÊN>: trong Excel (nếu có).
+METER_PROFILES = {
+    "HEATER_T0":  {"fw_gen": 2, "id": 1},
+    "AIR_HEATER": {"fw_gen": 1, "id": 101},
+}
+# Vị trí theo đời firmware: chuỗi ASCII phiên bản (FC04), CT ratio / CT selection (FC03)
+FW_LAYOUT = {
+    2: {"ascii": (4148, 4153), "ct_ratio": 8198, "ct_sel": 8199},
+    1: {"ascii": (4156, 4161), "ct_ratio": 8199, "ct_sel": 8200},
+}
+# Bảng thanh ghi / vùng đọc theo đời firmware (không theo tên): v2 vùng Primary 5376+, v1 vùng 4096+
+FW_REGISTERS = {2: METER_REGISTERS["HEATER_T0"], 1: METER_REGISTERS["AIR_HEATER"]}
+FW_BLOCK = {2: METER_BLOCK["HEATER_T0"], 1: METER_BLOCK["AIR_HEATER"]}
+FW_NO_ANGLE = {1}                     # firmware v1 không có vùng góc pha 5445+
+DEFAULT_FW_GEN = 2
+
+# ── Lớp kiểm tra thứ hai khi đang chạy: số đo phải hợp lý, sai liên tục -> nghi đọc nhầm đồng hồ ──
+SANE_V = (180.0, 260.0)               # điện áp pha hợp lệ ...
+SANE_V_OFF = 5.0                      # ... hoặc < 5 V (pha bị cắt sau contactor)
+SANE_HZ = (45.0, 55.0)                # chỉ xét khi có ít nhất 1 pha có áp (mất áp -> đồng hồ báo Hz = 0)
+SANE_CONFIRM_N = 10                   # sai liên tục 10 lần đọc liền mới báo
+# Worker mất kết nối liên tục quá chừng này (s) -> dò lại toàn bộ cổng
+REIDENTIFY_S = 10.0
 
 # Mã lỗi Modbus "Illegal Data Address"
 MODBUS_ILLEGAL_ADDRESS = 2
@@ -153,6 +188,58 @@ def decode_block(regs, start: int, table: dict, suffix: str, word_order_big_endi
         f"{name}_{suffix}": decode_value(regs, addr - start, dtype, scale, word_order_big_endian)
         for name, (addr, dtype, scale) in table.items()
     }
+
+
+def power_ratio(v, i, pf, p) -> Optional[float]:
+    """
+    k = P_đọc / (V × I × PF / 1000) cho 1 pha (V: V, I: A, P: kW).
+    None nếu thiếu số liệu, I <= K_MIN_I, |PF| < K_MIN_PF.
+    """
+    if None in (v, i, pf, p) or i <= K_MIN_I or abs(pf) < K_MIN_PF:
+        return None
+    expected = v * i * pf / 1000
+    return p / expected if expected else None
+
+
+def power_ratio_total(vs, is_, pf, p) -> Optional[float]:
+    """k cho tổng 3 pha: P_total / (Σ V_x·I_x × PF_total / 1000) (đồng hồ chỉ có P/PF tổng)."""
+    if None in (pf, p) or None in vs or None in is_ or max(is_) <= K_MIN_I or abs(pf) < K_MIN_PF:
+        return None
+    expected = sum(v * i for v, i in zip(vs, is_)) * pf / 1000
+    return p / expected if expected else None
+
+
+def classify_k(k: Optional[float]) -> str:
+    """'ok' | 'warn' (0.2 ≤ k < 0.8 hoặc 1.2 < k ≤ 5) | 'error' (k < 0.2 hoặc k > 5) | 'none'."""
+    if k is None:
+        return "none"
+    if K_OK_RANGE[0] <= k <= K_OK_RANGE[1]:
+        return "ok"
+    if K_ERROR_RANGE[0] <= k <= K_ERROR_RANGE[1]:
+        return "warn"
+    return "error"
+
+
+def sanity_problem(data: dict, name: str) -> Optional[str]:
+    """Số đo bất hợp lý (nghi đọc nhầm bảng thanh ghi / nhầm đồng hồ) -> mô tả; hợp lý -> None.
+    V pha trong 180..260 hoặc < 5; Hz trong 45..55 (khi có áp); PF trong -1..1."""
+    bad = []
+    vs = []
+    for ph in "ABC":
+        v = data.get(f"V_{ph}_{name}")
+        if v is None:
+            continue
+        vs.append(v)
+        if not (v < SANE_V_OFF or SANE_V[0] <= v <= SANE_V[1]):
+            bad.append(f"V_{ph}={v:.1f}")
+    hz = data.get(f"Hz_{name}")
+    if hz is not None and any(v >= SANE_V_OFF for v in vs) and not SANE_HZ[0] <= hz <= SANE_HZ[1]:
+        bad.append(f"Hz={hz:.2f}")
+    suffix = f"_{name}"
+    for key, pf in data.items():
+        if key.startswith("PF_") and key.endswith(suffix) and pf is not None and not -1.0 <= pf <= 1.0:
+            bad.append(f"{key[:-len(suffix)]}={pf:.3f}")
+    return ", ".join(bad) or None
 
 
 def angle_note(deg: int) -> str:
@@ -210,7 +297,9 @@ class HYFWSerialRead(QObject):
     disconnected = Signal()
     finished     = Signal()
     elapsed_time = Signal(float)
-    config_warning = Signal(str)        # cấu hình đồng hồ lệch với Excel (CT / kiểu đấu dây)
+    config_warning = Signal(str)        # cảnh báo cấu hình (CT / kiểu đấu dây / hệ số P); "" = cấu hình khớp
+    config_info  = Signal(dict)         # kết quả _check_config (địa chỉ, kiểu đấu dây, CT) cho bộ ghi sự kiện
+    reidentify   = Signal(str)          # số đo bất thường liên tục -> yêu cầu dò lại cổng (kèm lý do)
 
     _stop_read   = Signal()
 
@@ -224,13 +313,15 @@ class HYFWSerialRead(QObject):
         stopbits:    int            = 1,
         bytesize:    int            = 8,
         device_id:   int            = 1,
-        timeout:     float          = 2,
+        timeout:     float          = 0.5,           # timeout mỗi lượt gửi
+        retries:     int            = 0,             # retries của pymodbus (tự thử lại trong _read_retry)
         word_order_big_endian: bool = True,
         poll_ms:     int            = 1000,
         retry_ms:    int            = 5000,          # thời gian chờ trước khi thử kết nối lại 
         scan_ms:     int            = 3000,           # thời gian giữa các lần quét 
         connect_timeout: float      = 5.0,             # timeout tối đa cho 1 lần thử kết nối cổng
         ct_rated:    Optional[int]  = None,            # dòng định mức CT (A) trong Excel -> so với CT selection
+        fw_gen:      Optional[int]  = None,            # đời firmware đã nhận diện; None -> theo METER_PROFILES
         logger_parent               = None,
         parent: Optional[QObject]   = None,
     ):
@@ -244,6 +335,7 @@ class HYFWSerialRead(QObject):
         self._bytesize      = bytesize
         self._device_id     = device_id
         self._timeout       = timeout
+        self._retries       = retries
         self._word_order_big_endian = word_order_big_endian
         self._poll_ms        = poll_ms
         self._retry_ms       = retry_ms
@@ -260,15 +352,38 @@ class HYFWSerialRead(QObject):
         self._ct_rated    = ct_rated
         self._claimed_port: Optional[str] = None
 
-        # Bảng thanh ghi theo loại đồng hồ (tên lạ -> dùng bảng HEATER_T0)
-        self._registers = METER_REGISTERS.get(name_module, METER_REGISTERS[DEFAULT_METER_TYPE])
-        self._block_start, self._block_count = METER_BLOCK.get(name_module, (PRIMARY_START, PRIMARY_COUNT))
-        self._energy_value: Optional[float] = None
-        self._energy_last_read: float = 0.0
+        # Bảng thanh ghi / ô CT / góc pha theo ĐỜI FIRMWARE đã nhận diện (không theo tên);
+        # chưa truyền fw_gen -> theo hồ sơ tên, tên lạ -> v2
+        if fw_gen not in FW_LAYOUT:
+            fw_gen = METER_PROFILES.get(name_module, {}).get("fw_gen", DEFAULT_FW_GEN)
+        self._fw_gen = fw_gen
+        self._registers = FW_REGISTERS[fw_gen]
+        self._block_start, self._block_count = FW_BLOCK[fw_gen]
+        # Số đo bất thường liên tiếp (lớp kiểm tra thứ hai)
+        self._sane_streak = 0
         # True khi đồng hồ trả "Illegal Data Address" cho vùng dữ liệu (_block_start+)
         self._primary_unsupported = False
         # Đã báo "không phản hồi" cho lần mất kết nối hiện tại (tránh raise alarm lặp)
         self._no_response_reported = False
+
+        # Chống nhiễu: số lần đọc lỗi cả 3 lượt LIÊN TIẾP, thời điểm đọc được gần nhất
+        self._clock = time.monotonic          # test thay bằng đồng hồ giả
+        self._fail_count = 0
+        self._last_ok_time: float = 0.0
+        # Thống kê lỗi lẻ theo giờ
+        self._stats_start: float = 0.0
+        self._stats_attempt_fail = 0          # số lượt gửi lỗi
+        self._stats_read_fail = 0             # số lần đọc lỗi cả 3 lượt
+        self._stats_max_streak = 0            # dài nhất bao nhiêu lần đọc lỗi liên tiếp
+
+        # _check_config chỉ chạy ở lần kết nối đầu tiên của mỗi cổng / khi đổi cổng
+        self._config_port: Optional[str] = None
+        # Cảnh báo cấu hình (alarm "Config <TÊN>"): từ _check_config + kiểm tra hệ số P
+        self._config_problems: list[str] = []
+        self._k_problems: list[str] = []
+        # Kiểm tra hệ số P: số lần lệch liên tiếp theo pha, mức đã log trong lần kết nối này
+        self._k_streak: dict[str, int] = {}
+        self._k_logged: set[tuple[str, str]] = set()
 
         self._last_error_log_time: float = 0.0
         self._last_scan_log_time:  float = 0.0
@@ -379,8 +494,16 @@ class HYFWSerialRead(QObject):
         if self._client and self._client.connected:
             if self._retry_timer and self._retry_timer.isActive():
                 self._retry_timer.stop()
-            # Mở được cổng chưa chắc có đồng hồ: chỉ báo kết nối khi đồng hồ trả lời
-            if not self._check_config():
+            # Mở được cổng chưa chắc có đồng hồ: chỉ báo kết nối khi đồng hồ trả lời.
+            # Kiểm tra cấu hình đầy đủ chỉ ở lần kết nối đầu của cổng / khi đổi cổng;
+            # reconnect sau nhiễu chỉ thăm dò nhanh 8193.
+            if self._config_port != self._active_port:
+                responded = self._check_config()
+                if responded:
+                    self._config_port = self._active_port
+            else:
+                responded = self._probe_device()
+            if not responded:
                 # Báo lỗi trước khi ngắt: connected(False) thấy alarm đã có -> không raise thêm dòng
                 if not self._no_response_reported:
                     self._no_response_reported = True
@@ -397,7 +520,13 @@ class HYFWSerialRead(QObject):
             self.connected.emit(True)
             self.init_data.emit()
             self._primary_unsupported = False
-            self._energy_last_read = 0.0
+            self._fail_count = 0
+            self._last_ok_time = self._clock()
+            if not self._stats_start:
+                self._stats_start = self._last_ok_time
+            self._k_streak.clear()
+            self._k_logged.clear()
+            self._sane_streak = 0
             if self._poll_timer and not self._poll_timer.isActive():
                 self._poll_timer.setInterval(self._poll_ms)
                 self._poll_timer.start()
@@ -459,7 +588,7 @@ class HYFWSerialRead(QObject):
                     stopbits=self._stopbits,
                     bytesize=self._bytesize,
                     timeout=self._timeout,
-                    retries=1,
+                    retries=self._retries,
                 )
                 ok = c.connect()
                 if ok:
@@ -543,9 +672,10 @@ class HYFWSerialRead(QObject):
         """
         name = self._name_module
         try:
-            regs = self._read_holding_registers(CONFIG_START, CONFIG_COUNT)
+            regs = self._read_retry(self._read_holding_registers, CONFIG_START, CONFIG_COUNT)
             addr, wiring = regs[8193 - CONFIG_START], regs[8196 - CONFIG_START]
-            ratio_addr, sel_addr = CT_CONFIG_ADDR.get(name, CT_CONFIG_ADDR_DEFAULT)
+            layout = FW_LAYOUT[self._fw_gen]
+            ratio_addr, sel_addr = layout["ct_ratio"], layout["ct_sel"]
             ct_ratio, ct_sel = regs[ratio_addr - CONFIG_START], regs[sel_addr - CONFIG_START]
             ct_sel_a = CT_SELECTION_A.get(ct_sel)
             self._log(logging.INFO,
@@ -563,15 +693,22 @@ class HYFWSerialRead(QObject):
                 problems.append(f"CT selection đọc được {ct_sel} ({ct_sel_a if ct_sel_a is not None else '?'} A), "
                                 f"Excel CT_{name} = {self._ct_rated} A")
             if problems:
-                msg = f"Đồng hồ {name}: " + "; ".join(problems)
-                self._log(logging.WARNING, "%s", msg)
-                self.config_warning.emit(msg)
+                self._log(logging.WARNING, "Đồng hồ %s: %s", name, "; ".join(problems))
+            # Lần kiểm tra mới thay toàn bộ cảnh báo cấu hình cũ (khớp -> emit "" để clear alarm "Config <TÊN>")
+            self._config_problems = problems
+            self._k_problems = []
+            self._emit_config_warning()
+            self.config_info.emit({
+                "address": addr, "wiring": wiring, "wiring_name": WIRING_NAME.get(wiring, "?"),
+                "ct_ratio": ct_ratio, "ct_selection": ct_sel, "ct_selection_A": ct_sel_a,
+                "ct_excel_A": self._ct_rated, "port": self._active_port,
+            })
         except ModbusIOException:
             return False        # không phản hồi -> _try_connect ghi log / báo lỗi 1 lần
         except Exception as exc:
             self._log(logging.WARNING, "Không đọc được cấu hình 8193..8200: %s", exc)
 
-        if name in NO_ANGLE_METERS:
+        if self._fw_gen in FW_NO_ANGLE:
             return True
 
         try:
@@ -599,6 +736,8 @@ class HYFWSerialRead(QObject):
 
         try:
             result = self._read_all()
+            self._fail_count = 0
+            self._last_ok_time = self._clock()
             if self._primary_unsupported:
                 # Đã đọc lại được -> về nhịp đọc bình thường, báo kết nối lại để xoá alarm
                 self._primary_unsupported = False
@@ -606,6 +745,8 @@ class HYFWSerialRead(QObject):
                     self._poll_timer.setInterval(self._poll_ms)
                 self._log(logging.INFO, "Đọc được vùng %d+ trở lại", self._block_start)
                 self.connected.emit(True)
+            if self._check_sanity(result):
+                return                      # nghi đọc nhầm đồng hồ: đã ngắt, chờ dò lại
             self.data_ser.emit(result)
 
         except ModbusIllegalAddress as exc:
@@ -619,12 +760,48 @@ class HYFWSerialRead(QObject):
                 self.connected.emit(False)
             if self._poll_timer:
                 self._poll_timer.setInterval(self._retry_ms)
-        except ModbusException as exc:
-            self.error.emit(str(exc))
-            self._reconnect()
         except Exception as exc:
-            self.error.emit(str(exc))
-            self._reconnect()
+            # Lỗi cả 3 lượt (thường do nhiễu đóng/cắt contactor): lỗi lẻ chỉ log, bỏ qua chu kỳ này;
+            # chỉ báo mất kết nối khi đủ FAIL_LIMIT lần liên tiếp hoặc quá STALE_S không đọc được
+            self._fail_count += 1
+            self._stats_read_fail += 1
+            self._stats_max_streak = max(self._stats_max_streak, self._fail_count)
+            age = self._clock() - self._last_ok_time
+            if self._fail_count < FAIL_LIMIT and age < STALE_S:
+                self._log(logging.WARNING, "Đọc lỗi lẻ (lần %d liên tiếp, %.1f s chưa có dữ liệu): %s",
+                          self._fail_count, age, exc)
+            else:
+                msg = (f"{self._name_module}: mất dữ liệu ({self._fail_count} lần đọc lỗi liên tiếp, "
+                       f"{age:.1f} s chưa có dữ liệu): {exc}")
+                self._log(logging.ERROR, "%s", msg)
+                self.error.emit(msg)
+                self._reconnect()           # -> _disconnect_serial emit connected(False)
+        self._maybe_log_stats()
+
+    def _check_sanity(self, data: dict) -> bool:
+        """
+        Lớp kiểm tra thứ hai: số đo bất hợp lý LIÊN TỤC SANE_CONFIRM_N lần đọc -> emit error,
+        ngắt kết nối (connected(False)), emit reidentify để cửa sổ dò lại cổng. Trả về True khi đã ngắt.
+        Worker KHÔNG tự thử lại cổng này (cửa sổ sẽ dừng worker và dò lại).
+        """
+        problem = sanity_problem(data, self._name_module)
+        if not problem:
+            self._sane_streak = 0
+            return False
+        self._sane_streak += 1
+        if self._sane_streak < SANE_CONFIRM_N:
+            return False
+        self._sane_streak = 0
+        msg = f"Đồng hồ {self._name_module}: số đo bất thường, nghi đọc nhầm đồng hồ ({problem})"
+        self._log(logging.ERROR, "%s (%s, fw v%s)", msg, self._active_port, self._fw_gen)
+        self.error.emit(msg)
+        if self._poll_timer:
+            self._poll_timer.stop()
+        if self._retry_timer:
+            self._retry_timer.stop()
+        self._disconnect_serial()           # -> connected(False)
+        self.reidentify.emit(msg)
+        return True
 
     @Slot()
     def _reconnect(self):
@@ -636,6 +813,55 @@ class HYFWSerialRead(QObject):
         if self._retry_timer:
             self._retry_timer.setInterval(self._scan_ms)
             self._retry_timer.start()
+
+    def _read_retry(self, read_fn, address: int, count: int):
+        """
+        Gọi read_fn(address, count) tối đa 1 + READ_RETRIES lượt. Mỗi lượt lỗi tăng bộ đếm
+        "lượt gửi lỗi" theo giờ. Illegal Data Address (đồng hồ có trả lời) -> raise ngay, không thử lại.
+        Lỗi cả 3 lượt -> raise lỗi của lượt cuối.
+        """
+        last_exc: Optional[Exception] = None
+        for _ in range(1 + READ_RETRIES):
+            try:
+                return read_fn(address, count)
+            except ModbusIllegalAddress:
+                raise
+            except Exception as exc:
+                last_exc = exc
+                self._stats_attempt_fail += 1
+                if not self._running:
+                    break
+        raise last_exc  # type: ignore[misc]
+
+    def _probe_device(self) -> bool:
+        """Thăm dò nhanh lúc reconnect (đã kiểm tra cấu hình cổng này): FC03 8193, 1 thanh ghi."""
+        try:
+            self._read_retry(self._read_holding_registers, CONFIG_START, 1)
+        except ModbusIOException:
+            return False
+        except Exception:
+            pass                # đồng hồ có trả lời (lỗi khác) -> coi như có đồng hồ
+        return True
+
+    def _emit_config_warning(self):
+        """Gộp cảnh báo cấu hình + hệ số P -> alarm "Config <TÊN>" ("" = khớp, mixin clear alarm)."""
+        problems = self._config_problems + self._k_problems
+        self.config_warning.emit(f"Đồng hồ {self._name_module}: " + "; ".join(problems) if problems else "")
+
+    def _maybe_log_stats(self):
+        """Mỗi FAIL_STATS_S (60 phút) ghi 1 dòng INFO thống kê lỗi lẻ rồi đặt lại bộ đếm."""
+        now = self._clock()
+        if not self._stats_start:
+            self._stats_start = now
+            return
+        if now - self._stats_start < FAIL_STATS_S:
+            return
+        self._log(logging.INFO,
+                  "%s: %d lượt gửi lỗi, %d lần đọc lỗi cả %d lượt / %d phút, dài nhất %d lần liên tiếp",
+                  self._name_module, self._stats_attempt_fail, self._stats_read_fail,
+                  1 + READ_RETRIES, round((now - self._stats_start) / 60), self._stats_max_streak)
+        self._stats_start = now
+        self._stats_attempt_fail = self._stats_read_fail = self._stats_max_streak = 0
 
     @staticmethod
     def _check_result(result, address: int):
@@ -660,30 +886,52 @@ class HYFWSerialRead(QObject):
         self._check_result(result, address)
         return result.registers
 
-    def _read_energy(self):
-        """Đọc kWh tổng (FC04 16384) mỗi ENERGY_READ_S giây; lỗi -> giữ giá trị cũ."""
-        now = time.monotonic()
-        if now - self._energy_last_read < ENERGY_READ_S:
-            return
-        self._energy_last_read = now
-        addr, dtype, scale = ENERGY_REGISTER
-        try:
-            regs = self._read_input_registers(addr, 2)
-            self._energy_value = decode_value(regs, 0, dtype, scale, self._word_order_big_endian)
-        except Exception as exc:
-            self._log(logging.WARNING, "Đọc kWh @%d lỗi: %s", addr, exc)
+    def _check_power_ratio(self, data: dict):
+        """
+        Tự kiểm tra hệ số chia P: k = P_đọc / (V × I × PF / 1000) theo pha (AIR_HEATER) hoặc tổng (HEATER_T0).
+        Chỉ log khi lệch LIÊN TỤC K_CONFIRM_N lần đọc liền; mỗi mức (WARNING / ERROR) log 1 lần mỗi kết nối.
+        ERROR (nghi sai hệ số chia P) -> thêm vào alarm "Config <TÊN>". KHÔNG tự sửa hệ số.
+        """
+        n = self._name_module
+        g = lambda key: data.get(f"{key}_{n}")
+        if "P_A" in self._registers:
+            ratios = {ph: power_ratio(g(f"V_{ph}"), g(f"I_{ph}"), g(f"PF_{ph}"), g(f"P_{ph}")) for ph in "ABC"}
+        else:
+            ratios = {"total": power_ratio_total([g(f"V_{ph}") for ph in "ABC"], [g(f"I_{ph}") for ph in "ABC"],
+                                                 g("PF_total"), g("P_total"))}
+        for ph, k in ratios.items():
+            level = classify_k(k)
+            if level in ("ok", "none"):
+                self._k_streak[ph] = 0
+                continue
+            self._k_streak[ph] = self._k_streak.get(ph, 0) + 1
+            if self._k_streak[ph] < K_CONFIRM_N or (ph, level) in self._k_logged:
+                continue
+            self._k_logged.add((ph, level))
+            if level == "error":
+                msg = f"nghi sai hệ số chia P pha {ph}: k = {k:.2f}"
+                self._log(logging.ERROR, "%s", msg)
+                if msg not in self._k_problems:
+                    self._k_problems.append(msg)
+                    self._emit_config_warning()
+            else:
+                self._log(logging.WARNING, "P pha %s lệch so với V×I×PF: k = %.2f (kiểm tra CT / đầu áp)", ph, k)
 
     def _read_all(self) -> dict:
         """
         Đọc vùng dữ liệu của đồng hồ bằng 1 lệnh FC04 (mặc định Primary 5376..5454, 79 thanh ghi;
         AIR_HEATER 4096..4147, 52 thanh ghi — xem METER_BLOCK), giải mã theo
-        bảng của loại đồng hồ; kèm kWh tổng (đọc riêng, chu kỳ chậm).
+        bảng của loại đồng hồ. Không đọc kWh (16384).
         """
-        regs = self._read_input_registers(self._block_start, self._block_count)
-        if len(regs) < self._block_count:
-            raise ModbusException(f"Thiếu dữ liệu: nhận {len(regs)}/{self._block_count} thanh ghi")
+        def _read_block(address, count):
+            regs = self._read_input_registers(address, count)
+            if len(regs) < count:
+                raise ModbusException(f"Thiếu dữ liệu: nhận {len(regs)}/{count} thanh ghi")
+            return regs
+
+        # Tự thử lại tối đa READ_RETRIES lượt (timeout 0.5 s/lượt); lỗi cả 3 lượt -> raise cho _poll đếm
+        regs = self._read_retry(_read_block, self._block_start, self._block_count)
         data: dict[str, Any] = decode_block(regs, self._block_start, self._registers,
                                             self._name_module, self._word_order_big_endian)
-        self._read_energy()
-        data[f"{ENERGY_KEY}_{self._name_module}"] = self._energy_value
+        self._check_power_ratio(data)
         return data

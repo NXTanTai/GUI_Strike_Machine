@@ -142,7 +142,7 @@ def _read_header(df: pd.DataFrame, stop_row: int) -> dict:
     return header
 
 
-_SERIAL_KEY_RE = re.compile(r"^(CT|COM)_(\w+?)\s*:?$", re.IGNORECASE)
+_SERIAL_KEY_RE = re.compile(r"^(CT|COM|ID)_(\w+?)\s*:?$", re.IGNORECASE)
 _COM_RE = re.compile(r"^(?:COM)?\s*(\d+)$", re.IGNORECASE)
 
 
@@ -150,6 +150,7 @@ def _read_serial_meters(df: pd.DataFrame, stop_row: int) -> dict[str, dict]:
     """
     Đọc cặp header 'CT_<TÊN>:' / 'COM_<TÊN>:' (ô bên phải là giá trị) nằm trên dòng tiêu đề bảng.
     -> {"HEATER_T0": {"ct": 400, "port": "COM5"}, ...}. COM ghi số (5) hoặc "COM5" đều nhận.
+    Dòng 'ID_<TÊN>:' (không bắt buộc) = địa chỉ Modbus 1..247 -> thêm "id" (ghi đè id trong METER_PROFILES).
     Ô rác / giá trị không hợp lệ -> bỏ qua; không có dòng nào -> {}.
     """
     meters: dict[str, dict] = {}
@@ -166,6 +167,11 @@ def _read_serial_meters(df: pd.DataFrame, stop_row: int) -> dict[str, dict]:
                 if ct is None or ct <= 0:
                     continue
                 meters.setdefault(name, {"ct": None, "port": None})["ct"] = ct
+            elif kind == "ID":
+                dev_id = _int_or_none(val)
+                if dev_id is None or not 1 <= dev_id <= 247:
+                    continue
+                meters.setdefault(name, {"ct": None, "port": None})["id"] = dev_id
             else:
                 # 5 / 5.0 / "COM5" -> "COM5"
                 mc = _COM_RE.match(val)

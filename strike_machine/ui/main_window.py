@@ -243,14 +243,14 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
             "V_A_HEATER_T0", "V_B_HEATER_T0", "V_C_HEATER_T0",
             "I_A_HEATER_T0", "I_B_HEATER_T0", "I_C_HEATER_T0",
             "P_total_HEATER_T0", "S_total_HEATER_T0", "PF_total_HEATER_T0",
-            "Hz_HEATER_T0", "I_imbalance_HEATER_T0", "kWh_total_HEATER_T0",
+            "Hz_HEATER_T0", "I_imbalance_HEATER_T0",
 
             # Đồng hồ AIR_HEATER (3 heater ống khí 1 pha: pha A/B/C = heater ống A/B/C)
             "V_A_AIR_HEATER", "V_B_AIR_HEATER", "V_C_AIR_HEATER",
             "I_A_AIR_HEATER", "I_B_AIR_HEATER", "I_C_AIR_HEATER",
             "P_A_AIR_HEATER", "P_B_AIR_HEATER", "P_C_AIR_HEATER", "P_total_AIR_HEATER",
             "PF_A_AIR_HEATER", "PF_B_AIR_HEATER", "PF_C_AIR_HEATER",
-            "Hz_AIR_HEATER", "kWh_total_AIR_HEATER",
+            "Hz_AIR_HEATER",
             
             "T0_Current_Temp",
 
@@ -401,7 +401,8 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         self.data_training_ai_timer = QTimer(self)
         self.all_timer.append(self.data_training_ai_timer)
         self.data_training_ai_timer.setInterval(1000)
-        self.data_training_ai_timer.timeout.connect(lambda: self._data_AI(self.actual_data, self._mapping_serial_data(), self.input_data, self.error_data))
+        # 1 dòng ml_ + ghi đĩa mỗi 1 s
+        self.data_training_ai_timer.timeout.connect(self._ai_timer_tick)
         self.data_training_ai_timer.start()
 
         # elapsed_ms = (time.perf_counter() - t0) * 1000
@@ -784,6 +785,11 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         except Exception:
             pass
         try:
+            if getattr(self, "ai_writer", None) is not None:
+                self.ai_writer.close()      # flush toàn bộ buffer AI xuống đĩa
+        except Exception:
+            pass
+        try:
             if getattr(self, "alarm_conn", None) is not None:
                 self.alarm_conn.close()
                 self.alarm_conn = None
@@ -817,6 +823,9 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
             getattr(self, 'plc_read_error_thread', None),
             getattr(self, 'plc_writer_thread', None),
             *getattr(self, 'serial_threads', {}).values(),
+            *(t for _, t, _ in getattr(self, '_serial_retired', [])),
+            getattr(self, '_identify_thread', None),       # dò cổng HYFW (xong trong vài giây)
+            *(t for t, _ in getattr(self, '_identify_old', [])),
         ]
         for thread in threads:
             if thread and thread.isRunning():
