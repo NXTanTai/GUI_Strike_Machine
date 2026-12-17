@@ -1,7 +1,4 @@
-"""Nối signal của nút và spinbox với handler ghi PLC.
-
-Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_window.py.
-"""
+"""Nối signal của nút và spinbox với handler ghi PLC."""
 from typing import TYPE_CHECKING
 
 from PySide6.QtCore import QEasingCurve, QTimer
@@ -13,10 +10,9 @@ if TYPE_CHECKING:
 
 
 class SignalsMixin:
-    ###########################################################################################
-    #############################------ Button Function Setup ------###########################
+    # ── Nối nút bấm ──
     def _setup_btn_signals(self: "StrikeMachine"):
-        # Duration = 1 ms → expand/collapse gần như tức thì (thư viện bỏ qua giá trị 0)
+        # 1 ms: mở/đóng gần như tức thì (thư viện bỏ qua giá trị 0)
         self.ui.left_side_menu_widget.customizeQCustomSlideMenu(
             defaultWidth = 70,
             defaultHeight = "parent",
@@ -34,7 +30,7 @@ class SignalsMixin:
         self.ui.open_side_menu_btn.clicked.connect(self._on_menu_toggle)
         self.ui.logo_btn.installEventFilter(self)
         
-        ### Left side menu button
+        # Nút menu bên trái
         self.ui.home_page_btn.clicked.connect(self.pressure_page_btn)
         self.ui.setup_step_btn.clicked.connect(self.step_setting_page_btn)
         self.ui.chart_page_btn.clicked.connect(self.home_page_btn)
@@ -52,7 +48,7 @@ class SignalsMixin:
         self.ui.reset_step_btn.clicked.connect(self.reset_step_btn)
         self.ui.add_step_btn.clicked.connect(self.add_step_btn)
         self.ui.remove_step_btn.clicked.connect(self.remove_step_btn)
-        # Kiểm tra Start Cycle ngay khi nhập / đổi group / đổi số lần lặp / bảng thay đổi
+        # Kiểm tra Start Cycle khi nhập / đổi group / đổi số lần lặp / bảng thay đổi
         self.ui.step_cycle_val.valueChanged.connect(self.step_cycle_val_changed)
         for w in (self.ui.a_select_btn, self.ui.b_select_btn):
             w.toggled.connect(self.step_cycle_val_changed)
@@ -67,14 +63,12 @@ class SignalsMixin:
         self.ui.save_as_step_btn.clicked.connect(self.save_as_step_btn)
         self.ui.import_step_btn.clicked.connect(self.import_step_btn)
         self.ui.skip_step_btn.clicked.connect(self.skip_step_btn)
-        self._step_btn_page(running=False)   # mở app: trang nút chỉnh sửa (Designer đang để idx 1)
+        self._step_btn_page(running=False)   # mở app ở trang nút chỉnh sửa (Designer đang để idx 1)
         self.ui.back_connection_page_btn.clicked.connect(lambda: self.ui.stackedWidget_3.setCurrentWidget(self.ui.connection_page))
         self.ui.back_home_page_btn.clicked.connect(lambda: self.ui.home_page_btn.click())
 
         self.ui.temp_unit_selection_combox.currentIndexChanged.connect(lambda: QTimer.singleShot(50, self._set_cur_unit))
 
-        # self.ui.plc_io_btn.installEventFilter(self)
-        
         self.ui.plc_io_btn.clicked.connect(self.i_o_page_btn)
         self.ui.cmd_btn.installEventFilter(self)
 
@@ -91,6 +85,7 @@ class SignalsMixin:
         self.ui.vacuum_btn_b.toggled.connect(lambda checked: self.pumping_btn("B", checked, self.ui.vacuum_btn_b))
         self.ui.vacuum_btn_c.toggled.connect(lambda checked: self.pumping_btn("C", checked, self.ui.vacuum_btn_c))
 
+        # Đang tắt: nút châm dầu
         # self.ui.refuel_btn_a.toggled.connect(lambda checked: self.fill_oil_btn("A", checked, self.ui.refuel_btn_a))
         # self.ui.refuel_btn_b.toggled.connect(lambda checked: self.fill_oil_btn("B", checked, self.ui.refuel_btn_b))
         # self.ui.refuel_btn_c.toggled.connect(lambda checked: self.fill_oil_btn("C", checked, self.ui.refuel_btn_c))
@@ -117,24 +112,21 @@ class SignalsMixin:
         self.ui.export_all_tables_to_excel_btn.clicked.connect(self.export_all_tables_to_excel_btn)
         self.ui.list_history_2.verticalScrollBar().valueChanged.connect(self._on_search_scroll)
         self.ui.stackedWidget_2.currentChanged.connect(self._on_main_page_changed)
-        # Chart nằm ở menu_page → rời trang này thì dừng render (data vẫn append)
+        # Chart nằm ở menu_page -> rời trang thì ngừng vẽ (data vẫn lưu)
         self.ui.stackedWidget_2.currentChanged.connect(
             lambda i: setattr(self, "_charts_paused",
                               self.ui.stackedWidget_2.widget(i) is not self.ui.menu_page))
-        # Rời trang step mà bảng chưa lưu → hỏi TRƯỚC khi chuyển trang
+        # Rời trang step mà bảng chưa lưu -> hỏi TRƯỚC khi chuyển trang
         self._install_step_leave_guard()
 
-        # NOTE (refactor): Trước đây ở đây có 1 dict `spinbox_map` trỏ tới 47 hàm
-        # on_*_changed riêng lẻ (~90 dòng lặp theo pattern group A/B/C). Toàn bộ
-        # logic đó đã được thay bằng SPINBOX_PLC_MAP + _make_plc_handler(), xem
-        # _setup_spinbox_handlers() bên dưới — kết quả đã được đối chiếu 1:1 với
-        # 47 handler cũ (cùng PLC tag, cùng transform, cùng widget mirror).
+        # Đang tắt: xoá nội dung ô khi focus
         # install_clear_on_focus(self.ui.db_file_path_edit)
         # install_clear_on_focus(self.ui.plc_ip_address_edit)
         # install_clear_on_focus(self.ui.db_number_input)
         # install_clear_on_focus(self.ui.db_data_size_input)
         # install_clear_on_focus(self.ui.error_display)
 
+        # Đang tắt: khoá ô bằng mật khẩu
         # protect_widgets_on_stacked(self.ui.stackedWidget_2, [
         #     (self.ui.db_file_path_edit,   None, None),
         #     (self.ui.plc_ip_address_edit, None, None),
@@ -165,7 +157,7 @@ class SignalsMixin:
             # Ghi PLC
             if self.plc_writer_connection:
                 self._plc_write(plc_key, self.cal_fah_to_cel(value))
-            # Đồng bộ sang widget kép (at_sv / bt_sv / ct_sv)
+            # Đồng bộ sang at_sv / bt_sv / ct_sv
             mirror = getattr(self.ui, mirror_widget)
             mirror.blockSignals(True)
             mirror.setValue(value)
@@ -175,11 +167,11 @@ class SignalsMixin:
     def _make_mirror_sv_handler(self: "StrikeMachine", widget_name: str, target_widget: str):
         def handler(value):
             target = getattr(self.ui, target_widget)
-            target.setValue(value)   # trigger pressure_sv_X_1 handler → ghi PLC
+            target.setValue(value)   # kích hoạt handler của pressure_sv_X_1 -> ghi PLC
         return handler
 
     def _on_table_write_cycle_changed(self: "StrikeMachine", value: float):
-        """Đảm bảo table_write_cycle không nhỏ hơn read_time."""
+        """Giữ table_write_cycle không nhỏ hơn read_time."""
         if (value * 1000) < self.ui.read_time_input.value():
             self.ui.table_write_cycle.setValue(
                 float(self.ui.read_time_input.value()) / 1000

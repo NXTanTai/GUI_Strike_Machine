@@ -1,4 +1,4 @@
-"""BackgroundDelegate (chuyển nguyên văn từ source_edited.py)."""
+"""BackgroundDelegate."""
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPainter, QPalette
 from PySide6.QtWidgets import QStyledItemDelegate

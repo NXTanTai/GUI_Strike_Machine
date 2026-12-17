@@ -26,40 +26,30 @@ FONT_SIZE_LG = 12
 FONT_SIZE_MD = 12
 FONT_SIZE_SM = 11
 
-_Y_THRESH = 0.02   # 2% — chỉ update Y khi max thay đổi > 2%
-# Dịch X mỗi tick → cuộn mượt. (Trước đây = 0.5 s để giảm repaint & tránh nét
-# đứt bị trượt; giờ nét đứt đã neo pha trong _dashed_data nên không cần nữa.
-# Đo được: chỉ tốn thêm ~1 ms/tick cho 4 chart.) Đặt lại 0.5 nếu máy yếu.
+_Y_THRESH = 0.02   # chỉ đổi trục Y khi max thay đổi > 2%
+# 0 = dịch trục X mỗi tick cho mượt (~1 ms/tick cho 4 chart). Đặt 0.5 nếu máy yếu.
 _X_THRESH = 0.0
-# Nét đứt của đường SV được tự cắt (không dùng Qt DashLine) — đơn vị pixel.
-# Pen width 2 + square cap → trông giống Qt.DashLine (nét ~10px, trống ~2px).
+# Nét đứt của đường SV (px), tự cắt thay cho Qt.DashLine.
+# Pen 2 px + square cap -> nét ~10 px, trống ~2 px.
 _DASH_ON     = 8.0
 _DASH_PERIOD = 12.0
 
 
 def _is_sv(index: int) -> bool:
-    """Series đầu tiên của mỗi nhóm (nhiệt độ / áp suất) là SV → nét đứt; PV → nét liền."""
+    """Series đầu tiên của mỗi nhóm là SV -> nét đứt; còn lại là PV -> nét liền."""
     return index == 0
 
-# Cấu hình global của pyqtgraph — chỉ cần set 1 lần cho cả module
+# Cấu hình chung của pyqtgraph cho cả module
 pg.setConfigOptions(antialias=False, useOpenGL=False)
 
 
 class _CircBuf:
-    """
-    Circular buffer 1-D dạng "ghi đôi" (double-write), pre-allocated.
+    """Circular buffer 1 chiều, cấp phát sẵn.
 
-    Mảng nội bộ dài 2×cap; mỗi giá trị được ghi vào cả slot i và i+cap.
-    Nhờ vậy dữ liệu theo thứ tự thời gian luôn là 1 đoạn liền mạch
-    buf[head : head+cap] → get() trả về view, KHÔNG copy, O(1).
+    Mảng dài 2×cap, mỗi giá trị ghi vào slot i và i+cap -> dữ liệu theo thời gian luôn là
+    đoạn liền mạch buf[head : head+cap], get() trả về view O(1), không copy.
 
-    - append()  O(1), không malloc.
-    - get()     view theo thứ tự thời gian (cũ → mới).
-    - reset()   xoá sạch.
-
-    Lưu ý: get() trả về view vào buffer nội bộ — append() tiếp theo có
-    thể ghi đè phần tử cũ nhất của view trước đó. Caller phải setData()
-    lại mỗi lần render sau khi append (đúng như _render_frame đang làm).
+    Lưu ý: append() có thể ghi đè view cũ -> phải setData() lại sau mỗi lần append.
     """
 
     __slots__ = ("_buf", "_head", "_cap", "_size")
@@ -81,7 +71,7 @@ class _CircBuf:
 
     def get(self) -> np.ndarray:
         if self._size < self._cap:
-            # chưa đầy: head == size, data nằm ở [0, size)
+            # Chưa đầy: data nằm ở [0, size)
             return self._buf[: self._size]
         return self._buf[self._head : self._head + self._cap]
 
@@ -94,7 +84,7 @@ class _CircBuf:
 
 
 class _FixedTickDateAxis(pg.DateAxisItem):
-    """DateAxisItem với tick cố định mỗi tick_spacing giây."""
+    """DateAxisItem có tick cố định mỗi tick_spacing giây."""
 
     def __init__(self, tick_spacing: int = 10, **kwargs) -> None:
         super().__init__(**kwargs)
@@ -124,28 +114,21 @@ class _FixedAxis(pg.AxisItem):
 
 
 class CustomChartWidget(QWidget):
-    """
-    Real-time chart với dual Y-axis.
+    """Chart thời gian thực 2 trục Y: nhiệt độ bên trái, áp suất bên phải (chung trục X).
 
-    Trục trái  : nhiệt độ  — nét liền
-    Trục phải  : áp suất   — nét đứt, ViewBox riêng (X link với trục chính)
+    Chart không tự vẽ: gọi append_data() để thêm điểm, _render_frame() để vẽ
+    (cả hai trên GUI thread).
 
-    Chart không tự render: caller gọi append_data() để thêm điểm và
-    _render_frame() để vẽ (cả hai trên GUI thread).
-
-    Parameters
-    ----------
-    title            : Tiêu đề hiển thị / nút setting
-    num_temp         : Số series nhiệt độ  (1-4)
-    num_pressure     : Số series áp suất   (0-3)
-    temp_label       : Nhãn trục trái
-    pressure_label   : Nhãn trục phải
-    temp_range       : (min, max) trục trái   — dùng khi chưa có data
-    pressure_range   : (min, max) trục phải   — dùng khi chưa có data
-    max_seconds      : Cửa sổ thời gian hiển thị (giây)
-    render_interval  : Không còn dùng (giữ để tương thích chữ ký cũ)
-    chart_font       : QFont tuỳ chỉnh (None = dùng mặc định)
-    parent           : Widget cha
+    title            : tiêu đề
+    num_temp         : số series nhiệt độ (1-4)
+    num_pressure     : số series áp suất (0-3)
+    temp_label       : nhãn trục trái
+    pressure_label   : nhãn trục phải
+    temp_range       : (min, max) trục trái khi chưa có data
+    pressure_range   : (min, max) trục phải khi chưa có data
+    max_seconds      : cửa sổ thời gian hiển thị (giây)
+    render_interval  : không còn dùng, giữ để tương thích
+    chart_font       : QFont (None = mặc định)
     """
     clicked = Signal()
 
@@ -189,31 +172,30 @@ class CustomChartWidget(QWidget):
             "font-weight": 500,
         }
 
-        # ── Circular buffers (pre-allocated) ──────────────────────────────────
-        # Dự phòng tối đa 20 sample/s × max_seconds. Mọi series được append
-        # cùng lúc nên dùng CHUNG 1 buffer thời gian (_t).
+        # ── Buffer dữ liệu ──
+        # Đủ cho 20 mẫu/s × max_seconds; mọi series dùng chung buffer thời gian _t
         _cap = max_seconds * 20
         self._t:  _CircBuf       = _CircBuf(_cap)
         self._ty: list[_CircBuf] = [_CircBuf(_cap) for _ in range(self.num_temp)]
         self._py: list[_CircBuf] = [_CircBuf(_cap) for _ in range(self.num_pressure)]
 
-        # ── Cache Y-range để skip setRange() thừa ─────────────────────────────
+        # ── Lưu Y-range để bỏ qua setRange() thừa ──
         self._last_temp_ymax: float | None = None
         self._last_pres_ymax: float | None = None
         self._last_x_min:     float | None = None
 
-        # ── Giữ pha nét đứt (đường SV) cố định khi cắt bớt điểm đầu ──────────
+        # ── Giữ pha nét đứt cố định khi cắt bớt điểm đầu ──
         self._n_total = 0                                            # tổng số mẫu đã append
-        self._t_anchor: list[int | None] = [None] * self.num_temp      # index tuyệt đối điểm đầu đã vẽ
+        self._t_anchor: list[int | None] = [None] * self.num_temp      # index tuyệt đối của điểm đầu đã vẽ
         self._t_phase:  list[float]      = [0.0] * self.num_temp       # pha nét đứt (px) tại điểm đầu
         self._p_anchor: list[int | None] = [None] * self.num_pressure
         self._p_phase:  list[float]      = [0.0] * self.num_pressure
 
-        # ── Cache text nhãn cuối đường — chỉ setText() khi chuỗi hiển thị đổi ─
+        # ── Chữ đang hiện ở nhãn cuối đường, chỉ setText() khi đổi ──
         self._last_temp_text:     list[str | None] = [None] * self.num_temp
         self._last_pressure_text: list[str | None] = [None] * self.num_pressure
 
-        # ── Legend visibility — True = hiển thị, False = ẩn (toggle độc lập) ──
+        # ── Ẩn/hiện từng series (True = hiện) ──
         self._vis_temp:     list[bool] = [True] * self.num_temp
         self._vis_pressure: list[bool] = [True] * self.num_pressure
 
@@ -349,7 +331,7 @@ class CustomChartWidget(QWidget):
         w.setLayout(row)
         w.setCursor(Qt.CursorShape.PointingHandCursor)
 
-        # Tạo opacity effect 1 lần, các lần toggle chỉ đổi opacity
+        # Tạo opacity effect 1 lần, sau đó chỉ đổi opacity
         fx = QGraphicsOpacityEffect(w)
         fx.setOpacity(1.0)
         w.setGraphicsEffect(fx)
@@ -361,7 +343,7 @@ class CustomChartWidget(QWidget):
         return w
 
     def _on_legend_click(self, kind: str, index: int) -> None:
-        """Toggle ẩn/hiện series được click — độc lập với các series khác."""
+        """Ẩn/hiện series được click, độc lập với series khác."""
         if kind == "t":
             self._vis_temp[index] = not self._vis_temp[index]
             visible = self._vis_temp[index]
@@ -386,19 +368,17 @@ class CustomChartWidget(QWidget):
     def _create_plot_widget(self) -> None:
         self.plot = pg.PlotWidget()
         self.plot.setBackground("#E6F1FA")
-        # self.plot.setBackground(None)
-        # self.plot.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
 
         self.plot.showGrid(x=True, y=True, alpha=0.1)
         self.plot.setYRange(*self.temp_range)
         self.plot.disableAutoRange()
         self.plot.setMouseEnabled(x=False, y=False)
         self.plot.plotItem.getViewBox().setDefaultPadding(0)
-        # Chừa 10px phía trên để số trên cùng của trục (vd "1.00") không bị cắt nửa
+        # Chừa 10 px phía trên để số trên cùng của trục không bị cắt
         self.plot.plotItem.layout.setContentsMargins(0, 10, 0, 0)
         self.plot.plotItem.layout.setHorizontalSpacing(0)
 
-        # Tắt antialiasing adjust và dùng NoIndex để scene nhanh hơn
+        # Tắt antialiasing và dùng NoIndex để vẽ nhanh hơn
         self.plot.setAntialiasing(False)
         self.plot.setOptimizationFlag(
             pg.QtWidgets.QGraphicsView.OptimizationFlag.DontAdjustForAntialiasing
@@ -433,7 +413,7 @@ class CustomChartWidget(QWidget):
         self._vb_pressure.setMouseEnabled(x=False, y=False)
         self.plot.scene().addItem(self._vb_pressure)
 
-        # Thay thế trục phải mặc định
+        # Thay trục phải mặc định
         old_axis = self.plot.getAxis("right")
         self.plot.plotItem.layout.removeItem(old_axis)
         old_axis.hide()
@@ -449,10 +429,10 @@ class CustomChartWidget(QWidget):
         axis_right.linkToView(self._vb_pressure)
         axis_right.setLabel(self.pressure_label, **self._axis_style)
 
-        # X của ViewBox áp suất bám theo ViewBox chính → chỉ cần setRange 1 lần
+        # Trục X của áp suất bám theo ViewBox chính
         main_vb = self.plot.getViewBox()
         self._vb_pressure.setXLink(main_vb)
-        # Geometry chỉ đổi khi resize, không cần sync mỗi lần range đổi
+        # Chỉ cần đồng bộ geometry khi resize
         main_vb.sigResized.connect(self._sync_views)
         self._sync_views()
 
@@ -473,8 +453,7 @@ class CustomChartWidget(QWidget):
     def _create_pressure_curves(self) -> None:
         self._pressure_curves: list[pg.PlotCurveItem] = []
         for i in range(self.num_pressure):
-            # Pen luôn nét LIỀN — đường SV được cắt thành nét đứt bằng mảng
-            # connect (xem _dashed_data)
+            # Pen luôn nét liền; nét đứt của SV do _dashed_data cắt
             pen   = pg.mkPen(color=PRESSURE_COLORS[i], width=2)
             curve = pg.PlotCurveItem(pen=pen, skipFiniteCheck=True)
             self._vb_pressure.addItem(curve)
@@ -487,7 +466,7 @@ class CustomChartWidget(QWidget):
         font = QFont(self._font_family, FONT_SIZE_SM, QFont.Weight.Bold)
         # Khoảng cách dọc tối thiểu giữa 2 nhãn cùng nhóm (px)
         self._label_h = QFontMetrics(font).height() + 2
-        # Giá trị Y (data) thật của từng nhãn trong frame hiện tại
+        # Giá trị Y thật của từng nhãn trong frame hiện tại
         self._temp_label_y:     list[float] = [0.0] * self.num_temp
         self._pressure_label_y: list[float] = [0.0] * self.num_pressure
 
@@ -514,9 +493,7 @@ class CustomChartWidget(QWidget):
         i: int,
         text: str,
     ) -> None:
-        # Chỉ setText khi chuỗi hiển thị thực sự đổi → không nhấp nháy,
-        # và không bao giờ bị "đứng" khi giá trị tăng/giảm chậm.
-        # Vị trí do _layout_end_labels() đặt.
+        # Chỉ setText khi chữ đổi để không nhấp nháy; vị trí do _layout_end_labels() đặt
         if text != last_text[i]:
             item.setText(text)
             last_text[i] = text
@@ -530,11 +507,9 @@ class CustomChartWidget(QWidget):
         vb: pg.ViewBox,
         x: float,
     ) -> None:
-        """
-        Đặt vị trí nhãn cuối đường của MỘT nhóm (nhiệt độ hoặc áp suất).
-        Nhãn cùng nhóm quá gần nhau thì dàn ra theo chiều dọc (theo thứ tự
-        giá trị, trùng giá trị thì theo thứ tự series). Nhãn nhiệt độ và
-        nhãn áp suất xếp độc lập → 2 nhóm có thể đè lên nhau.
+        """Đặt vị trí nhãn cuối đường của 1 nhóm (nhiệt độ hoặc áp suất).
+        Nhãn cùng nhóm quá gần thì dàn ra theo chiều dọc, theo thứ tự giá trị.
+        2 nhóm xếp độc lập nên có thể đè lên nhau.
         """
         entries = []   # [scene_y, index, item, scene_x]
         for k, (item, y) in enumerate(zip(labels, label_y)):
@@ -550,9 +525,9 @@ class CustomChartWidget(QWidget):
 
         entries.sort(key=lambda e: (e[0], e[1]))
         ys = [min(max(e[0], top), bottom) for e in entries]
-        for j in range(1, len(ys)):             # đẩy xuống nếu đè nhãn phía trên
+        for j in range(1, len(ys)):             # đè nhãn phía trên -> đẩy xuống
             ys[j] = max(ys[j], ys[j - 1] + h)
-        if ys[-1] > bottom:                     # tràn đáy → đẩy ngược lên
+        if ys[-1] > bottom:                     # tràn đáy -> đẩy ngược lên
             ys[-1] = bottom
             for j in range(len(ys) - 2, -1, -1):
                 ys[j] = min(ys[j], ys[j + 1] - h)
@@ -561,7 +536,7 @@ class CustomChartWidget(QWidget):
             e[2].setPos(vb.mapSceneToView(QPointF(e[3], sy)))
 
     def _render_frame(self) -> None:
-        """Vẽ lại chart từ buffer. Gọi trên GUI thread."""
+        """Vẽ lại chart từ buffer (gọi trên GUI thread)."""
         now   = time.time()
         x_min = now - self.max_seconds
         x_max = now + self.max_seconds * 0.2
@@ -569,14 +544,13 @@ class CustomChartWidget(QWidget):
         x_changed = self._last_x_min is None or abs(x_min - self._last_x_min) > _X_THRESH
         if x_changed:
             self._last_x_min = x_min
-        view_x_min = self._last_x_min   # mép trái thực tế đang hiển thị
+        view_x_min = self._last_x_min   # mép trái đang hiển thị
 
         t_all = self._t.get()
         n_all = len(t_all)
 
-        # Chỉ lấy phần data nằm trong cửa sổ hiển thị (+1 điểm bên trái để
-        # đường vẽ chạm mép trái). t tăng dần → searchsorted O(log n).
-        # PlotCurveItem không tự clip, nên đây là chỗ cắt bớt số điểm vẽ.
+        # Chỉ vẽ data trong cửa sổ hiển thị (+1 điểm bên trái để đường chạm mép);
+        # PlotCurveItem không tự cắt
         start = max(int(np.searchsorted(t_all, view_x_min)) - 1, 0) if n_all else 0
         t = t_all[start:]
         has_data = len(t) > 0
@@ -584,10 +558,8 @@ class CustomChartWidget(QWidget):
 
         base_abs = self._n_total - n_all      # index tuyệt đối của t_all[0]
 
-        # ── Nhiệt độ: cập nhật range TRƯỚC, rồi mới vẽ ────────────────────────
-        # (đường SV nét đứt cần tỉ lệ pixel đúng của frame này)
-        # Y-max tính trên TOÀN buffer (không chỉ phần đang hiện) để thang Y
-        # ổn định — đỉnh cũ giữ trục thêm một lúc thay vì co lại liên tục.
+        # ── Nhiệt độ: cập nhật trục Y TRƯỚC rồi mới vẽ (nét đứt cần đúng tỉ lệ pixel) ──
+        # Y-max tính trên toàn buffer để thang Y ổn định
         ty_alls = [buf.get() for buf in self._ty]
         t_max = max(float(ya.max()) for ya in ty_alls) if (has_data and ty_alls) else None
 
@@ -633,9 +605,7 @@ class CustomChartWidget(QWidget):
         if self.num_pressure == 0:
             return
 
-        # ── Áp suất (X đã được link với ViewBox chính) ────────────────────────
-        # Cập nhật Y-range TRƯỚC khi vẽ để tỉ lệ pixel dùng cắt nét đứt khớp
-        # với tỉ lệ thực tế của frame này.
+        # ── Áp suất: cũng cập nhật trục Y trước khi vẽ ──
         y_alls = [buf.get() for buf in self._py]
         if has_data:
             p_max = max(float(ya.max()) for ya in y_alls)
@@ -671,7 +641,7 @@ class CustomChartWidget(QWidget):
 
     @staticmethod
     def _px_scale(vb: pg.ViewBox) -> tuple[float, float]:
-        """Tỉ lệ data → pixel (sx, sy) của ViewBox."""
+        """Tỉ lệ data -> pixel (sx, sy) của ViewBox."""
         (vx0, vx1), (vy0, vy1) = vb.viewRange()
         sx = vb.width()  / (vx1 - vx0) if vx1 > vx0 else 0.0
         sy = vb.height() / (vy1 - vy0) if vy1 > vy0 else 0.0
@@ -689,14 +659,11 @@ class CustomChartWidget(QWidget):
         sx: float,
         sy: float,
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-        """
-        Tự cắt đường thành nét đứt, neo pha theo độ dài cung TUYỆT ĐỐI.
+        """Cắt đường thành nét đứt, giữ pha theo độ dài cung tuyệt đối.
 
-        Qt DashLine bắt đầu mẫu từ điểm đầu tiên của đường → mỗi lần cắt bớt
-        điểm đầu (đã trôi khỏi màn hình), toàn bộ nét đứt bị trượt. Ở đây
-        pha tại điểm đầu (phases[i]) được cộng thêm đúng độ dài pixel của đoạn
-        vừa bị cắt, rồi chèn điểm ngắt tại mỗi biên nét/trống và vẽ bằng pen
-        nét liền + mảng connect → các nét đứt đứng yên trên đường.
+        Qt.DashLine tính nét từ điểm đầu nên mỗi lần cắt bớt điểm đầu, nét đứt bị trượt.
+        Ở đây pha (phases[i]) được cộng thêm độ dài đoạn vừa cắt, rồi chèn điểm ngắt và vẽ
+        bằng pen nét liền + mảng connect -> nét đứt đứng yên trên đường.
         """
         start_abs = base_abs + start
         prev_abs  = anchors[i]
@@ -715,13 +682,13 @@ class CustomChartWidget(QWidget):
         if n < 2:
             return x, y, np.zeros(n, dtype=bool)
 
-        seg = np.hypot(np.diff(x) * sx, np.diff(y) * sy)          # độ dài pixel từng đoạn
+        seg = np.hypot(np.diff(x) * sx, np.diff(y) * sy)          # độ dài (px) từng đoạn
         s   = np.empty(n)
         s[0] = phases[i]
         np.cumsum(seg, out=s[1:])
         s[1:] += s[0]
 
-        # Biên nét/trống: k*P (bắt đầu nét) và k*P+ON (bắt đầu trống)
+        # Biên: k*P = bắt đầu nét, k*P+ON = bắt đầu trống
         k  = np.arange(np.floor(s[0] / _DASH_PERIOD), np.floor(s[-1] / _DASH_PERIOD) + 1)
         b  = np.concatenate((k * _DASH_PERIOD, k * _DASH_PERIOD + _DASH_ON))
         b  = b[(b > s[0]) & (b < s[-1])]
@@ -745,16 +712,10 @@ class CustomChartWidget(QWidget):
         temp_values: List[float],
         pressure_values: List[float] | None = None,
     ) -> None:
-        """
-        Ghi 1 mẫu (cùng timestamp) cho tất cả series vào buffer.
+        """Ghi 1 mẫu (cùng timestamp) cho mọi series. KHÔNG thread-safe, chỉ gọi trên GUI thread.
 
-        KHÔNG thread-safe — phải gọi trên GUI thread (hiện được gọi từ
-        chart_timer trong source_edited.py).
-
-        Parameters
-        ----------
-        temp_values      : list có đúng num_temp phần tử
-        pressure_values  : list có đúng num_pressure phần tử (None → [])
+        temp_values      : đúng num_temp phần tử
+        pressure_values  : đúng num_pressure phần tử (None -> [])
         """
         if pressure_values is None:
             pressure_values = []
@@ -784,13 +745,13 @@ class CustomChartWidget(QWidget):
             self._legend_pressure[index].setText(name)
 
     def set_temp_range(self, y_min: float, y_max: float) -> None:
-        """Đặt Y-range trục nhiệt độ và reset cache."""
+        """Đặt Y-range trục nhiệt độ và xoá cache."""
         self.temp_range      = (y_min, y_max)
         self._last_temp_ymax = None
         self.plot.setYRange(y_min, y_max)
 
     def set_pressure_range(self, y_min: float, y_max: float) -> None:
-        """Đặt Y-range trục áp suất và reset cache."""
+        """Đặt Y-range trục áp suất và xoá cache."""
         self.pressure_range  = (y_min, y_max)
         self._last_pres_ymax = None
         if self.num_pressure > 0:
@@ -805,7 +766,7 @@ class CustomChartWidget(QWidget):
             self._last_temp_text = [None] * self.num_temp   # ép vẽ lại nhãn
 
     def clear(self) -> None:
-        """Xoá toàn bộ data và reset cache."""
+        """Xoá toàn bộ data và cache."""
         self._t.reset()
         for buf in self._ty:
             buf.reset()

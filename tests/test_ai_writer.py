@@ -1,4 +1,4 @@
-"""Test bộ ghi AI ml_ — 1 file, 1 Hz, đủ cột _ai_expected_keys (strike_machine/data/ai_writer.py) — không cần Qt / PLC / đồng hồ."""
+"""Test bộ ghi dữ liệu AI (strike_machine/data/ai_writer.py); không cần Qt / PLC / đồng hồ."""
 import ast
 import csv
 import logging
@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def old_expected_keys() -> list:
-    """_ai_expected_keys cũ, đọc thẳng từ main_window.py (không cần dựng cửa sổ Qt)."""
+    """Đọc _ai_expected_keys thẳng từ main_window.py (không cần dựng cửa sổ Qt)."""
     tree = ast.parse((ROOT / "strike_machine/ui/main_window.py").read_text(encoding="utf-8"))
     for node in ast.walk(tree):
         if isinstance(node, ast.Assign) and any(
@@ -65,7 +65,7 @@ def settings_input(**over):
 
 # ── cột ──
 def test_header_is_full_expected_keys():
-    assert AiWriter(Path("."), OLD).ai_cols == OLD               # đủ cột, đúng thứ tự như ai_ ban đầu
+    assert AiWriter(Path("."), OLD).ai_cols == OLD               # đủ cột, đúng thứ tự
     for k in ("P1_Current_PressureHose", "P1_Current_Air_FillingTime", "P1_TemperatureSetting",
               "T0_TempOffset", "Out_Valve1_IN", "P1_Start_Pressure"):
         assert k in OLD                                           # áp suất / cài đặt nằm chung 1 file
@@ -124,7 +124,7 @@ def test_ai_row_time_rounding_and_connections(tmp_path):
     assert r["Serial Connection HEATER_T0"] == "1" and r["Serial Connection AIR_HEATER"] == "0"
     assert r["V_A_HEATER_T0"] == "230" and r["Hz_HEATER_T0"] == ""
     assert not any(c.startswith("kWh") for c in rows[0])   # không còn cột kWh
-    assert r["V_A_AIR_HEATER"] == ""                     # đồng hồ mất -> rỗng, không lặp giá trị cũ
+    assert r["V_A_AIR_HEATER"] == ""                     # đồng hồ mất kết nối -> rỗng
 
 
 def test_plc_stale_blank(tmp_path):
@@ -153,7 +153,7 @@ def test_midnight_rotation(tmp_path):
     w.tick(late, True, {})
     w.on_region("ACTUAL", {"P1_Current_PressureHose": 2.0}, early)
     w.tick(early, True, {})
-    w.flush()                                             # flush sau nửa đêm: dòng vẫn vào đúng ngày của nó
+    w.flush()                                             # flush sau nửa đêm, dòng vẫn vào đúng ngày
     a = read(day_file(tmp_path, "ml_", "20261214"))
     b = read(day_file(tmp_path, "ml_", "20261215"))
     assert len(a) == len(b) == 2

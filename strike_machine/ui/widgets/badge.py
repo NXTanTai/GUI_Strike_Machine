@@ -1,16 +1,14 @@
-"""NotificationBadge (chuyển nguyên văn từ source_edited.py)."""
+"""NotificationBadge."""
 from PySide6.QtCore import Qt, QEvent
 from PySide6.QtWidgets import QLabel, QAbstractButton
 
 
 class NotificationBadge(QLabel):
-    """
-    Badge đỏ hiển thị số lượng (kiểu chuông thông báo) ở góc trên bên phải icon của button.
-    """
+    """Badge đỏ hiển thị số lượng ở góc trên bên phải icon của nút."""
     def __init__(self, button: QAbstractButton, icon_left: int = 20):
         super().__init__(button)
         self._button    = button
-        self._icon_left = icon_left  # padding-left của button (vị trí x của icon)
+        self._icon_left = icon_left  # padding-left của nút (vị trí x của icon)
         self.setAlignment(Qt.AlignCenter)  # type: ignore
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         self.setStyleSheet(

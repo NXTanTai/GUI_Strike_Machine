@@ -1,7 +1,4 @@
-"""Giao tiếp PLC (snap7): thread đọc/ghi, region, mapping dữ liệu.
-
-Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_window.py.
-"""
+"""Giao tiếp PLC (snap7): thread đọc/ghi, vùng nhớ, mapping dữ liệu."""
 from typing import TYPE_CHECKING
 
 import time
@@ -91,7 +88,7 @@ class PlcCommMixin:
             ltmessage.error(self, title, content, self._current_lang) # type: ignore
 
     def _performance_communication(self: "StrikeMachine", elapsed_time: float):
-        """Cập nhật thời gian đọc PLC lên UI"""
+        """Hiện thời gian đọc PLC lên UI."""
         current_time = time.time()
         
         if not hasattr(self, '_last_ui_update_time'):
@@ -153,8 +150,8 @@ class PlcCommMixin:
 
     def _on_region_ready(self: "StrikeMachine", region: str, data: dict, read_ts: float):
         if region in ("INPUT", "ACTUAL", "ACTUAL_2"):
-            self._update_i_o_group_3(data)   # mỗi tag theo tốc độ đọc của vùng chứa nó
-        # Bộ ghi AI: lưu giá trị mới nhất của vùng cho dòng ml_ 1 s kế tiếp
+            self._update_i_o_group_3(data)   # theo tốc độ đọc của từng vùng
+        # Lưu giá trị mới nhất cho dòng dữ liệu AI kế tiếp
         self._ai_log("on_region", region, data, self._ai_wall_ts(read_ts), bool(self.plc_read_connection))
         if region == "INPUT":
             self._data_input(data, read_ts)
@@ -181,7 +178,6 @@ class PlcCommMixin:
 
     def _data_get(self: "StrikeMachine", data: dict):
         with self._data_lock:
-            # print("Get: ", len(data))
             self.all_data.update(data)
 
     _GROUP_UPDATE_S = 0.1
@@ -191,10 +187,10 @@ class PlcCommMixin:
             self.actual_data.update(data)
             snapshot = dict(self.actual_data)
 
-        self._recipe_tick(snapshot)   # đổi step theo cycle (không throttle để ghi sớm nhất)
+        self._recipe_tick(snapshot)   # đổi step theo cycle, gọi mỗi lần đọc để ghi sớm nhất
         self._data_pressure(snapshot)
 
-        # Tag alarm có thể nằm ở ACTUAL hoặc ERROR tuỳ file DB -> chỉ đánh giá lại khi giá trị ở ACTUAL đổi
+        # Tag alarm có thể nằm ở ACTUAL -> chỉ xét lại khi giá trị đổi
         alarm_key = (snapshot.get('Bit_Alarm'), snapshot.get('Alarm_Info'))
         if alarm_key != self._last_actual_alarm:
             self._last_actual_alarm = alarm_key
@@ -210,7 +206,7 @@ class PlcCommMixin:
             self._heat_data_filter(snapshot)
             self._valve_data_filter(snapshot)
             self._oil_data_filter(snapshot)
-            self._tube_data_filter(snapshot)   # Px_Current_TempHeater (nay nằm trong vùng ACTUAL)
+            self._tube_data_filter(snapshot)   # Px_Current_TempHeater (vùng ACTUAL)
             self._cycle_btn_filter()
 
     def _data_input(self: "StrikeMachine", data: dict, read_ts: float):
@@ -242,7 +238,7 @@ class PlcCommMixin:
             return dict(self.error_data)
 
     def _mapping_serial_data(self: "StrikeMachine"):
-        # Dict phẳng gộp từ các đồng hồ (key đã có hậu tố, VD "I_A_HEATER_T0")
+        # Gộp dữ liệu các đồng hồ thành 1 dict (key có hậu tố, VD "I_A_HEATER_T0")
         with self._data_lock:
             return self._flat_serial_data()
 
@@ -295,9 +291,7 @@ class PlcCommMixin:
         return True
 
     def _on_plc_write_error(self: "StrikeMachine", message: str):
-        # self.logger.warning("PLC Write error: %s", message)
         self._raise_alarm("PLC Write", ALARM_ERROR, message)
 
     def _on_plc_write_disconnected(self: "StrikeMachine"):
-        # self.logger.warning("PLC Write disconnected")
         self._raise_alarm("PLC Write", ALARM_ERROR, "PLC disconnected")

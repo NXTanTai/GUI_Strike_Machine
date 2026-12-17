@@ -48,35 +48,19 @@ _NEGATIVE_KEYS = {"No", "Cancel", "Close"}
 
 
 class LightThemeMessageBox(QDialog):
-    """
-    Custom message box with modern design and EN / CN language support.
+    """Hộp thoại thông báo, nhãn nút tự đổi theo ngôn ngữ `lang` (mặc định "en").
 
-    Pass ``lang="en"`` (default) or ``lang="cn"`` to any call to switch the
-    button labels automatically.
-
-    Usage:
-        # Information
+    Ví dụ:
         LightThemeMessageBox.information(self, "Title", "Message", lang=self.lang)
+        # tương tự: warning / error / success
 
-        # Question (returns True/False)
         if LightThemeMessageBox.question(self, "Title", "Question?", lang=self.lang):
-            ...
+            ...    # tương tự: confirm
 
-        # Warning / Error / Success
-        LightThemeMessageBox.warning(self, "Title", "Warning", lang=self.lang)
-        LightThemeMessageBox.error(self, "Title", "Error",   lang=self.lang)
-        LightThemeMessageBox.success(self, "Title", "Done!",  lang=self.lang)
-
-        # Confirm (Yes / No)
-        if LightThemeMessageBox.confirm(self, "Title", "Sure?", lang=self.lang):
-            ...
-
-        # Custom buttons  ← buttons must be canonical English keys
+        # Nút tuỳ chọn: tên nút phải là key tiếng Anh
         reply = LightThemeMessageBox.custom(
             self, "Title", "Question?",
-            msg_type="success",
-            buttons=["Yes", "No"],
-            lang=self.lang,
+            msg_type="success", buttons=["Yes", "No"], lang=self.lang,
         )
     """
 
@@ -124,10 +108,9 @@ class LightThemeMessageBox(QDialog):
         self.setup_ui(title, message, buttons)
         self.fade_in_animation()
 
-    # ── Kéo để di chuyển (dialog không viền nên không có thanh tiêu đề) ──────
-    # Nhấn giữ chuột trái vào bất kỳ chỗ nào không phải nút (header, nội dung…)
-    # rồi kéo. Ưu tiên startSystemMove() (Windows tự kéo, mượt, hỗ trợ snap);
-    # nếu không được thì tự dời cửa sổ theo chuột.
+    # ── Kéo để di chuyển (dialog không có thanh tiêu đề) ──
+    # Giữ chuột trái ở chỗ không phải nút rồi kéo. Ưu tiên startSystemMove() của Windows,
+    # không được thì tự dời cửa sổ theo chuột.
     def mousePressEvent(self, event):
         if event.button() == Qt.MouseButton.LeftButton:
             handle = self.windowHandle()
@@ -153,7 +136,7 @@ class LightThemeMessageBox(QDialog):
         super().mouseReleaseEvent(event)
 
     def _get_text(self, key: str) -> str:
-        """Return the translated label for *key* in the current language."""
+        """Nhãn của nút `key` theo ngôn ngữ hiện tại."""
         return TRANSLATIONS.get(self._lang, TRANSLATIONS["en"]).get(key, key)
 
     def setup_ui(self, title: str, message: str, buttons: list[str]):
@@ -250,7 +233,7 @@ class LightThemeMessageBox(QDialog):
 
         content_layout.addWidget(message_label)
 
-        # ── Buttons ─────────────────────────────────────────────────────
+        # ── Các nút ──
         button_frame = QFrame()
         button_frame.setStyleSheet("""
             QFrame {
@@ -275,12 +258,7 @@ class LightThemeMessageBox(QDialog):
         main_layout.addWidget(button_frame)
 
     def create_button(self, key: str) -> QPushButton:
-        """
-        Create a styled button.
-
-        *key* is the canonical English identifier (e.g. ``"OK"``, ``"Yes"``).
-        The visible label is translated according to ``self._lang``.
-        """
+        """Tạo nút có style. `key` là tên tiếng Anh (VD "OK", "Yes"), nhãn hiển thị dịch theo self._lang."""
         font_btn = QFont(self._font_family, FONT_SIZE_SM)
         font_btn.setWeight(QFont.Weight.Bold)
 

@@ -1,19 +1,15 @@
-"""Bộ ghi dữ liệu huấn luyện AI — 1 file/ngày như ai_ ban đầu: đủ mọi cột của _ai_expected_keys, 1 dòng/giây.
+"""Ghi dữ liệu huấn luyện AI: 1 file/ngày, 1 dòng/giây (không dùng Qt).
 
 AI_Training_Data/
-    data_ml_YYYY_MM_DD/
-        ml_YYYYMMDD.csv          1 s/dòng, cột = _ai_expected_keys (cùng tên, cùng thứ tự)
-    maintenance.csv              người dùng tự điền; app chỉ tạo header + tự thêm dòng khi ghi CT thành công
+    data_ml_YYYY_MM_DD/ml_YYYYMMDD.csv    cột = _ai_expected_keys (đúng tên, đúng thứ tự)
+    maintenance.csv                       người dùng tự điền; app tạo header và thêm dòng khi ghi CT
 
-Quy tắc ghi:
-- "Time." = ngày giờ có mili-giây: 2026-12-14 15:55:24.326. Mỗi dòng vào thư mục ngày của chính "Time." của nó.
-- Làm tròn theo tên cột (nhiệt 2, áp 3, điện áp 2, dòng 3, kW/kVA 3, PF 3, Hz 2); bit 0/1;
-  bộ đếm và thời gian ms ghi số nguyên. None -> ô rỗng.
-- Mất kết nối -> ô RỖNG (không 0, không lặp giá trị cũ): cột PLC quá hạn theo vùng của nó
-  (ngưỡng = max(PLC_STALE_MS, 2 x chu kỳ đọc vùng)); cột đồng hồ khi serial_connection[name] = False.
-- Header đổi trong ngày -> file _v2, _v3, ... Ghi đệm, flush() mới ghi đĩa; lỗi ghi chỉ log.
-
-Python thuần (không import Qt) để test được. Mixin chỉ gọi: on_region / on_serial / tick / flush / close / ct_written.
+Quy tắc:
+- "Time." có mili-giây (2026-12-14 15:55:24.326); dòng được ghi vào thư mục ngày theo "Time." của nó.
+- Làm tròn theo tên cột (xem decimals_for); bit, bộ đếm, thời gian ms ghi số nguyên.
+- Mất kết nối -> ô RỖNG, không ghi 0 hay lặp giá trị cũ. PLC: quá max(PLC_STALE_MS, 2 x chu kỳ đọc vùng);
+  đồng hồ điện: serial_connection[name] = False.
+- Header đổi trong ngày -> file _v2, _v3, ... Lỗi ghi chỉ log.
 """
 import csv
 import io
@@ -25,8 +21,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
-PLC_STALE_MS = 1000             # ngưỡng tối thiểu: dữ liệu vùng PLC quá chừng này chưa cập nhật -> ô rỗng
-MAX_BUFFER_ROWS = 200_000       # ghi đĩa lỗi kéo dài -> giữ tối đa chừng này dòng/file trong RAM
+PLC_STALE_MS = 1000             # ms; dữ liệu PLC cũ hơn mức này -> ô rỗng
+MAX_BUFFER_ROWS = 200_000       # số dòng tối đa giữ trong RAM khi ghi đĩa lỗi
 
 DAY_DIR_PREFIX = "data_ml_"
 DAY_DIR_FORMAT = "%Y_%m_%d"
@@ -38,22 +34,22 @@ METER_DEVICE = {"HEATER_T0": "HYFW_T0", "AIR_HEATER": "HYFW_AIR"}
 MAINTENANCE_COLUMNS = ("date", "device", "action", "old_part", "new_part", "note", "by")
 
 
-# ── Định dạng giá trị ────────────────────────────────────────────────────────
-_INT_RE = re.compile(r"Times?$")       # thời gian ms / bộ đếm: Air_FillingTime, Oil_End_Time, Number_Test_Times, CountTimes
+# ── Định dạng giá trị ──
+_INT_RE = re.compile(r"Times?$")       # thời gian ms / bộ đếm, VD Air_FillingTime, CountTimes
 
 
 def decimals_for(name: str) -> int:
-    if "Temp" in name:                 # nhiệt độ, offset / giới hạn nhiệt
+    if "Temp" in name:                 # nhiệt độ
         return 2
-    if "Pressure" in name:             # áp suất, offset / cài đặt áp
+    if "Pressure" in name:             # áp suất
         return 3
     if name.startswith(("V_", "Hz_")):
         return 2
-    return 3                           # I_*, I_imbalance, P_*, S_*, PF_*, còn lại
+    return 3                           # I, P, S, PF và các cột còn lại
 
 
 def fmt_value(name: str, value) -> str:
-    """Giá trị -> ô CSV. None / NaN -> "" (KHÔNG ghi 0)."""
+    """Giá trị -> ô CSV; None / NaN -> rỗng (KHÔNG ghi 0)."""
     if value is None:
         return ""
     if isinstance(value, bool):
@@ -73,7 +69,7 @@ def fmt_value(name: str, value) -> str:
 
 
 def time_str(ts: float) -> str:
-    """2026-12-14 15:55:24.326 (giờ máy)"""
+    """epoch -> "2026-12-14 15:55:24.326" (giờ máy)."""
     return datetime.fromtimestamp(ts).isoformat(sep=" ", timespec="milliseconds")
 
 
@@ -87,7 +83,7 @@ def day_dir_name(day: str) -> str:
 
 
 def perf_to_wall(read_ts: float, offset: float) -> float:
-    """read_ts (time.perf_counter) -> epoch giây giờ máy; offset = time.time() - time.perf_counter() lúc khởi động."""
+    """read_ts (perf_counter) -> epoch; offset = time.time() - time.perf_counter() lúc khởi động."""
     return read_ts + offset
 
 
@@ -97,9 +93,9 @@ def csv_line(cells) -> str:
     return sio.getvalue()
 
 
-# ── File CSV theo ngày (trong thư mục data_ml_YYYY_MM_DD) ────────────────────
+# ── File CSV theo ngày (trong thư mục data_ml_YYYY_MM_DD) ──
 class DailyCsv:
-    """Buffer dòng trong RAM, flush() mới ghi. Thư mục / file theo ngày của "Time." từng dòng."""
+    """Giữ dòng trong RAM, flush() mới ghi. Chọn file theo ngày "Time." của từng dòng."""
 
     def __init__(self, root: Path, prefix: str, header, logger: Optional[logging.Logger] = None):
         self.root = Path(root)
@@ -135,14 +131,14 @@ class DailyCsv:
             self._overflow_logged = False
         except Exception as e:
             now = time.monotonic()
-            if self.log and now - self._err_last >= 60:     # lỗi đĩa kéo dài: log tối đa 1 lần/phút
+            if self.log and now - self._err_last >= 60:     # log tối đa 1 lần/phút
                 self._err_last = now
                 self.log.error("[AI log] Ghi %s lỗi: %s", self.prefix, e)
         finally:
             self._buf = buf[i:]
 
     def path_for(self, day: str) -> Path:
-        """File của ngày; file đã có mà header khác -> _v2, _v3, ... (giữ cơ chế cũ của ai_)."""
+        """File của ngày; header khác file đã có -> dùng _v2, _v3, ..."""
         if day in self._paths:
             return self._paths[day]
         folder = self.root / day_dir_name(day)
@@ -156,7 +152,7 @@ class DailyCsv:
                 if f.readline() == self._header_line:
                     break
             n += 1
-        if len(self._paths) > 4:            # chỉ cần nhớ vài ngày gần nhất
+        if len(self._paths) > 4:            # chỉ nhớ vài ngày gần nhất
             self._paths.clear()
         self._paths[day] = path
         return path
@@ -171,7 +167,7 @@ class DailyCsv:
             f.write(text)
 
 
-# ── maintenance.csv ──────────────────────────────────────────────────────────
+# ── maintenance.csv ──
 def ensure_maintenance_csv(root: Path, logger: Optional[logging.Logger] = None) -> Path:
     path = Path(root) / "maintenance.csv"
     try:
@@ -185,7 +181,7 @@ def ensure_maintenance_csv(root: Path, logger: Optional[logging.Logger] = None) 
 
 
 def ct_written_row(ts: float, name: str, old_a, new_a, addr, fw) -> list:
-    """Dòng maintenance.csv khi app tự ghi CT thành công."""
+    """Dòng maintenance.csv khi app ghi CT thành công."""
     return [
         datetime.fromtimestamp(ts).strftime("%Y-%m-%d %H:%M:%S"),
         METER_DEVICE.get(name, f"HYFW_{name}"),
@@ -198,7 +194,7 @@ def ct_written_row(ts: float, name: str, old_a, new_a, addr, fw) -> list:
 
 
 def append_maintenance(root: Path, row: list, logger: Optional[logging.Logger] = None) -> bool:
-    """Ghi NỐI THÊM 1 dòng (không sửa dòng cũ); chưa có file -> tạo header trước."""
+    """Thêm 1 dòng vào cuối file; chưa có file thì tạo header trước."""
     path = ensure_maintenance_csv(root, logger)
     try:
         with open(path, "a", encoding="utf-8", newline="") as f:
@@ -210,12 +206,11 @@ def append_maintenance(root: Path, row: list, logger: Optional[logging.Logger] =
         return False
 
 
-# ── Bộ ghi chính ─────────────────────────────────────────────────────────────
+# ── Bộ ghi chính ──
 class AiWriter:
-    """
-    expected_keys: _ai_expected_keys (nguồn tên + thứ tự cột).
-    region_period_ms: vùng PLC -> chu kỳ đọc (ms) để tính ngưỡng quá hạn.
-    clock: đồng hồ đơn điệu (giây) để đo độ cũ dữ liệu PLC — test thay bằng đồng hồ giả.
+    """expected_keys: tên + thứ tự cột (_ai_expected_keys).
+    region_period_ms: vùng PLC -> chu kỳ đọc (ms), để tính ngưỡng quá hạn.
+    clock: đồng hồ đơn điệu (giây); test thay bằng đồng hồ giả.
     """
 
     def __init__(self, root, expected_keys, region_period_ms: Optional[dict] = None,
@@ -230,12 +225,12 @@ class AiWriter:
 
         self._period_ms = dict(region_period_ms or {})
         self._plc = {}              # tag -> giá trị mới nhất
-        self._tag_region = {}       # tag -> vùng PLC chứa nó (ghi nhận lúc nhận dữ liệu)
+        self._tag_region = {}       # tag -> vùng PLC chứa nó
         self._region_rx = {}        # vùng -> clock() lần nhận gần nhất
         self._meter = {}            # tên đồng hồ -> dict key có hậu tố
         self._ai_no = 0
 
-        # Cột đồng hồ -> tên đồng hồ (để để rỗng khi mất kết nối)
+        # Cột đồng hồ -> tên đồng hồ (để trống cột khi mất kết nối)
         self._meter_of = {}
         for c in self.ai_cols:
             if c.startswith("Serial Connection"):
@@ -252,7 +247,7 @@ class AiWriter:
             self.log.warning("[AI Training] Key bit not found in schema: %s", unknown)
 
     def _stale(self, region: Optional[str]) -> bool:
-        """Vùng PLC chưa nhận / quá max(PLC_STALE_MS, 2 x chu kỳ đọc) chưa cập nhật."""
+        """True nếu vùng PLC chưa nhận dữ liệu hoặc đã quá hạn."""
         if region is None:
             return True
         last = self._region_rx.get(region)
@@ -266,7 +261,7 @@ class AiWriter:
 
     # ── dữ liệu vào ──
     def on_region(self, region: str, data: dict, ts: float = 0.0, plc_conn: bool = True) -> None:
-        """1 vùng PLC vừa đọc xong: lưu giá trị mới nhất cho dòng 1 s kế tiếp."""
+        """Lưu giá trị mới nhất của 1 vùng PLC cho dòng kế tiếp."""
         self._warn_unknown(data.keys())
         self._plc.update(data)
         for k in data:
@@ -299,7 +294,7 @@ class AiWriter:
 
     # ── maintenance + ghi đĩa ──
     def ct_written(self, ts: float, name: str, old_a, new_a, addr, fw) -> bool:
-        """App tự ghi CT thành công -> nối thêm 1 dòng maintenance.csv."""
+        """App ghi CT thành công -> thêm 1 dòng maintenance.csv."""
         return append_maintenance(self.root, ct_written_row(ts, name, old_a, new_a, addr, fw), self.log)
 
     def flush(self) -> None:

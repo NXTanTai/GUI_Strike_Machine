@@ -1,7 +1,4 @@
-"""Giao tiếp RS485 (HYFW): thread, tốc độ, trạng thái cổng.
-
-Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_window.py.
-"""
+"""Giao tiếp RS485 (HYFW): thread, tốc độ, trạng thái cổng."""
 from typing import TYPE_CHECKING
 
 import time
@@ -18,22 +15,19 @@ if TYPE_CHECKING:
     from strike_machine.ui.main_window import StrikeMachine
 
 
-# Excel thiếu dòng CT_/COM_ -> 1 đồng hồ, tự dò cổng CH340, không kiểm tra CT (như cách cũ)
+# Excel thiếu dòng CT_/COM_ -> 1 đồng hồ, tự dò cổng CH340, không kiểm tra CT
 _SERIAL_METERS_FALLBACK = {"HEATER_T0": {"ct": None, "port": None}}
 
-# Địa chỉ Modbus (device_id) + đời firmware: xem METER_PROFILES (hyfw_reader.py), ID_<TÊN>: trong Excel ghi đè id
-# Kiểm tra danh sách cổng COM mỗi 5 s (cổng mới xuất hiện -> dò lại)
+# Chu kỳ kiểm tra danh sách cổng COM (cổng mới xuất hiện -> dò lại)
 PORT_WATCH_MS = 5000
-# Còn đồng hồ chưa nhận diện được -> dò lại định kỳ (VD đồng hồ cắm USB nhưng chưa cấp nguồn)
+# Còn đồng hồ chưa nhận diện -> dò lại định kỳ (VD đã cắm USB nhưng chưa cấp nguồn)
 IDLE_REIDENTIFY_S = 60.0
 
 
 class _SerialRelay(QObject):
-    """
-    Nhận signal của 1 worker (thread riêng) rồi gọi handler của cửa sổ kèm tên đồng hồ.
-    Relay sống ở main thread nên slot @Slot được Qt queue về main thread.
-    (Nối thẳng lambda n=name vào signal thì lambda chạy luôn trong worker thread -> sửa UI sai thread,
-    đã kiểm tra trên PySide6 6.11.)
+    """Nhận signal của 1 worker rồi gọi handler của cửa sổ kèm tên đồng hồ.
+    Relay sống ở main thread nên slot chạy đúng thread UI; nối thẳng lambda vào signal
+    thì lambda chạy trong worker thread -> sửa UI sai thread (đã kiểm tra trên PySide6 6.11).
     """
     def __init__(self, win: "StrikeMachine", name: str):
         super().__init__(win)
@@ -77,19 +71,19 @@ class SerialCommMixin:
 
         self._serial_meters_cfg = meters
         self._serial_profiles = build_profiles(meters)      # tên -> {fw_gen, id, ct, port}
-        self._serial_cfg_notes = {}        # tên -> ghi chú từ lần dò / ghi CT (alarm "Config <TÊN>")
-        self._serial_cfg_worker = {}       # tên -> cảnh báo cấu hình từ worker (_check_config / hệ số P)
-        self._serial_lost_since = {}       # tên -> monotonic lúc bắt đầu mất kết nối
-        self._serial_suspect = set()       # worker bị lớp kiểm tra số đo nghi đọc nhầm đồng hồ
+        self._serial_cfg_notes = {}        # tên -> ghi chú lần dò / ghi CT (alarm "Config <TÊN>")
+        self._serial_cfg_worker = {}       # tên -> cảnh báo cấu hình từ worker
+        self._serial_lost_since = {}       # tên -> monotonic lúc mất kết nối
+        self._serial_suspect = set()       # đồng hồ nghi bị đọc nhầm
         self._serial_ct_failed = {}        # tên -> cổng đã ghi CT thất bại (không ghi lần 2)
         self._serial_retired = []          # (worker, thread, relay) đã dừng, chờ dọn
         self._identify_thread = None
         self._identifier = None
-        self._identify_old = []            # (thread, identifier) đã xong, giữ tham chiếu tới khi thread dừng hẳn
+        self._identify_old = []            # (thread, identifier) đã xong, giữ tới khi thread dừng hẳn
         self._identify_pending = None      # lý do dò lại được yêu cầu trong lúc đang dò
         self._serial_last_identify = 0.0
 
-        # hyfw_ct_autofix = dryrun | true | false (settings.ini), mặc định dryrun
+        # settings.ini: hyfw_ct_autofix = dryrun | true | false, mặc định dryrun
         mode = str(self.app_settings.value("hyfw_ct_autofix", "") or "").strip().lower()
         if mode not in CT_AUTOFIX_MODES:
             if mode and self.logger:
@@ -107,7 +101,7 @@ class SerialCommMixin:
             self.serial_connection[name] = False
             self.serial_ports[name] = "None"
 
-        # Dò toàn bộ cổng 1 lần (thread riêng) rồi mới khởi động worker theo kết quả nhận diện
+        # Dò toàn bộ cổng 1 lần rồi mới khởi động worker
         self._serial_known_ports = self._list_com_ports()
         self._serial_watch_timer = QTimer(self)
         self._serial_watch_timer.setInterval(PORT_WATCH_MS)
@@ -117,19 +111,19 @@ class SerialCommMixin:
         self._serial_identify("khởi động")
 
     def _start_serial_worker(self: "StrikeMachine", name: str, port: str, fw_gen: int, device_id: int):
-        """1 QThread + 1 HYFWSerialRead cho đồng hồ đã nhận diện: cổng cố định, bảng thanh ghi theo fw_gen."""
+        """Tạo thread + worker cho đồng hồ đã nhận diện: cổng cố định, bảng thanh ghi theo fw_gen."""
         cfg = self._serial_meters_cfg.get(name) or {}
         thread = QThread()
         worker = HYFWSerialRead(
             name_module=name,
-            port=port,                       # cổng cố định theo kết quả nhận diện
+            port=port,                       # cổng đã nhận diện
             port_keyword="CH340",
             device_id=device_id,
             poll_ms=200,
             retry_ms=3000,
             scan_ms=1000,
             connect_timeout=5.0,
-            timeout=0.5,                     # mỗi lượt gửi; worker tự thử lại tối đa 2 lượt
+            timeout=0.5,                     # s, mỗi lượt gửi (worker tự thử lại)
             retries=0,
             ct_rated=cfg.get("ct"),
             fw_gen=fw_gen,
@@ -143,7 +137,7 @@ class SerialCommMixin:
         worker.finished.connect(thread.quit)
 
         worker.error.connect(relay.error)
-        worker.config_warning.connect(relay.config)     # alarm riêng "Config <TÊN>"
+        worker.config_warning.connect(relay.config)     # alarm "Config <TÊN>"
         worker.reidentify.connect(relay.reidentify)     # số đo bất thường -> dò lại
         worker.disconnected.connect(relay.disconnected)
         worker.connected.connect(relay.connected)
@@ -156,7 +150,7 @@ class SerialCommMixin:
         thread.start()
 
     def _stop_serial_worker(self: "StrikeMachine", name: str):
-        """Dừng worker (không chờ — cổng được nhả trong thread của worker). Trả về QThread để chờ."""
+        """Dừng worker, không chờ (cổng được nhả trong thread của worker). Trả về QThread để chờ."""
         worker = self.serial_workers.pop(name, None)
         thread = self.serial_threads.pop(name, None)
         relay = self.serial_relays.pop(name, None)
@@ -178,9 +172,8 @@ class SerialCommMixin:
             return set()
 
     def _serial_identify(self: "StrikeMachine", reason: str):
-        """
-        Dò + nhận diện ở QThread riêng. Chỉ dừng worker liên quan (mất kết nối / nghi đọc nhầm);
-        worker đang khỏe giữ nguyên, cổng của nó không bị dò.
+        """Dò + nhận diện ở QThread riêng.
+        Chỉ dừng worker mất kết nối / nghi đọc nhầm; worker đang tốt giữ nguyên, không dò cổng của nó.
         """
         if self._identify_thread is not None:
             self._identify_pending = reason
@@ -204,8 +197,8 @@ class SerialCommMixin:
         thread.started.connect(ident.run)
         ident.done.connect(self._on_serial_identified)
         ident.done.connect(thread.quit)
-        # KHÔNG deleteLater: Python giữ tham chiếu (self._identify_old) tới khi thread dừng hẳn rồi mới bỏ.
-        # Bỏ tham chiếu QThread lúc nó còn chạy -> Qt huỷ thread đang chạy -> app chết (0xC0000409).
+        # KHÔNG dùng deleteLater: phải giữ tham chiếu tới khi thread dừng hẳn,
+        # bỏ QThread lúc còn chạy -> app chết (0xC0000409)
         thread.finished.connect(self._prune_identify_old)
         self._identify_thread, self._identifier = thread, ident
         self._serial_last_identify = time.monotonic()
@@ -216,7 +209,7 @@ class SerialCommMixin:
         self._identify_old = [(t, i) for t, i in self._identify_old if t.isRunning()]
 
     def _on_serial_identified(self: "StrikeMachine", result: dict):
-        # Thread dò vẫn đang chạy (quit mới được xếp hàng) -> giữ tham chiếu tới khi finished
+        # Thread dò vẫn đang chạy -> giữ tham chiếu tới khi finished
         self._identify_old.append((self._identify_thread, self._identifier))
         self._identify_thread = None
         self._identifier = None
@@ -244,7 +237,7 @@ class SerialCommMixin:
                 self._serial_suspect.discard(name)
                 self._serial_lost_since.pop(name, None)
                 if res and res.get("ok"):
-                    # Ghi CT thành công -> nối thêm 1 dòng maintenance.csv
+                    # Ghi CT thành công -> thêm 1 dòng maintenance.csv
                     self._ai_log("ct_written", now, name, plan.get("old_A"), plan.get("new_A"),
                                  plan.get("addr"), pr.get("fw_str") or f"v{pr.get('fw_gen')}")
                 self._start_serial_worker(name, port, pr["fw_gen"], pr["device_id"])
@@ -260,14 +253,16 @@ class SerialCommMixin:
             self._serial_identify(reason)
 
     def _on_serial_reidentify(self: "StrikeMachine", name: str, message: str):
-        """Lớp kiểm tra số đo: nghi đọc nhầm đồng hồ -> alarm Config + dò lại."""
+        """Nghi đọc nhầm đồng hồ -> alarm Config + dò lại."""
         self._serial_suspect.add(name)
         self._serial_cfg_notes[name] = [message]
         self._refresh_serial_config_alarm(name)
         self._serial_identify(f"{name}: số đo bất thường")
 
     def _serial_watch(self: "StrikeMachine"):
-        """Mỗi 5 s: cổng COM mới xuất hiện / worker mất kết nối > REIDENTIFY_S / còn đồng hồ chưa nhận diện -> dò lại."""
+        """Mỗi 5 s: dò lại nếu có cổng COM mới, worker mất kết nối > REIDENTIFY_S,
+        hoặc còn đồng hồ chưa nhận diện.
+        """
         ports = self._list_com_ports()
         new = ports - self._serial_known_ports
         self._serial_known_ports = ports
@@ -287,7 +282,7 @@ class SerialCommMixin:
             self._serial_identify(reason)
 
     def _refresh_serial_config_alarm(self: "StrikeMachine", name: str):
-        """Alarm "Config <TÊN>" = ghi chú lần dò / ghi CT + cảnh báo cấu hình của worker; không còn gì -> clear."""
+        """Alarm "Config <TÊN>" = ghi chú lần dò / ghi CT + cảnh báo của worker; không còn gì -> xoá alarm."""
         parts = list(self._serial_cfg_notes.get(name) or [])
         worker_msg = self._serial_cfg_worker.get(name)
         if worker_msg:
@@ -299,26 +294,27 @@ class SerialCommMixin:
 
     def _data_port_com(self: "StrikeMachine", name: str, data: dict):
         self._serial_rate_tick(name)
-        self._ai_log("on_serial", name, data)                   # giá trị mới nhất cho dòng ml_ kế tiếp
+        self._ai_log("on_serial", name, data)                   # cho dòng dữ liệu AI kế tiếp
         with self._data_lock:
             self.serial_data.setdefault(name, {}).update(data)
             snapshot = dict(self.serial_data[name])
-        # Cập nhật màn hình ngay khi có dữ liệu serial (không chờ timer)
+        # Cập nhật màn hình ngay, không chờ timer
         self._data_serial(name, snapshot)
 
     def _flat_serial_data(self: "StrikeMachine") -> dict:
-        """Gộp dữ liệu các đồng hồ thành dict phẳng (key đã có hậu tố tên đồng hồ).
-        KHÔNG lấy _data_lock — người gọi tự giữ lock nếu cần."""
+        """Gộp dữ liệu các đồng hồ thành dict phẳng (key có hậu tố tên đồng hồ).
+        KHÔNG tự lấy _data_lock, nơi gọi phải giữ lock nếu cần.
+        """
         flat = {}
         for d in self.serial_data.values():
             flat.update(d)
         return flat
 
-    # ── Đo tốc độ cập nhật serial (riêng từng đồng hồ) ─────────────────────────
+    # ── Đo tốc độ cập nhật serial (riêng từng đồng hồ) ──
     _SERIAL_RATE_WINDOW = 50       # số lần nhận gần nhất dùng để tính
 
     def _serial_rate_tick(self: "StrikeMachine", name: str):
-        """Gọi mỗi lần nhận 1 gói dữ liệu serial: lưu khoảng cách giữa 2 lần nhận."""
+        """Lưu khoảng cách giữa 2 lần nhận dữ liệu serial."""
         now = time.perf_counter()
         if not hasattr(self, "_serial_rate_dt"):
             self._serial_rate_dt = {}
@@ -327,13 +323,14 @@ class SerialCommMixin:
         last = self._serial_rate_last.get(name)
         if last is not None:
             dt = now - last
-            if dt < 5.0:                          # bỏ khoảng mất kết nối / reconnect
+            if dt < 5.0:                          # bỏ qua khoảng mất kết nối
                 dts.append(dt)
         self._serial_rate_last[name] = now
 
     def serial_update_rate(self: "StrikeMachine", name: str = "HEATER_T0") -> dict | None:
-        """Tốc độ cập nhật serial thực tế của đồng hồ `name` (theo lúc dữ liệu tới app).
-        Trả về {avg_ms, hz, min_ms, max_ms, last_ms, samples} hoặc None nếu chưa đủ dữ liệu."""
+        """Tốc độ cập nhật thực tế của đồng hồ `name` -> {avg_ms, hz, min_ms, max_ms, last_ms, samples};
+        None nếu chưa đủ dữ liệu.
+        """
         dts = list(getattr(self, "_serial_rate_dt", {}).get(name, ()))
         if not dts:
             return None
@@ -352,8 +349,9 @@ class SerialCommMixin:
         self._raise_alarm(f"Serial {name}", ALARM_WARNING, message)
 
     def _on_serial_config(self: "StrikeMachine", name: str, message: str):
-        """Cảnh báo cấu hình (CT lệch / kiểu đấu dây / nghi sai hệ số P) -> alarm riêng "Config <TÊN>".
-        "" = lần _check_config mới cho kết quả khớp -> clear. connected(True) KHÔNG clear alarm này."""
+        """Cảnh báo cấu hình (CT / đấu dây / hệ số P) -> alarm "Config <TÊN>"; rỗng = khớp -> xoá alarm.
+        connected(True) KHÔNG xoá alarm này.
+        """
         if message:
             self.logger.warning("Serial %s config: %s", name, message)
         self._serial_cfg_worker[name] = message
@@ -365,13 +363,13 @@ class SerialCommMixin:
             self._serial_lost_since.pop(name, None)
         else:
             self._serial_lost_since.setdefault(name, time.monotonic())
-        # True khi tất cả đồng hồ đều đang kết nối
+        # True khi mọi đồng hồ đều kết nối
         self.serial_read_connection = all(self.serial_connection.values())
         source = f"Serial {name}"
         if ok:
             self._clear_alarm(source)
         elif source not in self._alarm_active_rows:
-            # Giữ nguyên nội dung lỗi chi tiết từ _on_serial_error nếu đã có
+            # Giữ nội dung lỗi chi tiết từ _on_serial_error nếu đã có
             self._raise_alarm(source, ALARM_WARNING, f"{name}: Port COM lost connection")
 
     def _on_serial_disconnected(self: "StrikeMachine", name: str):

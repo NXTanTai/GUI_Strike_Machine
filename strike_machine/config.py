@@ -1,8 +1,4 @@
-"""Đường dẫn và cờ cấu hình dùng chung (chuyển nguyên văn từ source_edited.py).
-
-Khi chạy dạng .py, thư mục gốc là thư mục chứa main.py (cha của package
-strike_machine), giống như trước khi tách file.
-"""
+"""Đường dẫn và cờ cấu hình dùng chung. Chạy bằng .py: thư mục gốc là nơi chứa main.py."""
 import os
 import sys
 from pathlib import Path

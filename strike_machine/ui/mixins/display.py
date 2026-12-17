@@ -1,7 +1,4 @@
-"""Lọc dữ liệu theo nhóm và hiển thị giá trị hiện tại P1..P3.
-
-Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_window.py.
-"""
+"""Lọc dữ liệu theo nhóm và hiển thị giá trị hiện tại P1..P3."""
 from typing import TYPE_CHECKING
 
 import time
@@ -83,7 +80,8 @@ class DisplayMixin:
 
     def _valve_data_filter(self: "StrikeMachine", data: dict):
         """Out_Valve1..3-IN/OUT -> switch 3, 7, 11
-        0 (off): IN = OUT = False | 1 (on): IN = True | 2 (wait): OUT = True"""
+        0 (off): IN = OUT = False | 1 (on): IN = True | 2 (wait): OUT = True
+        """
         for tag_in, tag_out, obj in self.io_valve_obj:
             if data.get(tag_in, False):
                 idx = 1
@@ -103,7 +101,7 @@ class DisplayMixin:
             obj.setCurrentIndex(int(btn.isChecked()))
 
     def _serial_data_filter(self: "StrikeMachine", values, objs, last: list):
-        """objs: widget của 1 group đồng hồ, last: cache giá trị đã hiển thị của group đó."""
+        """objs: widget của 1 group đồng hồ; last: giá trị đang hiển thị của group đó."""
         for i, (obj, value) in enumerate(zip(objs, values)):
             v = round(value, 2)
             if v != last[i]:

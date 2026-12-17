@@ -1,7 +1,4 @@
-"""Nút điều khiển máy (heat, pump, oil, cycle, start/stop, clear, reset, cmd) và trạng thái lệnh PLC.
-
-Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_window.py.
-"""
+"""Nút điều khiển máy (heat, pump, oil, cycle, start/stop, clear, reset, cmd) và trạng thái lệnh PLC."""
 from typing import TYPE_CHECKING
 
 import sys
@@ -47,9 +44,8 @@ class ControlsMixin:
         self.init_signal = True
 
     def _detect_btn_obj(self: "StrikeMachine", data: dict, read_ts: float):
-        """
-        Đồng bộ trạng thái nút theo PLC, gọi mỗi khi luồng PLC Read (input) có data mới.
-        \n read_ts: time.perf_counter() lúc luồng đọc bắt đầu db_read gói data này
+        """Đồng bộ trạng thái nút theo PLC, gọi mỗi khi vùng INPUT có data mới.
+        read_ts: perf_counter() lúc bắt đầu đọc gói data này.
         """
         if self.init_signal:
             return
@@ -79,10 +75,10 @@ class ControlsMixin:
                 setattr(self, flag_name, True)
                 btn.setChecked(plc_value)
                 setattr(self, flag_name, False)
-                # Đồng bộ theo PLC không gửi lệnh write
+                # Đồng bộ theo PLC: không gửi lệnh ghi
                 self._pending_cmd.pop(tag, None)
 
-    _PULSE_HOLD_MS = 200  # thời gian giữ mức True của lệnh xung STOP / T0_Stop_Heat
+    _PULSE_HOLD_MS = 200  # ms, giữ True cho lệnh xung STOP / T0_Stop_Heat
 
     def _is_start_checked(self: "StrikeMachine", data: dict, read_ts: float):
         if self._should_ignore_status("START", read_ts):
@@ -90,7 +86,7 @@ class ControlsMixin:
         if self.ui.start_stop_stacked.currentIndex() == 1 and not data.get("START", False):
             self.ui.stop_start_btn.click()
         elif self.ui.start_stop_stacked.currentIndex() == 0 and data.get("START", False):
-            self._recipe_resume = True          # máy đang chạy sẵn (vd. mở lại app) → giữ Skip
+            self._recipe_resume = True          # máy đang chạy sẵn (VD mở lại app) -> giữ Skip
             self.ui.start_stop_btn.click()
             self._recipe_resume = False
 
@@ -102,17 +98,17 @@ class ControlsMixin:
         elif self.ui.heat_t0_stacked.currentIndex() == 0 and data.get("T0_Start_Heat", False):
             self.ui.heat_on_btn_t0.click()
 
-    _CMD_ACK_TIMEOUT = 10.0  # dự phòng khi không nhận được write_bool_done/failed
+    _CMD_ACK_TIMEOUT = 10.0  # s, dự phòng khi không nhận được write_bool_done/failed
 
     def _mark_cmd(self: "StrikeMachine", tag: str, value: bool):
-        """Ghi nhận lệnh bấm nút vừa gửi xuống PLC, chờ PLC Write xác nhận"""
+        """Ghi nhận lệnh vừa gửi xuống PLC, chờ xác nhận ghi xong."""
         if self.init_signal:
             return
         self._pending_cmd[tag] = {"value": bool(value), "t_sent": time.perf_counter(), "t_done": None}
 
     def _on_write_bool_done(self: "StrikeMachine", name: str, value: bool, t_done: float):
         cmd = self._pending_cmd.get(name)
-        if cmd is not None and cmd["value"] == value: # Bỏ qua xác nhận của lệnh cũ nếu đã toggle lại giá trị khác
+        if cmd is not None and cmd["value"] == value: # bỏ qua xác nhận của lệnh cũ nếu nút đã đổi sang giá trị khác
             cmd["t_done"] = t_done
 
     def _on_write_multi_done(self: "StrikeMachine", group: str, ok: bool):
@@ -130,9 +126,7 @@ class ControlsMixin:
             del self._pending_cmd[name]
 
     def _should_ignore_status(self: "StrikeMachine", tag: str, read_ts: float) -> bool:
-        """
-        Bỏ qua trạng thái PLC của tag khi lệnh bấm nút chưa được xác nhận
-        """
+        """True: bỏ qua trạng thái PLC của tag vì lệnh bấm nút chưa được xác nhận."""
         cmd = self._pending_cmd.get(tag)
         if cmd is None:
             return False
@@ -171,7 +165,7 @@ class ControlsMixin:
         self._sync_temp_sv_mirror()
 
     def _sync_temp_sv_mirror(self: "StrikeMachine"):
-        """Đồng bộ at_sv / bt_sv / ct_sv theo pressure_sv_X_1 (không phát signal)"""
+        """Đồng bộ at_sv / bt_sv / ct_sv theo pressure_sv_X_1 (không phát signal)."""
         for widget_name, (_, mirror_widget) in TEMP_SV_MIRROR.items():
             mirror = getattr(self.ui, mirror_widget)
             mirror.blockSignals(True)
@@ -323,7 +317,7 @@ class ControlsMixin:
             self._update_data_btns()
 
     def _any_plc_toggle_on(self: "StrikeMachine") -> bool:
-        """True nếu có bất kỳ nút bật/tắt PLC nào (trừ Start/Stop) đang ON"""
+        """True nếu có nút bật/tắt PLC nào (trừ Start/Stop) đang ON."""
         toggle_btns = (
             self.ui.heat_btn_a, self.ui.heat_btn_b, self.ui.heat_btn_c,
             self.ui.vacuum_btn_a, self.ui.vacuum_btn_b, self.ui.vacuum_btn_c,
@@ -333,7 +327,7 @@ class ControlsMixin:
         return any(b.isChecked() for b in toggle_btns) or self.ui.heat_t0_stacked.currentIndex() == 1
 
     def _update_data_btns(self: "StrikeMachine"):
-        """Tạm ngắt clear_data_btn khi có nút bật/tắt PLC đang ON (nút trang step luôn bật)"""
+        """Khoá clear_data_btn khi có nút bật/tắt PLC đang ON (nút trang step luôn bật)."""
         enabled = not self._any_plc_toggle_on()
         self.ui.setup_step_btn.setEnabled(True)
         self.ui.clear_data_btn.setEnabled(enabled)
@@ -475,7 +469,7 @@ class ControlsMixin:
                 return
             
             if channel == "Start":
-                # Người dùng nhấn Start và có bảng step → hỏi trước; không đồng ý thì không làm gì.
+                # Người dùng bấm Start khi có bảng step -> hỏi trước.
                 # Start do đồng bộ PLC (máy đang chạy sẵn) thì không hỏi.
                 if not self._recipe_resume and self.ui.list_step.rowCount() > self._STEP_HEADER_ROWS:
                     reply = ltmessage.question(  # type: ignore
@@ -505,7 +499,7 @@ class ControlsMixin:
                 self.data_table.stop()
                 self.ui.start_stop_stacked.setCurrentIndex(0)
                 self._recipe_stop()
-                self._recipe_skip_clear()       # máy dừng → lần Start sau chạy lại theo cycle
+                self._recipe_skip_clear()       # lần Start sau chạy lại theo cycle
                 self._update_data_btns()
                 self.logger.info("[Main]-[start_stop_btn]: System Off")
         except Exception as e:
@@ -797,7 +791,7 @@ class ControlsMixin:
                 start_new_session=True
             )
             self._console_stdin_lock = threading.Lock()
-            self._attach_log_handler()   # gán log vào lần này
+            self._attach_log_handler()   # gắn log cho lần mở này
             self._start_console_query_reader()
 
             if not hasattr(self, '_watch_timer'):

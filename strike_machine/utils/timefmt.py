@@ -1,4 +1,4 @@
-"""Định dạng thời gian (chuyển nguyên văn từ source_edited.py)."""
+"""Định dạng thời gian."""
 
 
 def fmt_hms(sec: int) -> str:

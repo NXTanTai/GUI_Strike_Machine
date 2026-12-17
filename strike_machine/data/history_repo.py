@@ -1,11 +1,7 @@
-"""SQLite cho lịch sử sản xuất (DB_address/history.db).
-
-Tách từ strike_machine/ui/mixins/history.py: chỉ SQL và xử lý dữ liệu,
-không dùng Qt. Câu SQL giữ nguyên như trong mixin cũ (chỉ khác thụt lề).
-"""
+"""SQLite cho lịch sử sản xuất (DB_address/history.db), không dùng Qt."""
 import sqlite3
 
-# Cột cũ chưa có trong DB tạo bởi phiên bản trước -> ALTER TABLE thêm vào
+# Cột DB phiên bản cũ chưa có -> tự thêm bằng ALTER TABLE
 MIGRATED_COLUMNS = ("Pressure SV.", "Furnace SV.", "Temperature SV.")
 
 # Nhãn "tất cả group" của combobox (EN / CN)
@@ -13,7 +9,7 @@ ALL_GROUP_LABELS = ("All", "全部")
 
 
 def open_db(path):
-    """Mở (tạo nếu chưa có) history.db. Trả về (conn, các cột vừa migrate)."""
+    """Mở (tạo nếu chưa có) history.db -> (conn, các cột vừa thêm)."""
     conn = sqlite3.connect(str(path), check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode=WAL")
@@ -53,7 +49,7 @@ def open_db(path):
 
 
 def max_batch_no(conn) -> int:
-    """Số No. (batch) lớn nhất đã lưu, 0 nếu chưa có."""
+    """Số No. (batch) lớn nhất đã lưu; 0 nếu chưa có."""
     result = conn.execute(
         'SELECT MAX(CAST("No." AS INTEGER)) FROM history'
     ).fetchone()[0]
@@ -65,19 +61,19 @@ def count(conn) -> int:
 
 
 def fetch_latest(conn, limit: int) -> list:
-    """`limit` dòng mới nhất, trả về theo thứ tự id tăng dần."""
+    """`limit` dòng mới nhất, theo id tăng dần."""
     cursor = conn.cursor()
     cursor.execute(
         'SELECT * FROM history ORDER BY id DESC LIMIT ?',
         (limit,)
     )
     rows = cursor.fetchall()
-    rows.reverse()  # ASC lại
+    rows.reverse()  # đảo về id tăng dần
     return rows
 
 
 def fetch_range(conn, offset: int, count: int) -> list:
-    """`count` dòng từ vị trí `offset` theo thứ tự id ASC."""
+    """`count` dòng từ vị trí `offset`, theo id tăng dần."""
     cursor = conn.cursor()
     cursor.execute(
         'SELECT * FROM history ORDER BY id ASC LIMIT ? OFFSET ?',
@@ -126,9 +122,9 @@ def row_to_ui(row, stt: str) -> list:
 
 
 def build_search_filter(keyword: str, group: str, start_date: str, end_date: str):
-    """Điều kiện WHERE cho ô tìm kiếm. keyword đã lower(); ngày dạng
-    'yyyy/MM/dd HH:mm' (start == end nghĩa là không lọc theo ngày).
-    Trả về (where_clause, params)."""
+    """Tạo điều kiện WHERE cho ô tìm kiếm -> (where_clause, params).
+    keyword đã lower(); ngày dạng 'yyyy/MM/dd HH:mm', start == end: không lọc theo ngày.
+    """
     where_clauses = []
     params = []
 
@@ -155,11 +151,10 @@ def build_search_filter(keyword: str, group: str, start_date: str, end_date: str
 
 def search_page(db_path, where_clause: str, params: tuple, limit: int,
                 current_offset: int, reset: bool):
-    """Một trang kết quả tìm kiếm (mở kết nối riêng, dùng được từ thread khác).
+    """1 trang kết quả tìm kiếm -> (total, real_offset, rows). Mở kết nối riêng nên gọi được từ thread khác.
 
-    reset=True  -> `limit` dòng cuối cùng khớp điều kiện
-    reset=False -> `limit` dòng ngay trước current_offset (kéo lên xem cũ hơn)
-    Trả về (total, real_offset, rows).
+    reset=True  : `limit` dòng cuối cùng khớp điều kiện
+    reset=False : `limit` dòng ngay trước current_offset (kéo lên xem cũ hơn)
     """
     conn = None
     try:

@@ -8,18 +8,16 @@ from datetime import datetime
 
 
 class MonthlyRotatingFileHandler(logging.handlers.RotatingFileHandler):
-    """
-    RotatingFileHandler mở rộng: tự động chuyển sang folder mới
-    mỗi khi sang tháng mới (TL_SM_yy_mm), đồng thời vẫn giữ nguyên
-    cơ chế rotate theo dung lượng (maxBytes/backupCount) như cũ.
+    """RotatingFileHandler tự chuyển sang thư mục mới khi sang tháng (TL_SM_yy_mm),
+    vẫn xoay file theo dung lượng (maxBytes/backupCount).
     """
 
     def __init__(self, base_log_dir, prefix="TL_SM", maxBytes=0, backupCount=0, encoding=None):
         self.base_log_dir = base_log_dir
         self.prefix = prefix
-        self._current_month_key = None  # ví dụ "25_09"
+        self._current_month_key = None  # VD "25_09"
 
-        # Tính path ban đầu trước khi gọi super().__init__
+        # Cần có path trước khi gọi super().__init__
         log_filename = self._build_filepath()
 
         super().__init__(
@@ -40,7 +38,7 @@ class MonthlyRotatingFileHandler(logging.handlers.RotatingFileHandler):
         return os.path.join(log_dir, f"{self.prefix}_{log_date}.log")
 
     def _check_month_rollover(self):
-        """Kiểm tra xem tháng hiện tại có khác tháng của file đang mở không."""
+        """True nếu đã sang tháng khác so với file đang mở."""
         now_key = datetime.now().strftime("%Y_%m")
         if now_key != self._current_month_key:
             # Đóng file cũ
@@ -48,11 +46,11 @@ class MonthlyRotatingFileHandler(logging.handlers.RotatingFileHandler):
                 self.stream.close()
                 self.stream = None
 
-            # Trỏ sang file/folder tháng mới
+            # Trỏ sang file của tháng mới
             new_path = self._build_filepath()
             self.baseFilename = os.path.abspath(new_path)
 
-            # Mở lại stream nếu handler không ở chế độ delay
+            # Mở lại stream nếu không ở chế độ delay
             if not self.delay:
                 self.stream = self._open()
 
@@ -78,7 +76,7 @@ class SafePipeLogHandler(logging.Handler):
         while True:
             try:
                 record = self._queue.get(timeout=0.5)
-                if record is None:  # Stop signal
+                if record is None:  # tín hiệu dừng
                     break
                 if self._broken or not self._process or self._process.poll() is not None:
                     continue
@@ -97,11 +95,11 @@ class SafePipeLogHandler(logging.Handler):
             if not self._broken:
                 self._queue.put_nowait(record)
         except queue.Full:
-            pass  # Bỏ qua nếu queue đầy
+            pass  # queue đầy -> bỏ qua
 
     def close(self):
         try:
-            self._queue.put(None, timeout=0.5)  # Stop worker
+            self._queue.put(None, timeout=0.5)  # báo worker dừng
             if self._worker.is_alive():
                 self._worker.join(timeout=1)
         except:

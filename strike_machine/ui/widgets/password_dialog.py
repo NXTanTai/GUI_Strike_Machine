@@ -1,26 +1,9 @@
-"""
-Modern Login Dialog Module
-===========================
-Dialog hiện đại để đăng nhập với password only.
+"""Dialog đăng nhập / hỏi mật khẩu và khoá widget bằng mật khẩu.
 
-Usage:
-    from modern_login_dialog import ModernLoginDialog
-    
-    # Password-only dialog
-    data = ModernLoginDialog.get_asking_data(parent)
-    if data:
-        print(data)  # {'password': '...'}
-
-    # Full login (username + password)
-    data = ModernLoginDialog.get_login_data(parent)
-    if data:
-        print(data)  # {'username': '...', 'password': '...'}
-
-    # Logout confirmation
-    result = ModernLoginDialog.get_logout_data(parent)
-    if result:
-        # proceed with logout
-        pass
+Các hàm gọi nhanh (trả về None nếu huỷ):
+    ModernLoginDialog.get_asking_data(parent)   # chỉ mật khẩu -> {'password': '...'}
+    ModernLoginDialog.get_login_data(parent)    # -> {'username': '...', 'password': '...'}
+    ModernLoginDialog.get_logout_data(parent)   # xác nhận đăng xuất -> True
 """
 
 from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QLabel,QDoubleSpinBox,
@@ -32,13 +15,10 @@ from icons import *
 PASSWORD = "tl@12345"
 
 class ModernLoginDialog(QDialog):
-    """
-    Dialog hiện đại để đăng nhập.
-
-    Modes (controlled by `title` parameter):
-    - "login"   → username (ComboBox) + password
-    - "logout"  → confirmation screen
-    - anything else → password only ("Data Access")
+    """Dialog đăng nhập, chế độ theo `title`:
+    - "login"  : username (ComboBox) + password
+    - "logout" : xác nhận đăng xuất
+    - khác     : chỉ password ("Data Access")
     """
 
     def __init__(self, parent=None, title="Login"):
@@ -61,15 +41,13 @@ class ModernLoginDialog(QDialog):
             }
         """)
 
-        self._mode = title.lower()  # "login" | "logout" | anything else → password-only
+        self._mode = title.lower()  # "login" | "logout" | khác -> chỉ password
         self.inputs = {}
 
         self.setup_ui(title)
         self.fade_in_animation()
 
-    # ------------------------------------------------------------------ #
-    #  UI assembly                                                         #
-    # ------------------------------------------------------------------ #
+    # ── Dựng giao diện ──
 
     def setup_ui(self, title):
         main_layout = QVBoxLayout(self)
@@ -78,7 +56,7 @@ class ModernLoginDialog(QDialog):
 
         is_logout = self._mode == "logout"
 
-        # ── Header ──────────────────────────────────────────────────────
+        # ── Header ──
         header_frame = QFrame()
         header_frame.setStyleSheet("""
             QFrame {
@@ -134,7 +112,7 @@ class ModernLoginDialog(QDialog):
         header_layout.addStretch()
         header_layout.addWidget(close_btn)
 
-        # ── Content ─────────────────────────────────────────────────────
+        # ── Nội dung ──
         content_frame = QFrame()
         content_frame.setStyleSheet("QFrame { background-color: white; border: none; }")
 
@@ -152,7 +130,7 @@ class ModernLoginDialog(QDialog):
             self.setFixedHeight(480)
             self._setup_password_only_ui(content_layout)
 
-        # ── Buttons ─────────────────────────────────────────────────────
+        # ── Các nút ──
         button_frame = QFrame()
         button_frame.setStyleSheet("""
             QFrame {
@@ -176,9 +154,7 @@ class ModernLoginDialog(QDialog):
         main_layout.addWidget(content_frame, 1)
         main_layout.addWidget(button_frame)
 
-    # ------------------------------------------------------------------ #
-    #  Content panels                                                      #
-    # ------------------------------------------------------------------ #
+    # ── Nội dung từng chế độ ──
 
     def _setup_login_ui(self, layout):
         """Username (ComboBox) + Password."""
@@ -193,7 +169,7 @@ class ModernLoginDialog(QDialog):
         layout.addWidget(self._make_validation_label())
 
     def _setup_password_only_ui(self, layout):
-        """Password only – no username field."""
+        """Chỉ password, không có username."""
         self._add_header_labels(layout, "Data Access", "Enter password to continue")
         layout.addSpacing(10)
 
@@ -222,9 +198,7 @@ class ModernLoginDialog(QDialog):
         layout.addWidget(sub)
         layout.addStretch()
 
-    # ------------------------------------------------------------------ #
-    #  Button panels                                                       #
-    # ------------------------------------------------------------------ #
+    # ── Nút từng chế độ ──
 
     def _setup_login_buttons(self, layout):
         self.login_btn = QPushButton("🔓 Login")
@@ -266,9 +240,7 @@ class ModernLoginDialog(QDialog):
         layout.addWidget(logout_btn)
         layout.addWidget(self._make_cancel_button())
 
-    # ------------------------------------------------------------------ #
-    #  Widget helpers                                                      #
-    # ------------------------------------------------------------------ #
+    # ── Hàm tạo widget ──
 
     def _add_header_labels(self, layout, title_text, subtitle_text):
         title = QLabel(title_text)
@@ -308,7 +280,7 @@ class ModernLoginDialog(QDialog):
         btn.setDefault(False)
         return btn
 
-    # ── Input group: password ──────────────────────────────────────────
+    # ── Ô password ──
 
     def _create_password_group(self):
         group = QFrame()
@@ -317,7 +289,7 @@ class ModernLoginDialog(QDialog):
         layout.setSpacing(8)
         layout.setContentsMargins(0, 0, 0, 0)
 
-        # Label row
+        # Dòng nhãn
         lbl_row = QHBoxLayout()
         lbl_row.addWidget(QLabel("🔒"))
         label = QLabel("Password")
@@ -325,7 +297,7 @@ class ModernLoginDialog(QDialog):
         lbl_row.addWidget(label)
         lbl_row.addStretch()
 
-        # Input
+        # Ô nhập
         field = QLineEdit()
         field.setPlaceholderText("Enter your password")
         field.setMinimumHeight(45)
@@ -346,7 +318,7 @@ class ModernLoginDialog(QDialog):
         layout.addWidget(field)
         return group
 
-    # ── Input group: username ComboBox ────────────────────────────────
+    # ── Ô username (ComboBox) ──
 
     def _create_username_group(self, label_text, field_name, placeholder,
                                 icon="", dropdown_options=None):
@@ -401,12 +373,10 @@ class ModernLoginDialog(QDialog):
         layout.addWidget(combo)
         return group
 
-    # ------------------------------------------------------------------ #
-    #  Validation                                                          #
-    # ------------------------------------------------------------------ #
+    # ── Kiểm tra dữ liệu nhập ──
 
     def _check_validation(self):
-        """Enable/disable login button based on required fields."""
+        """Bật/tắt nút đăng nhập theo các ô bắt buộc."""
         password = self.inputs["password"].text().strip()
 
         if self._mode == "login":
@@ -430,7 +400,7 @@ class ModernLoginDialog(QDialog):
             self.login_btn.setEnabled(False)
 
     def _validate_and_accept(self):
-        """Final validation before closing the dialog."""
+        """Kiểm tra lần cuối trước khi đóng dialog."""
         password = self.inputs["password"].text().strip()
 
         if self._mode == "login":
@@ -455,16 +425,14 @@ class ModernLoginDialog(QDialog):
 
         self.accept()
 
-    # ------------------------------------------------------------------ #
-    #  Data getters                                                        #
-    # ------------------------------------------------------------------ #
+    # ── Lấy dữ liệu ──
 
     def get_password(self) -> dict:
-        """Return {'password': '...'}."""
+        """Trả về {'password': '...'}."""
         return {"password": self.inputs["password"].text().strip()}
 
     def get_data(self) -> dict:
-        """Return {'username': '...', 'password': '...'} for full login mode."""
+        """Trả về {'username': '...', 'password': '...'} (chế độ login)."""
         result = {"password": self.inputs["password"].text().strip()}
         if "username" in self.inputs:
             result["username"] = self.inputs["username"].currentText().strip()
@@ -474,9 +442,7 @@ class ModernLoginDialog(QDialog):
     def _log_out():
         return True
 
-    # ------------------------------------------------------------------ #
-    #  Animation & dragging                                                #
-    # ------------------------------------------------------------------ #
+    # ── Hiệu ứng & kéo cửa sổ ──
 
     def fade_in_animation(self):
         self.setWindowOpacity(0)
@@ -503,16 +469,11 @@ class ModernLoginDialog(QDialog):
             self.dragging = False
             event.accept()
 
-    # ------------------------------------------------------------------ #
-    #  Static factory methods                                              #
-    # ------------------------------------------------------------------ #
+    # ── Hàm gọi nhanh ──
 
     @staticmethod
     def get_login_data(parent=None, title="Login") -> dict | None:
-        """
-        Show full login dialog (username + password).
-        Returns {'username': ..., 'password': ...} or None on cancel.
-        """
+        """Hỏi username + password -> {'username': ..., 'password': ...}; huỷ -> None."""
         dialog = ModernLoginDialog(parent, title)
         if dialog.exec_() == QDialog.Accepted:
             return dialog.get_data()
@@ -520,10 +481,7 @@ class ModernLoginDialog(QDialog):
 
     @staticmethod
     def get_asking_data(parent=None, title="Access") -> dict | None:
-        """
-        Show password-only dialog.
-        Returns {'password': ...} or None on cancel.
-        """
+        """Chỉ hỏi password -> {'password': ...}; huỷ -> None."""
         dialog = ModernLoginDialog(parent, title)
         if dialog.exec_() == QDialog.Accepted:
             return dialog.get_password()
@@ -531,10 +489,7 @@ class ModernLoginDialog(QDialog):
 
     @staticmethod
     def get_logout_data(parent=None, title="Logout") -> bool | None:
-        """
-        Show logout confirmation dialog.
-        Returns True on confirm, None on cancel.
-        """
+        """Xác nhận đăng xuất -> True; huỷ -> None."""
         dialog = ModernLoginDialog(parent, title)
         if dialog.exec_() == QDialog.Accepted:
             return ModernLoginDialog._log_out()
@@ -556,7 +511,7 @@ class PasswordProtectedMixin:
             self._install_spinbox_filter()
  
     def _install_spinbox_filter(self):
-        """Dùng QTimer để đảm bảo lineEdit() đã sẵn sàng."""
+        """Dùng QTimer để chờ lineEdit() sẵn sàng."""
         from PySide6.QtCore import QTimer
         def _do_install():
             internal = self.lineEdit()
@@ -574,7 +529,7 @@ class PasswordProtectedMixin:
                 internal.removeEventFilter(self)
  
     def eventFilter(self, obj, event):
-        """Bắt click trên internal line edit của SpinBox khi đang khoá."""
+        """Bắt click trên ô nhập bên trong SpinBox khi đang khoá."""
         from PySide6.QtCore import QEvent
         if self._locked and event.type() in (QEvent.MouseButtonPress, QEvent.MouseButtonDblClick):
             self._ask_password()
@@ -588,7 +543,7 @@ class PasswordProtectedMixin:
             super().mousePressEvent(event)
  
     def _ask_password(self):
-        # Nếu có group và group đã unlock → mở thẳng, không hỏi lại
+        # Nhóm đã mở khoá -> mở thẳng, không hỏi lại
         group = getattr(self, "_group", None)
         if group and group.is_unlocked():
             self._locked = False
@@ -609,7 +564,7 @@ class PasswordProtectedMixin:
     def _unlock(self):
         group = getattr(self, "_group", None)
         if group:
-            group.unlock_all()  # mở khoá toàn nhóm
+            group.unlock_all()  # mở khoá cả nhóm
         else:
             self._locked = False
             self._apply_unlocked_state()
@@ -621,13 +576,9 @@ class PasswordProtectedMixin:
         self._locked = True
         self._apply_locked_state()
 
-# ──────────────────────────────────────────────
+# ── Nhóm widget dùng chung mật khẩu ──
 class ProtectionGroup:
-    """
-    Nhóm widget dùng chung password session.
-    Hỏi password 1 lần → tất cả đều mở khoá.
-    Chuyển trang → reset toàn bộ nhóm.
-    """
+    """Hỏi password 1 lần là mở khoá cả nhóm; chuyển trang thì khoá lại toàn bộ."""
     def __init__(self):
         self._widgets = []
         self._unlocked = False  # trạng thái chung của cả nhóm
@@ -651,9 +602,7 @@ class ProtectionGroup:
             w._locked = True
             w._apply_locked_state()
  
-# ──────────────────────────────────────────────
-#  3 widget classes
-# ──────────────────────────────────────────────
+# ── Widget có khoá ──
 class ProtectedLineEdit(PasswordProtectedMixin, QLineEdit):
     def __init__(self, field_name: str, on_unlocked=None, parent=None):
         super().__init__(parent)
@@ -672,50 +621,36 @@ class ProtectedDoubleSpinBox(PasswordProtectedMixin, QDoubleSpinBox):
         self.init_protection(field_name, on_unlocked)
  
  
-# ──────────────────────────────────────────────
-#  Hàm patch widget có sẵn từ Designer
-# ──────────────────────────────────────────────
+# ── Gắn khoá cho widget có sẵn từ Designer ──
 def protect_widget(widget, field_name: str = None, on_unlocked=None):
     if widget is None:
         import warnings
         warnings.warn(f"protect_widget: widget is None (field_name={field_name!r}), skipping.", stacklevel=2)
         return
+    """Gắn PasswordProtectedMixin vào widget tạo từ Qt Designer (QLineEdit, QSpinBox, QDoubleSpinBox).
+
+    VD: protect_widget(self.ui.plc_ip_address_edit, "PLC IP", self.connect_plc)
     """
-    Gán PasswordProtectedMixin vào widget có sẵn (từ Qt Designer).
-    Hỗ trợ: QLineEdit, QSpinBox, QDoubleSpinBox.
- 
-    Ví dụ:
-        protect_widget(self.ui.db_file_path_edit,   "DB File Path",  self.connect_db)
-        protect_widget(self.ui.plc_ip_address_edit, "PLC IP",        self.connect_plc)
-        protect_widget(self.ui.db_number_input,     "DB Number",     self.connect_db_number)
-        protect_widget(self.ui.db_data_size_input,  "DB Data Size",  self.connect_db_size)
-    """
-    # Chèn Mixin vào __class__ của instance (hot-patch)
+    # Đổi __class__ của instance sang class mới kế thừa Mixin + class gốc
     original_class = widget.__class__
-    # Tạo class mới kế thừa Mixin + class gốc, không copy method thủ công
-    # để Pylance và MRO đều hoạt động đúng
+    # Không copy method thủ công, để MRO tự xử lý
     if not issubclass(original_class, PasswordProtectedMixin):
         new_class = type(
             f"Protected{original_class.__name__}",
             (PasswordProtectedMixin, original_class),
-            {}          # để trống → Python MRO tự resolve method từ Mixin
+            {}          # để trống, method lấy từ Mixin
         )
         widget.__class__ = new_class
     widget.init_protection(field_name or widget.objectName() or "Field", on_unlocked)
  
  
 def protect_widgets_on_stacked(stacked_widget, widgets_config: list):
-    """
-    Patch nhiều widget và tự động reset khoá khi chuyển trang QStackedWidget.
- 
-    widgets_config: list of tuple (widget, field_name, on_unlocked)
- 
-    Ví dụ:
+    """Khoá nhiều widget, tự khoá lại khi QStackedWidget chuyển trang.
+
+    widgets_config: list tuple (widget, field_name, on_unlocked). VD:
         protect_widgets_on_stacked(self.ui.stackedWidget, [
             (self.ui.db_file_path_edit,   None, self.connect_db),
             (self.ui.plc_ip_address_edit, None, self.connect_plc),
-            (self.ui.db_number_input,     None, self.connect_db_number),
-            (self.ui.db_data_size_input,  None, self.connect_db_size),
         ])
     """
     group = ProtectionGroup()
@@ -727,7 +662,7 @@ def protect_widgets_on_stacked(stacked_widget, widgets_config: list):
         group.add(widget)
         protected.append(widget)
  
-    # Lấy page chứa widget (dùng widget đầu tiên để tìm)
+    # Tìm trang chứa widget (theo widget đầu tiên)
     def _find_page(w):
         parent = w.parent()
         while parent is not None:
@@ -741,6 +676,6 @@ def protect_widgets_on_stacked(stacked_widget, widgets_config: list):
     def _on_page_changed(index):
         current_page = stacked_widget.widget(index)
         if current_page is not home_page:
-            group.lock_all()  # chuyển trang → reset toàn nhóm
+            group.lock_all()  # chuyển trang -> khoá lại cả nhóm
  
     stacked_widget.currentChanged.connect(_on_page_changed)

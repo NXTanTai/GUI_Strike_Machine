@@ -1,5 +1,6 @@
-"""Test nhận diện đồng hồ HYFW theo nội dung + tự ghi CT (strike_machine/rs485/hyfw_identify.py)
-và lớp kiểm tra số đo của worker. Client Modbus giả + đồng hồ giả, không mở cổng thật."""
+"""Test nhận diện đồng hồ HYFW, tự ghi CT và kiểm tra số đo của worker.
+Dùng client Modbus giả, không mở cổng thật.
+"""
 import logging
 import re
 from pathlib import Path
@@ -29,7 +30,7 @@ def ascii_regs(text: str, n: int = 3) -> list:
 
 
 class FakeMeter:
-    """Đồng hồ giả: gen 2 (ASCII 4148, có 5376+) hoặc gen 1 (ASCII 4156, 5376 Illegal Address)."""
+    """Đồng hồ giả: gen 2 (ASCII ở 4148, có 5376+) hoặc gen 1 (ASCII ở 4156, 5376 báo Illegal Address)."""
 
     def __init__(self, gen, dev_id, ct_code, wiring=0, addr_reg=None, ascii_4148=None,
                  write_mode="ok"):
@@ -46,7 +47,7 @@ class FakeMeter:
         layout = h.FW_LAYOUT[gen]
         self.holding[layout["ct_ratio"]] = 1
         self.holding[layout["ct_sel"]] = ct_code
-        self.write_mode = write_mode            # ok | ignore (đọc lại không đổi) | reject (trả lỗi)
+        self.write_mode = write_mode            # ok | ignore (không đổi giá trị) | reject (trả lỗi)
 
     @staticmethod
     def _put(store, start, regs):
@@ -159,7 +160,7 @@ def test_identify_two_v1_arbitrated_by_ct():
     probes = probes_of(COM1=FakeClient(FakeMeter(1, 1, 1)), COM2=FakeClient(FakeMeter(1, 1, 2)))   # 80 A / 150 A
     assign, warns, certain = hi.identify(probes, two_v1_profiles(150, 80), {"A": "COM1", "B": "COM2"})
     assert assign == {"A": "COM2", "B": "COM1"}
-    assert certain == set()                                   # nhờ phân xử CT -> không chắc chắn
+    assert certain == set()                                   # phải phân xử bằng CT -> không chắc chắn
     assert all("tìm thấy ở" in w for w in warns)
 
 
@@ -180,7 +181,7 @@ def test_identify_excel_id_overrides_profile():
     excel = {"HEATER_T0": {"ct": 400, "port": "COM6", "id": 5}, "AIR_HEATER": EXCEL["AIR_HEATER"]}
     profiles = hi.build_profiles(excel)
     assert profiles["HEATER_T0"]["id"] == 5 and profiles["AIR_HEATER"]["id"] == 101
-    # Đồng hồ v2 ở địa chỉ 1 không còn khớp; ở địa chỉ 5 thì khớp
+    # Đồng hồ v2 ở địa chỉ 1 không còn khớp, ở địa chỉ 5 thì khớp
     p1 = {"COM6": hi.probe_ids(FakeClient(T0()), [5, 101]), "COM8": hi.probe_ids(FakeClient(AIR()), [5, 101])}
     assert p1["COM6"] is None
     p5 = {"COM6": hi.probe_ids(FakeClient(FakeMeter(2, 5, 5)), [5, 101]), "COM8": p1["COM8"]}
@@ -211,7 +212,7 @@ def test_ct_readback_mismatch_no_second_write():
     m = res["meters"]["HEATER_T0"]
     assert t0c.writes == [(8199, 5, 1)] and m["ct_result"]["ok"] is False
     assert "ghi CT thất bại" in m["notes"][0]
-    # lần dò sau (cùng kết nối): không ghi lần 2
+    # Lần dò sau (cùng kết nối): không ghi lần 2
     res2 = run_all({"COM6": t0c, "COM8": FakeClient(AIR())}, no_write={"HEATER_T0"})
     assert t0c.writes == [(8199, 5, 1)]
     assert "không ghi lại lần 2" in res2["meters"]["HEATER_T0"]["notes"][0]
@@ -235,7 +236,7 @@ def test_ct_not_written_when_arbitrated():
     excel = {"A": {"ct": 150, "port": "COM1"}, "B": {"ct": 80, "port": "COM2"}}
     plan = hi.plan_ct_fix("A", 150, 1, 1, [[1, 3, 0, 0, 1, 0, 1, 1]] * 3, certain=False, ambiguous=False)
     assert plan["action"] == "refuse" and "phân xử" in plan["reason"]
-    # chạy đủ luồng: 2 đồng hồ v1 cùng id 1 -> gán nhờ CT -> không lệnh ghi nào
+    # 2 đồng hồ v1 cùng id 1 -> gán nhờ CT -> không ghi gì
     c1, c2 = FakeClient(FakeMeter(1, 1, 2)), FakeClient(FakeMeter(1, 1, 1))
     profiles = {"A": {"fw_gen": 1, "id": 1, **excel["A"]}, "B": {"fw_gen": 1, "id": 1, **excel["B"]}}
     res = hi.run_identification(["COM1", "COM2"], profiles, "true", {"COM1": c1, "COM2": c2}.get, (), LOG,
@@ -284,7 +285,7 @@ def test_ct_not_written_when_8193_differs_from_device_id():
 def test_ct_not_written_when_unstable():
     t0c = FakeClient(T0(ct=3), fail_config_reads=0)
     clients = {"COM6": t0c, "COM8": FakeClient(AIR())}
-    # probe đọc cấu hình 1 lần; cho 1 trong 3 lần đọc sau lỗi
+    # probe đọc cấu hình 1 lần; cho 1 trong 3 lần đọc sau bị lỗi
     orig = t0c.read_holding_registers
     n = {"i": 0}
 
@@ -393,7 +394,7 @@ def test_worker_tables_follow_fw_gen():
 
 # ── luồng dò trong cửa sổ: QThread thật, dò giả ──
 def test_identify_flow_keeps_thread_alive_until_finished(monkeypatch):
-    """Hồi quy: bỏ tham chiếu QThread dò lúc thread còn chạy -> app chết (0xC0000409) ngay sau lần dò."""
+    """Hồi quy: bỏ tham chiếu QThread dò lúc còn chạy -> app chết (0xC0000409)."""
     import time as _time
     from PySide6.QtCore import QObject
     from strike_machine.ui.mixins import serial_comm as sc
@@ -434,4 +435,4 @@ def test_identify_flow_keeps_thread_alive_until_finished(monkeypatch):
         _app.processEvents()
         _time.sleep(0.01)
     assert sorted(started) == [("AIR_HEATER", "COM6", 1, 101), ("HEATER_T0", "COM8", 2, 1)]
-    assert w._identify_thread is None and w._identify_old == []      # thread đã dừng hẳn rồi mới bỏ tham chiếu
+    assert w._identify_thread is None and w._identify_old == []      # chỉ bỏ tham chiếu khi thread đã dừng hẳn

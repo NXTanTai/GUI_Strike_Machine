@@ -1,8 +1,4 @@
-"""Lưu trữ alarm: SQLite (DB_address/alarm.db) và file CSV theo ngày.
-
-Tách từ strike_machine/ui/mixins/alarms.py: chỉ SQL, ghi file và quy tắc
-ghi alarm, không dùng Qt. Câu SQL giữ nguyên như trong mixin cũ.
-"""
+"""Lưu trữ alarm: SQLite (DB_address/alarm.db) và CSV theo ngày (không dùng Qt)."""
 import csv
 import sqlite3
 import time
@@ -15,9 +11,9 @@ def _now() -> str:
 
 
 def open_db(path, now: str | None = None):
-    """Mở (tạo nếu chưa có) alarm.db. Alarm còn mở từ phiên chạy trước được
-    đóng lại tại thời điểm khởi động (nếu lỗi vẫn còn, PLC/worker sẽ báo lại
-    thành alarm mới)."""
+    """Mở (tạo nếu chưa có) alarm.db. Alarm còn mở từ phiên trước được đóng lại;
+    nếu lỗi vẫn còn, PLC/worker sẽ báo lại thành alarm mới.
+    """
     conn = sqlite3.connect(str(path), check_same_thread=False)
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA synchronous=NORMAL")
@@ -72,16 +68,12 @@ def delete_resolved(conn, active_ids: list) -> None:
 
 
 def decide_raise(active: dict | None, source: str, alarm_type: str, content: str) -> str:
-    """Quyết định khi `source` báo alarm. `active` = alarm đang mở của source
-    ({"type", "content", ...}) hoặc None.
+    """Quyết định khi `source` báo alarm; `active` = alarm đang mở của source hoặc None.
 
-    "new"     : chưa có alarm mở -> ghi alarm mới
-    "skip"    : cùng nguồn + cùng loại, lỗi chưa được xoá -> chỉ giữ 1 dòng,
-                bỏ qua dù nội dung khác (vd khi reconnect PLC báo luân phiên
-                "Connection closed by peer" / "Connection failed: ...").
-                Riêng "PLC": Alarm_Info khác = lỗi PLC khác -> không bỏ qua.
-    "replace" : đổi loại (Warning <-> Error) hoặc lỗi PLC mới -> đóng alarm cũ,
-                ghi alarm mới
+    "new"     : chưa có alarm mở -> ghi mới
+    "skip"    : cùng loại, lỗi chưa hết -> bỏ qua dù nội dung khác (VD các lỗi reconnect).
+                Riêng "PLC": Alarm_Info khác = lỗi khác -> không bỏ qua
+    "replace" : đổi loại hoặc lỗi PLC mới -> đóng alarm cũ, ghi alarm mới
     """
     if active is None:
         return "new"
@@ -92,7 +84,7 @@ def decide_raise(active: dict | None, source: str, alarm_type: str, content: str
 
 
 def append_csv(folder, source: str, alarm_type: str, event: str, content: str) -> None:
-    """Ghi 1 dòng vào <folder>/alarm_<yyyymmdd>.csv (tạo header nếu file mới)."""
+    """Ghi 1 dòng vào <folder>/alarm_<yyyymmdd>.csv (file mới thì tạo header)."""
     date_str = time.strftime("%Y%m%d")
     file_path = folder / f"alarm_{date_str}.csv"
     file_exists = file_path.exists()

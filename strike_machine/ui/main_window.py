@@ -1,4 +1,4 @@
-# .venv\Scripts\python.exe scripts\build_ui.py
+# Build UI: .venv\Scripts\python.exe scripts\build_ui.py
 
 import sys
 import os
@@ -95,12 +95,6 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         self._translator = QTranslator()
         self._init_screen()
 
-        # test_text = "Hello Hello Hello"
-        # self.ui.error_display.setText(test_text)
-        # print(f"MarqueeLabel setText: '{self.ui.error_display.text()}' \nWidget visible: {self.ui.error_display.isVisible()} \nWidget size: {self.ui.error_display.size()}")
-    
-        # self.logger.info("Fast sampling (100ms) enabled for pressure & critical tags")
-
     def showEvent(self, event):# type: ignore
         super().showEvent(event)
 
@@ -136,7 +130,6 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         if event.type() == QEvent.Type.MouseButtonDblClick:
             double_click_actions = {
                 self.ui.logo_btn        :self._on_logo_clicked,
-                # self.ui.plc_io_btn      :self.i_o_page_btn,
                 self.ui.cmd_btn         :self.cmd_btn,
 
                 self.ui.reset_cycle_a_btn: lambda: self.reset_cycle_btn("A"),
@@ -245,7 +238,7 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
             "P_total_HEATER_T0", "S_total_HEATER_T0", "PF_total_HEATER_T0",
             "Hz_HEATER_T0", "I_imbalance_HEATER_T0",
 
-            # Đồng hồ AIR_HEATER (3 heater ống khí 1 pha: pha A/B/C = heater ống A/B/C)
+            # Đồng hồ AIR_HEATER (pha A/B/C = heater ống A/B/C)
             "V_A_AIR_HEATER", "V_B_AIR_HEATER", "V_C_AIR_HEATER",
             "I_A_AIR_HEATER", "I_B_AIR_HEATER", "I_C_AIR_HEATER",
             "P_A_AIR_HEATER", "P_B_AIR_HEATER", "P_C_AIR_HEATER", "P_total_AIR_HEATER",
@@ -317,10 +310,10 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         self.plc_writer_thread = None
         self.serial_workers = {}          # tên đồng hồ -> HYFWSerialRead
         self.serial_threads = {}          # tên đồng hồ -> QThread
-        self.serial_relays = {}           # tên đồng hồ -> _SerialRelay (main thread)
+        self.serial_relays = {}           # tên đồng hồ -> _SerialRelay (ở main thread)
         self.serial_connection = {}       # tên đồng hồ -> bool
         self.serial_ports = {}            # tên đồng hồ -> tên cổng ("None" khi mất)
-        self.serial_read_connection = False   # True khi tất cả đồng hồ đều kết nối
+        self.serial_read_connection = False   # True khi mọi đồng hồ đều kết nối
 
         self.default_temp_room = 25.0
 
@@ -334,19 +327,19 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
 
         self._last_group_update = 0.0
         self._last_actual_alarm = (None, None)
-        self._alarm_err_seq = 0          # số lần đã nhận dữ liệu vùng ERROR
-        self._alarm_pending = None       # (err_seq lúc Bit_Alarm bật, token) khi đang chờ Alarm_Info
+        self._alarm_err_seq = 0          # số lần đã đọc vùng ERROR
+        self._alarm_pending = None       # (err_seq lúc Bit_Alarm bật, token) khi chờ Alarm_Info
         self._alarm_pending_token = 0
 
         # Recipe (bảng step): {group: [(step_no, start_cycle, values, row), ...]}
         self._recipe_plan: dict | None = None
         self._recipe_active: dict = {}        # group -> step_no đang chạy
-        self._recipe_retry: dict = {}         # group -> số lần ghi lại do đọc về chưa khớp
-        self._recipe_verify_token: dict = {}  # group -> token, huỷ lần kiểm tra cũ
+        self._recipe_retry: dict = {}         # group -> số lần ghi lại
+        self._recipe_verify_token: dict = {}  # group -> token, để huỷ lần kiểm tra cũ
         self._recipe_code_backup: str | None = None  # nội dung code_display trước khi chạy recipe
-        self._recipe_forced: dict = {}        # group -> step_no tối thiểu do Skip Step (không đợi cycle)
-        self._recipe_resume = False           # Start do đồng bộ PLC (máy đang chạy sẵn) → khôi phục Skip
-        # Bảng step lúc lưu/nạp gần nhất → so sánh để biết còn thay đổi chưa lưu
+        self._recipe_forced: dict = {}        # group -> step tối thiểu do Skip Step
+        self._recipe_resume = False           # True khi Start do đồng bộ PLC -> khôi phục Skip
+        # Bảng step lúc lưu/nạp gần nhất, để biết có thay đổi chưa lưu
         self._step_saved_snapshot: tuple = ()
         self._step_page_nav_btn = None       # nút sidebar đang chọn khi vào trang step
 
@@ -354,7 +347,7 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         self.all_timer.append(self.data_table)
         self.data_table.setInterval(1000)
         self.data_table.timeout.connect(lambda: self._data_table(self._mapping_actual_data()))
-        # self.data_table.start()
+        # Timer này được start khi bấm Start (xem controls.py)
 
         # Gửi dữ liệu sang web server (chỉ khi có web_on.txt cạnh file exe/.py)
         if self._plc_queue is not None:
@@ -365,9 +358,6 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
             self.data_web_socket.start()
 
 
-        # self.timer_stacked_pressure_page = QTimer(self)
-        # self.all_timer.append(self.timer_stacked_pressure_page)
-        
         self.chart_timer = QTimer(self)
         self.all_timer.append(self.chart_timer)
         self.chart_timer.setInterval(self.db_dict["data_read"] if self.db_dict else 200)
@@ -382,9 +372,8 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         self._history_flush_timer.start()
 
 
-        # Đồng hồ & bộ đếm giờ tick 250 ms (chỉ vẽ lại khi số giây đổi).
-        # Tick 1000 ms + sai số QTimer (~5-10%) làm số giây hiển thị bị nhảy
-        # (VD 00:00:05 -> 00:00:07) vì có lúc 2 tick rơi vào 2 giây cách nhau.
+        # Tick 250 ms, chỉ vẽ lại khi số giây đổi
+        # (tick 1000 ms cộng sai số QTimer làm đồng hồ nhảy cóc giây)
         self._last_clock_s = None
         self.datetime_timer = QTimer(self)
         self.all_timer.append(self.datetime_timer)
@@ -401,30 +390,13 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         self.data_training_ai_timer = QTimer(self)
         self.all_timer.append(self.data_training_ai_timer)
         self.data_training_ai_timer.setInterval(1000)
-        # 1 dòng ml_ + ghi đĩa mỗi 1 s
+        # Mỗi giây ghi 1 dòng ml_ xuống đĩa
         self.data_training_ai_timer.timeout.connect(self._ai_timer_tick)
         self.data_training_ai_timer.start()
 
-        # elapsed_ms = (time.perf_counter() - t0) * 1000
-
-        # if elapsed_ms > 80:
-        #     self._chart_render_timer.setInterval(200)
-        # elif elapsed_ms < 40 and self._chart_render_timer.interval() > 100:
-        #     self._chart_render_timer.setInterval(100)
-
     def _init_group_object(self):
-        """
-        [0] = [2]
-        [1] = [3]
-        [2] = [4]
-        [3] = [5]
-        [4] = [6]
-        [5] = [7]
-        [6] = [8]
-        [7] = [9]
-        [8] = [10]
-        [9] = [11]
-        [10] = [12]
+        """Gom widget thành nhóm để cập nhật theo index.
+        PV: obj[i] = pressure_pv_x_{i+2}, i = 0..10.
         """
         self.pressure_a_pv_obj = tuple(
             getattr(self.ui, f"pressure_pv_a_{i}") 
@@ -442,16 +414,7 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         )
 
         skip_value = frozenset({2, 3, 4})
-        """
-        [0] = 1
-        [1] = 5
-        [2] = 6
-        [3] = 7
-        [4] = 8
-        [5] = 9
-        [6] = 10
-        [7] = 11
-        """
+        # SV: obj[0] = pressure_sv_x_1, obj[i] = pressure_sv_x_{i+4} (i = 1..7)
         self.pressure_a_sv_obj = tuple(
             getattr(self.ui, f"pressure_sv_a_{i}") 
             for i in range(1, 12) if i not in skip_value
@@ -630,14 +593,13 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         # (tag PLC, switch) theo từng nhóm
         self.io_heat_obj  = tuple(zip(("Out_Heat0", "Out_Heat1", "Out_Heat2", "Out_Heat3"),
                                       (_sw(1), _sw(2), _sw(6), _sw(10))))
-        # Valve: (tag IN, tag OUT, switch)
-        # Tên tag đã qua normalize_name (db_layout_parser): '-' -> '_'
+        # Valve: (tag IN, tag OUT, switch); '-' trong tên tag đã đổi thành '_'
         self.io_valve_obj = (("Out_Valve1_IN", "Out_Valve1_OUT", _sw(3)),
                              ("Out_Valve2_IN", "Out_Valve2_OUT", _sw(7)),
                              ("Out_Valve3_IN", "Out_Valve3_OUT", _sw(11)))
         self.io_oil_obj   = tuple(zip(("Out_Valve1_OIL", "Out_Valve2_OIL", "Out_Valve3_OIL"),
                                       (_sw(4), _sw(8), _sw(12))))
-        # Switch hiển thị trạng thái nút cycle A/B/C
+        # Switch hiển thị nút cycle A/B/C
         self.io_cycle_obj = ((self.ui.set_cycle_a_btn, _sw(5)),
                              (self.ui.set_cycle_b_btn, _sw(9)),
                              (self.ui.set_cycle_c_btn, _sw(13)))
@@ -669,7 +631,7 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
             self.ui.serial_data_7,
             self.ui.serial_data_8,
         )
-        # Đồng hồ AIR_HEATER: Va, Vb, Vc, Ia, Ib, Ic, A.Power, Freq
+        # Đồng hồ AIR_HEATER: Va, Vb, Vc, Ia, Ib, Ic, công suất, tần số
         self.i_o_group_5_obj = (
             self.ui.serial_data_9,
             self.ui.serial_data_10,
@@ -735,15 +697,6 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
             self.ui.stacked_cel_fah_temp_c_9
         ]
 
-        # self.chart_temp._render_timer.stop()
-        # self.chart_pressure_a._render_timer.stop()
-        # self.chart_pressure_b._render_timer.stop()
-        # self.chart_pressure_c._render_timer.stop()
-
-        # self.ui.error_display._speed = 50
-
-            # self._init_table_list_history()
-
     @Slot()
     def _on_force_quit(self):
         self._cleanup()
@@ -786,7 +739,7 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
             pass
         try:
             if getattr(self, "ai_writer", None) is not None:
-                self.ai_writer.close()      # flush toàn bộ buffer AI xuống đĩa
+                self.ai_writer.close()      # ghi hết buffer AI xuống đĩa
         except Exception:
             pass
         try:
@@ -824,7 +777,7 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
             getattr(self, 'plc_writer_thread', None),
             *getattr(self, 'serial_threads', {}).values(),
             *(t for _, t, _ in getattr(self, '_serial_retired', [])),
-            getattr(self, '_identify_thread', None),       # dò cổng HYFW (xong trong vài giây)
+            getattr(self, '_identify_thread', None),       # thread dò cổng HYFW
             *(t for t, _ in getattr(self, '_identify_old', [])),
         ]
         for thread in threads:

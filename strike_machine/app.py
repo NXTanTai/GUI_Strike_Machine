@@ -1,6 +1,4 @@
-"""
-Khởi động ứng dụng: cửa sổ loading GIF, single instance, web server, cửa sổ chính.
-"""
+"""Khởi động ứng dụng: loading GIF, chặn chạy trùng, web server, cửa sổ chính."""
 import multiprocessing
 import subprocess
 import tempfile
@@ -17,7 +15,7 @@ SINGLE_INSTANCE_KEY = "StrikeMachine_SingleInstance"
 LOCAL_SERVER_NAME   = "StrikeMachine_LocalServer"
 
 def _spawn_loading():
-    """Spawn process loading GIF riêng."""
+    """Chạy loading GIF ở process riêng."""
     sig = tempfile.NamedTemporaryFile(delete=False, suffix=".lock")
     pause = tempfile.NamedTemporaryFile(delete=False, suffix=".pause")
     sig.close()
@@ -50,10 +48,7 @@ def _close_loading(proc, signal_file, pause_file=None):
 
 
 def ensure_single_instance(app) -> bool:
-    """
-    True  → được phép chạy (instance đầu tiên)
-    False → đã có instance khác đang chạy
-    """
+    """True nếu là instance đầu tiên, False nếu app đã chạy sẵn."""
     from PySide6.QtCore import QSharedMemory, QSystemSemaphore
     from PySide6.QtNetwork import QLocalServer, QLocalSocket
 
@@ -268,7 +263,7 @@ def _run_main():
                 ),
             }
 
-        # Scale theo màn hình
+        # Scale theo màn hình (thiết kế gốc 1024x724)
         BASE_W, BASE_H = 1024, 724
         _screen_geo = app.primaryScreen().availableGeometry()
         _title_bar_h = QApplication.style().pixelMetric(

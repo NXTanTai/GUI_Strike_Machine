@@ -163,9 +163,7 @@ def _export_process(
         })
 
         def hdr(left, right, bottom=1):
-            """
-            Set Style cho vùng header
-            """
+            """Style cho vùng header."""
             return wb.add_format({
                 "font_name": "Times New Roman", "font_size": 13, "bold": True,
                 "font_color": "#FFFFFF", "bg_color": "#4472C4",
@@ -174,10 +172,7 @@ def _export_process(
             })
 
         def dat(bg, left, right):
-            """
-            Set Style cho vùng dữ liệu
-            \nTách làm 2 kiểu cho từng dòng chẵn và lẻ
-            """
+            """Style cho vùng dữ liệu, tách dòng chẵn / lẻ."""
             f = {
                 "font_name": "Times New Roman", "font_size": 12,
                 "align": "center", "valign": "vcenter",
@@ -231,9 +226,7 @@ def _export_process(
         return fmts[key][slot]
     
     def flush_group(ws, fmts, pending, row_data, row_group):
-        """
-        Flush toàn bộ pending cùng lúc — đảm bảo No./Name./Date. dùng chung màu.
-        """
+        """Ghi toàn bộ dòng chờ cùng lúc để No./Name./Date. dùng chung màu."""
         if not pending:
             return
 
@@ -259,7 +252,7 @@ def _export_process(
                 ws.merge_range(start_row, col_idx, end_row, col_idx, value, fmt)
 
     part_num     = 1
-    row_in_sheet = 2 # row bắt đầu ghi dữ liệu
+    row_in_sheet = 2 # dòng bắt đầu ghi dữ liệu
     group_num    = -1           
     prev_no      = object()
 

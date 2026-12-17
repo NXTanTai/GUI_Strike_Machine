@@ -1,4 +1,4 @@
-"""install_clear_on_focus (chuyển nguyên văn từ main_window.py)."""
+"""install_clear_on_focus."""
 from PySide6.QtCore import QObject, QEvent, QTimer
 from PySide6.QtWidgets import QAbstractSpinBox, QLineEdit
 

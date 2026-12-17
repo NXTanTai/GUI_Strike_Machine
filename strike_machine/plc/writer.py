@@ -18,30 +18,27 @@ from snap7.util import set_bool, set_real, set_dint, set_int, set_string, get_bo
 
 from PySide6.QtCore import QObject, QTimer, Signal, Slot, QThread, Qt
 
-HEARTBEAT_INTERVAL = 5.0   # probe khi queue rỗng
-HEARTBEAT_DB_SIZE  = 4     # byte tối thiểu để giữ kết nối 
-MAX_RETRY_COUNT    = 3     # số lần retry tối đa cho 1 item còn không xoá lệnh
-MAX_ITEMS_PER_TICK = 20    # số lệnh tối đa xử lý trong 1 chu kỳ write_ms, nhiều quá thì bị pending
+HEARTBEAT_INTERVAL = 5.0   # s; kiểm tra kết nối khi queue rỗng
+HEARTBEAT_DB_SIZE  = 4     # số byte đọc để giữ kết nối
+MAX_RETRY_COUNT    = 3     # số lần thử lại mỗi lệnh trước khi bỏ
+MAX_ITEMS_PER_TICK = 20    # số lệnh tối đa mỗi chu kỳ write_ms; dư thì chờ chu kỳ sau
 
 class PLCWrite(QObject):
-    """
-    Object dùng để ghi dữ liệu xuống PLC
-    \n
-    Có thể tạo nhiều Object để xử lí nhiều vùng dữ liệu hoặc từ nhiều PLC
-    \n
-    Nếu chỉ định ghi 1 vùng riêng biệt thì lên cấu hình db_layout riêng
+    """Ghi dữ liệu xuống PLC theo db_layout.
+
+    Mỗi vùng nhớ hoặc mỗi PLC dùng 1 object riêng; ghi 1 vùng thì truyền db_layout của vùng đó.
     """
     write_bool         = Signal(str, bool)
     write_value        = Signal(str, object)
     write_multi        = Signal(object, str)
     write_full_db      = Signal(object)
-    write_pulse        = Signal(str, int)           # name, hold_ms — ghi True, giữ hold_ms rồi ghi False
+    write_pulse        = Signal(str, int)           # name, hold_ms: ghi True, giữ hold_ms rồi ghi False
 
-    write_bool_done    = Signal(str, bool, float)   # name, value, time.perf_counter() lúc ghi xong
-    write_bool_failed  = Signal(str, bool)          # name, value — ghi thất bại / bị bỏ
+    write_bool_done    = Signal(str, bool, float)   # name, value, perf_counter() lúc ghi xong
+    write_bool_failed  = Signal(str, bool)          # name, value: ghi thất bại / bị bỏ
     write_value_done   = Signal()
     write_multi_done   = Signal(str, bool)
-    write_multi_failed = Signal(str, str)           # group, lý do — bị bỏ sau MAX_RETRY_COUNT
+    write_multi_failed = Signal(str, str)           # group, lý do: bị bỏ sau MAX_RETRY_COUNT
     write_full_db_done = Signal()
 
     error              = Signal(str)
@@ -86,8 +83,8 @@ class PLCWrite(QObject):
         self._current_item:         tuple | None = None
         self._current_item_retries: int          = 0
 
-        # Ghi BOOL đúng 1 bit (WordLen.Bit): None = chưa kiểm tra, True = PLC hỗ trợ,
-        # False = PLC không hỗ trợ -> dùng read-modify-write cả byte
+        # Ghi BOOL đúng 1 bit: None = chưa kiểm tra, True = PLC hỗ trợ,
+        # False = không hỗ trợ -> đọc byte, sửa bit, ghi lại cả byte
         self._bit_write_supported: bool | None = None
 
         self._last_heartbeat:      float = 0.0
@@ -131,10 +128,7 @@ class PLCWrite(QObject):
         self.logger.propagate = False  # tránh in trùng qua root logger
 
     def _build_layout_dict(self) -> dict:
-        """
-        Xử lý trường hợp tag name trùng nhau.
-        Nếu tag trùng tên, ưu tiên dùng tag Actual (_Act) nếu có.
-        """
+        """Tag trùng tên: ưu tiên tag Actual (_Act) nếu có."""
         layout = {}
         for item in self._db_layout:  # type: ignore
             if len(item) >= 4:
@@ -251,9 +245,9 @@ class PLCWrite(QObject):
 
                 c.set_param(Parameter.PDURequest,    960)
                 c.set_param(Parameter.SendTimeout,     3)  # giây
-                c.set_param(Parameter.RecvTimeout,     2)  # ← 2s (phát hiện dead conn nhanh)
+                c.set_param(Parameter.RecvTimeout,     2)  # 2 s để phát hiện mất kết nối nhanh
                 c.set_param(Parameter.PingTimeout,     2)
-                c.set_param(Parameter.KeepAliveTime,  10)  # ← 10s S7 app-level ping
+                c.set_param(Parameter.KeepAliveTime,  10)  # 10 s, ping mức ứng dụng S7
 
                 c.connect(self._ip, self._rack, self._slot)
                 result["client"] = c  # type: ignore
@@ -281,10 +275,6 @@ class PLCWrite(QObject):
             self.connected.emit(True)
         else:
             now = time.time()
-            # if now - self._last_error_log_time >= 5:
-            #     if self.logger:
-            #         self.logger.error("[PLC WRITE]: Connection failed: %s", result["error"])
-            #     self._last_error_log_time = now
             self.error.emit(str(result["error"]))
             self.connected.emit(False)
             self._client = None
@@ -310,8 +300,8 @@ class PLCWrite(QObject):
                 if not self._queue:
                     break
                 nxt = self._queue[0]
-                # Cùng 1 tag BOOL chỉ ghi 1 lần mỗi tick -> lệnh xung (True -> False)
-                # giữ mức True ít nhất 1 chu kỳ write_ms để PLC kịp quét thấy
+                # Mỗi tag BOOL chỉ ghi 1 lần/tick, để xung True -> False
+                # giữ True ít nhất 1 chu kỳ write_ms cho PLC kịp quét
                 if nxt[0] in ("bool", "pulse") and nxt[1] in bools_this_tick:
                     break
                 item = self._queue.pop(0)
@@ -322,7 +312,7 @@ class PLCWrite(QObject):
             self._dispatch(item)
             processed += 1
             if self._current_item is not None:
-                break  # ghi lỗi -> đang reconnect, item sẽ được retry
+                break  # đang reconnect, lệnh sẽ được thử lại
 
         if processed == 0:
             self._heartbeat()
@@ -351,17 +341,15 @@ class PLCWrite(QObject):
             self.logger.info("[PLC WRITE]: Enqueued PULSE %s (%d ms)", name, hold_ms)
 
     def _write_pulse(self, name: str, hold_ms: int):
-        """
-        Xung BOOL: ghi True, sau đó hold_ms mới đưa lệnh False vào queue.
-        \n Thời gian giữ tính từ lúc True đã ghi xuống PLC thành công (không phải lúc bấm nút)
-        -> PLC chắc chắn quét thấy mức True dù queue/mạng chậm.
+        """Xung BOOL: ghi True, sau hold_ms mới đưa lệnh False vào queue.
+        Tính giờ từ lúc ghi True thành công nên PLC luôn thấy mức True dù mạng chậm.
         """
         self._write_bool(name, True)
         QTimer.singleShot(hold_ms, lambda: self._enqueue_bool(name, False))
 
     def _enqueue_bool(self, name: str, value: bool):
-        # KHÔNG dedup BOOL: các lệnh xung (STOP True -> False) phải được ghi đủ và đúng thứ tự,
-        # dedup sẽ thay True bằng False khi True chưa kịp ghi -> PLC không thấy cạnh lên
+        # KHÔNG gộp lệnh BOOL: nếu False thay mất True chưa kịp ghi,
+        # PLC sẽ không thấy cạnh lên của xung
         with self._queue_lock:
             self._queue.append(("bool", name, value))
         if self.logger:
@@ -388,10 +376,8 @@ class PLCWrite(QObject):
             self.logger.info("[PLC WRITE]: Full DB enqueued: %d tags", len(data))
 
     def _enqueue_dedup(self, item: tuple, key: str):
-        """
-        Nếu trong queue đã có item cùng key (cùng loại + cùng tag),
-        thay bằng giá trị mới nhất thay vì thêm vào cuối.
-        Tránh gửi hàng loạt giá trị trung gian 
+        """Thay giá trị mới nhất vào lệnh cùng loại + cùng tag đang chờ,
+        tránh gửi hàng loạt giá trị trung gian.
         """
         with self._queue_lock:
             for i, existing in enumerate(self._queue):
@@ -434,9 +420,9 @@ class PLCWrite(QObject):
             self._handle_write_error(f"dispatch [{cmd_type}]", e)
 
     def _write_bool(self, name: str, value: bool):
-        """Ghi BOOL riêng biệt (read-modify-write để giữ các bit khác)."""
+        """Ghi 1 tag BOOL, giữ nguyên các bit khác trong byte."""
         if not self._ensure_connected():
-            # raise để _dispatch đưa item vào cơ chế retry thay vì bỏ mất lệnh
+            # raise để _dispatch thử lại, không bỏ mất lệnh
             raise ConnectionError("PLC not connected")
 
         tag = self._layout_dict.get(name)
@@ -450,7 +436,7 @@ class PLCWrite(QObject):
         if self._bit_write_supported is not False and self._write_single_bit(offset, bit, bool(value)):
             mode = "BIT"
         else:
-            # Fallback: read-modify-write cả byte (có thể đè bit khác nếu PLC ghi cùng lúc)
+            # Dự phòng: đọc byte, sửa bit, ghi lại (có thể đè bit khác nếu PLC ghi cùng lúc)
             raw    = self._client.db_read(self._db_number, offset, 1)  # type: ignore
             result = set_bool(raw, 0, bit, bool(value))
             self._client.db_write(self._db_number, offset, result)     # type: ignore
@@ -461,12 +447,11 @@ class PLCWrite(QObject):
             self.logger.info("[PLC WRITE]: BOOL OK (%s) - %s = %s", mode, name, value)
 
     def _write_single_bit(self, offset: int, bit: int, value: bool) -> bool:
-        """
-        Ghi đúng 1 bit DBx.offset.bit, không đụng tới 7 bit còn lại trong byte.
-        \n Lần đầu tiên: đọc byte trước & sau khi ghi để xác nhận PLC ghi đúng 1 bit
-        (có implementation hiểu WordLen.Bit như ghi cả byte -> xoá các bit khác).
-        Nếu sai thì khôi phục byte và chuyển hẳn sang read-modify-write.
-        \n Trả về False nếu PLC không hỗ trợ (caller sẽ dùng fallback).
+        """Ghi đúng 1 bit DBx.offset.bit, không đụng 7 bit còn lại.
+
+        Lần đầu: đọc byte trước và sau khi ghi để kiểm tra PLC có ghi đúng 1 bit không;
+        nếu sai thì khôi phục byte và chuyển hẳn sang ghi cả byte.
+        Trả về False nếu PLC không hỗ trợ (nơi gọi dùng cách dự phòng).
         """
         verify = self._bit_write_supported is None
         before = self._client.db_read(self._db_number, offset, 1) if verify else None  # type: ignore
@@ -475,7 +460,7 @@ class PLCWrite(QObject):
             self._write_bit_raw(offset, bit, value)
         except Exception as exc:
             if not self._client or not self._client.get_connected():
-                raise  # mất kết nối -> để _dispatch retry
+                raise  # mất kết nối -> để _dispatch thử lại
             if verify:
                 self._bit_write_supported = False
                 if self.logger:
@@ -491,12 +476,12 @@ class PLCWrite(QObject):
         after = self._client.db_read(self._db_number, offset, 1)  # type: ignore
         ok = after[0] == expected[0]
         if ok and expected[0] == before[0]:  # type: ignore
-            # Bit đã có sẵn giá trị này → chưa chứng minh được lệnh ghi có tác dụng.
-            # Chưa kết luận, lần ghi BOOL sau (có làm đổi bit) sẽ kiểm tra lại.
+            # Bit đã có sẵn giá trị này nên chưa kết luận được;
+            # lần ghi BOOL sau (có đổi bit) sẽ kiểm tra lại
             return True
         self._bit_write_supported = ok
         if not ok:
-            # Khôi phục các bit khác bị ghi sai
+            # Khôi phục các bit bị ghi sai
             self._client.db_write(self._db_number, offset, expected)  # type: ignore
         if self.logger:
             self.logger.info(
@@ -504,25 +489,22 @@ class PLCWrite(QObject):
                 self._db_number, offset, bit, "OK" if ok else "FAIL — dùng read-modify-write",
                 format(before[0], "08b"), format(expected[0], "08b"), format(after[0], "08b"),  # type: ignore
             )
-        # FAIL: byte đã được khôi phục đúng giá trị mong muốn -> coi như đã ghi xong
+        # Byte đã đúng giá trị mong muốn -> coi như ghi xong
         return True
 
     def _write_bit_raw(self, offset: int, bit: int, value: bool) -> None:
-        """
-        Ghi 1 bit DBx.offset.bit qua S7 (transport size BIT).
+        """Ghi 1 bit DBx.offset.bit qua S7 (transport size BIT).
 
-        python-snap7 3.0.0 (s7protocol.build_write_request) ghi trường độ dài của
-        data item = len(data) * 8 = 8 bit cho cả WordLen.Bit, trong khi giao thức S7
-        yêu cầu = 1 bit khi ghi 1 bit → PLC báo "Data type inconsistent (0x07)".
-        → Dựng gói bằng chính build_write_request của thư viện rồi sửa đúng trường
-          độ dài thành 1 (giống thư viện snap7 bản C).
+        python-snap7 3.0.0 ghi sai độ dài data (8 bit thay vì 1) cho WordLen.Bit
+        -> PLC báo "Data type inconsistent (0x07)". Ở đây dùng gói do thư viện tạo
+        rồi sửa độ dài thành 1.
         """
         client = self._client
         proto  = getattr(client, "protocol", None)
         send   = getattr(client, "_send_receive", None)
         to_s7  = getattr(client, "_map_area", None)
         if proto is None or send is None or to_s7 is None:
-            # Client không phải bản pure-python (VD snap7 bản C) → API chuẩn đã đúng
+            # Client khác (VD snap7 bản C): API chuẩn đã đúng
             client.write_area(  # type: ignore
                 Area.DB, self._db_number, offset * 8 + bit,
                 bytearray([1 if value else 0]), WordLen.Bit,
@@ -535,7 +517,7 @@ class PLCWrite(QObject):
             start=offset * 8 + bit, word_len=S7WordLen.BIT,
             data=bytes([1 if value else 0]),
         ))
-        # Data section ở cuối gói: [0x00][transport 0x03][độ dài bit: 2 byte][giá trị]
+        # Cuối gói: [0x00][transport 0x03][độ dài bit: 2 byte][giá trị]
         if req[-4] != 0x03:
             raise RuntimeError(f"Unexpected S7 bit-write layout: {req.hex()}")
         req[-3:-1] = (1).to_bytes(2, "big")
@@ -573,10 +555,8 @@ class PLCWrite(QObject):
             raise exc
 
     def _write_multi_vars(self, items: list, group: str = ""):
-        """
-        Ghi nhiều item REAL / INT / DINT.
-        \n python-snap7 3.x: write_multi_vars thực chất gửi từng item 1 request
-        -> gộp các item nằm liền nhau trong DB thành 1 lần db_write để giảm số request.
+        """Ghi nhiều tag REAL / INT / DINT.
+        Gộp các tag liền nhau thành 1 lần db_write, vì write_multi_vars của python-snap7 3.x gửi từng tag 1 request.
         """
         if not self._ensure_connected():
             raise ConnectionError("PLC not connected")
@@ -599,10 +579,8 @@ class PLCWrite(QObject):
             raise exc
 
     def _merge_contiguous(self, items: list) -> list[tuple[int, bytearray]]:
-        """
-        Gộp các item (dict từ get_item) có vùng byte nối tiếp nhau thành các khối liền.
-        \n Chỉ gộp khi item sau bắt đầu đúng tại byte kết thúc của item trước
-        (không lấp khoảng trống -> không ghi đè byte nào ngoài các item đã cho).
+        """Gộp các item (từ get_item) có vùng byte nối tiếp nhau thành khối liền.
+        Không lấp khoảng trống, nên không đè byte nào ngoài các item.
         """
         blocks: list[tuple[int, bytearray]] = []
         for it in sorted(items, key=lambda x: x["start"]):
@@ -643,7 +621,7 @@ class PLCWrite(QObject):
         return item
 
     def _write_full_db(self, data: dict):
-        """Ghi toàn bộ DB trong 1 lần (read-modify-write)."""
+        """Ghi toàn bộ DB trong 1 lần (đọc, sửa, ghi lại)."""
         if not self._ensure_connected():
             raise ConnectionError("PLC not connected")
         try:

@@ -20,7 +20,7 @@ app = FastAPI()
 _plc_data: dict = {}
 
 def resource_path(relative_path: str) -> str:
-    """File web trong assets/web/: exe -> _internal/assets/web, dev -> <repo>/assets/web."""
+    """Đường dẫn file web. exe: _internal/assets/web, dev: <repo>/assets/web."""
     if hasattr(sys, '_MEIPASS'):
         return os.path.join(sys._MEIPASS, "assets", "web", relative_path)  # type: ignore
     return os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "web", relative_path)
@@ -67,7 +67,7 @@ class ConnectionManager:
             self._clients.discard(ws)
 
     async def broadcast(self, data: str) -> None:
-        """Gửi data đến tất cả clients, tự xóa client đã chết."""
+        """Gửi data đến mọi client, tự bỏ client đã mất kết nối."""
         dead: set[WebSocket] = set()
         async with self._lock:
             clients = set(self._clients)
@@ -153,10 +153,7 @@ async def ws_endpoint(ws: WebSocket):
         )
 
 async def _queue_reader(queue: multiprocessing.Queue) -> None:
-    """
-    Đọc data từ PLC process qua multiprocessing.Queue.
-    Dùng run_in_executor để không block event loop.
-    """
+    """Đọc data từ multiprocessing.Queue; dùng run_in_executor để không chặn event loop."""
     loop = asyncio.get_event_loop()
     logger = logging.getLogger("web_server")
 
@@ -219,8 +216,8 @@ def run_web_server(queue: multiprocessing.Queue) -> None:
             port=8000,
             log_config=None,
             log_level="critical",
-            ws_ping_interval=30,   # gửi ping mỗi 30s (mặc định 20s) | Tăng timeout ping để giảm false-positive disconnect 
-            ws_ping_timeout=60,    # chờ pong tối đa 60s (mặc định 20s) 
+            ws_ping_interval=30,   # s, chu kỳ gửi ping (mặc định 20)
+            ws_ping_timeout=60,    # s, chờ pong tối đa (mặc định 20)
         )
         server = uvicorn.Server(config)
         logger.info("Uvicorn listening on port 8000")

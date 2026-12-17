@@ -17,16 +17,13 @@ from PySide6.QtCore import QObject, QTimer, Signal, Slot, QThread, Qt
 from strike_machine.utils.log_handlers import MonthlyRotatingFileHandler
 
 class PLCRead(QObject):
-    """
-    Object dùng để lấy dữ liệu từ PLC
-    \n
-    Có thể tạo nhiều Object để xử lí nhiều vùng dữ liệu hoặc từ nhiều PLC
-    \n
-    Nếu chỉ định đọc 1 vùng riêng biệt thì lên cấu hình db_layout riêng
+    """Đọc dữ liệu từ PLC theo db_layout.
+
+    Mỗi vùng nhớ hoặc mỗi PLC dùng 1 object riêng; đọc 1 vùng thì truyền db_layout của vùng đó.
     """
     init_data    = Signal()
     data_ready   = Signal(dict)
-    data_ready_ts = Signal(dict, float)   # data, time.perf_counter() lúc bắt đầu đọc
+    data_ready_ts = Signal(dict, float)   # data, perf_counter() lúc bắt đầu đọc
     error        = Signal(str)
     connected    = Signal(bool)
     disconnected = Signal()
@@ -204,7 +201,7 @@ class PLCRead(QObject):
                 c.connect(self._ip, self._rack, self._slot)
                 result["client"] = c                # type: ignore
             except Exception as exc:
-                # Chỉ lưu lỗi — thread chính sẽ emit 1 lần ("Connection failed: ...")
+                # Chỉ lưu lỗi; thread chính emit 1 lần
                 result["error"] = exc               # type: ignore
             finally:
                 done.set()
@@ -229,10 +226,6 @@ class PLCRead(QObject):
         else:
             msg = f"Connection failed: {result['error']}"
             now = time.time()
-            # if now - self._last_error_log_time >= 5:
-            #     if self.logger:
-            #         self.logger.error(f"[PLC READ {self._name_module}]: %s", msg)
-            #     self._last_error_log_time = now
             self.error.emit(msg)
             self.connected.emit(False)
             self._client = None
@@ -260,7 +253,6 @@ class PLCRead(QObject):
             elapsed_ms = (time.perf_counter() - t0) * 1000
             
             if self.logger:
-                # respond = "Response"
                 if elapsed_ms > (self._poll_ms * 1.3):
                     respond = "Slow response"
                     self.logger.warning(
@@ -305,7 +297,6 @@ class PLCRead(QObject):
             rel_offset = offset - base_offset
 
             if rel_offset < 0 or rel_offset >= raw_len:
-                # result[name] = None
                 continue
 
             try:
@@ -323,30 +314,22 @@ class PLCRead(QObject):
                     result[name] = None
             except Exception as exc:
                 result[name] = None
-                # if self.logger:
-                #     self.logger.error(
-                #         f"[PLC READ {self._name_module}]: Parse error [%s] offset=%d: %s",
-                #         name, offset, exc,
-                #     )
 
         return result
 
 
 class PLCReadBlock(PLCRead):
-    """
-    Đọc nhiều vùng DB nằm liền nhau (INPUT / ACTUAL / ERROR) bằng 1 kết nối.
-    \n regions: [(name, offset, size, read_ms), ...]
-    \n - Sau khi kết nối, các vùng liền nhau được gom thành nhóm sao cho mỗi nhóm vừa
-    1 request theo PDU đã thoả thuận (PDU - 18 byte). VD PDU 240 -> tối đa 222 byte/request:
-    INPUT (198) | ACTUAL + ERROR (138 + 52 = 190). PDU 960 -> 1 nhóm duy nhất.
-    \n - Mỗi nhóm đọc theo read_ms nhỏ nhất của các vùng trong nhóm; vùng "đi ké" trong nhóm
-    được đọc thêm mà không tốn request.
-    \n - Mỗi vùng được emit khi dữ liệu thay đổi, hoặc quá read_ms (heartbeat), hoặc lần đọc
-    đầu tiên sau khi kết nối.
-    """
-    region_ready = Signal(str, dict, float)   # region name, data, time.perf_counter() lúc bắt đầu đọc
+    """Đọc nhiều vùng DB liền nhau (INPUT / ACTUAL / ERROR) bằng 1 kết nối.
 
-    _READ_OVERHEAD = 18   # S7 header 12 + param 2 + data item header 4
+    regions: [(name, offset, size, read_ms), ...]
+    - Gom các vùng liền nhau thành nhóm vừa 1 request (PDU - 18 byte).
+      VD PDU 240 -> tối đa 222 byte: INPUT (198) | ACTUAL + ERROR (138 + 52). PDU 960 -> 1 nhóm.
+    - Mỗi nhóm đọc theo read_ms nhỏ nhất trong nhóm.
+    - Vùng được emit khi dữ liệu đổi, khi quá read_ms, hoặc ở lần đọc đầu sau kết nối.
+    """
+    region_ready = Signal(str, dict, float)   # tên vùng, data, perf_counter() lúc bắt đầu đọc
+
+    _READ_OVERHEAD = 18   # header S7 12 + param 2 + data item 4
 
     def __init__(
         self,
@@ -376,7 +359,7 @@ class PLCReadBlock(PLCRead):
         for i, (name, off, size, read_ms) in enumerate(regions):
             cfg_end = off + size
             end = cfg_end
-            # cộng offset 2 byte cho string
+            # STRING có thêm 2 byte đầu
             for _, dtype, t_off, _ in (db_layout or []):
                 if str(dtype).upper() == "STRING" and off <= t_off < cfg_end:
                     end = max(end, t_off + 2 + string_max_chars)
@@ -395,7 +378,7 @@ class PLCReadBlock(PLCRead):
 
     @Slot()
     def _on_connected(self):
-        """Lập nhóm theo PDU và emit lại toàn bộ vùng ở lần đọc đầu"""
+        """Lập nhóm theo PDU; lần đọc đầu sẽ emit lại mọi vùng."""
         self._last_raw.clear()
         self._last_emit.clear()
         pdu = self._client.get_pdu_length() if self._client else 240  # type: ignore
@@ -408,7 +391,7 @@ class PLCReadBlock(PLCRead):
             self.logger.info(f"[PLC READ {self._name_module}]: PDU=%d -> %s", pdu, plan)
 
     def _plan_groups(self, max_payload: int):
-        """Gom các vùng liền nhau (theo thứ tự offset) vào nhóm và <= max_payload byte"""
+        """Gom các vùng liền nhau thành nhóm <= max_payload byte."""
         self._groups = []
         for r in self._regions:
             g = self._groups[-1] if self._groups else None
@@ -430,7 +413,7 @@ class PLCReadBlock(PLCRead):
             now = time.monotonic()
             max_ms = 0.0  
             for g in self._groups:
-                # -0.02s: bù sai số QTimer 
+                # -0.02 s: bù sai số QTimer
                 if now - g["last_read"] < g["read_s"] - 0.02:
                     continue
                 g["last_read"] = now

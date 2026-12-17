@@ -1,17 +1,15 @@
-# ĐÓNG APP TRƯỚC KHI CHẠY (app giữ cổng COM). Script CHỈ ĐỌC (FC03 / FC04), không ghi gì vào đồng hồ.
-"""Chẩn đoán đồng hồ điện HYFW qua Modbus RTU — chỉ đọc.
+# ĐÓNG APP TRƯỚC KHI CHẠY (app giữ cổng COM). Script chỉ đọc, không ghi vào đồng hồ.
+"""Chẩn đoán đồng hồ điện HYFW qua Modbus RTU — chỉ đọc (FC03 / FC04).
 
-    python scripts/hyfw_probe.py --port COM6 --id 1 [--meter AIR_HEATER] [--repeat 10]
+python scripts/hyfw_probe.py --port COM6 --id 1 [--meter AIR_HEATER] [--repeat 10]
 
 In ra:
-  a) Firmware (FC04 4148..4161, giải mã ASCII): v2 ở 4148-4150 (phần cứng) / 4151-4153 (phần mềm),
-     v1 ở 4156-4158 / 4159-4161 — in cả 2 vị trí, đánh dấu vị trí nào là ASCII hợp lệ.
-  b) Cấu hình FC03 8193..8200: số thô, diễn giải theo manual V2.1 và theo firmware v1 (lệch 1 ô).
-  c) Dump thô FC04 4096..4163: địa chỉ | u16 | s16 | u32/s32 ghép với ô kế tiếp.
-  d) Giá trị giải mã theo METER_REGISTERS của --meter (không truyền: tự chọn theo vùng 5376+),
-     kèm tỉ lệ k = P / (V × I × PF / 1000) cho từng pha.
-  e) --repeat N: đọc N lần cách nhau 1 s, in min/max từng giá trị và các thanh ghi thô có thay đổi
-     (bật lần lượt heater ống A, rồi B, đo ampe kìm để đối chiếu).
+  a) Firmware (ASCII): v2 ở 4148-4153, v1 ở 4156-4161; đánh dấu vị trí hợp lệ.
+  b) Cấu hình 8193..8200: số thô, diễn giải theo manual V2.1 và theo firmware v1 (lệch 1 ô).
+  c) Dump thô 4096..4163: địa chỉ | u16 | s16 | u32/s32 ghép với ô kế tiếp.
+  d) Giá trị giải mã theo bảng của --meter (bỏ trống: tự chọn), kèm k = P / (V × I × PF / 1000) từng pha.
+  e) --repeat N: đọc N lần cách nhau 1 s, in min/max và các thanh ghi có thay đổi
+     (bật lần lượt từng heater, đo ampe kìm để đối chiếu).
 """
 import argparse
 import sys
@@ -43,21 +41,21 @@ _V21 = {
     8199: ("CT selection", {k: f"{v} A" for k, v in CT_SELECTION_A.items()}),
     8200: ("điện áp định mức thứ cấp", {0: "220V L-N/380V L-L", 1: "57.7V L-N/100V L-L"}),
 }
-# Firmware v1: 8193..8196 như V2.1; cụm CT lệch 1 ô (8199 = CT, 8200 = CT selection)
+# Firmware v1: như V2.1 nhưng cụm CT lệch 1 ô (8199 = CT ratio, 8200 = CT selection)
 _V1 = {**{a: _V21[a] for a in range(8193, 8197)},
        8197: ("?", None), 8198: ("?", None),
        8199: ("CT", None),
        8200: ("CT selection", {k: f"{v} A" for k, v in CT_SELECTION_A.items()})}
 
 
-# ── Hàm thuần (có test) ──────────────────────────────────────────────────────
+# ── Hàm thuần (có test) ──
 def regs_to_ascii(regs) -> str:
-    """Mỗi thanh ghi = 2 ký tự (byte cao trước). Bỏ ký tự NUL."""
+    """Mỗi thanh ghi = 2 ký tự, byte cao trước; bỏ NUL."""
     return "".join(chr(b) for r in regs for b in ((r >> 8) & 0xFF, r & 0xFF) if b)
 
 
 def is_version_text(text: str) -> bool:
-    """ASCII hợp lệ: không rỗng, chỉ gồm chữ số và dấu '.'."""
+    """True nếu chuỗi khác rỗng và chỉ gồm chữ số, dấu '.'."""
     return bool(text) and all(c.isdigit() or c == "." for c in text)
 
 
@@ -72,7 +70,7 @@ def firmware_info(regs, start: int = FW_START) -> list[tuple]:
 
 
 def dump_rows(start: int, regs) -> list[tuple]:
-    """[(addr, u16, s16, u32, s32)] — u32/s32 ghép với ô kế tiếp (word cao ở địa chỉ thấp); ô cuối: None."""
+    """[(addr, u16, s16, u32, s32)]; u32/s32 ghép với ô kế tiếp (word cao trước), ô cuối = None."""
     rows = []
     for i, v in enumerate(regs):
         if v is None or not isinstance(v, int):
@@ -103,7 +101,7 @@ def phase_ratios(data: dict, meter: str) -> dict:
                                        g("PF_total"), g("P_total"))}
 
 
-# ── Đọc Modbus (chỉ FC03 / FC04) ─────────────────────────────────────────────
+# ── Đọc Modbus (chỉ FC03 / FC04) ──
 class Probe:
     def __init__(self, port: str, dev: int, baud: int, timeout: float):
         from pymodbus.client import ModbusSerialClient
@@ -126,7 +124,7 @@ class Probe:
         return list(r.registers)
 
     def read_range(self, fc: int, start: int, end: int) -> list:
-        """Đọc 1 lệnh; lỗi -> đọc từng ô (ô lỗi ghi 'E2' / 'NR')."""
+        """Đọc cả dải bằng 1 lệnh; lỗi thì đọc từng ô (ô lỗi ghi 'E2' / 'NR')."""
         regs = self.read(fc, start, end - start + 1)
         if isinstance(regs, list):
             return regs

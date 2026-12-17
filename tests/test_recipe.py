@@ -20,7 +20,7 @@ def parse(rows):
     return rd.parse_step_rows(rows, limit_0_100, header_of)
 
 
-# ── parse_step_rows ──────────────────────────────────────────────────────────
+# ── parse_step_rows ──
 def test_parse_valid_table():
     plan, errors = parse([
         (0, 1, "Group A", "0", OK_VALS),
@@ -68,7 +68,7 @@ def test_parse_out_of_range_uses_header_name():
         "Step 1 - Group A: col 3 = -1 out of range [0 .. 100]",
         "Step 1 - Group A: Pressure = 150 out of range [0 .. 100]",
     ]
-    assert "A" in plan       # lỗi phạm vi vẫn giữ step trong plan (như cũ)
+    assert "A" in plan       # lỗi phạm vi vẫn giữ step trong plan
 
 
 def test_parse_first_step_must_start_at_zero():
@@ -86,7 +86,7 @@ def test_parse_start_cycle_must_increase_and_steps_sorted():
     assert errors == ["Group A: Step 3 start cycle (5) must be greater than Step 2 (5)"]
 
 
-# ── check_count_times ────────────────────────────────────────────────────────
+# ── check_count_times ──
 PLAN = {
     "A": [(1, 0, (), 0), (2, 10, (), 1), (3, 30, (), 2)],
     "B": [(1, 0, (), 3), (2, 5, (), 4)],
@@ -110,7 +110,7 @@ def test_count_times_count_only_read_for_count_mode_groups():
     assert asked == ["B"]
 
 
-# ── target_step ──────────────────────────────────────────────────────────────
+# ── target_step ──
 STEPS = [(1, 0, (), 0), (2, 3, (), 1), (3, 6, (), 2)]
 
 
@@ -130,7 +130,7 @@ def test_target_step(raw, forced, step, cycle):
     assert (target[0], c) == (step, cycle)
 
 
-# ── plan_sig / plan_rows / lưu-tải ───────────────────────────────────────────
+# ── plan_sig / plan_rows / lưu-tải ──
 def test_plan_sig_stable_and_sensitive():
     p1 = {"A": [(1, 0, (1.0,), 0)], "B": [(1, 0, (2.0,), 1)]}
     p2 = {"B": [(1, 0, (2.0,), 1)], "A": [(1, 0, (1.0,), 0)]}
@@ -163,7 +163,7 @@ def test_load_plan_rows_without_steps_key(tmp_path):
     assert rd.load_plan_rows(path) == []
 
 
-# ── validate_import_df ───────────────────────────────────────────────────────
+# ── validate_import_df ──
 NAMES = ["Alpha", "Beta", "Gamma"]
 
 

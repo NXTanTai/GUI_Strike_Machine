@@ -1,7 +1,4 @@
-"""Điều hướng trang: logo, menu, các nút chuyển page.
-
-Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_window.py.
-"""
+"""Điều hướng trang: logo, menu, các nút chuyển page."""
 from typing import TYPE_CHECKING
 
 import webbrowser
@@ -40,7 +37,6 @@ class NavigationMixin:
         self.ui.stackedWidget.setCurrentWidget(self.ui.temperature_page)
 
     def device_page_btn(self: "StrikeMachine"):
-        # self.user = False
         self.ui.stackedWidget_2.setCurrentWidget(self.ui.device_page)
         self.connection_page_btn()
 

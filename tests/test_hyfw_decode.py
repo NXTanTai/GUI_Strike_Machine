@@ -1,5 +1,4 @@
-"""Test giải mã vùng dữ liệu đồng hồ HYFW (strike_machine/rs485/hyfw_reader.py):
-HEATER_T0 vùng Primary 5376+, AIR_HEATER (firmware v1) vùng 4096+."""
+"""Test giải mã dữ liệu đồng hồ HYFW: HEATER_T0 vùng 5376+, AIR_HEATER vùng 4096+."""
 import pytest
 
 from strike_machine.rs485.hyfw_reader import (
@@ -46,7 +45,7 @@ def test_primary_count():
 
 
 def test_block_covers_table():
-    """Mọi thanh ghi trong bảng phải nằm trọn trong vùng đọc 1 lệnh của đồng hồ đó."""
+    """Mọi thanh ghi trong bảng phải nằm trọn trong vùng đọc của đồng hồ đó."""
     for name, table in METER_REGISTERS.items():
         start, count = METER_BLOCK.get(name, (PRIMARY_START, PRIMARY_COUNT))
         for key, (addr, dtype, _) in table.items():
@@ -54,9 +53,9 @@ def test_block_covers_table():
             assert start <= addr and addr + width <= start + count, (name, key)
 
 
-# AIR_HEATER (firmware v1): thanh ghi khác 0 đọc thật 4096..4147 ngày 2026-12-14,
-# CT pha C kẹp chung dây C heater T0 (T0 đo I_C = 22.769 A). Đầu áp V_C lệch pha với
-# dòng (~120°) nên P_C âm, PF_C ≈ -0.49 — dùng để kiểm tra giải mã số âm.
+# Dữ liệu AIR_HEATER đọc thật ngày 2026-12-14 (4096..4147).
+# CT pha C kẹp chung dây C của T0 (I_C = 22.769 A); áp V_C lệch pha với dòng (~120°)
+# nên P_C âm, PF_C ≈ -0.49 -> dùng để kiểm tra giải mã số âm.
 AIR_REAL = {4096: 22016, 4097: 21998, 4098: 22003, 4099: 22006, 4100: 1187,
             4102: 38117, 4104: 38106, 4106: 38121, 4108: 38115,
             4114: 22812, 4116: 7604, 4118: 5533,

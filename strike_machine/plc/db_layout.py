@@ -1,20 +1,15 @@
-"""
-Đọc file "DB Memory Address" (Excel) và tự nhận diện các vùng INPUT / ACTUAL (output) / ERROR (alarm).
+"""Đọc file "DB Memory Address" (Excel), tự nhận diện vùng INPUT / ACTUAL (output) / ERROR (alarm).
 
-Hỗ trợ cả 2 định dạng:
-  - Bản cũ (Default): có khối header (IP, Write Time, Offset..., Size..., Read (ms)),
-    nhãn vùng (Bit_Input / Input / Bit_Output / Output) nằm ở cột phụ (cột E) cùng dòng với tag đầu vùng.
-  - Bản mới (Update): không có header, nhãn vùng là 1 dòng riêng ở cột Name (Type + Address trống).
+Hỗ trợ 2 định dạng:
+- Cũ (Default): có khối header (IP, Offset, Size, Read...); nhãn vùng ở cột E, cùng dòng tag đầu vùng.
+- Mới (Update): không header; nhãn vùng là 1 dòng riêng ở cột Name (Type + Address trống).
 
 Quy tắc nhận diện vùng:
-  - Nhãn chứa "alarm"/"error"   -> ERROR
-  - Nhãn chứa "output"/"actual" -> ACTUAL
-  - Nhãn chứa "input"           -> INPUT
-  - Nếu file không có nhãn ERROR: các tag STRING (VD Alarm_Info) được đưa sang vùng ERROR.
-  - Tag nằm trước nhãn đầu tiên: xếp theo offset header (nếu có), không thì INPUT.
+- Nhãn chứa alarm/error -> ERROR, output/actual -> ACTUAL, input -> INPUT.
+- Không có nhãn ERROR: tag STRING (VD Alarm_Info) thuộc vùng ERROR.
+- Tag trước nhãn đầu tiên: theo offset header nếu có, không thì INPUT.
 
-Offset / size mỗi vùng được tính từ địa chỉ tag thực tế; vùng trước được kéo dài tới
-đầu vùng sau để các vùng liền nhau (PLCReadBlock gom được vào 1 request).
+Offset / size tính từ địa chỉ tag; vùng trước kéo dài tới đầu vùng sau để gom được vào 1 request.
 """
 
 from __future__ import annotations
@@ -40,7 +35,7 @@ DEFAULTS = {
     "error_read":  1500,
 }
 
-# nhãn header (chuẩn hoá: lower, bỏ khoảng trắng / ":" ) -> key
+# Nhãn header (chữ thường, bỏ khoảng trắng và ":") -> key
 _HEADER_KEYS = {
     "ip":             "ip_plc",
     "writetime":      "write_time",
@@ -77,7 +72,7 @@ def _norm(s: str) -> str:
 
 
 def classify_region(label: str) -> Optional[str]:
-    """Nhãn vùng -> INPUT / ACTUAL / ERROR (None nếu không phải nhãn vùng)."""
+    """Nhãn vùng -> INPUT / ACTUAL / ERROR; None nếu không phải nhãn vùng."""
     n = _norm(label)
     if not n:
         return None
@@ -127,7 +122,7 @@ def _int_or_none(v) -> Optional[int]:
 
 
 def _read_header(df: pd.DataFrame, stop_row: int) -> dict:
-    """Đọc khối header kiểu cũ (cặp 'nhãn' -> ô bên phải) nằm trên dòng tiêu đề bảng."""
+    """Đọc khối header kiểu cũ (cặp 'nhãn' -> ô bên phải) phía trên bảng tag."""
     header: dict[str, Any] = {}
     for r in range(stop_row):
         row = df.iloc[r]
@@ -147,11 +142,12 @@ _COM_RE = re.compile(r"^(?:COM)?\s*(\d+)$", re.IGNORECASE)
 
 
 def _read_serial_meters(df: pd.DataFrame, stop_row: int) -> dict[str, dict]:
-    """
-    Đọc cặp header 'CT_<TÊN>:' / 'COM_<TÊN>:' (ô bên phải là giá trị) nằm trên dòng tiêu đề bảng.
-    -> {"HEATER_T0": {"ct": 400, "port": "COM5"}, ...}. COM ghi số (5) hoặc "COM5" đều nhận.
-    Dòng 'ID_<TÊN>:' (không bắt buộc) = địa chỉ Modbus 1..247 -> thêm "id" (ghi đè id trong METER_PROFILES).
-    Ô rác / giá trị không hợp lệ -> bỏ qua; không có dòng nào -> {}.
+    """Đọc cấu hình đồng hồ phía trên bảng tag -> {"HEATER_T0": {"ct": 400, "port": "COM5"}, ...}.
+
+    'CT_<TÊN>:'  dòng định mức CT (A)
+    'COM_<TÊN>:' cổng, ghi 5 hoặc "COM5" đều được
+    'ID_<TÊN>:'  địa chỉ Modbus 1..247, không bắt buộc (ghi đè id trong METER_PROFILES)
+    Giá trị không hợp lệ -> bỏ qua; không có dòng nào -> {}.
     """
     meters: dict[str, dict] = {}
     for r in range(stop_row):
@@ -201,7 +197,7 @@ def _find_table_header(df: pd.DataFrame) -> tuple[int, int, int, int]:
 
 
 def _dedupe_name(name: str, region: str, seen: dict[str, str]) -> str:
-    """Tên trùng ở vùng ACTUAL -> chèn 'Current_' sau tiền tố (P1_Air_FillingTime -> P1_Current_Air_FillingTime)."""
+    """Tag ACTUAL trùng tên -> chèn 'Current_' (P1_Air_FillingTime -> P1_Current_Air_FillingTime)."""
     if name not in seen:
         return name
     m = _PREFIX_RE.match(name)
@@ -218,14 +214,14 @@ def _dedupe_name(name: str, region: str, seen: dict[str, str]) -> str:
 
 
 def parse_db_layout(df: pd.DataFrame, string_max_chars: int = 50, logger=None) -> dict:
-    """
-    Trả về dict tương thích với self.db_dict cũ:
-      ip_plc, write_time, db_name,
-      offsets_input / input_size / input_read,
-      offsets_data  / data_size  / data_read,
-      offsets_error / error_size / error_read,
-      DB_LAYOUT [(name, TYPE, byte, bit)], DB_TOTAL_BYTES
-    và thêm: DB_REGIONS {region: [tag names]}, DB_FORMAT ("header" | "auto"), DB_WARNINGS [str],
+    """Đọc bảng địa chỉ -> db_dict gồm:
+
+    ip_plc, write_time, db_name
+    offsets_input / input_size / input_read
+    offsets_data  / data_size  / data_read
+    offsets_error / error_size / error_read
+    DB_LAYOUT [(name, TYPE, byte, bit)], DB_TOTAL_BYTES
+    DB_REGIONS {region: [tag names]}, DB_FORMAT ("header" | "auto"), DB_WARNINGS [str]
     SERIAL_METERS {tên đồng hồ: {"ct": A, "port": "COMx"}}
     """
     warnings: list[str] = []
@@ -250,7 +246,7 @@ def parse_db_layout(df: pd.DataFrame, string_max_chars: int = 50, logger=None) -
         dtype    = _cell(row.iloc[c_type]).upper()
         addr_raw = row.iloc[c_addr]
 
-        # Nhãn vùng ở cột phụ (định dạng cũ, cột E...)
+        # Nhãn vùng ở cột phụ (định dạng cũ)
         for c in range(len(row)):
             if c in (c_name, c_type, c_addr) or c < c_name:
                 continue
@@ -263,7 +259,7 @@ def parse_db_layout(df: pd.DataFrame, string_max_chars: int = 50, logger=None) -
         if not name_raw:
             continue
 
-        # Dòng nhãn vùng (định dạng mới): có Name, không Type / Address
+        # Dòng nhãn vùng (định dạng mới): có Name, không có Type / Address
         if not dtype and not _cell(addr_raw):
             region = classify_region(name_raw)
             if region:
@@ -295,7 +291,7 @@ def parse_db_layout(df: pd.DataFrame, string_max_chars: int = 50, logger=None) -
     if not tags:
         raise ValueError("File DB không có tag hợp lệ")
 
-    # ---- Gán vùng cho tag chưa có nhãn ----
+    # ── Gán vùng cho tag chưa có nhãn ──
     for t in tags:
         if t["region"] is not None:
             continue
@@ -305,13 +301,13 @@ def parse_db_layout(df: pd.DataFrame, string_max_chars: int = 50, logger=None) -
         else:
             t["region"] = REGION_INPUT
 
-    # Không có nhãn ERROR -> tag STRING (Alarm_Info, ...) thuộc vùng ERROR
+    # Không có nhãn ERROR -> tag STRING thuộc vùng ERROR
     if not has_error_marker:
         for t in tags:
             if t["dtype"] == "STRING":
                 t["region"] = REGION_ERROR
 
-    # ---- Chuẩn hoá tên + xử lý trùng ----
+    # ── Chuẩn hoá tên, xử lý trùng ──
     db_layout: list[tuple[str, str, int, Any]] = []
     regions_tags: dict[str, list[str]] = {rg: [] for rg in REGION_ORDER}
     for t in sorted(tags, key=lambda x: (x["byte"], x["bit"] or 0)):
@@ -325,7 +321,7 @@ def parse_db_layout(df: pd.DataFrame, string_max_chars: int = 50, logger=None) -
         db_layout.append((new_name, t["dtype"], t["byte"], t["bit"]))
         regions_tags[t["region"]].append(new_name)
 
-    # ---- Kiểm tra chồng lấn địa chỉ ----
+    # ── Kiểm tra chồng lấn địa chỉ ──
     occupied: dict[tuple[int, Optional[int]], str] = {}
     for t in tags:
         size = _tag_size(t["dtype"], string_max_chars)
@@ -338,11 +334,11 @@ def parse_db_layout(df: pd.DataFrame, string_max_chars: int = 50, logger=None) -
         for k in keys:
             occupied.setdefault(k, t["name"])
 
-    # ---- Tính offset / size từng vùng ----
+    # ── Tính offset / size từng vùng ──
     bounds: dict[str, list[int]] = {}
     for t in tags:
-        # Tag Spare không được đọc → không dùng để xác định biên vùng
-        # (VD Spare1..10 nằm sau Alarm_Info làm vùng ACTUAL "chồng" lên ERROR)
+        # Bỏ tag Spare khi xác định biên vùng
+        # (VD Spare1..10 nằm sau Alarm_Info làm ACTUAL chồng lên ERROR)
         if t["name"].lower().startswith("spare"):
             continue
         end = t["byte"] + _tag_size(t["dtype"], string_max_chars)
@@ -363,7 +359,7 @@ def parse_db_layout(df: pd.DataFrame, string_max_chars: int = 50, logger=None) -
 
     db_total_bytes = max(b[1] for b in bounds.values())
 
-    # Ghép các chuỗi ô lại thành kết quả
+    # Ghép kết quả
     db_name = _find_db_number(df) or DEFAULTS["db_name"]
     result: dict[str, Any] = {
         "ip_plc":     header.get("ip_plc") or DEFAULTS["ip_plc"],

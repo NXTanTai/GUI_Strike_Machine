@@ -1,7 +1,4 @@
-"""Bảng step / recipe: thêm-xoá step, chạy recipe theo cycle, lưu/tải, xuất-nhập Excel.
-
-Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_window.py.
-"""
+"""Bảng step / recipe: thêm-xoá step, chạy recipe theo cycle, lưu/tải, xuất-nhập Excel."""
 from typing import TYPE_CHECKING
 
 import os
@@ -21,12 +18,12 @@ if TYPE_CHECKING:
 
 
 class RecipeMixin:
-    # ── Bảng Step (list_step) ─────────────────────────────────────────────────
-    # Tiêu đề nằm ở horizontalHeader → không có dòng tiêu đề trong bảng
+    # ── Bảng step (list_step) ──
+    # Tiêu đề nằm ở horizontalHeader nên bảng không có dòng tiêu đề
     _STEP_HEADER_ROWS = 0
 
     def reset_step_btn(self: "StrikeMachine"):
-        """Xoá toàn bộ step, kể cả bảng đã lưu (step_recipe.json) — có hỏi xác nhận."""
+        """Xoá toàn bộ step, kể cả file step_recipe.json (có hỏi xác nhận)."""
         if self.ui.list_step.rowCount() <= self._STEP_HEADER_ROWS and not self._recipe_file().is_file():
             return
         if not ltmessage.question(  # type: ignore
@@ -43,14 +40,14 @@ class RecipeMixin:
         except Exception as e:
             self.logger.exception("[Recipe] Delete saved file failed")
             ltmessage.error(self, "Error", f"Delete failed: {e}", self._current_lang)  # type: ignore
-        self._step_saved_snapshot = self._step_snapshot()   # bảng trống = trạng thái đã lưu
+        self._step_saved_snapshot = self._step_snapshot()   # bảng trống = đã lưu
 
     def _selected_step_groups(self: "StrikeMachine") -> list[str]:
         return [g for g, btn in (("A", self.ui.a_select_btn),
                                  ("B", self.ui.b_select_btn)) if btn.isChecked()]
 
     def _last_step_no(self: "StrikeMachine") -> int:
-        """Số step của dòng cuối (0 nếu bảng trống)."""
+        """Số step của dòng cuối; 0 nếu bảng trống."""
         table = self.ui.list_step
         for r in range(table.rowCount() - 1, self._STEP_HEADER_ROWS - 1, -1):
             item = table.item(r, 0)
@@ -59,7 +56,7 @@ class RecipeMixin:
         return 0
 
     def _step_rows(self: "StrikeMachine", step_no: int) -> list[int]:
-        """Các dòng thuộc step step_no (dòng đầu chứa số, dòng gộp có item rỗng)."""
+        """Các dòng thuộc step_no (số step chỉ nằm ở dòng đầu, dòng gộp có item rỗng)."""
         table = self.ui.list_step
         rows = []
         for r in range(self._STEP_HEADER_ROWS, table.rowCount()):
@@ -85,14 +82,14 @@ class RecipeMixin:
                      1: f"Group {g}",                      # Group
                      self._STEP_COL_CYCLE: str(start_cycle)}
             for f, v in zip(self._RECIPE_FIELDS, vals):
-                # Ô dùng chung (F.Temp) chỉ ghi ở dòng đầu, gộp ô giống Step No.
+                # Ô dùng chung (F.Temp) chỉ ghi ở dòng đầu, gộp ô như Step No.
                 cells[f[0]] = "" if (k > 0 and self._rf_global(f)) else f"{v:.{f[7]}f}"
             for col in range(table.columnCount()):
                 item = self._make_colored_item(cells.get(col, ""), step_no)
                 if col == 0:
                     item.setData(Qt.ItemDataRole.UserRole, step_no)
                 if col in (0, 1) or (col == self._STEP_COL_CYCLE and step_no == 1):
-                    # Step No. & Group Name cố định; Start Cycle của Step 1 luôn = 0
+                    # Không cho sửa: Step No., Group, Start Cycle của Step 1 (luôn = 0)
                     item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEditable)
                 table.setItem(row, col, item)
         if len(rows) > 1:
@@ -100,14 +97,12 @@ class RecipeMixin:
                 table.setSpan(first_row, col, len(rows), 1)  # gộp ô Step No. / F.Temp
 
     def _step_span_cols(self: "StrikeMachine") -> tuple:
-        """Các cột gộp chung cho cả step: Step No. + ô dùng chung (F.Temp)."""
+        """Các cột gộp ô cho cả step: Step No. + ô dùng chung (F.Temp)."""
         return (0,) + tuple(f[0] for f in self._RECIPE_FIELDS if self._rf_global(f))
 
     def add_step_btn(self: "StrikeMachine"):
-        """
-        Thêm 1 step. Chọn cả A và B → 2 dòng (A, B) nhưng chung 1 Step Num.
-        Giá trị lấy từ ô SV hiện tại của từng group, Start Cycle lấy từ step_cycle_val
-        (Step 1 cố định = 0). Các ô trong bảng có thể double-click để sửa lại.
+        """Thêm 1 step từ giá trị ô SV hiện tại; chọn cả A và B -> 2 dòng chung 1 Step No.
+        Các ô trong bảng có thể double-click để sửa lại.
         """
         groups = self._selected_step_groups()
         if not groups:
@@ -127,8 +122,8 @@ class RecipeMixin:
             return
 
         step_no = self._last_step_no() + 1
-        # Step 1 luôn bắt đầu từ cycle 0 (cố định, không sửa được)
-        # Ô step_cycle_val = KHOẢNG CÁCH: Start Cycle = Start Cycle lớn nhất trong bảng + giá trị ô
+        # step_cycle_val là KHOẢNG CÁCH: Start Cycle = Start Cycle lớn nhất trong bảng + giá trị ô.
+        # Step 1 luôn bắt đầu từ cycle 0
         start_cycle = 0 if step_no == 1 else self._step_last_start() + self.ui.step_cycle_val.value()
         try:
             rows = []
@@ -143,25 +138,25 @@ class RecipeMixin:
             self.logger.exception("[add_step_btn]: Error adding step")
             ltmessage.error(self, "Error", f"Add step failed: {e}", self._current_lang)  # type: ignore
 
-    # ── Kiểm tra ô Start Cycle (step_cycle_val) ───────────────────────────────
+    # ── Kiểm tra ô Start Cycle (step_cycle_val) ──
     def _step_last_start(self: "StrikeMachine") -> int:
-        """Start Cycle lớn nhất đang có trong bảng (0 nếu trống / lỗi)."""
+        """Start Cycle lớn nhất trong bảng; 0 nếu trống / lỗi."""
         plan, _ = self._recipe_parse_table()
         return max((st[1] for steps in plan.values() for st in steps), default=0)
 
     def _step_cycle_problems(self: "StrikeMachine") -> list:
-        """Lỗi của khoảng cách Start Cycle đang nhập (rỗng = hợp lệ)."""
+        """Lỗi của khoảng cách Start Cycle đang nhập; rỗng = hợp lệ."""
         if self._last_step_no() == 0:
-            return []                                  # Step 1 luôn = 0, không dùng ô này
+            return []                                  # Step 1 không dùng ô này
         if self.ui.step_cycle_val.value() <= 0:
             return [self._tr("Cycle gap must be greater than 0",
                              "循環間隔必須大於 0",
                              "Khoảng cách cycle phải lớn hơn 0")]
-        # Start Cycle > số lần lặp: vẫn cho thêm, chỉ chặn khi Save (save_step_btn)
+        # Start Cycle > số lần lặp: vẫn cho thêm, kiểm tra khi bật Heat/Pressure
         return []
 
     def step_cycle_val_changed(self: "StrikeMachine", *_):
-        """Viền đỏ + tooltip + khoá nút Add khi Start Cycle không hợp lệ."""
+        """Start Cycle sai -> viền đỏ + tooltip + khoá nút Add."""
         box = self.ui.step_cycle_val
         if getattr(self, "_step_cycle_base_qss", None) is None:
             self._step_cycle_base_qss = box.styleSheet()
@@ -173,12 +168,12 @@ class RecipeMixin:
         else:
             box.setStyleSheet(self._step_cycle_base_qss)
             box.setToolTip("")
-        if not self._recipe_plan:                      # đang chạy recipe thì nút đã bị khoá
+        if not self._recipe_plan:                      # đang chạy recipe thì nút đã bị khoá sẵn
             self.ui.add_step_btn.setEnabled(not problems)
         return problems
 
     def _step_cycle_recheck_later(self: "StrikeMachine", *_):
-        """Bảng đổi (thêm/xoá/sửa dòng) → kiểm tra lại sau khi bảng cập nhật xong."""
+        """Bảng đổi -> kiểm tra lại sau khi bảng cập nhật xong."""
         if not getattr(self, "_step_cycle_pending", False):
             self._step_cycle_pending = True
             QTimer.singleShot(0, self._step_cycle_recheck_now)
@@ -188,7 +183,7 @@ class RecipeMixin:
         self.step_cycle_val_changed()
 
     def remove_step_btn(self: "StrikeMachine"):
-        """Xoá step cuối cùng (xoá hết các dòng A/B của step đó)."""
+        """Xoá step cuối cùng (cả dòng A và B)."""
         table = self.ui.list_step
         rows = self._step_rows(self._last_step_no())
         if not rows:
@@ -197,25 +192,21 @@ class RecipeMixin:
             return
         if len(rows) > 1:
             for col in self._step_span_cols():
-                table.setSpan(rows[0], col, 1, 1)            # bỏ gộp trước khi xoá
+                table.setSpan(rows[0], col, 1, 1)            # bỏ gộp ô trước khi xoá
         for r in reversed(rows):
             table.removeRow(r)
 
-    # ══════════════════════════════════════════════════════════════════════════
-    # Recipe: chạy thông số của group theo từng step, đổi step theo số cycle
-    # ──────────────────────────────────────────────────────────────────────────
-    # - Px_Number_Test_Times tăng NGAY khi bắt đầu cycle mới → giá trị = cycle đang chạy.
-    # - Step có Start Cycle = N áp dụng cho cycle N+1 trở đi: khi bộ đếm lên N+1
-    #   (đầu cycle, còn ở giai đoạn dầu) thì ghi ngay thông số xuống PLC.
-    # - Mỗi group (A/B) độc lập; group không có trong step → giữ thông số step trước.
-    # - Ghi xong đọc lại để kiểm tra; chưa khớp thì ghi lại, quá số lần → alarm.
-    # - Recipe chạy khi bấm Start, dừng khi Stop. Trong lúc chạy khoá ô SV + nút thêm/xoá step;
-    #   muốn đổi thông số thì sửa trong bảng → áp dụng ngay (_recipe_table_edited).
-    # ══════════════════════════════════════════════════════════════════════════
-    # Định nghĩa các field (cột bảng, ô SV, tag PLC, ...): xem strike_machine/data/recipe.py
+    # ── Chạy recipe: đổi thông số của group theo số cycle ──
+    # - Px_Number_Test_Times = cycle đang chạy (tăng ngay khi bắt đầu cycle).
+    # - Start Cycle = N: áp dụng từ cycle N+1, ghi xuống PLC ngay đầu cycle đó.
+    # - Group A/B độc lập; step không có group nào thì group đó giữ thông số cũ.
+    # - Ghi xong đọc lại để kiểm tra; sai thì ghi lại, quá số lần -> alarm.
+    # - Chạy khi Start, dừng khi Stop. Đang chạy thì khoá ô SV + nút thêm/xoá step;
+    #   sửa trong bảng sẽ áp dụng ngay (_recipe_table_edited).
+    # Định nghĩa các field: strike_machine/data/recipe.py
     _RECIPE_FIELDS = recipe_data.RECIPE_FIELDS
 
-    _STEP_COL_CYCLE = recipe_data.STEP_COL_CYCLE   # cột Start Cycle (ngay sau Group)
+    _STEP_COL_CYCLE = recipe_data.STEP_COL_CYCLE   # cột Start Cycle
 
     @staticmethod
     def _rf_global(f) -> bool:
@@ -229,20 +220,20 @@ class RecipeMixin:
 
     _RECIPE_GROUP_PLC   = recipe_data.RECIPE_GROUP_PLC
 
-    _RECIPE_VERIFY_MS   = 1500     # chờ bao lâu rồi đọc lại để kiểm tra
+    _RECIPE_VERIFY_MS   = 1500     # ms, chờ rồi đọc lại để kiểm tra
 
-    _RECIPE_MAX_RETRY   = 3        # ghi lại quá số lần này mà vẫn sai → alarm (vẫn tiếp tục thử)
+    _RECIPE_MAX_RETRY   = 3        # ghi lại quá số lần này mà vẫn sai -> alarm (vẫn thử tiếp)
 
-    _RECIPE_RETRY_SLOW_MS = 10000  # sau khi alarm: 10 s thử lại 1 lần
+    _RECIPE_RETRY_SLOW_MS = 10000  # ms, chu kỳ thử lại sau khi đã alarm
 
-    _RECIPE_HL_COLOR    = "#16A34A"   # màu chữ dòng step đang chạy
+    _RECIPE_HL_COLOR    = "#16A34A"   # màu chữ step đang chạy
 
     _RECIPE_TEXT_COLOR  = "#334155"
 
-    _RECIPE_HL_BG       = "#DCFCE7"   # nền xanh nhẹ dòng step đang chạy
+    _RECIPE_HL_BG       = "#DCFCE7"   # màu nền step đang chạy
 
     def _recipe_parse_table(self: "StrikeMachine"):
-        """Đọc + kiểm tra bảng. Trả về (plan, errors). Kiểm tra: recipe_data.parse_step_rows."""
+        """Đọc + kiểm tra bảng -> (plan, errors). Xem recipe_data.parse_step_rows."""
         table = self.ui.list_step
 
         def cell_text(row, col):
@@ -259,7 +250,7 @@ class RecipeMixin:
                 if it0 is not None and it0.data(Qt.ItemDataRole.UserRole) is not None:
                     cur_step = it0.data(Qt.ItemDataRole.UserRole)
                     if it0.text().strip() or first_row is None:
-                        first_row = r             # dòng đầu step: ô Step No. có số
+                        first_row = r             # có số Step No. -> dòng đầu step
                 it1 = table.item(r, 1)
                 yield (r, cur_step, it1.text() if it1 else "",
                        cell_text(r, self._STEP_COL_CYCLE),
@@ -281,7 +272,7 @@ class RecipeMixin:
         """Gọi khi Start: kiểm tra bảng, khoá UI, áp dụng step theo cycle hiện tại."""
         self._recipe_stop()
         if self.ui.list_step.rowCount() <= self._STEP_HEADER_ROWS:
-            return                                   # không có step → chạy SV tay như cũ
+            return                                   # không có step -> chạy theo SV tay
         plan, errors = self._recipe_parse_table()
         if errors:
             self.logger.warning("[Recipe] Not started: %s", "; ".join(errors))
@@ -301,10 +292,10 @@ class RecipeMixin:
         self._recipe_global = {}
         resume, self._recipe_resume = self._recipe_resume, False
         if resume:
-            self._recipe_skip_restore(plan)   # app mở lại khi máy đang chạy → giữ step đã Skip
+            self._recipe_skip_restore(plan)   # mở lại app khi máy đang chạy -> giữ step đã Skip
         else:
-            self._recipe_skip_clear()         # Start mới → bỏ Skip cũ
-        # Tự lưu bảng đang chạy → app tắt đột ngột thì mở lại vẫn nạp đúng bảng này
+            self._recipe_skip_clear()         # Start mới -> bỏ Skip cũ
+        # Tự lưu bảng đang chạy, để app tắt đột ngột vẫn nạp lại đúng
         try:
             self._recipe_save_file(plan)
         except Exception:
@@ -318,21 +309,23 @@ class RecipeMixin:
         self._recipe_tick(snapshot)
 
     def _group_count_mode(self: "StrikeMachine", g: str) -> bool:
-        """True = group đang chạy theo số lần lặp, False = chạy vô hạn.
-        Ưu tiên bit Px_BitCountTimes đọc từ PLC (trạng thái thật của máy), mất kết nối thì theo nút."""
+        """True = group chạy theo số lần lặp, False = chạy vô hạn.
+        Ưu tiên bit Px_BitCountTimes từ PLC; mất kết nối thì theo nút.
+        """
         btn = getattr(self.ui, f"set_cycle_{g.lower()}_btn").isChecked()
         with self._data_lock:
             raw = self.input_data.get(f"{self._RECIPE_GROUP_PLC[g]}_BitCountTimes")
         return bool(raw) if (self.plc_writer_connection and raw is not None) else btn
 
     def _recipe_check_count_times(self: "StrikeMachine", only_group: str | None = None) -> list:
-        """Group đang chạy theo số lần lặp: Start Cycle lớn nhất của step phải <= số lần lặp
-        (pressure_sv_x_11), nếu không step đó sẽ không bao giờ chạy. Chạy vô hạn → bỏ qua."""
+        """Tìm group có Start Cycle lớn nhất > số lần lặp (pressure_sv_x_11): step đó sẽ không
+        bao giờ chạy. Chạy vô hạn -> bỏ qua.
+        """
         if self.ui.list_step.rowCount() <= self._STEP_HEADER_ROWS:
             return []
         plan, errors = self._recipe_parse_table()
         if errors:
-            return []                     # lỗi bảng đã được báo trong _recipe_start
+            return []                     # lỗi bảng đã báo trong _recipe_start
         bad = []
         for g, step_no, start_cycle, count in recipe_data.check_count_times(
                 plan, self._group_count_mode,
@@ -345,8 +338,9 @@ class RecipeMixin:
         return bad
 
     def _recipe_cycle_guard(self: "StrikeMachine", g: str, checked: bool, btn, flag_attr: str) -> bool:
-        """Khi người dùng BẬT Heat/Pressure của group: nếu cycle của bảng step không phù hợp
-        với số lần lặp → cảnh báo, trả nút về OFF, return False. Tắt hoặc lệnh từ PLC → cho qua."""
+        """Người dùng BẬT Heat/Pressure mà cycle của bảng step vượt số lần lặp -> cảnh báo,
+        trả nút về OFF, return False. Tắt nút hoặc lệnh từ PLC -> cho qua.
+        """
         if not checked or self.init_signal or getattr(self, flag_attr, False):
             return True
         bad = self._recipe_check_count_times(only_group=g)
@@ -381,25 +375,25 @@ class RecipeMixin:
         self.logger.info("[Recipe] Stopped")
 
     def _step_btn_stack(self: "StrikeMachine"):
-        """Stacked widget chứa các nút trang step."""
+        """Stacked widget chứa các nút của trang step."""
         return getattr(self.ui, "step_btn_stackedWidget", None)
 
     def _step_btn_page(self: "StrikeMachine", running: bool):
-        """Đang chạy recipe → trang có nút Skip Step; dừng → trang nút chỉnh sửa (idx 0)."""
+        """Chọn trang nút: đang chạy -> trang có Skip Step, dừng -> trang chỉnh sửa (idx 0)."""
         stack = self._step_btn_stack()
         if stack is None:
             return
         if not running:
             stack.setCurrentIndex(0)
             return
-        w = self.ui.skip_step_btn                  # tìm trang chứa skip_step_btn (không phụ thuộc idx)
+        w = self.ui.skip_step_btn                  # tìm trang theo widget, không phụ thuộc idx
         while w is not None and w.parentWidget() is not None and stack.indexOf(w) < 0:
             w = w.parentWidget()
         idx = stack.indexOf(w) if w is not None else -1
         stack.setCurrentIndex(idx if idx >= 0 else min(2, stack.count() - 1))
 
     def skip_step_btn(self: "StrikeMachine"):
-        """Chuyển ngay sang step kế tiếp, không đợi tới Start Cycle."""
+        """Chuyển ngay sang step kế tiếp, không đợi Start Cycle."""
         if not self._recipe_plan:
             return
         active = [n for n in self._recipe_active.values() if n is not None]
@@ -414,7 +408,7 @@ class RecipeMixin:
             return
         with self._data_lock:
             snapshot = dict(self.actual_data)
-        # Mỗi group nhảy tới step cuối cùng của nó có số <= nxt (group không có step nxt giữ step trước)
+        # Mỗi group tới step lớn nhất <= nxt của nó (không có step nxt thì giữ step trước)
         for g, steps in self._recipe_plan.items():
             target = max((st[0] for st in steps if st[0] <= nxt), default=None)
             if target is not None:
@@ -423,7 +417,7 @@ class RecipeMixin:
         self._recipe_skip_save(snapshot)
         self._recipe_tick(snapshot)
 
-    # ── Lưu trạng thái Skip (tắt/mở app khi máy vẫn chạy không bị lùi step) ──
+    # ── Lưu trạng thái Skip (mở lại app khi máy đang chạy không bị lùi step) ──
     def _recipe_skip_file(self: "StrikeMachine") -> Path:
         return Path(self.stk_mch_folder) / "DB_address" / "step_recipe_skip.json"
 
@@ -460,7 +454,7 @@ class RecipeMixin:
             self.logger.exception("[Recipe] Clear skip state failed")
 
     def _recipe_skip_restore(self: "StrikeMachine", plan: dict):
-        """Chỉ khôi phục khi: bảng step không đổi và cycle PLC không bị reset (không nhỏ hơn lúc Skip)."""
+        """Chỉ khôi phục khi bảng step không đổi và cycle PLC không nhỏ hơn lúc Skip."""
         f = self._recipe_skip_file()
         if not f.exists():
             return
@@ -489,8 +483,9 @@ class RecipeMixin:
             self.logger.info("[Recipe] Skip state restored: %s", self._recipe_forced)
 
     def _product_code(self: "StrikeMachine") -> str:
-        """Mã sản phẩm ghi vào lịch sử: khi recipe chạy, code_display đang hiện 'Step x'
-        nên lấy mã đã lưu trước khi Start."""
+        """Mã sản phẩm để ghi lịch sử. Recipe đang chạy thì code_display hiện 'Step x'
+        nên lấy mã đã lưu trước khi Start.
+        """
         if self._recipe_code_backup is not None:
             return self._recipe_code_backup
         return self.ui.code_display.text()
@@ -517,7 +512,7 @@ class RecipeMixin:
         box.setText(text)
 
     def _recipe_tick(self: "StrikeMachine", snapshot: dict):
-        """Gọi mỗi lần đọc ACTUAL: tính step cần chạy theo cycle, đổi step nếu khác."""
+        """Gọi mỗi lần đọc ACTUAL: tính step theo cycle, khác step hiện tại thì đổi."""
         if not self._recipe_plan:
             return
         for g, steps in self._recipe_plan.items():
@@ -555,7 +550,7 @@ class RecipeMixin:
             self.logger.info("[Recipe] PLC reconnected -> rewrite Group %s Step %d", g, n)
 
     def _recipe_update_global(self: "StrikeMachine"):
-        """Ô dùng chung (F.Temp/T0) lấy theo group đang ở step cao nhất (bằng nhau → A)."""
+        """Giá trị ô dùng chung (F.Temp/T0): theo group ở step cao nhất, bằng nhau thì theo A."""
         best = None
         for g in sorted(self._recipe_active):
             n = self._recipe_active[g]
@@ -570,13 +565,13 @@ class RecipeMixin:
                                if self._rf_global(f)}
 
     def _recipe_expected(self: "StrikeMachine", g: str, vals) -> list:
-        """[(field, giá trị cần có)] — ô dùng chung lấy theo _recipe_global."""
+        """[(field, giá trị cần có)]; ô dùng chung lấy từ _recipe_global."""
         glob = getattr(self, "_recipe_global", {}) or {}
         return [(f, glob.get(i, v) if self._rf_global(f) else v)
                 for i, (f, v) in enumerate(zip(self._RECIPE_FIELDS, vals))]
 
     def _recipe_set_sv_widgets(self: "StrikeMachine", g: str, vals):
-        """Hiển thị thông số step lên các ô SV (không phát signal ghi PLC)."""
+        """Hiện thông số step lên các ô SV (không ghi PLC)."""
         for f, v in self._recipe_expected(g, vals):
             w = self._rf_widget(f, g)
             w.blockSignals(True)
@@ -604,7 +599,7 @@ class RecipeMixin:
                           lambda: self._recipe_verify(g, step_no, token))
 
     def _recipe_verify(self: "StrikeMachine", g: str, step_no: int, token: int):
-        """Đọc lại giá trị trên PLC, chưa khớp thì ghi lại; quá số lần → alarm."""
+        """Đọc lại giá trị trên PLC; sai thì ghi lại, quá số lần -> alarm."""
         if (not self._recipe_plan or self._recipe_active.get(g) != step_no
                 or self._recipe_verify_token.get(g) != token):
             return                                    # đã dừng / đã sang step khác
@@ -641,12 +636,12 @@ class RecipeMixin:
             self._raise_alarm(f"Recipe {g}", ALARM_WARNING,
                               f"Step {step_no}: PLC chưa nhận thông số ({', '.join(wrong)})")
         self._recipe_write(g, vals)
-        # Đã báo alarm → thử lại thưa hơn để không ghi PLC liên tục
+        # Đã alarm -> thử lại thưa hơn, tránh ghi PLC liên tục
         delay = self._RECIPE_VERIFY_MS if n <= self._RECIPE_MAX_RETRY else self._RECIPE_RETRY_SLOW_MS
         self._recipe_schedule_verify(g, step_no, delay)
 
     def _recipe_highlight(self: "StrikeMachine"):
-        """Tô màu chữ + nền xanh nhẹ cho các dòng step đang chạy; dòng khác trả về màu chẵn/lẻ."""
+        """Tô màu các dòng step đang chạy; dòng khác về màu chẵn/lẻ."""
         table = self.ui.list_step
         hl, normal = QColor(self._RECIPE_HL_COLOR), QColor(self._RECIPE_TEXT_COLOR)
         hl_bg = QColor(self._RECIPE_HL_BG)
@@ -685,8 +680,9 @@ class RecipeMixin:
                 getattr(self.ui, mirror[1]).setReadOnly(locked)
 
     def _recipe_table_edited(self: "StrikeMachine", *_):
-        """Ô trong bảng đổi khi recipe đang chạy → gom lại, áp dụng 1 lần sau khi bảng cập nhật xong.
-        (itemChanged cũng phát khi tô màu dòng; _recipe_apply_table_edit tự bỏ qua nếu số liệu không đổi.)"""
+        """Bảng bị sửa khi recipe đang chạy -> gom lại, áp dụng 1 lần sau khi bảng cập nhật xong.
+        (Tô màu dòng cũng phát itemChanged; _recipe_apply_table_edit tự bỏ qua nếu số liệu không đổi.)
+        """
         if not getattr(self, "_recipe_plan", None) or getattr(self, "_recipe_edit_busy", False):
             return
         if not getattr(self, "_recipe_edit_pending", False):
@@ -721,7 +717,7 @@ class RecipeMixin:
         def _key(p):   # bỏ số dòng (st[3]) khi so sánh
             return {g: [st[:3] for st in steps] for g, steps in p.items()}
         if _key(plan) == _key(old_plan):
-            return                                     # chỉ đổi màu / không đổi số liệu
+            return                                     # số liệu không đổi
 
         def _vals(p, g, n):
             return next((st[2] for st in p[g] if st[0] == n), None)
@@ -749,16 +745,16 @@ class RecipeMixin:
         with self._data_lock:
             snapshot = dict(self.actual_data)
         if self._recipe_forced:
-            self._recipe_skip_save(snapshot)           # cập nhật chữ ký bảng cho trạng thái Skip
-        self._recipe_tick(snapshot)                    # Start Cycle đổi → có thể sang step khác
+            self._recipe_skip_save(snapshot)           # cập nhật chữ ký bảng
+        self._recipe_tick(snapshot)                    # Start Cycle đổi -> có thể sang step khác
 
-    # ── Lưu / nạp bảng step (DB_address/step_recipe.json) ─────────────────────
+    # ── Lưu / nạp bảng step (DB_address/step_recipe.json) ──
     def _recipe_file(self: "StrikeMachine") -> Path:
         return Path(self.stk_mch_folder) / "DB_address" / "step_recipe.json"
 
     def save_step_btn(self: "StrikeMachine"):
         plan, errors = self._recipe_parse_table()
-        # Cycle step vs số lần lặp: không chặn ở đây, kiểm tra khi bật Heat/Pressure
+        # Cycle vượt số lần lặp: không chặn ở đây, kiểm tra khi bật Heat/Pressure
         try:
             self._recipe_save_file(plan)
         except Exception as e:
@@ -778,11 +774,11 @@ class RecipeMixin:
                 self._current_lang)
 
     def _recipe_plan_rows(self: "StrikeMachine", plan: dict) -> list:
-        """plan → list dict (nhiệt độ đổi về °C), sắp theo step, group."""
+        """plan -> list dict, sắp theo step, group; nhiệt độ đổi về °C."""
         return recipe_data.plan_rows(plan, self.cal_fah_to_cel, self._RECIPE_FIELDS)
 
     def _recipe_save_file(self: "StrikeMachine", plan: dict) -> None:
-        """Ghi plan ra step_recipe.json (ghi file tạm rồi thay thế → không hỏng file nếu tắt giữa chừng)."""
+        """Ghi plan ra step_recipe.json (qua file tạm, tắt giữa chừng không hỏng file)."""
         rows = self._recipe_plan_rows(plan)
         path = self._recipe_file()
         recipe_data.save_plan_file(path, rows)
@@ -802,9 +798,10 @@ class RecipeMixin:
         self._step_saved_snapshot = self._step_snapshot()
 
     def _step_fill_table(self: "StrikeMachine", rows: list) -> int:
-        """Đổ danh sách dict {step, group, start_cycle, <key JSON của _RECIPE_FIELDS>}
-        vào list_step (thay toàn bộ bảng). Nhiệt độ trong dict là °C. Trả về số step.
-        File cũ (chỉ có temp_c = H.Temp) → F/P.Temp lấy theo ô SV hiện tại."""
+        """Đổ list dict {step, group, start_cycle, <key JSON của _RECIPE_FIELDS>} vào list_step,
+        thay toàn bộ bảng. Nhiệt độ trong dict là °C. Trả về số step.
+        File cũ chỉ có temp_c (= H.Temp) -> F/P.Temp lấy theo ô SV hiện tại.
+        """
         by_step: dict = {}
         for d in rows:
             g = d.get("group")
@@ -825,8 +822,7 @@ class RecipeMixin:
             self._append_step(step_no, sorted(by_step[step_no], key=lambda x: x[0]))
         return len(by_step)
 
-    # ── Xuất / nhập bảng step ra file Excel ───────────────────────────────────
-    # Cột file Excel (nhiệt độ luôn lưu °C để đổi đơn vị hiển thị không bị sai)
+    # ── Xuất / nhập bảng step ra Excel (nhiệt độ luôn lưu °C) ──
     _STEP_XLSX_COLS = (
         (("Step", "step"), ("Group", "group"), ("Start Cycle", "start_cycle"))
         + tuple((f[5], f[4]) for f in _RECIPE_FIELDS)
@@ -838,7 +834,7 @@ class RecipeMixin:
         return folder
 
     def save_as_step_btn(self: "StrikeMachine"):
-        """Xuất bảng step đang hiển thị ra file Excel."""
+        """Xuất bảng step đang hiển thị ra Excel."""
         if self.ui.list_step.rowCount() <= self._STEP_HEADER_ROWS:
             ltmessage.warning(self, self._tr("Warning", "警告", "Cảnh báo"),  # type: ignore
                               self._tr("Step table is empty.", "步驟表為空。", "Bảng step đang trống."),
@@ -880,7 +876,7 @@ class RecipeMixin:
             self._current_lang)
 
     def import_step_btn(self: "StrikeMachine"):
-        """Đọc file Excel step → đưa vào bảng (chưa lưu) để người dùng chỉnh rồi bấm Save."""
+        """Đọc file Excel vào bảng step (chưa lưu) để người dùng chỉnh rồi bấm Save."""
         file_str, _ = QFileDialog.getOpenFileName(
             self, "Select Step File", str(self._step_folder()), "Excel Files (*.xlsx *.xls)")
         if not file_str:
@@ -905,7 +901,7 @@ class RecipeMixin:
         for i, rec in df.iterrows():
             if all(pd.isna(rec[h]) for h, _ in self._STEP_XLSX_COLS):
                 continue                                         # bỏ dòng trống
-            line = int(i) + 2                                   # số dòng trong Excel (có header)
+            line = int(i) + 2                                   # số dòng trong Excel (tính cả header)
             try:
                 d = {k: rec[h] for h, k in self._STEP_XLSX_COLS}
                 d["group"] = str(d["group"]).replace("Group", "").strip().upper()
@@ -955,9 +951,9 @@ class RecipeMixin:
             ltmessage.information(self, self._tr("Info", "訊息", "Thông báo"),  # type: ignore
                                   msg, self._current_lang)
 
-    # ── Cảnh báo rời trang step khi bảng chưa lưu ─────────────────────────────
+    # ── Cảnh báo rời trang step khi bảng chưa lưu ──
     def _step_snapshot(self: "StrikeMachine") -> tuple:
-        """Nội dung bảng step (chữ trong từng ô) để so sánh có thay đổi hay không."""
+        """Nội dung bảng step, để so sánh có thay đổi không."""
         t = self.ui.list_step
         return tuple(
             tuple((t.item(r, c).text() if t.item(r, c) else "") for c in range(t.columnCount()))
@@ -977,9 +973,8 @@ class RecipeMixin:
         self.logger.info("[Recipe] Unsaved step changes discarded")
 
     def _install_step_leave_guard(self: "StrikeMachine"):
-        """
-        Bọc setCurrentWidget / setCurrentIndex của stackedWidget_2 → mọi lệnh chuyển
-        trang trong code đều đi qua _step_can_leave() TRƯỚC khi đổi trang.
+        """Bọc setCurrentWidget / setCurrentIndex của stackedWidget_2
+        để mọi lệnh chuyển trang đều qua _step_can_leave() TRƯỚC.
         """
         stacked = self.ui.stackedWidget_2
         orig_set_widget = stacked.setCurrentWidget
@@ -1002,7 +997,7 @@ class RecipeMixin:
         current = stacked.currentWidget()
         if target is self.ui.step_setting_page:
             if current is not target:
-                # Nhớ nút sidebar đang chọn để trả lại nếu người dùng chọn ở lại
+                # Nhớ nút sidebar đang chọn, để trả lại nếu người dùng ở lại
                 self._step_page_nav_btn = self.ui.left_side_btn_group.checkedButton()
             return True
         if current is not self.ui.step_setting_page or not self._step_is_dirty():
@@ -1015,7 +1010,7 @@ class RecipeMixin:
                      "Bảng step chưa được lưu. Ở lại trang này?"),
             self._current_lang)
         if stay:
-            # Nút sidebar vừa bấm đã đổi trạng thái chọn → trả lại nút cũ
+            # Nút vừa bấm đã đổi trạng thái -> trả lại nút cũ
             btn = self._step_page_nav_btn
             if btn is not None and not btn.isChecked():
                 btn.blockSignals(True)
@@ -1026,10 +1021,7 @@ class RecipeMixin:
         return True
 
     def _validate_import_df(self: "StrikeMachine", df) -> tuple[bool, str]:
-        """
-        Validate DataFrame from imported Excel file.
-        Returns: (is_valid: bool, error_message: str)
-        """
+        """Kiểm tra DataFrame từ file Excel nhập vào -> (hợp lệ, thông báo lỗi)."""
         return recipe_data.validate_import_df(df, EXPECTED_ROW_NAMES)
 
     def setup_step_btn(self: "StrikeMachine"):
@@ -1177,6 +1169,6 @@ class RecipeMixin:
             self.disable_btn("C", False)
             self.disable_btn("T0", False)
         except Exception as e:
-            # Mở lại signal, tránh các ô SV bị khoá vĩnh viễn (mất đồng bộ + không ghi PLC)
+            # Mở lại signal, nếu không các ô SV sẽ không ghi PLC nữa
             self._unblock_import_widgets()
             self.logger.error(f"[Main]-[setup_step_btn]: Error occurred - {str(e)}")

@@ -1,7 +1,4 @@
-"""Cửa sổ console phụ: gắn log, truy vấn qua stdin/stdout, cờ force-quit.
-
-Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_window.py.
-"""
+"""Cửa sổ console phụ: gắn log, truy vấn qua stdin/stdout, cờ force-quit."""
 from typing import TYPE_CHECKING
 
 import os
@@ -147,7 +144,7 @@ class ConsoleMixin:
                 user32.GetWindowThreadProcessId(hwnd, ctypes.byref(owner_pid))
                 if owner_pid.value in target_pids and user32.IsWindow(hwnd):
                     hwnds.append(hwnd)
-                return True  # tiếp tục enumerate
+                return True  # tiếp tục duyệt
 
             user32.EnumWindows(WNDENUMPROC(enum_callback), 0)
 
@@ -172,5 +169,5 @@ class ConsoleMixin:
                 os.remove(flag_path)
             except Exception:
                 pass
-            self._cleanup_console()      # Thêm cleanup
+            self._cleanup_console()
             self._on_force_quit()

@@ -1,15 +1,13 @@
-"""Nhận diện đồng hồ HYFW theo NỘI DUNG đồng hồ + tự ghi lại CT selection khi sai.
+"""Nhận diện đồng hồ HYFW theo nội dung và tự ghi lại CT selection khi sai.
 
 2 bộ USB CH340 giống hệt nhau (không có số serial) -> số COM trong Excel chỉ là gợi ý.
-Mỗi cổng: hỏi lần lượt các địa chỉ Modbus trong hồ sơ (METER_PROFILES / ID_<TÊN> trong Excel),
-đọc chuỗi phiên bản firmware + thử vùng Primary 5376 để biết đời firmware.
-Một cổng khớp hồ sơ khi địa chỉ (dấu hiệu chính) VÀ đời firmware (kiểm tra chéo) đều khớp.
+Trên mỗi cổng: hỏi từng địa chỉ Modbus trong hồ sơ (METER_PROFILES / ID_<TÊN> trong Excel),
+đọc phiên bản firmware và thử vùng 5376. Khớp hồ sơ khi địa chỉ VÀ đời firmware đều đúng.
 
-Ghi CT: lệnh ghi DUY NHẤT xuống đồng hồ trong toàn bộ code (FC06, đúng 1 ô CT selection),
-chỉ khi nhận diện chắc chắn + đủ điều kiện an toàn; cờ hyfw_ct_autofix = dryrun | true | false.
+Ghi CT là lệnh ghi DUY NHẤT xuống đồng hồ (FC06, 1 ô), chỉ khi nhận diện chắc chắn và đủ
+điều kiện an toàn; cờ hyfw_ct_autofix = dryrun | true | false.
 
-Các hàm probe_port / identify / plan_ct_fix / apply_ct_fix / run_identification là hàm thuần
-(nhận client đã mở) -> test bằng client giả. HYFWIdentifier chỉ chạy run_identification trong QThread.
+Các hàm nhận client đã mở nên test được bằng client giả; HYFWIdentifier chạy chúng trong QThread.
 """
 import logging
 import re
@@ -25,20 +23,20 @@ from strike_machine.rs485.hyfw_reader import (
     MODBUS_ILLEGAL_ADDRESS, PRIMARY_START, WIRING_NAME,
 )
 
-# FC04 4148..4161 (14 thanh ghi, 1 lệnh): v2 ASCII ở 4148-4153, v1 ASCII ở 4156-4161
+# FC04 4148..4161: phiên bản dạng ASCII, v2 ở 4148-4153, v1 ở 4156-4161
 FW_ASCII_START = 4148
 FW_ASCII_COUNT = 4161 - FW_ASCII_START + 1
 WIRING_ADDR = 8196
-PROBE_TIMEOUT = 0.3            # s mỗi lượt hỏi khi dò (địa chỉ sai -> mất chừng này)
-PROBE_ATTEMPTS = 2             # lệnh đầu tiên thử 2 lượt (chống nhiễu), các lệnh sau 1 lượt
+PROBE_TIMEOUT = 0.3            # s, timeout mỗi lượt hỏi khi dò
+PROBE_ATTEMPTS = 2             # số lượt cho lệnh đầu tiên (chống nhiễu); các lệnh sau 1 lượt
 
 CT_AUTOFIX_MODES = ("dryrun", "true", "false")
 CT_AUTOFIX_DEFAULT = "dryrun"
-CT_STABLE_READS = 3            # số lần đọc cụm cấu hình liền trước khi ghi, phải đều thành công
-CT_VERIFY_DELAY_S = 0.3        # chờ sau khi ghi rồi đọc lại
+CT_STABLE_READS = 3            # số lần đọc cấu hình liên tiếp phải thành công trước khi ghi
+CT_VERIFY_DELAY_S = 0.3        # s, chờ sau khi ghi rồi mới đọc lại
 CT_SEL_MAX = max(CT_SELECTION_A)          # 12
 CT_CODE = {amps: code for code, amps in CT_SELECTION_A.items()}   # A -> mã CT selection
-CT_MANUAL_A = 5                # CT loại 5 A: phải cài CT ratio bằng tay, không tự ghi
+CT_MANUAL_A = 5                # CT loại 5 A phải cài tay, không tự ghi
 
 AMBIGUOUS_PREFIX = "Không phân biệt được"
 NOT_FOUND_PREFIX = "Không tìm thấy"
@@ -46,14 +44,14 @@ NOT_FOUND_PREFIX = "Không tìm thấy"
 _VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 
 
-# ── Giải mã ──────────────────────────────────────────────────────────────────
+# ── Giải mã ──
 def regs_ascii(regs) -> str:
-    """Mỗi thanh ghi = 2 ký tự (byte cao trước). Bỏ NUL và khoảng trắng 2 đầu."""
+    """Mỗi thanh ghi = 2 ký tự, byte cao trước; bỏ NUL và khoảng trắng 2 đầu."""
     return "".join(chr(b) for r in regs for b in ((r >> 8) & 0xFF, r & 0xFF) if b).strip()
 
 
 def version_at(regs, offset: int) -> Optional[str]:
-    """2 chuỗi 3 thanh ghi liền nhau (phần cứng / phần mềm) đều dạng x.y.z -> "2.0.0/4.2.1"; không -> None."""
+    """Phiên bản phần cứng / phần mềm, VD "2.0.0/4.2.1"; không đúng dạng x.y.z -> None."""
     parts = [regs_ascii(regs[offset:offset + 3]), regs_ascii(regs[offset + 3:offset + 6])]
     if all(_VERSION_RE.match(p) for p in parts):
         return "/".join(parts)
@@ -61,7 +59,7 @@ def version_at(regs, offset: int) -> Optional[str]:
 
 
 def _read(client, fc: str, address: int, count: int, device_id: int, attempts: int = 1):
-    """-> (registers | None, exception_code | None). Không phản hồi (mọi lượt) -> raise lỗi lượt cuối."""
+    """-> (registers | None, exception_code | None). Không phản hồi -> raise lỗi lượt cuối."""
     fn = client.read_input_registers if fc == "FC04" else client.read_holding_registers
     last: Optional[Exception] = None
     for _ in range(attempts):
@@ -89,19 +87,19 @@ def read_config(client, device_id: int) -> Optional[list]:
 
 
 def config_text(regs: Optional[list]) -> str:
-    """Giá trị thô 8193..8200 để log, VD "8193=1 8194=3 ..."."""
+    """Chuỗi giá trị thô 8193..8200 để log, VD 8193=1 8194=3 ..."""
     if not regs:
         return "không đọc được"
     return " ".join(f"{CONFIG_START + i}={v}" for i, v in enumerate(regs))
 
 
-# ── Dò 1 cổng ────────────────────────────────────────────────────────────────
+# ── Dò 1 cổng ──
 def probe_port(client, device_id: int) -> Optional[dict]:
-    """
-    Hỏi đồng hồ ở device_id trên client đã mở. Không trả lời -> None.
-      a) FC04 4148..4161: ASCII hợp lệ ở 4148-4153 -> v2; ở 4156-4161 (và 4148-4153 KHÔNG hợp lệ) -> v1
-      b) FC04 5376 (1 thanh ghi): primary True / False (Illegal Address). v2 phải có, v1 phải không; lệch -> None
-      c) FC03 8193..8200: địa chỉ Modbus, kiểu đấu dây, CT ratio / CT selection theo FW_LAYOUT
+    """Hỏi đồng hồ ở device_id trên client đã mở. Không trả lời -> None.
+
+    a) FC04 4148..4161: ASCII ở 4148-4153 -> v2; chỉ ở 4156-4161 -> v1.
+    b) FC04 5376: v2 phải có, v1 phải báo Illegal Address; mâu thuẫn với (a) -> fw_gen None.
+    c) FC03 8193..8200: địa chỉ Modbus, kiểu đấu dây, CT ratio / CT selection theo FW_LAYOUT.
     """
     try:
         ascii_regs, _ = _read(client, "FC04", FW_ASCII_START, FW_ASCII_COUNT, device_id, PROBE_ATTEMPTS)
@@ -129,7 +127,7 @@ def probe_port(client, device_id: int) -> Optional[dict]:
 
     fw_ascii_gen = fw_gen
     if (fw_gen == 2 and primary is not True) or (fw_gen == 1 and primary is not False):
-        fw_gen = None               # ASCII và vùng Primary mâu thuẫn -> không rõ
+        fw_gen = None               # (a) và (b) mâu thuẫn -> không rõ
 
     cfg = read_config(client, device_id)
     layout = FW_LAYOUT.get(fw_gen)
@@ -153,7 +151,7 @@ def probe_port(client, device_id: int) -> Optional[dict]:
 
 
 def probe_ids(client, ids: Iterable[int]) -> Optional[dict]:
-    """Thử lần lượt các địa chỉ trong hồ sơ; trả về probe của địa chỉ đầu tiên có trả lời."""
+    """Thử lần lượt các địa chỉ, trả về probe đầu tiên có trả lời."""
     for dev in ids:
         probe = probe_port(client, dev)
         if probe is not None:
@@ -161,10 +159,11 @@ def probe_ids(client, ids: Iterable[int]) -> Optional[dict]:
     return None
 
 
-# ── Nhận diện ────────────────────────────────────────────────────────────────
+# ── Nhận diện ──
 def build_profiles(serial_meters: dict) -> dict:
-    """Hồ sơ từng đồng hồ: fw_gen + id từ METER_PROFILES (id bị ghi đè bởi ID_<TÊN> trong Excel),
-    ct + port từ Excel. Tên không có hồ sơ -> fw_gen None (chỉ nhận theo địa chỉ, không bao giờ 'chắc chắn')."""
+    """Hồ sơ từng đồng hồ: fw_gen + id từ METER_PROFILES (Excel ID_<TÊN> ghi đè id), ct + port từ Excel.
+    Tên không có hồ sơ -> fw_gen None: chỉ nhận theo địa chỉ, không bao giờ 'chắc chắn'.
+    """
     out = {}
     for name, cfg in serial_meters.items():
         cfg = cfg or {}
@@ -179,12 +178,12 @@ def build_profiles(serial_meters: dict) -> dict:
 
 
 def identify(probes: dict, profiles: dict, excel_ports: dict) -> tuple[dict, list, set]:
-    """
+    """Gán đồng hồ vào cổng -> (tên -> cổng, danh sách cảnh báo, tập tên gán CHẮC CHẮN).
+
     probes: cổng -> probe (None = không trả lời). profiles: tên -> {fw_gen, id, ct}.
-    -> (gán tên -> cổng, danh sách cảnh báo, tập tên gán CHẮC CHẮN chỉ nhờ id + fw_gen).
-    - Khớp hồ sơ = địa chỉ đã trả lời == id VÀ fw_gen khớp (CT không dùng để nhận diện).
-    - Nhiều cổng cùng khớp: phân xử bằng CT (đúng 1 cổng có ct_A == CT Excel); không được -> không gán.
-    - Không cổng nào khớp -> không gán. Gán ở cổng khác Excel -> vẫn gán, kèm cảnh báo lệch COM.
+    - Khớp = đúng id VÀ đúng fw_gen; chắc chắn = chỉ nhờ 2 dấu hiệu này.
+    - Nhiều cổng cùng khớp: phân xử bằng CT, không được thì không gán.
+    - Cổng khác Excel: vẫn gán, kèm cảnh báo lệch COM.
     """
     assign, warnings, certain = {}, [], set()
     for name, prof in profiles.items():
@@ -210,7 +209,7 @@ def identify(probes: dict, profiles: dict, excel_ports: dict) -> tuple[dict, lis
             continue
         assign[name] = port
 
-    # 2 tên cùng rơi vào 1 cổng (VD 2 hồ sơ trùng id + fw_gen + CT) -> không gán cả hai
+    # 2 tên cùng rơi vào 1 cổng -> không gán cả hai
     by_port: dict[str, list] = {}
     for name, port in assign.items():
         by_port.setdefault(port, []).append(name)
@@ -229,18 +228,18 @@ def identify(probes: dict, profiles: dict, excel_ports: dict) -> tuple[dict, lis
 
 
 def warnings_for(name: str, warnings: list) -> list:
-    """Cảnh báo không gán được của 1 đồng hồ (không tìm thấy / không phân biệt được)."""
+    """Cảnh báo 1 đồng hồ không gán được (không tìm thấy / không phân biệt được)."""
     return [w for w in warnings
             if w == f"{NOT_FOUND_PREFIX} {name}" or w.startswith(f"{AMBIGUOUS_PREFIX} {name}:")]
 
 
-# ── Ghi CT ───────────────────────────────────────────────────────────────────
+# ── Ghi CT ──
 def plan_ct_fix(name: str, ct_excel: Optional[int], fw_gen: Optional[int], device_id: int,
                 config_reads: list, certain: bool, ambiguous: bool) -> dict:
-    """
-    Quyết định có ghi CT selection không (CHƯA ghi). config_reads: CT_STABLE_READS lần đọc 8193..8200
-    liền nhau (None = lỗi). -> {"action": "none" | "write" | "refuse", "reason", "addr", "old_code",
-    "new_code", "old_A", "new_A"}.
+    """Quyết định có ghi CT selection không (CHƯA ghi).
+
+    config_reads: CT_STABLE_READS lần đọc 8193..8200 liên tiếp (None = lỗi).
+    -> {"action": "none" | "write" | "refuse", "reason", "addr", "old_code", "new_code", "old_A", "new_A"}.
     """
     plan = {"action": "none", "reason": "", "addr": None, "old_code": None, "new_code": None,
             "old_A": None, "new_A": ct_excel}
@@ -272,7 +271,7 @@ def plan_ct_fix(name: str, ct_excel: Optional[int], fw_gen: Optional[int], devic
         plan["reason"] = "CT đã đúng"
         return plan
 
-    # ── điều kiện an toàn: thiếu 1 điều kiện là không ghi ──
+    # ── Điều kiện an toàn: thiếu 1 điều kiện là không ghi ──
     if not certain:
         return refuse("đồng hồ được nhận diện nhờ phân xử bằng CT (chưa chắc chắn), không tự ghi CT")
     if ambiguous:
@@ -286,7 +285,7 @@ def plan_ct_fix(name: str, ct_excel: Optional[int], fw_gen: Optional[int], devic
         return refuse(f"ô {addr} = {cur} ngoài 0..{CT_SEL_MAX}, nghi không phải ô CT selection")
     wiring = last[WIRING_ADDR - CONFIG_START]
     if fw_gen == 2 and wiring not in WIRING_NAME:
-        # firmware v1: ô 8196 chưa xác nhận -> chỉ log giá trị thô, không bắt buộc
+        # Firmware v1: ô 8196 chưa xác nhận -> chỉ log, không bắt buộc
         return refuse(f"ô đấu dây {WIRING_ADDR} = {wiring} không phải 0/1, nghi đọc sai cụm cấu hình")
     plan["action"] = "write"
     return plan
@@ -294,10 +293,9 @@ def plan_ct_fix(name: str, ct_excel: Optional[int], fw_gen: Optional[int], devic
 
 def apply_ct_fix(client, name: str, device_id: int, plan: dict, mode: str,
                  log: logging.Logger, sleep: Callable[[float], None] = time.sleep) -> dict:
-    """
-    Thực hiện plan "write" theo hyfw_ct_autofix. -> {"written", "ok", "alarm"} (alarm "" = không cần báo).
-      false : chỉ cảnh báo.   dryrun: log "SẼ ghi ..." KHÔNG gửi lệnh ghi.
-      true  : FC06 đúng 1 ô, chờ CT_VERIFY_DELAY_S, đọc lại FC03 so khớp.
+    """Thực hiện plan "write" -> {"written", "ok", "alarm"} (alarm "" = không cần báo).
+
+    hyfw_ct_autofix: false = chỉ cảnh báo; dryrun = chỉ log "SẼ ghi ..."; true = ghi 1 ô bằng FC06 rồi đọc lại so khớp.
     """
     addr, old_c, new_c = plan["addr"], plan["old_code"], plan["new_code"]
     old_a = plan["old_A"] if plan["old_A"] is not None else "?"
@@ -309,7 +307,7 @@ def apply_ct_fix(client, name: str, device_id: int, plan: dict, mode: str,
         log.warning("[HYFW identify] SẼ ghi CT %s: %s — dryrun, KHÔNG gửi lệnh ghi", name, desc)
         return {"written": False, "ok": None, "alarm": f"CT sai {desc}; dryrun nên chưa ghi"}
     try:
-        # FC06 — lệnh ghi DUY NHẤT xuống đồng hồ trong toàn bộ code
+        # FC06: lệnh ghi DUY NHẤT xuống đồng hồ trong toàn bộ code
         r = client.write_register(address=addr, value=new_c, device_id=device_id)
         if r is None or r.isError():
             raise IOError(f"đồng hồ từ chối lệnh ghi ({r})")
@@ -330,9 +328,9 @@ def apply_ct_fix(client, name: str, device_id: int, plan: dict, mode: str,
     return {"written": True, "ok": True, "alarm": ""}
 
 
-# ── Một lượt dò đầy đủ ───────────────────────────────────────────────────────
+# ── Một lượt dò đầy đủ ──
 def open_serial_client(port: str, baudrate: int = 9600, timeout: float = PROBE_TIMEOUT):
-    """Mở cổng để dò (9600 8N1, pymodbus không tự thử lại). Không mở được -> None."""
+    """Mở cổng để dò (9600 8N1, không tự thử lại). Không mở được -> None."""
     try:
         c = ModbusSerialClient(port=port, baudrate=baudrate, parity="N", stopbits=1, bytesize=8,
                                timeout=timeout, retries=0)
@@ -346,7 +344,7 @@ def open_serial_client(port: str, baudrate: int = 9600, timeout: float = PROBE_T
 
 def candidate_ports(excel_ports: Iterable[Optional[str]], keyword: str = "CH340",
                     exclude: Iterable[str] = ()) -> list:
-    """Cổng ghi trong Excel trước (theo thứ tự), rồi mọi cổng có keyword trong description/hwid."""
+    """Cổng ghi trong Excel trước, rồi tới các cổng có keyword trong description/hwid."""
     exclude = set(exclude)
     out = []
     for p in excel_ports:
@@ -367,8 +365,8 @@ def candidate_ports(excel_ports: Iterable[Optional[str]], keyword: str = "CH340"
 def run_identification(ports: list, profiles: dict, ct_mode: str, open_client: Callable,
                        no_write: Iterable[str] = (), log: Optional[logging.Logger] = None,
                        sleep: Callable[[float], None] = time.sleep) -> dict:
-    """
-    Mở từng cổng -> probe với mọi id trong hồ sơ -> nhận diện -> (đồng hồ chắc chắn) kiểm tra / ghi CT -> đóng cổng.
+    """1 lượt dò: mở từng cổng -> probe -> nhận diện -> kiểm tra / ghi CT (nếu chắc chắn) -> đóng cổng.
+
     no_write: tên đồng hồ đã ghi CT thất bại (không ghi lần 2).
     -> {"meters": {tên: {port, certain, probe, config, ct_plan, ct_result, notes}}, "warnings": [...], "probes": {...}}
     """
@@ -443,7 +441,7 @@ def run_identification(ports: list, profiles: dict, ct_mode: str, open_client: C
 
 
 class HYFWIdentifier(QObject):
-    """Chạy run_identification trong QThread riêng (không chặn GUI); xong emit done(kết quả)."""
+    """Chạy run_identification trong QThread riêng; xong emit done(kết quả)."""
 
     done = Signal(dict)
 
@@ -459,7 +457,7 @@ class HYFWIdentifier(QObject):
 
     @Slot()
     def run(self):
-        # Chờ các worker vừa dừng nhả cổng (QThread.wait ở thread này, không chặn GUI)
+        # Chờ các worker vừa dừng nhả cổng (chờ ở thread này nên không chặn GUI)
         for t in self._wait_threads:
             try:
                 t.wait(5000)

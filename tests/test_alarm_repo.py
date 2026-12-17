@@ -21,10 +21,10 @@ def test_open_db_closes_alarms_left_open(tmp_path):
     repo.mark_cleared(c, done_id, "2026-01-01 08:02:00")
     c.close()
 
-    c = repo.open_db(path, now="2026-01-02 09:00:00")        # next app start
+    c = repo.open_db(path, now="2026-01-02 09:00:00")        # mở app lần sau
     rows = {r[0]: r for r in repo.fetch_latest(c, 10)}
-    assert rows[open_id][5] == "2026-01-02 09:00:00"          # closed at start-up
-    assert rows[done_id][5] == "2026-01-01 08:02:00"          # untouched
+    assert rows[open_id][5] == "2026-01-02 09:00:00"          # được đóng lúc khởi động
+    assert rows[done_id][5] == "2026-01-01 08:02:00"          # giữ nguyên
     c.close()
 
 
@@ -41,13 +41,13 @@ def test_delete_resolved_keeps_active_and_numbering_continues(conn):
     repo.delete_resolved(conn, [ids[1], ids[3]])
     assert sorted(r[0] for r in repo.fetch_latest(conn, 10)) == [ids[1], ids[3]]
     new_id = repo.insert(conn, "t", "S", "Error", "x")
-    assert new_id > ids[-1]                                   # No. not restarted
+    assert new_id > ids[-1]                                   # No. không đánh lại từ đầu
     repo.delete_resolved(conn, [])
     assert repo.fetch_latest(conn, 10) == []
 
 
 def _old_rule(active, source, alarm_type, content):
-    """Verbatim copy of the branch in the old AlarmsMixin._raise_alarm."""
+    """Bản copy nguyên văn nhánh xử lý cũ trong AlarmsMixin._raise_alarm, để đối chiếu."""
     if active is not None:
         same_content = active["content"] == content
         if active["type"] == alarm_type and (same_content or source != "PLC"):
@@ -69,9 +69,9 @@ def test_decide_raise_examples():
     reconnect = {"type": "Error", "content": "Connection closed by peer"}
     assert repo.decide_raise(reconnect, "PLC Read", "Error", "Connection failed") == "skip"
     plc = {"type": "Error", "content": "Alarm 1"}
-    assert repo.decide_raise(plc, "PLC", "Error", "Alarm 2") == "replace"     # new PLC alarm
+    assert repo.decide_raise(plc, "PLC", "Error", "Alarm 2") == "replace"     # alarm PLC mới
     assert repo.decide_raise(plc, "PLC", "Error", "Alarm 1") == "skip"
-    assert repo.decide_raise(plc, "PLC", "Warning", "Alarm 1") == "replace"   # type changed
+    assert repo.decide_raise(plc, "PLC", "Warning", "Alarm 1") == "replace"   # đổi loại
 
 
 def test_append_csv_header_once(tmp_path):

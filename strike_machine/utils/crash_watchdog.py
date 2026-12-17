@@ -1,38 +1,20 @@
-"""
-crash_watchdog.py
-------------------
-Tự động log LÝ DO app tắt vào 1 file DUY NHẤT: "sm_crash.log",
-đặt ngay tại thư mục chứa app (get_exe_dir()) — không tạo folder con.
+"""Ghi lý do app tắt vào sm_crash.log trong thư mục app (get_exe_dir()).
 
-Phát hiện & phân biệt được:
+Phân biệt được:
+    1. Thoát bình thường
+    2. Lỗi Python không được bắt (kèm traceback)
+    3. Crash cứng (segfault, abort, ... thường do driver đồ họa, Qt) qua faulthandler
+    4. Bị tắt từ bên ngoài bằng tín hiệu (SIGINT, SIGTERM, SIGBREAK, ...)
+    5. Bị kill / rút điện: không ghi được ngay; lần chạy SAU phát hiện qua file lock còn sót
+       và ghi PREVIOUS_SESSION_DID_NOT_EXIT_CLEANLY
 
-    1. Thoát bình thường (clean exit)
-    2. Crash do lỗi code Python không được catch (kèm traceback đầy đủ)
-    3. Crash cứng / native crash (segfault, abort, illegal instruction —
-       thường do driver đồ họa, Qt, pyvista/VTK, ...) qua faulthandler
-    4. Bị tắt từ bên ngoài (Task Manager "End task", kill, logoff, tắt máy)
-    5. Bị kill -9 / rút điện / treo cứng: không signal nào kịp chạy nên
-       không log được NGAY lúc đó, nhưng lần khởi động SAU sẽ tự phát hiện
-       qua file lock còn sót lại và ghi "PREVIOUS_SESSION_DID_NOT_EXIT_CLEANLY"
-       vào log của lần chạy mới.
+Thư mục app không ghi được (VD C:\\Program Files) -> dùng %LOCALAPPDATA%\\StrikeMachineApp, rồi thư mục temp.
+Không bao giờ raise exception; chạy được với build --noconsole (sys.stderr = None).
 
-AN TOÀN KHI ĐÓNG GÓI .EXE:
-    - Nếu thư mục app KHÔNG có quyền ghi (vd cài trong C:\\Program Files),
-      tự động fallback sang %LOCALAPPDATA%\\StrikeMachineApp rồi tới thư
-      mục temp hệ thống. Không bao giờ raise exception khiến app không
-      khởi động được.
-    - An toàn với build --noconsole (sys.stderr có thể là None).
-
-Cách dùng trong main.py (gọi CÀNG SỚM CÀNG TỐT, trước khi tạo QApplication):
-
-    from strike_machine.utils.crash_watchdog import setup_crash_watchdog
-
+Cách dùng (gọi càng sớm càng tốt, trước khi tạo QApplication):
     watchdog = setup_crash_watchdog(get_exe_dir(), role="main")
-
     app = QApplication(sys.argv)
     app.aboutToQuit.connect(lambda: watchdog.mark_clean_exit("aboutToQuit"))
-
-    ...
     exit_code = app.exec()
     watchdog.mark_clean_exit(f"app.exec() returned {exit_code}")
     sys.exit(exit_code)
@@ -55,10 +37,9 @@ LOG_FILENAME = "sm_crash.log"
 
 
 class _NullWatchdog:
-    """Watchdog rỗng, dùng khi khởi tạo thất bại hoàn toàn — đảm bảo main.py
-    luôn gọi được .mark_clean_exit()/.log_custom() an toàn mà không cần
-    kiểm tra None, và watchdog không bao giờ là nguyên nhân khiến app
-    không khởi động được."""
+    """Watchdog rỗng, dùng khi khởi tạo thất bại: vẫn gọi được mark_clean_exit() / log_custom()
+    nên lỗi của watchdog không làm app ngừng khởi động.
+    """
 
     def mark_clean_exit(self, detail: str = "") -> None:
         pass
@@ -78,7 +59,7 @@ class CrashWatchdog:
         self._log_path = self.app_dir / LOG_FILENAME
         self._lock_path = self.app_dir / f".sm_crash_{role}.lock"
 
-        # ---- 1) Mở 1 file duy nhất, dùng chung cho cả logging text lẫn faulthandler ----
+        # 1) Mở file log, dùng chung cho logging và faulthandler
         self._log_file = open(self._log_path, "a", buffering=1, encoding="utf-8")
 
         self.logger = logging.getLogger(f"crash_watchdog.{role}.{id(self)}")
@@ -90,7 +71,7 @@ class CrashWatchdog:
         )
         self.logger.addHandler(handler)
 
-        # ---- 2) faulthandler: bắt crash cứng, ghi vào CÙNG file ----
+        # 2) faulthandler: bắt crash cứng
         try:
             self._log_file.write(
                 f"\n===== [{role}] Process start: PID={os.getpid()} at {datetime.now()} =====\n"
@@ -100,11 +81,11 @@ class CrashWatchdog:
         except Exception as e:
             self.logger.error(f"Không bật được faulthandler (native crash sẽ không được ghi): {e}")
 
-        # ---- 3) sys.excepthook: bắt exception Python không được try/except xử lý ----
+        # 3) sys.excepthook: bắt exception Python không được xử lý
         self._prev_excepthook = sys.excepthook
         sys.excepthook = self._on_uncaught_exception
 
-        # ---- 4) Signal handler: bắt các tín hiệu tắt do OS/người dùng gửi ----
+        # 4) Signal handler: bắt tín hiệu tắt từ OS / người dùng
         for sig_name in ("SIGINT", "SIGTERM", "SIGBREAK", "SIGHUP"):
             sig = getattr(signal, sig_name, None)
             if sig is None:
@@ -114,18 +95,16 @@ class CrashWatchdog:
             except (ValueError, OSError):
                 pass
 
-        # ---- 5) Heartbeat / lock file: phát hiện phiên chạy TRƯỚC có thoát sạch không ----
+        # 5) File lock: kiểm tra phiên TRƯỚC có thoát sạch không
         self._check_previous_session()
         self._write_heartbeat()
 
-        # ---- 6) atexit: log lại lý do khi process thực sự kết thúc ----
+        # 6) atexit: ghi lý do khi process kết thúc
         atexit.register(self._on_process_exit)
 
         self.logger.info(f"Watchdog initialized. PID={os.getpid()} log_file={self._log_path}")
 
-    # ------------------------------------------------------------------ #
-    # Chọn thư mục ghi log, fallback nếu app_dir không ghi được
-    # ------------------------------------------------------------------ #
+    # ── Chọn thư mục ghi log ──
     def _resolve_writable_dir(self):
         candidates = [self.app_dir]
 
@@ -146,12 +125,10 @@ class CrashWatchdog:
             except Exception:
                 continue
 
-        # Trường hợp cùng đường không thư mục nào ghi được -> thư mục tạm riêng
+        # Không thư mục nào ghi được -> tạo thư mục tạm riêng
         self.app_dir = Path(tempfile.mkdtemp(prefix="strike_machine_crash_"))
 
-    # ------------------------------------------------------------------ #
-    # Kiểm tra phiên chạy trước
-    # ------------------------------------------------------------------ #
+    # ── Kiểm tra phiên chạy trước ──
     def _check_previous_session(self):
         if self._lock_path.exists():
             try:
@@ -182,9 +159,7 @@ class CrashWatchdog:
         except Exception as e:
             self.logger.error(f"Không xoá được lock file: {e}")
 
-    # ------------------------------------------------------------------ #
-    # Các handler bắt lỗi
-    # ------------------------------------------------------------------ #
+    # ── Các handler bắt lỗi ──
     def _on_uncaught_exception(self, exc_type, exc_value, exc_tb):
         try:
             tb_text = "".join(traceback.format_exception(exc_type, exc_value, exc_tb))
@@ -232,9 +207,7 @@ class CrashWatchdog:
         except Exception:
             pass
 
-    # ------------------------------------------------------------------ #
-    # API công khai để gọi từ main.py
-    # ------------------------------------------------------------------ #
+    # ── API công khai ──
     def mark_clean_exit(self, detail: str = ""):
         self._clean_exit_marked = True
         try:
@@ -250,9 +223,7 @@ class CrashWatchdog:
 
 
 def setup_crash_watchdog(app_dir: Path, role: str = "main"):
-    """Hàm tiện ích để gọi 1 dòng từ main.py.
-    KHÔNG BAO GIỜ raise exception — nếu khởi tạo thất bại, trả về
-    _NullWatchdog để app chính vẫn chạy bình thường."""
+    """Tạo watchdog. KHÔNG BAO GIỜ raise: khởi tạo thất bại thì trả về _NullWatchdog."""
     try:
         return CrashWatchdog(app_dir=app_dir, role=role)
     except Exception as e:

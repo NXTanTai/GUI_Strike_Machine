@@ -1,7 +1,4 @@
-"""Lịch sử sản xuất: database, bảng history (cuộn/chunk), tìm kiếm theo thời gian.
-
-Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_window.py.
-"""
+"""Lịch sử sản xuất: database, bảng history (cuộn từng phần), tìm kiếm theo thời gian."""
 from typing import TYPE_CHECKING
 
 from strike_machine.data import history_repo
@@ -17,7 +14,7 @@ if TYPE_CHECKING:
 
 class HistoryMixin:
     def _init_history_database(self: "StrikeMachine"):
-        """Khởi tạo SQLite Database - Không xóa bảng cũ"""
+        """Mở history.db, không xoá bảng cũ."""
         db_folder = Path(self.stk_mch_folder) / "DB_address"
         db_folder.mkdir(parents=True, exist_ok=True)
         
@@ -39,10 +36,7 @@ class HistoryMixin:
         return history_repo.row_to_ui(row, stt)
 
     def _init_table_list_history(self: "StrikeMachine"):
-        """
-        Tải dữ liệu từ database vào table list_history
-        \n Chỉ load tối đa {self._table_display} dòng cuối để tránh lag khi có nhiều dữ liệu.
-        """
+        """Nạp {self._table_display} dòng mới nhất từ DB vào list_history (giới hạn để tránh lag)."""
         if not self.conn:
             return
         try:
@@ -68,20 +62,13 @@ class HistoryMixin:
             )
             self.ui.list_history.scrollToBottom()
             self.logger.info(f"Total {total_db:,} records, showing last {self._table_display}")
-            # self._resize_table_columns(self.ui.list_history)
             self._all_rows_cache.clear()
 
         except Exception as e:
             self.logger.error(f"Error loading history: {e}")
 
     def add_row_to_list_history(self: "StrikeMachine", product_name, groups: list[dict]):
-        """
-        groups = [
-            {"group": "Group A", ...},
-            {"group": "Group B", ...},
-            {"group": "Group C", ...},
-        ]
-        """
+        """groups = [{"group": "Group A", ...}, {"group": "Group B", ...}, {"group": "Group C", ...}]"""
         try:
             if not hasattr(self, 'conn') or self.conn is None:
                 return
@@ -136,7 +123,7 @@ class HistoryMixin:
 
                 self._pending_rows.append((db_row, ui_row))
 
-            # Flush khi đủ 3 rows (1 batch = 3 groups)
+            # Đủ 3 dòng (1 batch = 3 group) thì ghi
             if len(self._pending_rows) >= 3:
                 self._flush_history()
 
@@ -166,8 +153,8 @@ class HistoryMixin:
         except Exception as e:
             self.logger.error(f"[_flush_history][DB] {e}")
 
-        # Đang xem dữ liệu cũ (cửa sổ đã trượt lên) -> không chèn vào table,
-        # dữ liệu mới sẽ hiện khi kéo xuống cuối hoặc khi reset về dòng mới nhất
+        # Đang xem dữ liệu cũ -> không chèn vào bảng;
+        # dòng mới sẽ hiện khi kéo xuống cuối hoặc khi về dòng mới nhất
         if not getattr(self, '_history_at_latest', True):
             return
 
@@ -199,9 +186,7 @@ class HistoryMixin:
             table.scrollToBottom()
 
     def _apply_span(self: "StrikeMachine", table):
-        """
-        Merge các row cùng No., Name., Date.
-        """
+        """Gộp ô các dòng cùng No., Name., Date."""
         row_idx = 0
         while row_idx < table.rowCount():
             current_no = table.item(row_idx, 0).text() if table.item(row_idx, 0) else ""
@@ -229,14 +214,14 @@ class HistoryMixin:
         table.setUpdatesEnabled(True)
 
     def _history_color_key(self: "StrikeMachine", no: str, fallback: int) -> int:
-        """Màu theo số No. của batch để màu không bị lệch khi cửa sổ trượt lên/xuống"""
+        """Màu theo No. của batch, để không lệch khi cuộn bảng."""
         try:
             return int(no)
         except (TypeError, ValueError):
             return fallback
 
     def _insert_history_rows(self: "StrikeMachine", table, start_row: int, rows: list):
-        """Chèn các dòng đã format vào table bắt đầu từ start_row"""
+        """Chèn các dòng đã format vào bảng, bắt đầu từ start_row."""
         prev_no       = None
         batch_counter = 0
         for i, row_data in enumerate(rows):
@@ -253,7 +238,7 @@ class HistoryMixin:
                     self._make_colored_item(str(value), color_key))
 
     def _fetch_history_rows(self: "StrikeMachine", offset: int, count: int) -> list:
-        """Lấy count dòng (đã format cho UI) từ vị trí offset theo thứ tự id ASC"""
+        """Lấy count dòng (đã format) từ vị trí offset, theo id tăng dần."""
         if count <= 0 or not self.conn:
             return []
         result = []
@@ -263,14 +248,13 @@ class HistoryMixin:
         return result
 
     def _history_scroll_step(self: "StrikeMachine") -> int:
-        """Số dòng trượt mỗi lần kéo (nửa cửa sổ, làm tròn theo batch 3 dòng)"""
+        """Số dòng trượt mỗi lần kéo: nửa cửa sổ, làm tròn theo batch 3 dòng."""
         return max(3, (self._table_display // 2) // 3 * 3)
 
     def _make_colored_item(self: "StrikeMachine", value: str, batch_counter: int) -> QTableWidgetItem:
         item = QTableWidgetItem(value)
         item.setTextAlignment(Qt.AlignCenter)  # type: ignore
         color = self._COLOR_EVEN if batch_counter % 2 == 0 else self._COLOR_ODD
-        # print(f"batch={batch_counter}, color={color.name()}")
         item.setData(Qt.BackgroundRole, color)  # type: ignore
         return item
 
@@ -287,9 +271,8 @@ class HistoryMixin:
                 QTimer.singleShot(1000, self._append_history_chunk)
 
     def _prepend_history_chunk(self: "StrikeMachine"):
-        """
-        Kéo lên trên cùng: thêm các dòng cũ hơn vào đầu table và bỏ bớt
-        dòng ở cuối để table luôn giữ đúng {self._table_display} dòng.
+        """Kéo lên trên cùng: thêm dòng cũ vào đầu, bỏ bớt dòng cuối
+        để bảng luôn giữ {self._table_display} dòng.
         """
         table = self.ui.list_history
         sb    = table.verticalScrollBar()
@@ -335,9 +318,8 @@ class HistoryMixin:
             self._loading_history_chunk = False
 
     def _append_history_chunk(self: "StrikeMachine"):
-        """
-        Kéo xuống cuối khi đang xem dữ liệu cũ: thêm các dòng mới hơn vào cuối
-        table và bỏ bớt dòng ở đầu để table luôn giữ đúng {self._table_display} dòng.
+        """Kéo xuống cuối khi đang xem dữ liệu cũ: thêm dòng mới vào cuối, bỏ bớt dòng đầu
+        để bảng luôn giữ {self._table_display} dòng.
         """
         table = self.ui.list_history
         sb    = table.verticalScrollBar()
@@ -385,11 +367,11 @@ class HistoryMixin:
             self._loading_history_chunk = False
 
     def _on_main_page_changed(self: "StrikeMachine", index: int):
-        """Rời khỏi history_page thì đưa list_history về {self._table_display} dòng mới nhất"""
+        """Rời history_page: đưa list_history về {self._table_display} dòng mới nhất."""
         if self.ui.stackedWidget_2.widget(index) is not self.ui.history_page:
             self._reset_to_latest_table_display()
         elif self._history_at_latest:
-            # Table bị ẩn lúc reset nên scrollbar có thể chưa đúng, cuộn lại khi hiện
+            # Bảng bị ẩn lúc reset nên scrollbar có thể sai, cuộn lại khi hiện
             QTimer.singleShot(0, self.ui.list_history.scrollToBottom)
 
     def _reset_to_latest_table_display(self: "StrikeMachine"):
@@ -431,7 +413,7 @@ class HistoryMixin:
         sb.valueChanged.connect(self._on_history_scroll)
 
     def _on_search_changed(self: "StrikeMachine", *args):
-        """Hỗ trợ cả textbox và dateTimeChanged"""
+        """Dùng chung cho ô tìm kiếm và dateTimeChanged."""
         keyword = self.ui.search_data.text().strip().lower()
         group_parts = self.ui.select_group_name.currentText().strip()
         if not self.conn:
@@ -616,12 +598,6 @@ class HistoryMixin:
 
         header = table.horizontalHeader()
         last_col = table.columnCount() - 1
-        # if is_maximized:
-        #     header.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
-        #     header.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
-        #     header.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
-        #     header.setSectionResizeMode(last_col, QHeaderView.ResizeMode.ResizeToContents)
-        # else:
         for col in range(last_col):
             header.setSectionResizeMode(col, QHeaderView.ResizeMode.ResizeToContents)
 
@@ -654,9 +630,9 @@ class HistoryMixin:
         hour = time.hour()
 
         if minute <= 30:
-            return QTime(hour, 30, 0), 0        # (time, ngày cộng thêm)
+            return QTime(hour, 30, 0), 0        # (giờ, số ngày cộng thêm)
         else:
             next_hour = hour + 1
             if next_hour >= 24:
-                return QTime(0, 0, 0), 1        # Qua ngày mới
+                return QTime(0, 0, 0), 1        # qua ngày mới
             return QTime(next_hour, 0, 0), 0

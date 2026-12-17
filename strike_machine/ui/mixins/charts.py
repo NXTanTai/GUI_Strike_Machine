@@ -1,7 +1,4 @@
-"""Biểu đồ nhiệt độ/áp suất: tạo, vẽ, phóng to, đổi đơn vị.
-
-Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_window.py.
-"""
+"""Biểu đồ nhiệt độ/áp suất: tạo, vẽ, phóng to, đổi đơn vị."""
 from typing import TYPE_CHECKING
 
 from PySide6.QtCore import QTimer
@@ -18,12 +15,9 @@ class ChartsMixin:
         self.update_chart_pressure()
 
     def _render_all_charts(self: "StrikeMachine") -> None:
-        """
-        Render tuần tự 4 chart trong 1 lần gọi.
-        """
+        """Vẽ lần lượt 4 chart."""
         if self._charts_paused:
             return
-        # t0 = time.perf_counter()
 
         self.chart_temp._render_frame()
         self.chart_pressure_a._render_frame()
@@ -34,7 +28,7 @@ class ChartsMixin:
         font = QFont("Segoe UI", 15)
         font.setWeight(QFont.Weight.Bold)
 
-        # Chart Nhiệt độ (Furnace)
+        # Chart nhiệt độ (Furnace)
         self.chart_temp = CustomChartWidget(
             title="Furnace",
             num_temp=2,
@@ -121,7 +115,6 @@ class ChartsMixin:
         rects = [f.geometry() for f in self._chart_frames]
         if all(r.width() > 0 and r.height() > 0 for r in rects):
             self._grid_rects = rects
-            # print("Grid rects saved:", rects)
         else:
             QTimer.singleShot(100, self._save_grid_rects)
 

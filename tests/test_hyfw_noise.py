@@ -1,5 +1,6 @@
-"""Test chống báo lỗi do nhiễu, không đọc kWh, tự kiểm tra hệ số P (strike_machine/rs485/hyfw_reader.py).
-Client Modbus giả + đồng hồ giả, không mở cổng thật."""
+"""Test chống báo lỗi do nhiễu, không đọc kWh, kiểm tra hệ số P của worker HYFW.
+Dùng client Modbus giả + đồng hồ giả, không mở cổng thật.
+"""
 import logging
 
 import pytest
@@ -108,7 +109,7 @@ def test_error_only_at_third_consecutive_failure(rig):
     assert len(ev["error"]) == 1                  # đúng ở lỗi thứ 3 liên tiếp
     assert ev["reconnect"] == 1
     assert ev["connected"] == [False]
-    # kết nối lại (retry timer) rồi lần ok cuối
+    # Kết nối lại rồi tới lần đọc ok cuối
     w._try_connect()
     _step(w, client, clock, True)
     assert ev["connected"] == [False, True]
@@ -126,7 +127,7 @@ def test_isolated_failures_do_not_alarm(rig):
 
 
 def test_stale_triggers_error_before_fail_limit(rig):
-    """STALE_S = 5.0: 2 lần lỗi nhưng đã 5.5 s không có dữ liệu -> báo lỗi."""
+    """STALE_S = 5.0: mới lỗi 2 lần nhưng đã 5.5 s không có dữ liệu -> báo lỗi."""
     w, client, clock, ev, _ = rig
     _step(w, client, clock, True, dt=0.2)
     _step(w, client, clock, False, dt=3.0)        # lỗi 1, 3.0 s
@@ -178,7 +179,7 @@ def test_kwh_not_read(rig):
     assert all(c[1] != 16384 for c in client.calls)          # không gửi lệnh đọc 16384
 
 
-# ── Hệ số P ──────────────────────────────────────────────────────────────────
+# ── Hệ số P ──
 def test_power_ratio_values():
     assert h.power_ratio(230, 15.7, 1.0, 3.611) == pytest.approx(1.0, abs=0.01)
     k = h.power_ratio(230, 15.7, 1.0, 0.361)

@@ -1,7 +1,4 @@
-"""Xuất bảng ra Excel.
-
-Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_window.py.
-"""
+"""Xuất bảng ra Excel."""
 from typing import TYPE_CHECKING
 
 import os
@@ -64,13 +61,6 @@ class ExportMixin:
             file_path += ".xlsx"
 
         self._exporting = True
-        # if self._current_lang == "en":
-        #     text_disp = "Exporting... Please wait."
-        # elif self._current_lang == "cn":
-        #     text_disp = "导出中... 请等待."
-        # elif self._current_lang == "vn":
-        #     text_disp = "Đang tạo file..."
-        # self.ui.error_display.setText(text_disp) # type: ignore
         self._export_thread = QThread()
         if self.ui.stacked_list_history_page.currentIndex() == 0:
             self._export_worker = ExportWorker(
@@ -101,7 +91,6 @@ class ExportMixin:
 
     def _on_export_done(self: "StrikeMachine", file_path: str, error: str):
         self._exporting = False
-        # self.ui.error_display.setText("")
         if error:
             if self._current_lang == "en":
                 title = "Error"

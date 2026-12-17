@@ -1,7 +1,4 @@
-"""Scale icon/font/nút theo màn hình và stylesheet các widget.
-
-Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_window.py.
-"""
+"""Scale icon/font/nút theo màn hình và stylesheet các widget."""
 from typing import TYPE_CHECKING
 
 from PySide6.QtCore import QSize, QTimer, Qt
@@ -14,7 +11,7 @@ if TYPE_CHECKING:
 
 class StylesMixin:
     def _scale_icons(self: "StrikeMachine", factor: float = 0.8) -> None:
-        """Scale iconSize của mọi QAbstractButton theo factor. Chạy 1 lần sau setupUi."""
+        """Scale iconSize của mọi nút theo factor. Chạy 1 lần sau setupUi."""
         for btn in self.findChildren(QAbstractButton):
             size = btn.iconSize()
             if size.width() <= 0 or size.height() <= 0:
@@ -24,10 +21,7 @@ class StylesMixin:
             btn.setIconSize(QSize(new_w, new_h))
 
     def _scale_button_boxes(self: "StrikeMachine", factor: float = 0.8) -> None:
-        """
-        Scale minimumSize/maximumSize của các nút có icon theo factor
-        để khung nút co theo cùng tỉ lệ với icon
-        """
+        """Scale kích thước min/max của nút có icon, để khung nút khớp với icon."""
         QWIDGETSIZE_MAX = 16777215
 
         def _scaled(v: int) -> int:
@@ -44,10 +38,7 @@ class StylesMixin:
             btn.setMaximumSize(QSize(_scaled(max_size.width()), _scaled(max_size.height())))
 
     def _scale_fonts(self: "StrikeMachine", factor: float = 0.8) -> None:
-        """
-        Scale pointSize font của mọi widget theo factor
-        Chạy 1 lần sau setupUi
-        """
+        """Scale font của mọi widget theo factor. Chạy 1 lần sau setupUi."""
         for widget in self.findChildren(QWidget):
             f = widget.font()
             pt = f.pointSize()
@@ -82,7 +73,7 @@ class StylesMixin:
     def _list_step_style(self: "StrikeMachine"):
         """Cho list_step giống list_alarm / list_history (font, QSS, header, chiều cao dòng)."""
         src, table = self.ui.list_alarm, self.ui.list_step
-        # Delegate vẽ màu nền item (chẵn/lẻ) giống list_history
+        # Vẽ màu nền chẵn/lẻ giống list_history
         table.setItemDelegate(BackgroundDelegate(table))
         table.setFont(src.font())
         table.setPalette(src.palette())
@@ -94,14 +85,14 @@ class StylesMixin:
         table.setAutoScrollMargin(src.autoScrollMargin())
         table.setAlternatingRowColors(False)
         table.setWordWrap(True)
-        # Giữ double-click để sửa giá trị step
+        # Double-click để sửa giá trị step
         table.setEditTriggers(QAbstractItemView.EditTrigger.DoubleClicked)
 
         h, sh = table.horizontalHeader(), src.horizontalHeader()
         h.setVisible(True)
         h.setMinimumSectionSize(sh.minimumSectionSize())
         h.setStretchLastSection(True)
-        h.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)   # 8 cột chia đều bề ngang
+        h.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)   # chia đều bề ngang các cột
 
         v = table.verticalHeader()
         v.setVisible(False)
@@ -238,7 +229,7 @@ class StylesMixin:
             """)
 
     def _i_o_group_4_style(self: "StrikeMachine"):
-        # Dùng chung cho group đồng hồ HEATER_T0 (i_o_group_4) và AIR_HEATER (i_o_group_5)
+        # Dùng chung cho HEATER_T0 (i_o_group_4) và AIR_HEATER (i_o_group_5)
         for group in (self.ui.i_o_group_4, self.ui.i_o_group_5):
             group.setStyleSheet(self._I_O_SERIAL_QSS)
 

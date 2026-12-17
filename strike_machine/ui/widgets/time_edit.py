@@ -8,7 +8,7 @@ class TimeOnlyEdit(QDateTimeEdit):
         self._locked_date = QDate.currentDate()
 
     def stepBy(self, steps: int):
-        """Chỉ cho chỉnh giờ/phút, khóa ngày/tháng/năm."""
+        """Chỉ cho chỉnh giờ/phút, khoá ngày/tháng/năm."""
         section = self.currentSection()
         if section in (
             QDateTimeEdit.Section.HourSection,
@@ -16,27 +16,27 @@ class TimeOnlyEdit(QDateTimeEdit):
         ):
             old_date = self.date()
             super().stepBy(steps)
-            # Nếu vô tình qua ngày (23:59 → 00:00) → giữ nguyên ngày
+            # Qua ngày (23:59 -> 00:00) -> giữ nguyên ngày
             if self.date() != old_date:
                 self.setDate(old_date)
 
     def keyPressEvent(self, event):
-        """Chặn keyboard trên phần ngày."""
+        """Chặn bàn phím trên phần ngày."""
         section = self.currentSection()
         if section in (
             QDateTimeEdit.Section.DaySection,
             QDateTimeEdit.Section.MonthSection,
             QDateTimeEdit.Section.YearSection,
         ):
-            # Cho phép Tab/Shift+Tab để chuyển section
+            # Cho phép Tab/Shift+Tab để chuyển phần
             if event.key() in (Qt.Key.Key_Tab, Qt.Key.Key_Backtab):
                 super().keyPressEvent(event)
-            # Chặn tất cả phím khác trên phần ngày
+            # Chặn các phím khác trên phần ngày
             return
         super().keyPressEvent(event)
 
     def set_lock_date(self, date: QDate):
-        """Nhận ngày từ QCalendarWidget và lock lại."""
+        """Nhận ngày từ QCalendarWidget rồi khoá lại."""
         self._locked_date = date
         current_time = self.time()
         self.setDateTime(QDateTime(date, current_time))
@@ -46,7 +46,7 @@ class TimeOnlyEdit(QDateTimeEdit):
         return self.dateTime()
 
     def set_rounded_time(self, time: QTime = None):
-        """Set giờ làm tròn đến 30 phút gần nhất."""
+        """Đặt giờ, làm tròn đến 30 phút gần nhất."""
         if time is None:
             time = QTime.currentTime()
 

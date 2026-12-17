@@ -8,12 +8,11 @@ NROW = 187        # có ô rác G187 = "s"
 
 
 def _sheet(serial_rows=True, com_t0=5, com_air=6):
-    """
-    Dựng DataFrame giả (header=None) theo bố cục file 'DB Memory Address Default.xlsx':
-      dòng 1-8   : header cũ (IP, Write Time, Offset/Size/Read từng vùng, DB)
-      dòng 9-10  : CT_<TÊN>: / COM_<TÊN>:
-      dòng 11    : tiêu đề bảng Name / Type / Address
-      dòng 12+   : tag; nhãn vùng ở cột E
+    """DataFrame giả theo bố cục file 'DB Memory Address Default.xlsx':
+        dòng 1-8  : header cũ (IP, Write Time, Offset/Size/Read, DB)
+        dòng 9-10 : CT_<TÊN>: / COM_<TÊN>:
+        dòng 11   : tiêu đề bảng Name / Type / Address
+        dòng 12+  : tag; nhãn vùng ở cột E
     """
     rows = [[None] * NCOL for _ in range(NROW)]
 

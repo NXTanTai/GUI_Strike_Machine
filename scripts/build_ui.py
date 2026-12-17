@@ -1,21 +1,17 @@
 """Sinh lại các file tự động của giao diện (KHÔNG sửa tay các file này).
 
-    python scripts/build_ui.py            # .ui -> main_window_ui.py  +  .ts -> .qm
-    python scripts/build_ui.py --rcc      # thêm: .qrc -> *_rc.py
-    python scripts/build_ui.py --ts       # thêm: cập nhật .ts từ .ui (pyside6-lupdate)
-    python scripts/build_ui.py --all      # tất cả
-    python scripts/build_ui.py --dry-run  # chỉ in lệnh, không chạy
+python scripts/build_ui.py            # .ui -> main_window_ui.py, .ts -> .qm
+python scripts/build_ui.py --rcc      # thêm: .qrc -> *_rc.py
+python scripts/build_ui.py --ts       # thêm: cập nhật .ts từ .ui
+python scripts/build_ui.py --all      # tất cả
+python scripts/build_ui.py --dry-run  # chỉ in lệnh, không chạy
 
-Nguồn / đích:
-    forms/tech_link_theme_edited.ui -> strike_machine/ui/generated/main_window_ui.py
-                                   (uic -g python --from-imports → "from . import icon_rc")
-    <include> trong .ui (*.qrc) -> strike_machine/ui/generated/<tên qrc viết thường>_rc.py
-                                   (đường dẫn qrc tương đối tính từ thư mục chứa .ui;
-                                    file qrc nằm ngoài repo → thiếu thì bỏ qua + cảnh báo)
-    translations/tech_link_theme_{en,vn,cn}.ts -> translations/tech_link_theme_{en,vn,cn}.qm
+Nguồn -> đích:
+  forms/tech_link_theme_edited.ui -> strike_machine/ui/generated/main_window_ui.py
+  các .qrc mà .ui include         -> strike_machine/ui/generated/<tên qrc>_rc.py (thiếu .qrc: bỏ qua + cảnh báo)
+  translations/*.ts               -> translations/*.qm
 
-Dùng uic / rcc / lrelease / lupdate đi kèm PySide6 đang cài (.venv) để đúng phiên bản
-Qt mà app chạy (xem requirements.txt: PySide6 6.11).
+Dùng tool Qt đi kèm PySide6 trong .venv để đúng phiên bản app chạy (requirements.txt).
 """
 import argparse
 import shutil
@@ -52,7 +48,7 @@ def run(cmd: list, dry: bool) -> None:
 
 
 def qrc_includes(ui_file: Path) -> list[Path]:
-    """Các file .qrc mà .ui include (thẻ <resources><include location=...>)."""
+    """Các file .qrc mà .ui include."""
     root = ET.parse(ui_file).getroot()
     out = []
     for inc in root.iter("include"):

@@ -1,4 +1,4 @@
-"""Test phần thuần của scripts/hyfw_probe.py (không mở cổng thật)."""
+"""Test các hàm thuần của scripts/hyfw_probe.py (không mở cổng thật)."""
 import importlib.util
 from pathlib import Path
 

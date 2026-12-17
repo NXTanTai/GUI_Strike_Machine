@@ -1,22 +1,16 @@
-"""Detect method-name collisions between StrikeMachine and its mixins.
+"""Kiểm tra trùng tên method giữa StrikeMachine và các mixin.
 
-With ``class StrikeMachine(QMainWindow, MixinA, MixinB)`` a method defined
-in the class body wins over every mixin, and among mixins the one listed
-first wins *silently*.  This script parses the source with ``ast`` (no
-import, no Qt needed) and reports:
+Khi trùng tên, Python âm thầm chọn class đứng trước trong MRO. Script đọc source bằng ast
+(không cần Qt) và báo:
+  1. tên khai báo nhiều lần trong cùng 1 class (def sau đè def trước);
+  2. tên có ở nhiều nơi trong StrikeMachine + mixin;
+  3. method mixin trùng tên của QMainWindow (changeEvent, ...) mà mixin đứng sau Qt
+     -> không bao giờ chạy, nên mixin phải đứng TRƯỚC QMainWindow.
 
-  1. names defined more than once inside the same class body
-     (the later ``def`` silently replaces the earlier one);
-  2. names defined in more than one place among StrikeMachine + its mixins;
-  3. mixin methods named like a QMainWindow attribute (changeEvent, ...)
-     while the mixin is listed after the Qt base -> Qt wins, mixin never
-     runs.  Mixins must therefore come BEFORE QMainWindow in the bases.
+python scripts/check_mixins.py                  # tự tìm file cửa sổ chính
+python scripts/check_mixins.py path/to/file.py
 
-Usage:
-    python scripts/check_mixins.py              # auto-detect main window file
-    python scripts/check_mixins.py path/to/file.py
-
-Exit code 0 = no collision, 1 = collision found, 2 = class not found.
+Mã thoát: 0 = không trùng, 1 = có trùng, 2 = không tìm thấy class.
 """
 from __future__ import annotations
 
@@ -78,7 +72,7 @@ def main(argv: list[str]) -> int:
         return 2
     main_cls = main_classes[MAIN_CLASS]
 
-    # Collect every class defined in the mixins package.
+    # Gom mọi class trong package mixins
     mixin_defs: dict[str, tuple[Path, ast.ClassDef]] = {}
     if MIXIN_DIR.is_dir():
         for f in sorted(MIXIN_DIR.glob("*.py")):
@@ -96,12 +90,12 @@ def main(argv: list[str]) -> int:
 
     problems = 0
 
-    # Order matters: main class first, then mixins in base order (= MRO).
+    # Đúng thứ tự MRO: class chính trước, rồi tới các mixin
     owners = [(MAIN_CLASS, main_file, main_cls)] + [
         (m, mixin_defs[m][0], mixin_defs[m][1]) for m in used_mixins
     ]
 
-    # 1. duplicates inside one class body
+    # 1. Trùng trong cùng 1 class
     for owner, path, cls in owners:
         seen: dict[str, list[int]] = defaultdict(list)
         for name, line in _methods(cls):
@@ -112,7 +106,7 @@ def main(argv: list[str]) -> int:
                 print(f"[DUP-IN-CLASS] {owner}.{name} defined at lines "
                       f"{lines} in {rel(path)} -> last one wins")
 
-    # 2. collisions across main class + mixins
+    # 2. Trùng giữa class chính và các mixin
     where: dict[str, list[str]] = defaultdict(list)
     for owner, path, cls in owners:
         for name in dict.fromkeys(n for n, _ in _methods(cls)):
@@ -127,8 +121,7 @@ def main(argv: list[str]) -> int:
         print(f"[WARN] mixin {name} ({rel(mixin_defs[name][0])}) "
               f"is not a base of {MAIN_CLASS}")
 
-    # 3. Qt names.  A mixin listed AFTER a Qt base is shadowed by Qt for
-    #    every name Qt also defines (e.g. changeEvent never runs).
+    # 3. Trùng tên Qt: mixin đứng SAU lớp Qt thì bị Qt che mất
     qt_names = _qt_names()
     if qt_names is None:
         print("[INFO] PySide6 not importable - Qt name check skipped")

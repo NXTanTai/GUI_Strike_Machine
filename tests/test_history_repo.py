@@ -22,7 +22,7 @@ def test_open_new_db_creates_table_without_migration(db):
     cols = [r[1] for r in conn.execute("PRAGMA table_info(history)")]
     assert cols[:4] == ["id", "No.", "Name.", "Group."]
     assert "Temperature SV." in cols
-    assert migrated == []                      # new table already has every column
+    assert migrated == []                      # bảng mới đã đủ cột
     assert conn.execute("PRAGMA journal_mode").fetchone()[0] == "wal"
 
 
@@ -38,11 +38,11 @@ def test_open_old_db_adds_missing_columns(tmp_path):
 
     conn, migrated = repo.open_db(path)
     assert migrated == list(repo.MIGRATED_COLUMNS)
-    assert repo.count(conn) == 1                # old data kept
+    assert repo.count(conn) == 1                # giữ dữ liệu cũ
     assert repo.max_batch_no(conn) == 7
     conn.close()
 
-    conn, migrated = repo.open_db(path)         # second open: nothing to migrate
+    conn, migrated = repo.open_db(path)         # mở lần 2: không còn gì để thêm
     assert migrated == []
     conn.close()
 
@@ -51,7 +51,7 @@ def test_max_batch_no_empty_and_numeric(db):
     conn, _, _ = db
     assert repo.max_batch_no(conn) == 0
     repo.insert_rows(conn, [_row("2"), _row("10"), _row("9")])
-    assert repo.max_batch_no(conn) == 10       # numeric max, not text max ("9")
+    assert repo.max_batch_no(conn) == 10       # max theo số, không theo chữ ("9")
 
 
 def test_fetch_latest_and_range_order(db):
@@ -59,7 +59,7 @@ def test_fetch_latest_and_range_order(db):
     repo.insert_rows(conn, [_row(str(i), name=f"N{i}") for i in range(1, 8)])
     assert repo.count(conn) == 7
     latest = repo.fetch_latest(conn, 3)
-    assert [r["Name."] for r in latest] == ["N5", "N6", "N7"]       # ascending
+    assert [r["Name."] for r in latest] == ["N5", "N6", "N7"]       # tăng dần
     assert [r["Name."] for r in repo.fetch_range(conn, 1, 2)] == ["N2", "N3"]
     assert repo.fetch_range(conn, 10, 5) == []
 
@@ -82,7 +82,7 @@ def test_search_filter_empty(group):
 
 def test_search_filter_all_parts():
     where, params = repo.build_search_filter("abc", "Group A", "2026/03/01 00:00", "2026/03/05 12:00")
-    assert where.count(") AND (") == 2          # 3 clauses joined
+    assert where.count(") AND (") == 2          # nối 3 điều kiện
     assert where.startswith('(LOWER("Name.") LIKE ?)')
     assert params == ("%abc%", "%Group A%", "2026/03/01 00:00", "2026/03/05 12:00")
 
@@ -90,15 +90,15 @@ def test_search_filter_all_parts():
 def test_search_page_filters_dates_and_pages(db):
     conn, path, _ = db
     rows = []
-    for day in range(1, 11):                    # 10 days, 2 products alternating
+    for day in range(1, 11):                    # 10 ngày, 2 sản phẩm xen kẽ
         name = "Alpha" if day % 2 else "Beta"
         rows.append(_row(str(day), name=name, date=f"10:00 - {day:02d}/03/2026"))
     repo.insert_rows(conn, rows)
 
     where, params = repo.build_search_filter("", "All", "2026/03/03 00:00", "2026/03/08 23:59")
     total, offset, got = repo.search_page(path, where, params, limit=4, current_offset=0, reset=True)
-    assert total == 6                           # days 3..8
-    assert offset == 2                          # last 4 of the 6 matches
+    assert total == 6                           # ngày 3..8
+    assert offset == 2                          # 4 dòng cuối trong 6 dòng khớp
     assert [r["No."] for r in got] == ["5", "6", "7", "8"]
 
     total, offset, got = repo.search_page(path, where, params, limit=4, current_offset=2, reset=False)

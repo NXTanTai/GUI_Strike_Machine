@@ -1,7 +1,4 @@
-"""Alarm: database, bảng lịch sử, badge, ghi file.
-
-Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_window.py.
-"""
+"""Alarm: database, bảng lịch sử, badge, ghi file."""
 from typing import TYPE_CHECKING
 
 import time
@@ -18,10 +15,9 @@ if TYPE_CHECKING:
 
 
 class AlarmsMixin:
-    # ── Lưu trữ alarm (SQLite: DB_address/alarm.db, cùng thư mục history.db) ──
-    # Bảng list_alarm hiển thị lịch sử alarm: mới nhất ở trên cùng, cột No. là
-    # số thứ tự của alarm (id trong DB, tăng dần theo thời điểm phát sinh),
-    # Không phải số thứ tự hàng. Alarm hết lỗi vẫn giữ trong bảng (cột Type xám).
+    # ── Lưu trữ alarm (DB_address/alarm.db) ──
+    # Bảng list_alarm: mới nhất ở trên; No. = id trong DB, không phải số thứ tự hàng.
+    # Alarm hết lỗi vẫn ở trong bảng, cột Type chuyển xám.
     _ALARM_RESOLVED_COLOR = "#94A3B8"
 
     def _init_alarm_database(self: "StrikeMachine"):
@@ -36,7 +32,7 @@ class AlarmsMixin:
         self._load_alarm_history()
 
     def _load_alarm_history(self: "StrikeMachine"):
-        """Nạp lại bảng từ DB: _alarm_row_limit alarm mới nhất, mới nhất ở trên."""
+        """Nạp lại _alarm_row_limit alarm mới nhất từ DB, mới nhất ở trên."""
         table = self.ui.list_alarm
         table.setUpdatesEnabled(False)
         try:
@@ -74,7 +70,7 @@ class AlarmsMixin:
             self._mark_alarm_row_resolved(row, cleared_at)
 
     def _mark_alarm_row_resolved(self: "StrikeMachine", row: int, cleared_at: str):
-        """Alarm đã hết lỗi: chỉ làm xám cột Type (các cột khác giữ màu bình thường)."""
+        """Alarm đã hết lỗi: làm xám cột Type."""
         table = self.ui.list_alarm
         type_item = table.item(row, 2)
         if type_item is not None:
@@ -140,13 +136,8 @@ class AlarmsMixin:
         self._update_alarm_badge()
 
     def delete_alarm_history(self: "StrikeMachine"):
-        """
-        Xoá lịch sử alarm (cả DB lẫn bảng) — dùng cho nút "Xoá lỗi" (chưa gán, sẽ gán khi sửa UI):
-            self.ui.<ten_nut>.clicked.connect(self.delete_alarm_history)
-
-        - Hỏi xác nhận trước khi xoá.
-        - Alarm ĐANG còn lỗi được giữ lại (nếu xoá, lỗi vẫn còn mà không thấy trên bảng).
-        - Số thứ tự (No.) tiếp tục tăng, không đánh lại từ 1.
+        """Xoá lịch sử alarm (DB + bảng), có hỏi xác nhận. Dành cho nút "Xoá lỗi" (chưa gắn nút).
+        Giữ lại alarm đang còn lỗi; No. tiếp tục tăng, không đánh lại từ 1.
         """
         titles = {"en": "Delete Alarms", "cn": "删除报警", "vn": "Xoá lỗi"}
         texts = {
@@ -168,7 +159,7 @@ class AlarmsMixin:
         self._load_alarm_history()
 
     def _update_alarm_badge(self: "StrikeMachine"):
-        """Badge chỉ đếm alarm đang active khác Warning (Warning vẫn hiện trong bảng + ghi file)"""
+        """Badge chỉ đếm alarm đang active, không tính Warning."""
         count = sum(1 for a in self._alarm_active_rows.values() if a["type"] != ALARM_WARNING)
         self._alarm_badge.set_count(count)
 

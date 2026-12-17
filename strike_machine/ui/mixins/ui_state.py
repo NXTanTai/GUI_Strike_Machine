@@ -1,7 +1,4 @@
-"""Khoá/mở các nhóm điều khiển (oil, pressure, heat, nút).
-
-Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_window.py.
-"""
+"""Khoá/mở các nhóm điều khiển (oil, pressure, heat, nút)."""
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -9,14 +6,13 @@ if TYPE_CHECKING:
 
 
 class UiStateMixin:
-    # Ô SV (pressure/temp/offset/alarm) KHÔNG bị khoá ở bất kỳ chế độ nào → các hàm dưới
-    # không còn setEnabled ô SV; giữ hàm (và tham số) để các chỗ gọi cũ không phải sửa.
+    # Ô SV luôn cho chỉnh ở mọi chế độ; giữ các hàm (và tham số) dưới đây cho nơi gọi cũ.
     def disable_oil_group(self: "StrikeMachine", channel, status):
-        """Trước đây khoá ô SV dầu khi chạy — nay luôn cho chỉnh."""
+        """Không còn khoá ô SV dầu khi chạy."""
         return
 
     def disable_pressure_group(self: "StrikeMachine", channel, status):
-        """Chỉ khoá nút chọn chế độ lặp (set_cycle_x_btn) khi chạy; ô SV luôn cho chỉnh."""
+        """Khi chạy chỉ khoá nút chọn chế độ lặp (set_cycle_x_btn)."""
         btn = {"A": self.ui.set_cycle_a_btn,
                "B": self.ui.set_cycle_b_btn,
                "C": self.ui.set_cycle_c_btn}.get(channel)
@@ -24,11 +20,10 @@ class UiStateMixin:
             btn.setEnabled(status)
 
     def disable_heat_group(self: "StrikeMachine", channel, status):
-        """Trước đây khoá ô SV nhiệt khi gia nhiệt — nay luôn cho chỉnh."""
+        """Không còn khoá ô SV nhiệt khi gia nhiệt."""
         return
 
     def disable_btn(self: "StrikeMachine", channel, status):
-        # print(channel, status)
         if channel == "A":  
             self.ui.refuel_btn_a.setEnabled(status)
             self.ui.vacuum_btn_a.setEnabled(status)

@@ -1,7 +1,4 @@
-"""Ngôn ngữ (EN/CN/VN) và đổi đơn vị nhiệt độ/áp suất/thời gian.
-
-Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_window.py.
-"""
+"""Ngôn ngữ (EN/CN/VN) và đổi đơn vị nhiệt độ/áp suất/thời gian."""
 from typing import TYPE_CHECKING
 
 from PySide6.QtCore import QEvent

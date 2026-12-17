@@ -1,7 +1,4 @@
-"""File dữ liệu: DB AI, dọn file cũ, thư mục SM, layout DB, Excel có mật khẩu.
-
-Method của StrikeMachine, chuyển nguyên văn từ strike_machine/ui/main_window.py.
-"""
+"""File dữ liệu: dữ liệu AI, dọn file cũ, thư mục SM, layout DB, Excel có mật khẩu."""
 from typing import TYPE_CHECKING
 
 import os
@@ -30,12 +27,6 @@ class StorageMixin:
         self.ai_data_folder = Path(self.stk_mch_folder) / "AI_Training_Data"
         self.ai_data_folder.mkdir(parents=True, exist_ok=True)
         
-        # self.fast_buffer = []      # Buffer cho tag nhanh (áp suất, ...)
-        # self.slow_buffer = []      # Buffer cho tag chậm
-        
-        # self.fast_buffer_size = 30    # ~3 giây nếu 100ms
-        # self.slow_buffer_size = 10    # ~10 giây nếu 1000ms
-
         self.data_buffer = []
         self.buffer_size = 10
 
@@ -44,7 +35,7 @@ class StorageMixin:
 
         self._init_ai_writer()
 
-        # Tự động xoá file cũ: lúc khởi động + mỗi 6 giờ (máy chạy liên tục nhiều ngày)
+        # Tự xoá file cũ: lúc khởi động và mỗi 6 giờ
         self._cleanup_old_data_files()
         self._cleanup_timer = QTimer(self)
         self._cleanup_timer.setInterval(6 * 60 * 60 * 1000)
@@ -52,9 +43,8 @@ class StorageMixin:
         self._cleanup_timer.start()
 
     def _init_ai_writer(self: "StrikeMachine"):
-        """Bộ ghi AI: 1 file ml_YYYYMMDD.csv (1 s/dòng, đủ cột _ai_expected_keys)
-        trong AI_Training_Data/data_ml_YYYY_MM_DD/, + maintenance.csv ở gốc."""
-        # perf_counter (read_ts của PLC) -> giờ máy: tính 1 lần lúc khởi động
+        """Tạo bộ ghi dữ liệu AI (xem strike_machine/data/ai_writer.py)."""
+        # Đổi perf_counter (read_ts của PLC) sang giờ máy, tính 1 lần lúc khởi động
         self._perf_to_wall = time.time() - time.perf_counter()
         self._ai_log_err_last = 0.0
         db = self.db_dict or {}
@@ -86,11 +76,11 @@ class StorageMixin:
                 self.logger.exception("[AI log] %s lỗi: %s", method, e)
 
     def _ai_wall_ts(self: "StrikeMachine", read_ts: float) -> float:
-        """read_ts (perf_counter) -> epoch giây giờ máy."""
+        """read_ts (perf_counter) -> epoch (giờ máy)."""
         return read_ts + self._perf_to_wall
 
     def _ai_timer_tick(self: "StrikeMachine"):
-        """Timer 1 s: 1 dòng ml_ + ghi đĩa."""
+        """Timer 1 s: ghi 1 dòng dữ liệu AI xuống đĩa."""
         self._data_AI(self.actual_data, self.input_data, self.error_data, self._mapping_serial_data())
         self._flush_buffer(self.data_buffer)
 
@@ -101,7 +91,7 @@ class StorageMixin:
 
     @staticmethod
     def _months_ago(months: int) -> datetime:
-        """Mốc 00:00 cách hôm nay `months` tháng (theo lịch, VD 31/05 - 3 tháng -> 28/02)"""
+        """00:00 của ngày cách hôm nay `months` tháng (VD 31/05 - 3 tháng -> 28/02)."""
         today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
         y, m = divmod(today.year * 12 + today.month - 1 - months, 12)
         m += 1
@@ -109,8 +99,9 @@ class StorageMixin:
         return today.replace(year=y, month=m, day=min(today.day, last_day))
 
     def _delete_old_files(self: "StrikeMachine", folder: Path, prefix: str, keep_months: int) -> int:
-        """Xoá file <prefix>...YYYYMMDD[_vN][_partN].csv / .csv.gz cũ hơn keep_months (chỉ file ngay trong folder).
-        Ngày lấy từ phần CUỐI tên file (VD ai_press_20261214_v2.csv); không đúng định dạng -> thời gian sửa đổi."""
+        """Xoá file <prefix>...YYYYMMDD[_vN][_partN].csv / .csv.gz cũ hơn keep_months (không vào thư mục con).
+        Ngày lấy từ cuối tên file; tên không đúng dạng -> dùng thời gian sửa đổi.
+        """
         cutoff = self._months_ago(keep_months)
         deleted = 0
         for f in [*folder.glob(f"{prefix}*.csv"), *folder.glob(f"{prefix}*.csv.gz")]:
@@ -136,8 +127,9 @@ class StorageMixin:
     _FILE_DATE_RE = re.compile(r"(\d{8})(?:_v\d+)?(?:_part\d+)?\.csv(?:\.gz)?$")
 
     def _delete_old_day_dirs(self: "StrikeMachine", folder: Path, keep_months: int) -> int:
-        """Xoá nguyên thư mục data_ml_YYYY_MM_DD cũ hơn keep_months (ngày lấy từ tên thư mục).
-        Không đụng file ở gốc (maintenance.csv, ai_* cũ, SCHEMA.md ...)."""
+        """Xoá thư mục data_ml_YYYY_MM_DD cũ hơn keep_months (ngày lấy từ tên thư mục).
+        Không đụng file ở gốc (maintenance.csv, ...).
+        """
         cutoff = self._months_ago(keep_months)
         deleted = 0
         for d in folder.glob(f"{DAY_DIR_PREFIX}*"):
@@ -146,7 +138,7 @@ class StorageMixin:
             try:
                 dir_date = datetime.strptime(d.name[len(DAY_DIR_PREFIX):], DAY_DIR_FORMAT)
             except ValueError:
-                continue                # tên lạ -> không đoán, không xoá
+                continue                # tên lạ -> không xoá
             if dir_date < cutoff:
                 try:
                     shutil.rmtree(d)
@@ -160,11 +152,12 @@ class StorageMixin:
         return deleted
 
     def _cleanup_old_data_files(self: "StrikeMachine"):
-        """AI data giữ 3 tháng (thư mục data_ml_* + file ai_* cũ ở gốc), alarm log giữ 1 tháng.
-        File pv_/press_/event_ (bộ ghi v3 đã bỏ) KHÔNG tự dọn."""
+        """Dữ liệu AI giữ 3 tháng (thư mục data_ml_*, file ai_* cũ ở gốc), log alarm giữ 1 tháng.
+        File pv_ / press_ / event_ KHÔNG tự dọn.
+        """
         try:
             self._delete_old_day_dirs(self.ai_data_folder, self._AI_DATA_KEEP_MONTHS)
-            # "ai_" ở gốc gồm cả ai_press_ / ai_setting_ (ngày lấy từ cuối tên file)
+            # "ai_" gồm cả ai_press_ / ai_setting_ (ngày lấy từ cuối tên file)
             for prefix in ("ai_", "ai_press_", "ai_setting_"):
                 self._delete_old_files(self.ai_data_folder, prefix, self._AI_DATA_KEEP_MONTHS)
             self._delete_old_files(self.alarm_data_folder, "alarm_", self._ALARM_KEEP_MONTHS)
@@ -173,7 +166,6 @@ class StorageMixin:
                 self.logger.error("[Cleanup] Error: %s", e)
 
     def _find_stk_mch_folder(self: "StrikeMachine"):
-        # print("CURRENT SETTINGS:", self.app_settings.format())
         stk_mch_folder = Path(self.app_settings.value("stk_mch_folder", "C:\\SM_PRD", type=str)) # type: ignore
 
         if not stk_mch_folder.is_dir():
@@ -206,7 +198,7 @@ class StorageMixin:
                 exist_ok=True
             )
 
-        # ALWAYS SAVE
+        # Luôn lưu lại đường dẫn
         self.app_settings.setValue("stk_mch_folder", str(stk_mch_folder))
         self.app_settings.sync()
 
@@ -224,7 +216,7 @@ class StorageMixin:
                 str(stk_mch_file),
                 "Excel Files (*.xlsx *.xls)"
             )
-            if not file_str:  # User cancel
+            if not file_str:  # người dùng huỷ
                 return
             path = Path(file_str)
         
@@ -235,8 +227,7 @@ class StorageMixin:
                 self.show_loading.emit()
             return
 
-        # Tự nhận diện vùng INPUT / ACTUAL (output) / ERROR (alarm) — hỗ trợ cả file có header (bản cũ)
-        # và file chỉ có nhãn vùng Bit_Input / Input / Bit_Output / Output (bản mới)
+        # Tự nhận diện vùng INPUT / ACTUAL / ERROR, hỗ trợ cả file có header (cũ) và chỉ có nhãn vùng (mới)
         try:
             db_dict = parse_db_layout(df, string_max_chars=PLC_STRING_MAX_CHARS, logger=self.logger)
         except Exception as e:
@@ -245,7 +236,7 @@ class StorageMixin:
             self.show_loading.emit()
             return
 
-        # File mới không có header -> lấy IP / thời gian ghi đã dùng lần trước
+        # File mới không có header -> dùng IP / thời gian ghi của lần trước
         if db_dict["DB_FORMAT"] == "auto":
             db_dict["ip_plc"]     = self.app_settings.value("plc_ip", db_dict["ip_plc"], type=str)      # type: ignore
             db_dict["write_time"] = self.app_settings.value("plc_write_time", db_dict["write_time"], type=int)  # type: ignore
@@ -254,7 +245,7 @@ class StorageMixin:
             self.app_settings.setValue("plc_write_time", db_dict["write_time"])
             self.app_settings.sync()
 
-        # Không đọc tag Spare + thu gọn vùng đọc theo tag thực dùng
+        # Bỏ tag Spare, thu gọn vùng đọc theo tag thực dùng
         db_dict["DB_LAYOUT"] = [t for t in db_dict["DB_LAYOUT"] if not t[0].lower().startswith("spare")]
         self._shrink_read_regions(db_dict)
 
@@ -276,13 +267,11 @@ class StorageMixin:
 
     @staticmethod
     def _shrink_read_regions(db_dict: dict) -> None:
-        """
-        Tính lại [offset, size) từng vùng đọc CHỈ theo tag thực dùng (đã bỏ Spare).
+        """Tính lại [offset, size) từng vùng đọc theo tag thực dùng (đã bỏ Spare).
 
-        PLC PDU 240 → mỗi request tối đa 222 byte; vùng lớn hơn bị snap7 tách
-        thành nhiều request. Bỏ byte Spare ở đầu/cuối vùng giúp vùng vừa 1
-        request (VD INPUT 252 B → 212 B).
-        Tag ACTUAL nằm SAU vùng ERROR (nếu có) → tách thành vùng ACTUAL_2.
+        PDU 240 -> mỗi request tối đa 222 byte, vùng lớn hơn bị tách nhiều request;
+        bỏ byte Spare ở đầu/cuối giúp vừa 1 request (VD INPUT 252 -> 212 byte).
+        Tag ACTUAL nằm SAU vùng ERROR -> tách thành vùng ACTUAL_2.
         """
         def tag_end(dt: str, off: int) -> int:
             return off + (2 + PLC_STRING_MAX_CHARS if dt == "STRING" else DTYPE_SIZE.get(dt, 1))
@@ -342,6 +331,4 @@ class StorageMixin:
     def _gui_update_connection_group(self: "StrikeMachine", path_get):
         self.ui.plc_ip_address_edit.setText(self.db_dict["ip_plc"]) #type: ignore
         self.ui.db_file_path_edit.setText(str(path_get))
-        # self.ui.db_number_input.setValue(self.db_dict["db_name"]) #type: ignore
-        # self.ui.db_data_size_input.setValue(self.db_dict["DB_TOTAL_BYTES"]) #type: ignore
         self.ui.write_time_input.setValue(self.db_dict["write_time"]) #type: ignore

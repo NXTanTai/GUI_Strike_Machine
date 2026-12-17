@@ -1,7 +1,4 @@
-"""Hằng số cấp module của cửa sổ chính (chuyển nguyên văn từ main_window.py).
-
-Tách riêng để các mixin dùng chung mà không import vòng qua main_window.
-"""
+"""Hằng số dùng chung của giao diện (tách riêng để mixin không import vòng qua main_window)."""
 
 
 EXCEL_PASSWORD = 'tl@12345'
@@ -28,7 +25,7 @@ EXPECTED_ROW_NAMES = [
 
 
 SPINBOX_PLC_MAP = {
-    # ── Group A ───────────────────────────────────────────────────────────────
+    # ── Group A ──
     "pressure_sv_a_5":  ("P1_PressureSetting",  None),
     "pressure_sv_a_6":  ("P1_Air_FillingTime",  "sec_to_msec"),
     "pressure_sv_a_7":  ("P1_Air_HoldingTime",  "sec_to_msec"),
@@ -37,7 +34,7 @@ SPINBOX_PLC_MAP = {
     "pressure_sv_a_10": ("P1_Oil_End_Time",      "sec_to_msec"),
     "pressure_sv_a_11": ("P1_CountTimes",        None),
  
-    # ── Group B ───────────────────────────────────────────────────────────────
+    # ── Group B ──
     "pressure_sv_b_5":  ("P2_PressureSetting",  None),
     "pressure_sv_b_6":  ("P2_Air_FillingTime",  "sec_to_msec"),
     "pressure_sv_b_7":  ("P2_Air_HoldingTime",  "sec_to_msec"),
@@ -46,7 +43,7 @@ SPINBOX_PLC_MAP = {
     "pressure_sv_b_10": ("P2_Oil_End_Time",      "sec_to_msec"),
     "pressure_sv_b_11": ("P2_CountTimes",        None),
  
-    # ── Group C ───────────────────────────────────────────────────────────────
+    # ── Group C ──
     "pressure_sv_c_5":  ("P3_PressureSetting",  None),
     "pressure_sv_c_6":  ("P3_Air_FillingTime",  "sec_to_msec"),
     "pressure_sv_c_7":  ("P3_Air_HoldingTime",  "sec_to_msec"),
@@ -55,22 +52,22 @@ SPINBOX_PLC_MAP = {
     "pressure_sv_c_10": ("P3_Oil_End_Time",      "sec_to_msec"),
     "pressure_sv_c_11": ("P3_CountTimes",        None),
  
-    # ── Temperature SV ────────────────────────────────────────────────────────
+    # ── Temperature SV ──
     "t0_sv":            ("T0_TemperatureSetting", "fah_to_cel"),
  
-    # ── High Alarm ────────────────────────────────────────────────────────────
+    # ── High Alarm ──
     "t0_h_alm_value":   ("T0_TempLimitHIGH",    "fah_to_cel"),
     "at_h_alm_value":   ("P1_TempLimitHIGH",    "fah_to_cel"),
     "bt_h_alm_value":   ("P2_TempLimitHIGH",    "fah_to_cel"),
     "ct_h_alm_value":   ("P3_TempLimitHIGH",    "fah_to_cel"),
  
-    # ── Low Alarm ─────────────────────────────────────────────────────────────
+    # ── Low Alarm ──
     "t0_l_alm_value":   ("T0_TempLimitLOW",     "fah_to_cel"),
     "at_l_alm_value":   ("P1_TempLimitLOW",     "fah_to_cel"),
     "bt_l_alm_value":   ("P2_TempLimitLOW",     "fah_to_cel"),
     "ct_l_alm_value":   ("P3_TempLimitLOW",     "fah_to_cel"),
  
-    # ── Offset ────────────────────────────────────────────────────────────────
+    # ── Offset ──
     "t0_offset_value":      ("T0_TempOffset",   "fah_to_cel"),
     "at_t1_offset_value":   ("P1_Temp1Offset",  "fah_to_cel"),
     "at_t2_offset_value":   ("P1_Temp2Offset",  "fah_to_cel"),
@@ -82,7 +79,7 @@ SPINBOX_PLC_MAP = {
     "ct_t2_offset_value":   ("P3_Temp2Offset",  "fah_to_cel"),
     "ct_t3_offset_value":   ("P3_Temp3Offset",  "fah_to_cel"),
 
-    # ── Tube (heater) limit ───────────────────────────────────────────────────
+    # ── Tube (heater) limit ──
     "at_tube_sv":           ("P1_TempLimitHeater", "fah_to_cel"),
     "bt_tube_sv":           ("P2_TempLimitHeater", "fah_to_cel"),
     "ct_tube_sv":           ("P3_TempLimitHeater", "fah_to_cel"),
