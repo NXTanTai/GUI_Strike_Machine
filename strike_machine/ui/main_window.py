@@ -328,7 +328,7 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         self._last_group_update = 0.0
         self._last_actual_alarm = (None, None)
         self._alarm_err_seq = 0          # số lần đã đọc vùng ERROR
-        self._alarm_pending = None       # (err_seq lúc Bit_Alarm bật, token) khi chờ Alarm_Info
+        self._alarm_pending = None       # (err_seq lúc Bit_Alarm bật) khi chờ Alarm_Info
         self._alarm_pending_token = 0
 
         # Recipe (bảng step): {group: [(step_no, start_cycle, values, row), ...]}
@@ -349,14 +349,13 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         self.data_table.timeout.connect(lambda: self._data_table(self._mapping_actual_data()))
         # Timer này được start khi bấm Start (xem controls.py)
 
-        # Gửi dữ liệu sang web server (chỉ khi có web_on.txt cạnh file exe/.py)
+        # Gửi snapshot sang process uplink / web server (khi có uplink.json hoặc web_on.txt cạnh exe/.py)
         if self._plc_queue is not None:
             self.data_web_socket = QTimer(self)
             self.all_timer.append(self.data_web_socket)
             self.data_web_socket.setInterval(250)
             self.data_web_socket.timeout.connect(self._data_web_socket)
             self.data_web_socket.start()
-
 
         self.chart_timer = QTimer(self)
         self.all_timer.append(self.chart_timer)
@@ -390,7 +389,7 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         self.data_training_ai_timer = QTimer(self)
         self.all_timer.append(self.data_training_ai_timer)
         self.data_training_ai_timer.setInterval(1000)
-        # Mỗi giây ghi 1 dòng ml_ xuống đĩa
+        # Mỗi giây ghi 1 dòng ml_ xuống
         self.data_training_ai_timer.timeout.connect(self._ai_timer_tick)
         self.data_training_ai_timer.start()
 

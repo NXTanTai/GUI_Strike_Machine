@@ -11,6 +11,9 @@ Apps/
 *.log
 *.lock
 settings.ini
+uplink.json
+UplinkSpool/
+UplinkLog/
 *.pyproject.user
 
 # Editors

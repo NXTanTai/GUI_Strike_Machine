@@ -1,4 +1,4 @@
-"""Khởi động ứng dụng: loading GIF, chặn chạy trùng, web server, cửa sổ chính."""
+"""Khởi động ứng dụng: loading GIF, chặn chạy trùng, gửi dữ liệu (uplink / web server), cửa sổ chính."""
 import multiprocessing
 import subprocess
 import tempfile
@@ -100,7 +100,9 @@ def ensure_single_instance(app) -> bool:
     app._single_instance_server = server
     return True
 
-WEB_INIT = (get_exe_dir() / "web_on.txt").is_file()
+# Gửi dữ liệu ra ngoài: uplink.json -> đẩy lên máy chủ (ưu tiên); web_on.txt -> web server trên máy (cũ)
+UPLINK_INIT = (get_exe_dir() / "uplink.json").is_file()
+WEB_INIT = (get_exe_dir() / "web_on.txt").is_file() and not UPLINK_INIT
 
 def _run_loading_window():
     signal_file = os.environ[LOADING_ENV]
@@ -214,17 +216,28 @@ def _run_main():
     _signal_file = None
     _pause_file = None
 
+    plc_queue = None
+
     try:
-        if WEB_INIT:
+        if UPLINK_INIT:
+            from strike_machine.uplink.uploader import run_uploader
+
+            plc_queue = multiprocessing.Queue(maxsize=10)
+            multiprocessing.Process(
+                target=run_uploader,
+                args=(plc_queue, str(get_exe_dir())),
+                daemon=True,
+                name="uplink",
+            ).start()
+        elif WEB_INIT:
             from strike_machine.web.server import run_web_server
 
-            web_queue = multiprocessing.Queue(maxsize=10)
-            web_process = multiprocessing.Process(
+            plc_queue = multiprocessing.Queue(maxsize=10)
+            multiprocessing.Process(
                 target=run_web_server,
-                args=(web_queue,),
+                args=(plc_queue,),
                 daemon=True,
-            )
-            web_process.start()
+            ).start()
 
         _loader_proc, _signal_file, _pause_file = _spawn_loading()
 
@@ -284,8 +297,8 @@ def _run_main():
             info_system=check_full_language_info,
             scale_factor=scale_factor,
         )
-        if WEB_INIT:
-            kwargs["plc_queue"] = web_queue  # type: ignore
+        if plc_queue is not None:
+            kwargs["plc_queue"] = plc_queue
 
         window = StrikeMachine(**kwargs)  # type: ignore
 

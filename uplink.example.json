@@ -1,0 +1,13 @@
+{
+  "server_url": "http://may-nha.tailXXXX.ts.net:8000",
+  "machine_id": "SM-01",
+  "token": "thay-bang-token-rieng-cua-may",
+  "sample_s": 1.0,
+  "send_interval_s": 1.0,
+  "timeout_s": 5.0,
+  "max_batch": 300,
+  "mem_max": 120,
+  "spool_max_mb": 200,
+  "verify_tls": true,
+  "gzip": false
+}
