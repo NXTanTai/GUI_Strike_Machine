@@ -1,7 +1,7 @@
 """Ghi dữ liệu huấn luyện AI: 1 file/ngày, 1 dòng/giây (không dùng Qt).
 
 AI_Training_Data/
-    data_ml_YYYY_MM_DD/ml_YYYYMMDD.csv    cột = _ai_expected_keys (đúng tên, đúng thứ tự)
+    data_ml_YYYYMMDD/ml_YYYYMMDD.csv      cột = _ai_expected_keys (đúng tên, đúng thứ tự)
     maintenance.csv                       người dùng tự điền; app tạo header và thêm dòng khi ghi CT
 
 Quy tắc:
@@ -25,7 +25,8 @@ PLC_STALE_MS = 1000             # ms; dữ liệu PLC cũ hơn mức này -> ô 
 MAX_BUFFER_ROWS = 200_000       # số dòng tối đa giữ trong RAM khi ghi đĩa lỗi
 
 DAY_DIR_PREFIX = "data_ml_"
-DAY_DIR_FORMAT = "%Y_%m_%d"
+DAY_DIR_FORMAT = "%Y%m%d"
+OLD_DAY_DIR_FORMATS = ("%Y_%m_%d",)    # tên thư mục kiểu cũ, chỉ dùng khi dọn dữ liệu
 AI_PREFIX = "ml_"
 
 METERS = ("HEATER_T0", "AIR_HEATER")
@@ -78,7 +79,7 @@ def day_of(ts: float) -> str:
 
 
 def day_dir_name(day: str) -> str:
-    """"20261214" -> "data_ml_2026_12_14"."""
+    """"20261214" -> "data_ml_20261214"."""
     return DAY_DIR_PREFIX + datetime.strptime(day, "%Y%m%d").strftime(DAY_DIR_FORMAT)
 
 
@@ -93,7 +94,7 @@ def csv_line(cells) -> str:
     return sio.getvalue()
 
 
-# ── File CSV theo ngày (trong thư mục data_ml_YYYY_MM_DD) ──
+# ── File CSV theo ngày (trong thư mục data_ml_YYYYMMDD) ──
 class DailyCsv:
     """Giữ dòng trong RAM, flush() mới ghi. Chọn file theo ngày "Time." của từng dòng."""
 

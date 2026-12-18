@@ -14,7 +14,7 @@ from strike_machine.ui.widgets.message_box import LightThemeMessageBox as ltmess
 from strike_machine.plc.db_layout import DTYPE_SIZE, parse_db_layout
 import re
 import shutil
-from strike_machine.data.ai_writer import AiWriter, DAY_DIR_FORMAT, DAY_DIR_PREFIX, ensure_maintenance_csv
+from strike_machine.data.ai_writer import AiWriter, DAY_DIR_FORMAT, DAY_DIR_PREFIX, OLD_DAY_DIR_FORMATS, ensure_maintenance_csv
 from strike_machine.config import PLC_SIM
 from strike_machine.ui.constants import EXCEL_PASSWORD, PLC_STRING_MAX_CHARS
 
@@ -127,7 +127,8 @@ class StorageMixin:
     _FILE_DATE_RE = re.compile(r"(\d{8})(?:_v\d+)?(?:_part\d+)?\.csv(?:\.gz)?$")
 
     def _delete_old_day_dirs(self: "StrikeMachine", folder: Path, keep_months: int) -> int:
-        """Xoá thư mục data_ml_YYYY_MM_DD cũ hơn keep_months (ngày lấy từ tên thư mục).
+        """Xoá thư mục data_ml_YYYYMMDD (và kiểu cũ data_ml_YYYY_MM_DD) cũ hơn keep_months
+        (ngày lấy từ tên thư mục).
         Không đụng file ở gốc (maintenance.csv, ...).
         """
         cutoff = self._months_ago(keep_months)
@@ -135,9 +136,14 @@ class StorageMixin:
         for d in folder.glob(f"{DAY_DIR_PREFIX}*"):
             if not d.is_dir():
                 continue
-            try:
-                dir_date = datetime.strptime(d.name[len(DAY_DIR_PREFIX):], DAY_DIR_FORMAT)
-            except ValueError:
+            dir_date = None
+            for fmt in (DAY_DIR_FORMAT, *OLD_DAY_DIR_FORMATS):
+                try:
+                    dir_date = datetime.strptime(d.name[len(DAY_DIR_PREFIX):], fmt)
+                    break
+                except ValueError:
+                    pass
+            if dir_date is None:
                 continue                # tên lạ -> không xoá
             if dir_date < cutoff:
                 try:

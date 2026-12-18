@@ -52,8 +52,7 @@ def read(path):
 
 
 def day_file(root, prefix, day="20261214"):
-    d = datetime.strptime(day, "%Y%m%d")
-    return root / f"data_ml_{d:%Y_%m_%d}" / f"{prefix}{day}.csv"
+    return root / f"data_ml_{day}" / f"{prefix}{day}.csv"
 
 
 def settings_input(**over):
@@ -80,7 +79,7 @@ def test_only_one_file_written(tmp_path):
     w.tick(ts(10, 0, 1), True, {})
     w.flush()
     files = sorted(p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*.csv"))
-    assert files == ["data_ml_2026_12_14/ml_20261214.csv"]
+    assert files == ["data_ml_20261214/ml_20261214.csv"]
     rows = read(day_file(tmp_path, "ml_"))
     assert len(rows) == 2                                          # 1 dòng / tick, không theo tần số đọc PLC
     r = dict(zip(rows[0], rows[1]))
@@ -197,16 +196,17 @@ def test_cleanup_day_dirs_and_old_root_files(tmp_path):
     today = datetime.now()
     (tmp_path / f"data_ml_{old:%Y_%m_%d}").mkdir()
     (tmp_path / f"data_ml_{old:%Y_%m_%d}" / f"ai_{old:%Y%m%d}.csv").write_text("x", encoding="utf-8")
-    (tmp_path / f"data_ml_{today:%Y_%m_%d}").mkdir()
+    (tmp_path / f"data_ml_{old:%Y%m%d}").mkdir()                         # kiểu mới, cũ -> xoá
+    (tmp_path / f"data_ml_{today:%Y%m%d}").mkdir()
     (tmp_path / "data_ml_rac").mkdir()                                   # tên lạ -> không xoá
     for name in (f"ai_{old:%Y%m%d}.csv", f"ai_press_{old:%Y%m%d}_v2.csv", f"ai_setting_{old:%Y%m%d}.csv.gz",
                  f"ai_{today:%Y%m%d}.csv", f"pv_{old:%Y%m%d}.csv", "maintenance.csv", "SCHEMA.md"):
         (tmp_path / name).write_text("x", encoding="utf-8")
     fake = SimpleNamespace(logger=None, _months_ago=StorageMixin._months_ago,
                            _FILE_DATE_RE=StorageMixin._FILE_DATE_RE)
-    assert StorageMixin._delete_old_day_dirs(fake, tmp_path, 3) == 1
+    assert StorageMixin._delete_old_day_dirs(fake, tmp_path, 3) == 2
     n = sum(StorageMixin._delete_old_files(fake, tmp_path, p, 3) for p in ("ai_", "ai_press_", "ai_setting_"))
     assert n == 3
     assert sorted(p.name for p in tmp_path.iterdir()) == sorted([
-        f"data_ml_{today:%Y_%m_%d}", "data_ml_rac", f"ai_{today:%Y%m%d}.csv", f"pv_{old:%Y%m%d}.csv",
+        f"data_ml_{today:%Y%m%d}", "data_ml_rac", f"ai_{today:%Y%m%d}.csv", f"pv_{old:%Y%m%d}.csv",
         "maintenance.csv", "SCHEMA.md"])
