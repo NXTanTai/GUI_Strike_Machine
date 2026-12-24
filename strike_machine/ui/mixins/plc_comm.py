@@ -151,8 +151,9 @@ class PlcCommMixin:
     def _on_region_ready(self: "StrikeMachine", region: str, data: dict, read_ts: float):
         if region in ("INPUT", "ACTUAL", "ACTUAL_2"):
             self._update_i_o_group_3(data)   # theo tốc độ đọc của từng vùng
-        # Lưu giá trị mới nhất cho dòng dữ liệu AI kế tiếp
-        self._ai_log("on_region", region, data, self._ai_wall_ts(read_ts), bool(self.plc_read_connection))
+        # Lưu giá trị mới nhất cho dòng ml_ kế tiếp; vùng có áp suất -> ml_200ms_ / ml_100ms_
+        self._ai_log("on_region", region, data, self._ai_wall_ts(read_ts), bool(self.plc_read_connection),
+                     self._ai_mono(read_ts))
         if region == "INPUT":
             self._data_input(data, read_ts)
         elif region == "ACTUAL":

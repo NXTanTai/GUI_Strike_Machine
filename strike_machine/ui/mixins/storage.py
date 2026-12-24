@@ -1,4 +1,4 @@
-"""File dữ liệu: dữ liệu AI, dọn file cũ, thư mục SM, layout DB, Excel có mật khẩu."""
+"""File dữ liệu: dữ liệu AI, nén file cũ, thư mục SM, layout DB, Excel có mật khẩu."""
 from typing import TYPE_CHECKING
 
 import os
@@ -9,12 +9,10 @@ import msoffcrypto
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QFileDialog
 from pathlib import Path
-from datetime import datetime
 from strike_machine.ui.widgets.message_box import LightThemeMessageBox as ltmessage
 from strike_machine.plc.db_layout import DTYPE_SIZE, parse_db_layout
-import re
-import shutil
-from strike_machine.data.ai_writer import AiWriter, DAY_DIR_FORMAT, DAY_DIR_PREFIX, OLD_DAY_DIR_FORMATS, ensure_maintenance_csv
+from strike_machine.data.ai_writer import AiWriter, ensure_maintenance_csv
+from strike_machine.data.archive import Archiver
 from strike_machine.config import PLC_SIM
 from strike_machine.ui.constants import EXCEL_PASSWORD, PLC_STRING_MAX_CHARS
 
@@ -35,7 +33,8 @@ class StorageMixin:
 
         self._init_ai_writer()
 
-        # Tự xoá file cũ: lúc khởi động và mỗi 6 giờ
+        # Nén CSV cũ hơn 7 ngày thành .csv.gz (không xoá): lúc khởi động và mỗi 6 giờ, ở luồng nền
+        self._archiver = Archiver(self.ai_data_folder, self.alarm_data_folder, self.logger)
         self._cleanup_old_data_files()
         self._cleanup_timer = QTimer(self)
         self._cleanup_timer.setInterval(6 * 60 * 60 * 1000)
@@ -43,9 +42,7 @@ class StorageMixin:
         self._cleanup_timer.start()
 
     def _init_ai_writer(self: "StrikeMachine"):
-        """Tạo bộ ghi dữ liệu AI (xem strike_machine/data/ai_writer.py)."""
-        # Đổi perf_counter (read_ts của PLC) sang giờ máy, tính 1 lần lúc khởi động
-        self._perf_to_wall = time.time() - time.perf_counter()
+        """Tạo bộ ghi dữ liệu AI (xem strike_machine/data/ai_writer.py); ghi đĩa ở luồng nền."""
         self._ai_log_err_last = 0.0
         db = self.db_dict or {}
         try:
@@ -55,12 +52,19 @@ class StorageMixin:
                 region_period_ms={"INPUT": db.get("input_read", 500), "ACTUAL": db.get("data_read", 200),
                                   "ACTUAL_2": db.get("data_read", 200), "ERROR": db.get("error_read", 1500)},
                 logger=self.logger,
+                context=self._ai_cycle_context,
             )
+            self.ai_writer.start_background(1.0)
         except Exception as e:
             self.ai_writer = None
             if self.logger:
                 self.logger.error("[AI log] Không khởi tạo được bộ ghi AI: %s", e)
         ensure_maintenance_csv(self.ai_data_folder, self.logger)
+
+    def _ai_cycle_context(self: "StrikeMachine", group: str) -> tuple:
+        """(stage, product_code) cho dòng ml_100ms_ ở đầu chu kỳ: step recipe của nhóm (rỗng nếu không chạy recipe)."""
+        stage = (self._recipe_active or {}).get(group) if self._recipe_plan else None
+        return ("" if stage is None else str(stage)), self._product_code()
 
     def _ai_log(self: "StrikeMachine", method: str, *args):
         """Gọi AiWriter.<method>(*args); lỗi chỉ log (tối đa 1 lần/phút), không làm dừng app."""
@@ -75,101 +79,34 @@ class StorageMixin:
                 self._ai_log_err_last = now
                 self.logger.exception("[AI log] %s lỗi: %s", method, e)
 
-    def _ai_wall_ts(self: "StrikeMachine", read_ts: float) -> float:
-        """read_ts (perf_counter) -> epoch (giờ máy)."""
-        return read_ts + self._perf_to_wall
-
-    def _ai_timer_tick(self: "StrikeMachine"):
-        """Timer 1 s: ghi 1 dòng dữ liệu AI xuống đĩa."""
-        self._data_AI(self.actual_data, self.input_data, self.error_data, self._mapping_serial_data())
-        self._flush_buffer(self.data_buffer)
-
-    # Thời gian lưu giữ (tháng)
-    _AI_DATA_KEEP_MONTHS = 3
-
-    _ALARM_KEEP_MONTHS   = 1
+    @staticmethod
+    def _ai_wall_ts(read_ts: float) -> float:
+        """read_ts (perf_counter lúc đọc PLC) -> giờ máy, tính lại mỗi lần nhận.
+        Cùng đồng hồ time.time() với ml_ (độ lệch tính 1 lần lúc khởi động sẽ trôi khi app chạy nhiều ngày).
+        """
+        return time.time() - (time.perf_counter() - read_ts)
 
     @staticmethod
-    def _months_ago(months: int) -> datetime:
-        """00:00 của ngày cách hôm nay `months` tháng (VD 31/05 - 3 tháng -> 28/02)."""
-        today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
-        y, m = divmod(today.year * 12 + today.month - 1 - months, 12)
-        m += 1
-        last_day = (datetime(y + (m == 12), m % 12 + 1, 1) - datetime(y, m, 1)).days
-        return today.replace(year=y, month=m, day=min(today.day, last_day))
+    def _ai_mono(read_ts: float) -> float:
+        """read_ts -> time.monotonic() lúc đọc (khoảng thời gian trong chu kỳ không bị đồng bộ giờ làm sai)."""
+        return time.monotonic() - (time.perf_counter() - read_ts)
 
-    def _delete_old_files(self: "StrikeMachine", folder: Path, prefix: str, keep_months: int) -> int:
-        """Xoá file <prefix>...YYYYMMDD[_vN][_partN].csv / .csv.gz cũ hơn keep_months (không vào thư mục con).
-        Ngày lấy từ cuối tên file; tên không đúng dạng -> dùng thời gian sửa đổi.
-        """
-        cutoff = self._months_ago(keep_months)
-        deleted = 0
-        for f in [*folder.glob(f"{prefix}*.csv"), *folder.glob(f"{prefix}*.csv.gz")]:
-            try:
-                m = self._FILE_DATE_RE.search(f.name)
-                try:
-                    file_date = datetime.strptime(m.group(1), "%Y%m%d") if m else None
-                except ValueError:
-                    file_date = None
-                if file_date is None:
-                    file_date = datetime.fromtimestamp(f.stat().st_mtime)
-                if file_date < cutoff:
-                    f.unlink()
-                    deleted += 1
-            except Exception as e:
-                if self.logger:
-                    self.logger.warning("[Cleanup] Không xoá được %s: %s", f, e)
-        if deleted and self.logger:
-            self.logger.info("[Cleanup] Đã xoá %d file %s* cũ hơn %s trong %s",
-                             deleted, prefix, cutoff.strftime("%Y-%m-%d"), folder)
-        return deleted
-
-    _FILE_DATE_RE = re.compile(r"(\d{8})(?:_v\d+)?(?:_part\d+)?\.csv(?:\.gz)?$")
-
-    def _delete_old_day_dirs(self: "StrikeMachine", folder: Path, keep_months: int) -> int:
-        """Xoá thư mục data_ml_YYYYMMDD (và kiểu cũ data_ml_YYYY_MM_DD) cũ hơn keep_months
-        (ngày lấy từ tên thư mục).
-        Không đụng file ở gốc (maintenance.csv, ...).
-        """
-        cutoff = self._months_ago(keep_months)
-        deleted = 0
-        for d in folder.glob(f"{DAY_DIR_PREFIX}*"):
-            if not d.is_dir():
-                continue
-            dir_date = None
-            for fmt in (DAY_DIR_FORMAT, *OLD_DAY_DIR_FORMATS):
-                try:
-                    dir_date = datetime.strptime(d.name[len(DAY_DIR_PREFIX):], fmt)
-                    break
-                except ValueError:
-                    pass
-            if dir_date is None:
-                continue                # tên lạ -> không xoá
-            if dir_date < cutoff:
-                try:
-                    shutil.rmtree(d)
-                    deleted += 1
-                except Exception as e:
-                    if self.logger:
-                        self.logger.warning("[Cleanup] Không xoá được %s: %s", d, e)
-        if deleted and self.logger:
-            self.logger.info("[Cleanup] Đã xoá %d thư mục %s* cũ hơn %s trong %s",
-                             deleted, DAY_DIR_PREFIX, cutoff.strftime("%Y-%m-%d"), folder)
-        return deleted
+    def _ai_timer_tick(self: "StrikeMachine"):
+        """Timer 1 s: thêm 1 dòng ml_; luồng nền của AiWriter ghi xuống đĩa."""
+        self._data_AI(self.actual_data, self.input_data, self.error_data, self._mapping_serial_data())
+        ai = getattr(self, "ai_writer", None)
+        if ai is not None and not ai.background:
+            self._flush_buffer(self.data_buffer)      # luồng nền không chạy -> ghi trên luồng này như cũ
 
     def _cleanup_old_data_files(self: "StrikeMachine"):
-        """Dữ liệu AI giữ 3 tháng (thư mục data_ml_*, file ai_* cũ ở gốc), log alarm giữ 1 tháng.
-        File pv_ / press_ / event_ KHÔNG tự dọn.
+        """Nén CSV cũ (data_ml_*/ và Alarm_Log/alarm_*) thành .csv.gz ở luồng nền; không xoá dữ liệu.
+        Xem strike_machine/data/archive.py.
         """
         try:
-            self._delete_old_day_dirs(self.ai_data_folder, self._AI_DATA_KEEP_MONTHS)
-            # "ai_" gồm cả ai_press_ / ai_setting_ (ngày lấy từ cuối tên file)
-            for prefix in ("ai_", "ai_press_", "ai_setting_"):
-                self._delete_old_files(self.ai_data_folder, prefix, self._AI_DATA_KEEP_MONTHS)
-            self._delete_old_files(self.alarm_data_folder, "alarm_", self._ALARM_KEEP_MONTHS)
+            self._archiver.run_async()
         except Exception as e:
             if self.logger:
-                self.logger.error("[Cleanup] Error: %s", e)
+                self.logger.error("[Archive] Error: %s", e)
 
     def _find_stk_mch_folder(self: "StrikeMachine"):
         stk_mch_folder = Path(self.app_settings.value("stk_mch_folder", "C:\\SM_PRD", type=str)) # type: ignore

@@ -1,0 +1,23 @@
+{
+  "features": [
+    "T1_err",
+    "dT13",
+    "core_gap",
+    "p_err",
+    "itv_gain",
+    "duty",
+    "kw",
+    "T0err"
+  ],
+  "step": "15s",
+  "win": 40,
+  "hop": 2,
+  "thresholds": {
+    "PCA": 2.0057713985443115,
+    "Mahalanobis": 135.8881010657616,
+    "Isolation Forest": 0.6038246299333415,
+    "LSTM-AE": 1.0836598873138428
+  },
+  "test_run": 7,
+  "seed": 0
+}

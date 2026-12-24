@@ -245,6 +245,7 @@ class SerialCommMixin:
                 self.serial_connection[name] = False
                 self.serial_read_connection = False
                 self._serial_lost_since.pop(name, None)
+                self._ai_log("meter_connection", name, False)
             self._serial_cfg_notes[name] = list(info.get("notes") or [])
             self._refresh_serial_config_alarm(name)
 
@@ -359,6 +360,7 @@ class SerialCommMixin:
 
     def _on_serial_connected(self: "StrikeMachine", name: str, ok: bool):
         self.serial_connection[name] = ok
+        self._ai_log("meter_connection", name, ok)          # ml_200ms_: mất kết nối -> ô rỗng ngay
         if ok:
             self._serial_lost_since.pop(name, None)
         else:
@@ -374,6 +376,7 @@ class SerialCommMixin:
 
     def _on_serial_disconnected(self: "StrikeMachine", name: str):
         self.logger.warning("Serial %s disconnected", name)
+        self._ai_log("meter_connection", name, False)
         self._raise_alarm(f"Serial {name}", ALARM_WARNING, f"{name}: Port COM lost connection")
 
     def _serial_port_check(self: "StrikeMachine", name: str, is_name: str):

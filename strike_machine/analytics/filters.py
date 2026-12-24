@@ -1,4 +1,4 @@
-from tensorflow.keras import layers, Model
+from keras import layers, Model
 
 inp = layers.Input(shape=(20, 14))                       # 20 bước × 14 đặc trưng
 x = layers.Conv1D(64, 5, padding="same", activation="relu")(inp)

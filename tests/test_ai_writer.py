@@ -2,9 +2,8 @@
 import ast
 import csv
 import logging
-from datetime import datetime, timedelta
+from datetime import datetime
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
 
@@ -71,15 +70,17 @@ def test_header_is_full_expected_keys():
     assert not any(c.startswith("kWh") for c in OLD)
 
 
-def test_only_one_file_written(tmp_path):
-    w, _ = make(tmp_path)
+def test_ml_one_row_per_tick_and_new_files_alongside(tmp_path):
+    w, clock = make(tmp_path)
     w.on_region("INPUT", settings_input(P1_Start_Pressure=True), ts(10, 0, 0))
     for k in range(10):
+        clock.t += 0.05                                            # INPUT vẫn còn hạn lúc tick
         w.on_region("ACTUAL", {"P1_Current_PressureHose": 4.56789}, ts(10, 0, 0, k * 100))
     w.tick(ts(10, 0, 1), True, {})
     w.flush()
     files = sorted(p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*.csv"))
-    assert files == ["data_ml_20261214/ml_20261214.csv"]
+    # ml_200ms_ nằm cùng thư mục; ml_100ms_ chưa có dòng (chưa hết chu kỳ nào)
+    assert files == ["data_ml_20261214/ml_200ms_20261214.csv", "data_ml_20261214/ml_20261214.csv"]
     rows = read(day_file(tmp_path, "ml_"))
     assert len(rows) == 2                                          # 1 dòng / tick, không theo tần số đọc PLC
     r = dict(zip(rows[0], rows[1]))
@@ -189,24 +190,4 @@ def test_maintenance_created_with_header_if_missing(tmp_path):
     assert (tmp_path / "maintenance.csv").read_text(encoding="utf-8") == "date,device,action,old_part,new_part,note,by\n"
 
 
-# ── dọn file / thư mục cũ ──
-def test_cleanup_day_dirs_and_old_root_files(tmp_path):
-    from strike_machine.ui.mixins.storage import StorageMixin
-    old = datetime.now() - timedelta(days=200)
-    today = datetime.now()
-    (tmp_path / f"data_ml_{old:%Y_%m_%d}").mkdir()
-    (tmp_path / f"data_ml_{old:%Y_%m_%d}" / f"ai_{old:%Y%m%d}.csv").write_text("x", encoding="utf-8")
-    (tmp_path / f"data_ml_{old:%Y%m%d}").mkdir()                         # kiểu mới, cũ -> xoá
-    (tmp_path / f"data_ml_{today:%Y%m%d}").mkdir()
-    (tmp_path / "data_ml_rac").mkdir()                                   # tên lạ -> không xoá
-    for name in (f"ai_{old:%Y%m%d}.csv", f"ai_press_{old:%Y%m%d}_v2.csv", f"ai_setting_{old:%Y%m%d}.csv.gz",
-                 f"ai_{today:%Y%m%d}.csv", f"pv_{old:%Y%m%d}.csv", "maintenance.csv", "SCHEMA.md"):
-        (tmp_path / name).write_text("x", encoding="utf-8")
-    fake = SimpleNamespace(logger=None, _months_ago=StorageMixin._months_ago,
-                           _FILE_DATE_RE=StorageMixin._FILE_DATE_RE)
-    assert StorageMixin._delete_old_day_dirs(fake, tmp_path, 3) == 2
-    n = sum(StorageMixin._delete_old_files(fake, tmp_path, p, 3) for p in ("ai_", "ai_press_", "ai_setting_"))
-    assert n == 3
-    assert sorted(p.name for p in tmp_path.iterdir()) == sorted([
-        f"data_ml_{today:%Y%m%d}", "data_ml_rac", f"ai_{today:%Y%m%d}.csv", f"pv_{old:%Y%m%d}.csv",
-        "maintenance.csv", "SCHEMA.md"])
+# Dọn file cũ: không còn tự xoá; xem tests/test_archive.py (nén .csv.gz sau 7 ngày)
