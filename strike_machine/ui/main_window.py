@@ -5,14 +5,14 @@ import os
 import logging
 import threading
 from PySide6.QtCore import (
-    QTimer, Slot,
+    Qt, QTimer, Slot,
     QSettings, QEvent, QTranslator, Signal
 )
 from PySide6.QtGui import (
     QColor
 )
 from PySide6.QtWidgets import (
-    QApplication
+    QApplication, QLabel
 )
 from typing import Optional
 from strike_machine.ui.generated.main_window_ui import Ui_MainWindow
@@ -20,7 +20,7 @@ from strike_machine.ui.generated.main_window_ui import Ui_MainWindow
 from Custom_Widgets import QMainWindow  # type: ignore
 from strike_machine.ui.widgets.message_box import LightThemeMessageBox as ltmessage
 from strike_machine.utils.log_handlers import MonthlyRotatingFileHandler
-from strike_machine.config import settings_path, SIMULATE
+from strike_machine.config import settings_path, SIMULATE, PLC_SIM
 from strike_machine.ui.widgets.badge import NotificationBadge
 from strike_machine.ui.widgets.delegates import BackgroundDelegate
 from strike_machine.ui.mixins.navigation import NavigationMixin
@@ -94,6 +94,23 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
         self._setup_serial_threads()
         self._translator = QTranslator()
         self._init_screen()
+        if PLC_SIM:
+            self._init_sim_banner()
+
+    def _init_sim_banner(self):
+        """Nhãn đỏ luôn nổi khi chạy với plcsim.txt, để không nhầm với máy thật."""
+        self.setWindowTitle(f"MÔ PHỎNG - {self.windowTitle()}")
+        self._sim_banner = QLabel("MÔ PHỎNG - KHÔNG PHẢI MÁY THẬT", self)
+        self._sim_banner.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        self._sim_banner.setStyleSheet("background:#C62828; color:white; font-weight:bold; font-size:14px;"
+                                       " padding:3px 14px; border-radius:4px;")
+        self._sim_banner.adjustSize()
+        self._place_sim_banner()
+
+    def _place_sim_banner(self):
+        # Chỗ trống giữa tên TECH-LINK và nút chọn ngôn ngữ
+        self._sim_banner.move(int(self.width() * 0.24), int(self.height() * 0.017))
+        self._sim_banner.raise_()
 
     def showEvent(self, event):# type: ignore
         super().showEvent(event)
@@ -703,6 +720,8 @@ class StrikeMachine(NavigationMixin, RuntimeMixin, ExportMixin, UiStateMixin, Se
 
     def resizeEvent(self, event): # type: ignore
         super().resizeEvent(event)
+        if hasattr(self, '_sim_banner'):
+            self._place_sim_banner()
         if hasattr(self, '_maximized_chart_idx') and self._maximized_chart_idx == -1:
             QTimer.singleShot(50, self._save_grid_rects)
             

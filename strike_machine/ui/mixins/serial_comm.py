@@ -9,6 +9,7 @@ from strike_machine.rs485.hyfw_reader import HYFWSerialRead, REIDENTIFY_S
 from strike_machine.rs485.hyfw_identify import (
     CT_AUTOFIX_DEFAULT, CT_AUTOFIX_MODES, HYFWIdentifier, build_profiles, candidate_ports,
 )
+from strike_machine.config import PLC_SIM
 from strike_machine.ui.constants import ALARM_WARNING
 
 if TYPE_CHECKING:
@@ -101,6 +102,9 @@ class SerialCommMixin:
             self.serial_connection[name] = False
             self.serial_ports[name] = "None"
 
+        if PLC_SIM and self._start_sim_meters():
+            return
+
         # Dò toàn bộ cổng 1 lần rồi mới khởi động worker
         self._serial_known_ports = self._list_com_ports()
         self._serial_watch_timer = QTimer(self)
@@ -110,10 +114,24 @@ class SerialCommMixin:
         self.all_timer.append(self._serial_watch_timer)
         self._serial_identify("khởi động")
 
+    def _start_sim_meters(self: "StrikeMachine") -> bool:
+        """Mô phỏng: đồng hồ giả trong app, lấy dòng từ DB_MoPhong. False -> dùng cổng COM như máy thật
+        (settings.ini: sim_meters = rs485, để thử phần đọc RS485 với hmi_dong_ho.py).
+        """
+        if str(self.app_settings.value("sim_meters", "") or "").strip().lower() == "rs485":
+            return False
+        from strike_machine.sim.meters import SimMeterWorker, SimPlcSource
+        names = list(self._serial_meters_cfg)
+        source = SimPlcSource((self.db_dict or {}).get("ip_plc") or "172.16.100.50", names)
+        if self.logger:
+            self.logger.info("[SIM]: Đồng hồ giả lập %s, đọc từ PLC ảo %s", names, source.ip)
+        for name in names:
+            self._run_serial_worker(name, SimMeterWorker(name, source))
+        return True
+
     def _start_serial_worker(self: "StrikeMachine", name: str, port: str, fw_gen: int, device_id: int):
         """Tạo thread + worker cho đồng hồ đã nhận diện: cổng cố định, bảng thanh ghi theo fw_gen."""
         cfg = self._serial_meters_cfg.get(name) or {}
-        thread = QThread()
         worker = HYFWSerialRead(
             name_module=name,
             port=port,                       # cổng đã nhận diện
@@ -129,6 +147,11 @@ class SerialCommMixin:
             fw_gen=fw_gen,
             logger_parent=self.stk_mch_folder
         )
+        self._run_serial_worker(name, worker)
+
+    def _run_serial_worker(self: "StrikeMachine", name: str, worker):
+        """Chạy worker trong QThread riêng và nối tín hiệu qua relay."""
+        thread = QThread()
         worker.moveToThread(thread)
 
         relay = _SerialRelay(self, name)

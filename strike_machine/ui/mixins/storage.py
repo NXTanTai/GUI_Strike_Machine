@@ -13,7 +13,7 @@ from strike_machine.ui.widgets.message_box import LightThemeMessageBox as ltmess
 from strike_machine.plc.db_layout import DTYPE_SIZE, parse_db_layout
 from strike_machine.data.ai_writer import AiWriter, ensure_maintenance_csv
 from strike_machine.data.archive import Archiver
-from strike_machine.config import PLC_SIM
+from strike_machine.config import PLC_SIM, SIM_FOLDER
 from strike_machine.ui.constants import EXCEL_PASSWORD, PLC_STRING_MAX_CHARS
 
 if TYPE_CHECKING:
@@ -145,10 +145,16 @@ class StorageMixin:
         self.app_settings.setValue("stk_mch_folder", str(stk_mch_folder))
         self.app_settings.sync()
 
+        # Thư mục chứa file Excel địa chỉ DB (luôn là SM_PRD thật)
+        self.stk_mch_root = stk_mch_folder
+        if PLC_SIM:
+            stk_mch_folder = stk_mch_folder / SIM_FOLDER
+            (stk_mch_folder / "DB_address").mkdir(parents=True, exist_ok=True)
+
         self.stk_mch_folder = stk_mch_folder
 
     def _init_db_layout_and_size(self: "StrikeMachine"):
-        stk_mch_file = Path(self.stk_mch_folder) / "DB_address"
+        stk_mch_file = Path(self.stk_mch_root) / "DB_address"
         file_name = "DB Memory Address Default.xlsx"
         path = os.path.join(stk_mch_file, file_name)
         if not os.path.isfile(path):

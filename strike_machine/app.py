@@ -6,7 +6,7 @@ import traceback
 import logging
 import os
 import sys
-from strike_machine.config import get_exe_dir
+from strike_machine.config import get_exe_dir, PLC_SIM
 from strike_machine.utils.crash_watchdog import setup_crash_watchdog
 
 LOADING_ENV         = "STRIKE_MACHINE_LOADING"
@@ -101,8 +101,9 @@ def ensure_single_instance(app) -> bool:
     return True
 
 # Gửi dữ liệu ra ngoài: uplink.json -> đẩy lên máy chủ (ưu tiên); web_on.txt -> web server trên máy (cũ)
-UPLINK_INIT = (get_exe_dir() / "uplink.json").is_file()
-WEB_INIT = (get_exe_dir() / "web_on.txt").is_file() and not UPLINK_INIT
+# Mô phỏng (plcsim.txt): không gửi gì ra ngoài
+UPLINK_INIT = (get_exe_dir() / "uplink.json").is_file() and not PLC_SIM
+WEB_INIT = (get_exe_dir() / "web_on.txt").is_file() and not UPLINK_INIT and not PLC_SIM
 
 def _run_loading_window():
     signal_file = os.environ[LOADING_ENV]

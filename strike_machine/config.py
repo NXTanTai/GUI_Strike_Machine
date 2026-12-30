@@ -28,3 +28,6 @@ def get_exe_dir():
 SIMULATE = (get_exe_dir() / "simulate.txt").is_file()
 
 PLC_SIM = (get_exe_dir() / "plcsim.txt").is_file()
+
+# Khi mô phỏng, mọi file của app ghi vào SM_PRD\<tên này>, không lẫn với dữ liệu máy thật
+SIM_FOLDER = "Simulation_Data"
